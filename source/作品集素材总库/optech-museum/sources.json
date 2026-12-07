@@ -175,6 +175,34 @@
       "width": 3672,
       "height": 2376,
       "sha256": "c374987995213383ff46ad21cf3b31b0909a3d6352584fcbdc94928bc509b9ec"
+    },
+    {
+      "file": "images/pei-projection-gallery.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "1e5102df4157531c0904df6fde09fafdd9398848a39c2d3be1cbc88ae0759ac7",
+      "caption_en": "White museum mark on the I. M. Pei projection",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/optech/om39.png",
+      "source_sha256": "1e5102df4157531c0904df6fde09fafdd9398848a39c2d3be1cbc88ae0759ac7",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "renditions": [
+        {
+          "file": "images/pei-projection-gallery-480.webp",
+          "width": 480,
+          "sha256": "9c9ebefa259ceaf6d832b6ca0cf799dc4687b1d53d029ef263fe868c5d6df46f"
+        },
+        {
+          "file": "images/pei-projection-gallery-960.webp",
+          "width": 960,
+          "sha256": "abb0273f45e14bc3849cb07abaad85814814d470bdff8b1cace7c7e8f90acd8d"
+        },
+        {
+          "file": "images/pei-projection-gallery-1600.webp",
+          "width": 1600,
+          "sha256": "24894d686342ec97222c1fa780a91cf04db6fc24258936c80cd5975002072d60"
+        }
+      ]
     }
   ]
 }

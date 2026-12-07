@@ -33,12 +33,12 @@
           },
           {
             "file": "images/descending-wordmark.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Four interlocking letters descending along a diagonal"
           },
           {
             "file": "images/poster-pair.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Two performance posters with different weights of the wordmark"
           }
         ]
@@ -48,7 +48,7 @@
   {
     "id": "tickets-and-walls",
     "paragraphs": [
-      "On a ticket, I grouped entry and seat information at one end where it could be found quickly. Rows of tiny LDTX letters follow the angle of the dancer’s torso. Up close, the company name is still readable. Across several sheets pasted around a concrete corner, the rows join into longer bands, and the turn in the wall changes their direction."
+      "I kept the entry and seat details together at one end of the ticket, where someone checking it at the door could find them. The tiny letters across the photograph follow the angle of the dancer’s torso. Seen close up on the printed stock, they spell LDTX. When the prints continue around a concrete corner, those rows form a diagonal band across the wall."
     ],
     "rows": [
       {
@@ -56,13 +56,13 @@
         "plates": [
           {
             "file": "images/ticket-and-roundel.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Performance ticket and circular artwork with the diagonal wordmark"
           },
           {
-            "file": "images/print-pattern-detail.jpg",
+            "file": "images/01-printed-layouts.jpg",
             "frame": "plate-bleed",
-            "caption": "Repeated letters following the dancer across the printed ticket"
+            "caption": "Bilingual performance details beside rows of repeated letterforms"
           },
           {
             "file": "images/posters-around-a-corner.png",

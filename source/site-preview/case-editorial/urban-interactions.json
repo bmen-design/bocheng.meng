@@ -2,16 +2,16 @@
   {
     "id": "overview",
     "paragraphs": [
-      "I used the 2019 Urban Interactions architecture biennale as the brief for an independent identity project. I wanted someone passing a poster to recognise the shape of a sound before knowing where it came from. Recordings set the outlines of black-and-white graphics for the street. On a phone, visitors could follow that association in reverse, choosing a shape and playing the sound that made it."
+      "I used the 2019 Urban Interactions architecture biennale as the brief for an independent identity project. In the station mockup, a recorded sound stretches into a black-and-white silhouette across the billboard. Someone walking past can see its shape before they know its source. The phone interface lets a visitor make the connection the other way around. They can pick a shape and listen to the recording that produced it."
     ],
     "rows": [
       {
         "span": "span-4",
         "plates": [
           {
-            "file": "images/platform-poster-pair.png",
+            "file": "images/station-billboard-mockup.png",
             "frame": "plate-bleed",
-            "caption": "Two street shelter posters carrying different sound silhouettes"
+            "caption": "Station billboard mockup with a pedestrian crossing the sound graphic"
           }
         ]
       }
@@ -34,19 +34,19 @@
         "span": "span-3up",
         "plates": [
           {
-            "file": "images/poster-set-lines.png",
+            "file": "images/poster-set-lines-trim.png",
             "frame": "plate-bleed",
             "caption": "Three posters built from long horizontal sound bands"
           },
           {
-            "file": "images/poster-set-dots.png",
+            "file": "images/poster-set-dots-trim.png",
             "frame": "plate-bleed",
             "caption": "Three posters with broken columns and dotted sound patterns"
           },
           {
             "file": "images/04-posters-in-motion.mp4",
             "frame": "plate-bleed",
-            "caption": "An animated sound silhouette on a street shelter display"
+            "caption": "Animated sound silhouettes on two street shelter displays"
           }
         ]
       }
@@ -62,17 +62,17 @@
         "span": "span-4up",
         "plates": [
           {
-            "file": "images/exhibition-wristbands.png",
+            "file": "images/wristband-set-master-trim.png",
             "frame": "plate-bleed",
             "caption": "Two printed wristbands with contrasting sound patterns"
           },
           {
-            "file": "images/paired-totes.png",
+            "file": "images/paired-totes-trim.png",
             "frame": "plate-bleed",
             "caption": "Paired canvas bags printed with different sound shapes"
           },
           {
-            "file": "images/role-passes.png",
+            "file": "images/role-passes-trim.png",
             "frame": "plate-bleed",
             "caption": "Role badges for media, artists and volunteers"
           },
@@ -95,18 +95,18 @@
         "span": "span-3up",
         "plates": [
           {
-            "file": "images/record-save-or-delete.png",
-            "frame": "plate-frame-dark",
+            "file": "images/record-save-or-delete-trim.png",
+            "frame": "plate-bleed",
             "caption": "Phone screens for recording and saving a sound"
           },
           {
-            "file": "images/archive-map-playback.png",
-            "frame": "plate-frame-dark",
+            "file": "images/archive-map-playback-trim.png",
+            "frame": "plate-bleed",
             "caption": "Shape archive, geographic map and sound playback screens"
           },
           {
-            "file": "images/gift-resizing.png",
-            "frame": "plate-frame-dark",
+            "file": "images/gift-resizing-trim.png",
+            "frame": "plate-bleed",
             "caption": "Cushion preview with scale and rotation controls"
           }
         ]

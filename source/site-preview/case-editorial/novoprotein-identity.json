@@ -9,9 +9,9 @@
         "span": "span-4",
         "plates": [
           {
-            "file": "images/open-ribbon-on-cream.jpg",
-            "frame": "plate-frame-light",
-            "caption": "Folded protein ribbon with orange tips and recessed blue surfaces"
+            "file": "images/protein-ribbon-master.jpg",
+            "frame": "plate-bleed",
+            "caption": "Orange and blue ribbons folded around a central protein strand"
           }
         ]
       }
@@ -28,12 +28,12 @@
         "plates": [
           {
             "file": "images/curved-strand-on-cream.jpg",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Short projections along the inside of a curved strand"
           },
           {
             "file": "images/branching-mass-on-cream.jpg",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Branching protein mass assembled from overlapping orange and blue lobes"
           }
         ]
@@ -47,17 +47,22 @@
     ],
     "rows": [
       {
-        "span": "span-2",
+        "span": "span-3up",
         "plates": [
           {
             "file": "images/wordmark-on-cream.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Orange English wordmark centred on a warm cream field"
           },
           {
             "file": "images/wordmark-reversed-orange.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "White English wordmark on the primary orange background"
+          },
+          {
+            "file": "images/identity-colour-palette.png",
+            "frame": "plate-bleed",
+            "caption": "Orange, blue and neutral swatches from the identity guidelines"
           }
         ]
       }
@@ -75,16 +80,17 @@
           {
             "file": "images/booth-type-specimens.png",
             "frame": "plate-frame-light",
-            "caption": "The same booth message in two contrasting typefaces"
+            "caption": "The same booth message in two contrasting typefaces",
+            "color": "#ffffff"
           },
           {
             "file": "images/typefaces.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Alphabet and numeral specimens for the three approved typefaces"
           },
           {
             "file": "images/guide-opening-light.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Geometric headline and serif introduction on a guide opener"
           }
         ]
@@ -103,16 +109,17 @@
           {
             "file": "images/wordmark-before-after-at-equal-x-height.png",
             "frame": "plate-frame-light",
-            "caption": "Original and refined wordmarks aligned at equal letter height"
+            "caption": "Original and refined wordmarks aligned at equal letter height",
+            "color": "#fafafa"
           },
           {
             "file": "images/wordmark-clear-space.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Clear space around the wordmark measured with its o"
           },
           {
             "file": "images/guide-descriptor-position.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Service descriptor aligned beneath the lowercase p"
           }
         ]
@@ -122,20 +129,20 @@
   {
     "id": "presentation-templates",
     "paragraphs": [
-      "The studio carried the identity into a 31-page presentation template. A small wordmark and a thin running header leave most of each slide for the subject. A Petri dish photograph shows how the layout changes with the image. An inset keeps the orange title on cream and clear of the specimen. With the photograph extended to the edges, the title switches to white and sits over a dark area."
+      "The studio carried the identity into a 31-page presentation template. A small wordmark and a thin running header leave most of each slide for the subject. On one cover, an orange title shares the cream ground with an inset photograph of sample tubes. A second cover gives the Petri dish photograph the entire slide. White lettering sits over a dark part of the image, clear of the specimen."
     ],
     "rows": [
       {
         "span": "span-2",
         "plates": [
           {
-            "file": "images/deck-photo-inset.png",
-            "frame": "plate-frame-light",
-            "caption": "Petri dish photograph inset beside an orange slide title"
+            "file": "images/laboratory-photo-cover.png",
+            "frame": "plate-bleed",
+            "caption": "Orange cover title beside an inset photograph of sample tubes"
           },
           {
             "file": "images/deck-photo-full-bleed.png",
-            "frame": "plate-frame-dark",
+            "frame": "plate-bleed",
             "caption": "White slide title over a full-width Petri dish photograph"
           }
         ]

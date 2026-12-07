@@ -126,6 +126,18 @@
       "width": 4380,
       "height": 2160,
       "sha256": "36ce7844de5d7f04d1ac5cd340c5fac32e12633c93c136b0429edd67736055fa"
+    },
+    {
+      "file": "images/mars-suitcase-film-still.png",
+      "kind": "image",
+      "width": 3440,
+      "height": 1440,
+      "sha256": "014a8ad9f46288f144b1a08fdcce3c518a234296e368a5592795e15fc03e73d7",
+      "caption_en": "Exploded suitcase above a Martian valley in the concept film",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/the-red-pack/01__The-Red-Pack.mp4",
+      "source_sha256": "a8d27f9533998ed367c55baac8254a8be732ba2e94f532426099649475cf0ef4",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "frame_seconds": 6.75
     }
   ]
 }

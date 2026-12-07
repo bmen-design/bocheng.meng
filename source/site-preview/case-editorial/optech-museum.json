@@ -20,7 +20,7 @@
   {
     "id": "four-corner-mark",
     "paragraphs": [
-      "I left a gap one stroke wide between each pair of corners. At that distance the eye can still complete the frame, even when the blue mark is small or its centre is empty. The squared ends also gave me a way to draw diagonal arrows in steps. Optician Sans carries the exhibition headings, with IBM Plex Sans Text for longer reading."
+      "The space between the corners is as wide as the blue stroke. That made the frame easy to recognise at a small size and gave me a unit to work with elsewhere. I reversed the signature in white on exhibition blue. For the directional signs, I joined the same squared strokes in steps to make a diagonal arrow."
     ],
     "rows": [
       {
@@ -28,18 +28,18 @@
         "plates": [
           {
             "file": "images/02-mark-construction.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Stroke width and gaps in the four-corner mark"
           },
           {
-            "file": "images/wayfinding-symbols.png",
-            "frame": "plate-frame-light",
-            "caption": "Stepped arrows and pictograms derived from the museum mark"
+            "file": "images/signature-on-blue.png",
+            "frame": "plate-bleed",
+            "caption": "White museum signature reversed on optical blue"
           },
           {
-            "file": "images/type-specimen.png",
-            "frame": "plate-frame-light",
-            "caption": "Optician Sans headings paired with IBM Plex Sans Text"
+            "file": "images/wayfinding-symbols.png",
+            "frame": "plate-bleed",
+            "caption": "Stepped arrows and pictograms derived from the museum mark"
           }
         ]
       }
@@ -84,12 +84,12 @@
         "plates": [
           {
             "file": "images/05-exhibition-homepage.png",
-            "frame": "plate-frame-dark",
+            "frame": "plate-bleed",
             "caption": "Desktop exhibition listings pair photographs with title panels"
           },
           {
             "file": "images/06-mobile-navigation.png",
-            "frame": "plate-frame-dark",
+            "frame": "plate-bleed",
             "caption": "Mobile exhibition listings and the blue navigation screen"
           }
         ]
@@ -99,16 +99,21 @@
   {
     "id": "mark-at-scale",
     "paragraphs": [
-      "I tried the signature in two places where it could easily compete with the thing on display. In the projection room it sits at the edge of the I. M. Pei image, clear of the subject. On the back of a circuit board, it sits among component codes and solder pins. The gaps between the four white corners do most of the work there."
+      "At the entrance, I made the blue arrow large enough to read from the stairs. Inside the projection room, the museum name fits in the corner of the I. M. Pei image, leaving the film clear. On the back of a circuit board the four open corners have to hold together among solder pins, component codes and other printed symbols."
     ],
     "rows": [
       {
-        "span": "span-2",
+        "span": "span-3up",
         "plates": [
           {
-            "file": "images/pei-projection.jpg",
+            "file": "images/entrance-and-stairs.png",
             "frame": "plate-bleed",
-            "caption": "Museum signature at the edge of the Pei projection"
+            "caption": "Blue entrance sign above the door beside the staircase"
+          },
+          {
+            "file": "images/pei-projection-gallery.png",
+            "frame": "plate-bleed",
+            "caption": "White museum mark on the I. M. Pei projection"
           },
           {
             "file": "images/circuit-board-mark.jpg",

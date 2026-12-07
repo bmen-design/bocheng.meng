@@ -43,7 +43,7 @@
   {
     "id": "launch-sequence",
     "paragraphs": [
-      "The crew’s three names occupy a narrow strip on an otherwise quiet spread. Turn the page and the launch tower fills the book, but the names stay in place. After liftoff, I gave each small photograph a fixed corner. The amount of type around it changes with the radio traffic, from a handful of scattered characters to a nearly solid block."
+      "The launch sequence starts with the three crew names in a narrow strip of black bars. On the next spread, the steelwork of the launch tower fills the pages. I kept the names in exactly the same position. It gives the reader something small and familiar to find amid the change in scale, just before the mission leaves the ground."
     ],
     "rows": [
       {
@@ -60,28 +60,13 @@
             "caption": "Launch tower photograph behind the crew name strip"
           }
         ]
-      },
-      {
-        "span": "span-2",
-        "plates": [
-          {
-            "file": "images/rocket-and-fragments.png",
-            "frame": "plate-bleed",
-            "caption": "Rocket photograph paired with fragments of the transcript"
-          },
-          {
-            "file": "images/two-tapes.png",
-            "frame": "plate-bleed",
-            "caption": "Dense radio transcript opposite a small dark photograph"
-          }
-        ]
       }
     ]
   },
   {
     "id": "sky-of-type",
     "paragraphs": [
-      "As Earth recedes into a band of black, the rows of dialogue begin to come apart. I spaced the letters across both pages until the transcript read as a field of stars at arm’s length. Bring it closer and an occasional capital or piece of a timestamp gives away what the field is made of. A strip of lunar ground appears underneath it."
+      "As Earth shrinks into a dark band, the radio transcript turns on its side. Its columns still hold together for a spread. On the following pages I pulled the letters farther apart until, at arm’s length, they look like stars. Close up, you can still pick out a capital or a piece of a timestamp. The lunar horizon appears beneath those scattered characters."
     ],
     "rows": [
       {
@@ -91,6 +76,21 @@
             "file": "images/earth-in-dark-band.png",
             "frame": "plate-bleed",
             "caption": "Earth inside a black band beside tightly set dialogue"
+          },
+          {
+            "file": "images/rotated-log.png",
+            "frame": "plate-bleed",
+            "caption": "Rotated transcript columns run across the binder rings"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/letters-across-dark-pages.png",
+            "frame": "plate-bleed",
+            "caption": "Individual characters and timestamps scattered across two dark pages"
           },
           {
             "file": "images/05-lunar-horizon.png",

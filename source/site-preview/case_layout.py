@@ -25,8 +25,10 @@ def gallery_rows(section, project, media):
                 classes.append("plate-capped")
             if height > 3 * width:
                 classes.append("plate-scroll")
-            frame = ET.SubElement(figure, "div", {"class": " ".join(classes),
-                                                  "style": f"--plate-width: {width}px"})
+            style = f"--plate-width: {width}px"
+            if plate["frame"] != "plate-bleed":
+                style += "; --plate-background: " + plate["color"]
+            frame = ET.SubElement(figure, "div", {"class": " ".join(classes), "style": style})
             attrs = {"src": "/library/" + project["slug"] + "/" + quote(file),
                      "width": str(width), "height": str(height)}
             if record.get("kind") == "video":
@@ -35,8 +37,12 @@ def gallery_rows(section, project, media):
             else:
                 attrs["alt"] = plate["caption"]
                 attrs["loading"] = "eager" if section["id"] == "overview" and row is section["rows"][0] else "lazy"
-                if file in project["srcsets"]:
-                    candidates = project["srcsets"][file]
+                candidates = project["srcsets"].get(file, "")
+                if record.get("renditions"):
+                    candidates = ", ".join(
+                        f"/library/{project['slug']}/{quote(variant['file'])} {variant['width']}w"
+                        for variant in record["renditions"])
+                if candidates:
                     largest = max(int(item.split()[-1][:-1]) for item in candidates.split(","))
                     if largest < width:
                         candidates += f", {attrs['src']} {width}w"

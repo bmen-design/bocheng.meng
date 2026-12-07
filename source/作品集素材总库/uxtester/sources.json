@@ -224,6 +224,22 @@
       "height": 2080,
       "sha256": "408deeb620b0bacc1d7bcec66b022c50aeaee0c429bd3a7f897110ab9b1a531e",
       "caption_en": "Account emails covering invitations, verification codes and password-reset confirmation."
+    },
+    {
+      "file": "images/task-efficiency-trim.png",
+      "kind": "image",
+      "width": 1384,
+      "height": 865,
+      "sha256": "a43c05840d194340dfcf53f608d5c152064a261b8018f34955b2d9204e479808",
+      "caption_en": "Task timings by participant, alongside the mean and median.",
+      "source_file": "images/task-efficiency.png",
+      "source_sha256": "72ae5b2e9ce282208b0a81728bf4e603362fcbcfc2273ff7a0b2f6bf12590ce3",
+      "trim_ltrb": [
+        0,
+        0,
+        16,
+        0
+      ]
     }
   ],
   "gallery_structure": [

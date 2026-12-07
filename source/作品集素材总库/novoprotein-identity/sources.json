@@ -232,6 +232,61 @@
       "height": 3480,
       "sha256": "c03d543baa913bccdc5453b06bbfe7b3df8f0b0d1311ba6c256720e6a4a1bdb9",
       "caption_en": "Sixteen presentation layouts, including photographic covers, section dividers, text and image grids."
+    },
+    {
+      "file": "images/protein-ribbon-master.jpg",
+      "kind": "image",
+      "width": 8000,
+      "height": 4500,
+      "sha256": "7bae59b63188a11e06615998f91b3a0fafb0b62c5b79f523f2cd43cf69fa275c",
+      "caption_en": "Orange and blue ribbons folded around a central protein strand",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/novoprotein-identity/09__Novoprotein_Brand_08_Illustration_Protein.jpg",
+      "source_sha256": "7bae59b63188a11e06615998f91b3a0fafb0b62c5b79f523f2cd43cf69fa275c",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "renditions": [
+        {
+          "file": "images/protein-ribbon-master-640.webp",
+          "width": 640,
+          "sha256": "146f8fcabb448798ce71b7116ace95f41413df245e3fe5f70726726b9bda5cb2"
+        },
+        {
+          "file": "images/protein-ribbon-master-1280.webp",
+          "width": 1280,
+          "sha256": "cd637a82dcf01e2d22269725ad00f83a4806b0db7697a24fc441ce86c56cc72f"
+        },
+        {
+          "file": "images/protein-ribbon-master-1920.webp",
+          "width": 1920,
+          "sha256": "b8128f4cbc5ce3aad190823c783825f9ba1213fbbb3909c8c049c9ec7b727cb2"
+        },
+        {
+          "file": "images/protein-ribbon-master-3200.webp",
+          "width": 3200,
+          "sha256": "454218d6826a4c79d892eaecace526d892683b3401c504bb1a3ff80d7ce195a2"
+        }
+      ]
+    },
+    {
+      "file": "images/identity-colour-palette.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1275,
+      "sha256": "176f4959a17da269a47ff08e758b2719ceccc82dbf43c5a98d074b5e5c8fc893",
+      "caption_en": "Orange, blue and neutral swatches from the identity guidelines",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/novoprotein-identity/06__Novoprotein_Brand_05_Colour_Palette.png",
+      "source_sha256": "176f4959a17da269a47ff08e758b2719ceccc82dbf43c5a98d074b5e5c8fc893",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b"
+    },
+    {
+      "file": "images/laboratory-photo-cover.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "c6b736323c79d00755f973f03a7b2f74452a68c67dc8b1677b3c93f57c053e50",
+      "caption_en": "Orange cover title beside an inset photograph of sample tubes",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/novoprotein-identity/14__Novoprotein_Brand_13_Presentation_Image_Cover.png",
+      "source_sha256": "c6b736323c79d00755f973f03a7b2f74452a68c67dc8b1677b3c93f57c053e50",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b"
     }
   ],
   "gallery_structure": [

@@ -43,7 +43,7 @@
   {
     "id": "page-rhythm",
     "paragraphs": [
-      "A small black rectangle on the almost empty title spread gave me a unit I could bring back. Sometimes it holds the words in a solid block, and sometimes only its outline remains. Between those returns I let the type take over the page. Arcs of letters tighten toward the gutter and then give way to scattered words. The time it takes to pick out a familiar word is part of the rhythm."
+      "A small black rectangle around the title, 4′33″, gave me a measure I could return to. It takes up very little room on the grey title spread. A few pages later, the rectangles step down the page and a block of words fills a much larger square. Repeated arcs of letters lead into the gutter, then break into scattered words that take a moment to find."
     ],
     "rows": [
       {
@@ -55,9 +55,9 @@
             "caption": "A small title block on an open grey spread"
           },
           {
-            "file": "images/outline-and-arc.png",
+            "file": "images/steps-and-columns.png",
             "frame": "plate-bleed",
-            "caption": "An outlined square beside a large pale arc"
+            "caption": "Small stepped rectangles opposite a block of tightly set words"
           }
         ]
       },

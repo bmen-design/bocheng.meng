@@ -48,6 +48,51 @@
       "height": 2353,
       "sha256": "3439d1bc41a588437c351b8b09172cd3484c321b9c7b2496c6b6ceb684ce0dd8",
       "caption_en": "Four featured cards pair each product with its application. News has a photographic treatment of its own."
+    },
+    {
+      "file": "images/desktop-homepage-trim.png",
+      "kind": "image",
+      "width": 1456,
+      "height": 8958,
+      "sha256": "d3482023325de0bbbb42c4eec96bf9fb8db7641738996d47319dbd69e5ce3e1f",
+      "caption_en": "Desktop homepage with application navigation and recombinant protein categories.",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/novoprotein-web/02__Novoprotein_Web_02_Desktop_Full_Page.png",
+      "source_sha256": "3d38c20b0222d35e232e55830081cca8faa01927a0001ba7a1fcd09f705acb30",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "trim_ltrb": [
+        292,
+        292,
+        292,
+        292
+      ]
+    },
+    {
+      "file": "images/mobile-homepage-trim.png",
+      "kind": "image",
+      "width": 406,
+      "height": 11669,
+      "sha256": "1104ebd40df874fa8c0f9e27a785d75b5a7f8fc89680b2d746a0a51c98f8390b",
+      "caption_en": "Mobile homepage with application tabs and stacked product cards.",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/novoprotein-web/03__Novoprotein_Web_03_Mobile_Full_Page.png",
+      "source_sha256": "e3a7a8245920a945fd677a980a44e9cb8ff7a3ffd057b0439a5a69a548713476",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "trim_ltrb": [
+        172,
+        172,
+        172,
+        172
+      ]
+    },
+    {
+      "file": "images/services-hover.png",
+      "kind": "image",
+      "width": 1440,
+      "height": 600,
+      "sha256": "370a0101fef57d7f4d44c9599a41f9029021c8a9e3e898437a64381b4884f112",
+      "caption_en": "Protein Expression Services hover state over a laboratory photograph.",
+      "source_file": "Historical-Cargo/Novoprotein_Web_Home_Hover_Services.png",
+      "source_sha256": "370a0101fef57d7f4d44c9599a41f9029021c8a9e3e898437a64381b4884f112",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b"
     }
   ]
 }

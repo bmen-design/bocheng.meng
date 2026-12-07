@@ -11,7 +11,7 @@
         "plates": [
           {
             "file": "images/review-overview.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Review dashboard with category benchmarks and a twelve-week trend."
           }
         ]
@@ -39,12 +39,14 @@
           {
             "file": "images/comparison-controls.png",
             "frame": "plate-frame-light",
-            "caption": "Charger specifications compared across two selected models."
+            "caption": "Charger specifications compared across two selected models.",
+            "color": "#d1d4d7"
           },
           {
             "file": "images/brand-quadrants.png",
             "frame": "plate-frame-light",
-            "caption": "Brand attention and negative-review share on a quadrant chart."
+            "caption": "Brand attention and negative-review share on a quadrant chart.",
+            "color": "#f2f6f9"
           }
         ]
       }
@@ -63,12 +65,14 @@
           {
             "file": "images/parent-and-child.png",
             "frame": "plate-frame-light",
-            "caption": "Selected category and its subcategories in linked charts."
+            "caption": "Selected category and its subcategories in linked charts.",
+            "color": "#f2f6f9"
           },
           {
             "file": "images/model-series.png",
             "frame": "plate-frame-light",
-            "caption": "Subcategory results linked to individual charger models."
+            "caption": "Subcategory results linked to individual charger models.",
+            "color": "#f2f6f9"
           }
         ]
       }
@@ -86,12 +90,12 @@
         "plates": [
           {
             "file": "images/sentiment-and-terms.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Review sentiment distribution beside frequently used buyer terms."
           },
           {
             "file": "images/review-topics.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Brand-specific review topics and a selected topic’s word cloud."
           }
         ]
@@ -101,22 +105,17 @@
   {
     "id": "alert-rules",
     "paragraphs": [
-      "One critical review out of three is a high percentage on little evidence. When a team sets an alert, it can see the current and previous periods' review volumes and negative rates alongside the rule. An optional minimum review count keeps a small sample from triggering a rate alert. The team can also set separate warning thresholds, watch for an increase from the preceding period or count mentions of a critical term.",
+      "If one of three reviews is critical, a charger has a 33% negative rate. A team deciding whether to investigate needs the count as well as the rate. The rule editor shows both for the current and previous periods. A minimum review count can keep a small sample from triggering an alert. The team can also watch for a rise since the last period or set a threshold for mentions of a critical term.",
       "When several chargers trigger the same rule, each model has its own tab. The detail pairs the observed figure with its threshold so the team can see why that particular charger was flagged."
     ],
     "rows": [
       {
-        "span": "span-2",
+        "span": "span-4",
         "plates": [
           {
-            "file": "images/alert-rate-rule.png",
-            "frame": "plate-frame-light",
-            "caption": "Rate alert with warning thresholds and minimum review volume."
-          },
-          {
-            "file": "images/alert-trigger-summary.png",
-            "frame": "plate-frame-light",
-            "caption": "Triggered values and thresholds grouped by charger model."
+            "file": "images/alert-setup-and-results.png",
+            "frame": "plate-bleed",
+            "caption": "Alert conditions, saved rules and the resulting model investigation."
           }
         ]
       }
@@ -134,12 +133,12 @@
         "plates": [
           {
             "file": "images/chart-and-wordcloud-states.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Selection and hover states for bars and word clouds."
           },
           {
             "file": "images/filters-and-alert-patterns.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Shared controls for chart filters, comparisons and alerts."
           }
         ]

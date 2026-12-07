@@ -210,6 +210,311 @@
       "width": 10200,
       "height": 6600,
       "sha256": "9dd7089678cac865de5e93a2ee09f60ea9d46d55aa55df04af79f05d8e492094"
+    },
+    {
+      "file": "images/station-billboard-mockup.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "68326da858f8e2a248a4723a0456c3d02275c86a42086626033035983cf8fe0e",
+      "caption_en": "Station billboard mockup with a pedestrian crossing the sound graphic",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign11.png",
+      "source_sha256": "68326da858f8e2a248a4723a0456c3d02275c86a42086626033035983cf8fe0e",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "renditions": [
+        {
+          "file": "images/station-billboard-mockup-640.webp",
+          "width": 640,
+          "sha256": "9a998ba2f440a3568168603f97fd94484c0fbdf3b1628c0ddc0f34f29757a62f"
+        },
+        {
+          "file": "images/station-billboard-mockup-1280.webp",
+          "width": 1280,
+          "sha256": "08f642193223de33037f2d02478fa103a0751211c5b106f8e2181d7247a96c82"
+        },
+        {
+          "file": "images/station-billboard-mockup-1920.webp",
+          "width": 1920,
+          "sha256": "d01b7c8d10283bd95ac1b5f581e3fa97db340dd010ad6713ddb42b763dadd489"
+        },
+        {
+          "file": "images/station-billboard-mockup-3200.webp",
+          "width": 3200,
+          "sha256": "f9b68a8e6eb8d9b29a001f753d856d4de96298dc05d779946883494314fead5d"
+        }
+      ]
+    },
+    {
+      "file": "images/poster-set-lines-trim.png",
+      "kind": "image",
+      "width": 10196,
+      "height": 6600,
+      "sha256": "ed5204d249457bfd8f95b746fa18f207c56f2e5a4bcf1b5ddbf90272eec98d56",
+      "caption_en": "Three posters built from long horizontal sound bands",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign3.png",
+      "source_sha256": "e59998508ab990a8f27ea3a8a8145612db9fbb499afb6c77406de6d1337f0257",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "trim_ltrb": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "renditions": [
+        {
+          "file": "images/poster-set-lines-trim-480.webp",
+          "width": 480,
+          "sha256": "6be265f1ca5c92dc62db667561940da291b7be74b0e986203a67f5be8b300e3f"
+        },
+        {
+          "file": "images/poster-set-lines-trim-960.webp",
+          "width": 960,
+          "sha256": "cf46554ed43c6c5198c1b5762485737fe0b52c5449b785ec9ecfa4ac15fb6ea2"
+        },
+        {
+          "file": "images/poster-set-lines-trim-1600.webp",
+          "width": 1600,
+          "sha256": "7028328b4927ed7b0f63b8d9a4409f6b011f8243f47a671340705637fdf54936"
+        }
+      ]
+    },
+    {
+      "file": "images/poster-set-dots-trim.png",
+      "kind": "image",
+      "width": 10196,
+      "height": 6600,
+      "sha256": "d0385a09e37486e616928f48bbe3fd732728378ccfc0d58c5e86a547b3786340",
+      "caption_en": "Three posters with broken columns and dotted sound patterns",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign4.png",
+      "source_sha256": "244adf87c8d35991a309c9100403b550c0dc17525954cefe56c454abb4eee9a2",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "trim_ltrb": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "renditions": [
+        {
+          "file": "images/poster-set-dots-trim-480.webp",
+          "width": 480,
+          "sha256": "b4f1abcc1023291241b7adbcb529ee8e9d1989e224083d3d681953949641143e"
+        },
+        {
+          "file": "images/poster-set-dots-trim-960.webp",
+          "width": 960,
+          "sha256": "524774e275fc40d467afd4a1d3f30b8fbf599c92be5a03af388a9bccf1a925b1"
+        },
+        {
+          "file": "images/poster-set-dots-trim-1600.webp",
+          "width": 1600,
+          "sha256": "b0cd8d85fddeebe726c4182a6e83756b6d09a5eec94b578850e6219626ec1a76"
+        }
+      ]
+    },
+    {
+      "file": "images/wristband-set-master-trim.png",
+      "kind": "image",
+      "width": 10196,
+      "height": 6600,
+      "sha256": "d55b7a2b2cfd53417ee9a452ac03c39d63b545a6ecf8a0db2d6d9bc3f1b6ee6f",
+      "caption_en": "Two printed wristbands with contrasting sound patterns",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign13.png",
+      "source_sha256": "11954a3930456fe5b758fb66a1ffba1daf56c81b4bb60f403f23727488d38511",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "trim_ltrb": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "renditions": [
+        {
+          "file": "images/wristband-set-master-trim-480.webp",
+          "width": 480,
+          "sha256": "4c3361a948bb2564f7720435b8e658f60550e0363e267d1cae9da1a86a8edea7"
+        },
+        {
+          "file": "images/wristband-set-master-trim-960.webp",
+          "width": 960,
+          "sha256": "ad53fcbb3602c961ca40fb796cb8ce7e86778c6eb67bf0a2128be49b1b62f051"
+        },
+        {
+          "file": "images/wristband-set-master-trim-1600.webp",
+          "width": 1600,
+          "sha256": "5e950db90a74e0c6f3cf0bd4c5c846713e9aacb732bbaaf670fb6fed220c0d5c"
+        }
+      ]
+    },
+    {
+      "file": "images/paired-totes-trim.png",
+      "kind": "image",
+      "width": 10196,
+      "height": 6600,
+      "sha256": "86b19a2e18be52b60b1957f2277c1b20b8e7bc5daaa935a489bacb73cbc9de2d",
+      "caption_en": "Paired canvas bags printed with different sound shapes",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign14.png",
+      "source_sha256": "8b83568527c0fc3ff7ffb462afa11040fd76d675c84bdecf6968f877aa70f5bd",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "trim_ltrb": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "renditions": [
+        {
+          "file": "images/paired-totes-trim-480.webp",
+          "width": 480,
+          "sha256": "7be231734cb20b93d1ba5e2062d127e4ea3bc22359252f7eebb6f16e13978f85"
+        },
+        {
+          "file": "images/paired-totes-trim-960.webp",
+          "width": 960,
+          "sha256": "405a8a971e15f9de5532c4e8d46e471edcfef4eb0d9e303a46aeb052592f70ec"
+        },
+        {
+          "file": "images/paired-totes-trim-1600.webp",
+          "width": 1600,
+          "sha256": "2f912aca58c493293bf05e99008370b35423af9251c47d442c848c9baea3a966"
+        }
+      ]
+    },
+    {
+      "file": "images/role-passes-trim.png",
+      "kind": "image",
+      "width": 10196,
+      "height": 6600,
+      "sha256": "194201d0cc0e7c1b6e02cbd536d4cfb3e4b5f6420cce03196f3947b7bad718ac",
+      "caption_en": "Role badges for media, artists and volunteers",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign12.png",
+      "source_sha256": "7996a5d47acb4c15121df8e5c7338eb3a0facc91c13aa9860599c752f769339b",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "trim_ltrb": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "renditions": [
+        {
+          "file": "images/role-passes-trim-480.webp",
+          "width": 480,
+          "sha256": "21a066c6452c264b24484ac3d06181a1b9645b55b27c32fa90216481f0cc7e27"
+        },
+        {
+          "file": "images/role-passes-trim-960.webp",
+          "width": 960,
+          "sha256": "6aa31029fb377c6e07d07ecec87321340def56a968d37363295d363d064ba31d"
+        },
+        {
+          "file": "images/role-passes-trim-1600.webp",
+          "width": 1600,
+          "sha256": "ea32d7548651370d1f52fd71fece0c58a827d7672cb855eb468ba0d6aeb11919"
+        }
+      ]
+    },
+    {
+      "file": "images/record-save-or-delete-trim.png",
+      "kind": "image",
+      "width": 10196,
+      "height": 6600,
+      "sha256": "bdb3dc0670f6353bdd0d711d8d0def420417683128f234920828cf8064a602f4",
+      "caption_en": "Phone screens for recording and saving a sound",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign18.png",
+      "source_sha256": "75777aa8811a1522b20d0a19ca334bebac3db9a4afeb19534c86ff7e4263765d",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "trim_ltrb": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "renditions": [
+        {
+          "file": "images/record-save-or-delete-trim-480.webp",
+          "width": 480,
+          "sha256": "4e9de48f706df7d96cb31b8bac74513cd656927e873689ba31ef6cf49d5f29b4"
+        },
+        {
+          "file": "images/record-save-or-delete-trim-960.webp",
+          "width": 960,
+          "sha256": "7af16f92abb25157d134ca31be33921d9cb31d01fa5514f40337b3f2d6f437ec"
+        },
+        {
+          "file": "images/record-save-or-delete-trim-1600.webp",
+          "width": 1600,
+          "sha256": "34b32f917641defc1a538f941593fb3d00f7a29bf0fbeeb8a079b2caa412c935"
+        }
+      ]
+    },
+    {
+      "file": "images/archive-map-playback-trim.png",
+      "kind": "image",
+      "width": 10196,
+      "height": 6600,
+      "sha256": "720e6d2611283fe94254016d6a915cd92beb60a2bd8922cf06b6247632fe9a15",
+      "caption_en": "Shape archive, geographic map and sound playback screens",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign19.png",
+      "source_sha256": "f265b282531218cb8dd99576f470c9c8fdfbefbebb657a61d09643fa56f2c8f3",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "trim_ltrb": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "renditions": [
+        {
+          "file": "images/archive-map-playback-trim-480.webp",
+          "width": 480,
+          "sha256": "7543102904a0db487a118dcc3873f29607a4b90d6ac6b3e3fce260b56171e259"
+        },
+        {
+          "file": "images/archive-map-playback-trim-960.webp",
+          "width": 960,
+          "sha256": "0fcb56c391f612c010173a5077d0da71317ebb7ab0e03be38ba9607189a34ee9"
+        },
+        {
+          "file": "images/archive-map-playback-trim-1600.webp",
+          "width": 1600,
+          "sha256": "cc085531aa62b41cdb1c254df35e0b26f8755057788110d6735e41717c168632"
+        }
+      ]
+    },
+    {
+      "file": "images/gift-resizing-trim.png",
+      "kind": "image",
+      "width": 10196,
+      "height": 6600,
+      "sha256": "f48478628f399ccb4ce43df70617091bb6eaa8e19cc7f6bd79fd75d58b0655b9",
+      "caption_en": "Cushion preview with scale and rotation controls",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign20.png",
+      "source_sha256": "8b2c87b39677030f950664ab01aae802d3fd0ecc90101408145a4cba2dd44c9a",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "trim_ltrb": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "renditions": [
+        {
+          "file": "images/gift-resizing-trim-480.webp",
+          "width": 480,
+          "sha256": "a2a1d20030c5bfa5a3db732cce9ee82ee5c1e413c3f240e95a7ed1a7096ed126"
+        },
+        {
+          "file": "images/gift-resizing-trim-960.webp",
+          "width": 960,
+          "sha256": "a8394bd642b963c80303fabc7eb6929e801d8837aae33803bac80da0dba5ea15"
+        },
+        {
+          "file": "images/gift-resizing-trim-1600.webp",
+          "width": 1600,
+          "sha256": "c55df8a64434c56e68ad0195cb5124e561081eac20f89f0be1f886818234fb08"
+        }
+      ]
     }
   ]
 }

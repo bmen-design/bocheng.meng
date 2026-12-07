@@ -184,6 +184,17 @@
       "height": 4276,
       "sha256": "4945128a0a20944cf25df41459310b8ff0862e09f76639f252283b5ef7749735",
       "caption_en": "The final-file canvas shows the overview, product comparisons, review and alert flows, permissions, account screens and interface components."
+    },
+    {
+      "file": "images/alert-setup-and-results.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2139,
+      "sha256": "7917bc961dcdaf60de01e7ccf79e16b5bf9c0f64bdf669d06852a07db60320e9",
+      "caption_en": "Alert conditions, saved rules and the resulting model investigation.",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/bull-user-echo/08__Bull_User_Echo_07_.png",
+      "source_sha256": "7917bc961dcdaf60de01e7ccf79e16b5bf9c0f64bdf669d06852a07db60320e9",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b"
     }
   ],
   "gallery_structure": [

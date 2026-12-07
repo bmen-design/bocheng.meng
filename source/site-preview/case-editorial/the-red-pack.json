@@ -9,9 +9,9 @@
         "span": "span-4",
         "plates": [
           {
-            "file": "images/case-open-and-closed.png",
+            "file": "images/mars-suitcase-film-still.png",
             "frame": "plate-bleed",
-            "caption": "Closed suitcase with exploded and open views of its shell"
+            "caption": "Exploded suitcase above a Martian valley in the concept film"
           }
         ]
       }
@@ -29,12 +29,14 @@
           {
             "file": "images/possible-futures.png",
             "frame": "plate-frame-light",
-            "caption": "Design futures mapped around the proposed Martian personal kit"
+            "caption": "Design futures mapped around the proposed Martian personal kit",
+            "color": "#f8f7f2"
           },
           {
             "file": "images/kit-and-greenhouse.png",
             "frame": "plate-frame-light",
-            "caption": "Portable personal kits and fixed greenhouses compared on two axes"
+            "caption": "Portable personal kits and fixed greenhouses compared on two axes",
+            "color": "#ebe8e0"
           }
         ]
       }
@@ -47,12 +49,17 @@
     ],
     "rows": [
       {
-        "span": "span-4",
+        "span": "span-2",
         "plates": [
           {
-            "file": "images/01-mars-travel-film.mp4",
+            "file": "images/case-open-and-closed.png",
             "frame": "plate-bleed",
-            "caption": "The rotating suitcase separates into its three main parts"
+            "caption": "Closed suitcase with exploded and open views of its shell"
+          },
+          {
+            "file": "images/lid-status-detail.png",
+            "frame": "plate-bleed",
+            "caption": "Journey readings on the translucent suitcase lid"
           }
         ]
       }
@@ -68,19 +75,15 @@
         "span": "span-3up",
         "plates": [
           {
-            "file": "images/lid-status-detail.png",
-            "frame": "plate-frame-dark",
-            "caption": "Journey readings on the translucent suitcase lid"
-          },
-          {
             "file": "images/plant-panel-hero.png",
-            "frame": "plate-frame-dark",
+            "frame": "plate-bleed",
             "caption": "The plant visible through the tinted care display"
           },
           {
             "file": "images/care-controls.png",
             "frame": "plate-frame-light",
-            "caption": "Guided humidity adjustments and manual controls on the lid"
+            "caption": "Guided humidity adjustments and manual controls on the lid",
+            "color": "#f8f7f2"
           }
         ]
       }
@@ -89,7 +92,7 @@
   {
     "id": "mars-community",
     "paragraphs": [
-      "Mars Community is the name of the transit programme I imagined around the suitcase. The lettering is square and compact, with a single orange arc that also appears at the end of the film. The controls on the suitcase have a different job. Thin mint-green outlines leave the centre of each symbol open, letting the traveller see the leaves behind the controls."
+      "Mars Community is the name of the transit programme I imagined around the suitcase. Its wordmark pairs squared lettering with a single orange arc. On the lid, the controls need to be recognisable against whatever is growing inside. Thin mint-green outlines leave the centre of each symbol open, so a traveller can see the leaves even when the navigation and care controls are on screen."
     ],
     "rows": [
       {
@@ -97,12 +100,12 @@
         "plates": [
           {
             "file": "images/wordmark-and-type.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Mars Community wordmark, clear space and supporting type"
           },
           {
             "file": "images/device-icons.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Mint outline icons for suitcase navigation and plant care"
           }
         ]

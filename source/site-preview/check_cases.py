@@ -217,6 +217,12 @@ class Audit:
                     verify(span != "span-4", "small original displayed full width")
                 verify(styles & PLATE_STYLES == expected and plate["frame"] in PLATE_STYLES - {"plate-capped"},
                        "wrong frame or missing intrinsic-size cap")
+                color = plate.get("color")
+                if plate["frame"] == "plate-bleed":
+                    verify(color is None and "--plate-background" not in frame.get("style", ""), "matte on bare artwork")
+                else:
+                    verify(bool(re.fullmatch(r"#[0-9a-fA-F]{6}", color or "")) and
+                           "--plate-background: " + str(color) in frame.get("style", ""), "missing sampled matte")
                 self.plate_styles.update(expected)
                 verify(("plate-scroll" in styles) == (height > 3 * width), "tall image treatment")
                 if height > 3 * width:
@@ -230,6 +236,13 @@ class Audit:
                     url, descriptor = candidate.split()
                     if url == item.get("src"):
                         verify(descriptor == f"{width}w", "full-resolution candidate has incorrect width")
+                        continue
+                    if url.startswith(f"/library/{slug}/"):
+                        artwork = unquote(url).removeprefix(f"/library/{slug}/")
+                        variant = next((v for v in record.get("renditions", []) if v["file"] == artwork), None)
+                        verify(variant and descriptor == str(variant["width"]) + "w" and
+                               digest(LIBRARY / slug / artwork) == variant["sha256"], "wrong delivery image")
+                        self.totals["responsive candidates"] += 1
                         continue
                     stem, size = Path(url).stem.rsplit("-", 1)
                     parent = ROOT / "bocheng.meng" / Path(url.lstrip("/")).parent

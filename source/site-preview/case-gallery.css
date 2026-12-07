@@ -20,10 +20,9 @@
 .plate-bleed { padding: 0; border: 0; }
 .plate-frame-light, .plate-frame-dark {
   padding: clamp(18px, 3vw, 44px);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 0;
+  background: var(--plate-background);
 }
-.plate-frame-light { background: #eceae6; }
-.plate-frame-dark { background: #141414; }
 .case-plate > :is(img, video) {
   display: block;
   max-width: min(100%, calc(var(--plate-width) / var(--plate-density, 1)));

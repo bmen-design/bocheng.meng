@@ -3,7 +3,7 @@
     "id": "overview",
     "paragraphs": [
       "A participant can finish a task after the moderator helps. Recording only the successful outcome loses the moment that tells a researcher why help was needed. I led a three-person UI team at ISAR on uxtester® V2, a tool for planning, observing and reporting usability studies.",
-      "I watched remote sessions and worked with the UX lead and front-end engineers to follow a single observation through the product. A researcher can mark an instant during a session, return to the footage by task, and cite it alongside evidence from other participants in the final report."
+      "I observed remote sessions and worked with the UX lead on the team's original prototype, then carried the revised screens through front-end QA. Researchers can mark an instant during a session, return to the footage by task, and cite it alongside evidence from other participants in the final report."
     ],
     "rows": [
       {
@@ -11,7 +11,7 @@
         "plates": [
           {
             "file": "images/live-observation.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Live session with camera feeds, observation marks and task criteria."
           }
         ]
@@ -31,17 +31,20 @@
           {
             "file": "images/scenario-editor.png",
             "frame": "plate-frame-light",
-            "caption": "Scenario editor with task prompts and scoring criteria."
+            "caption": "Scenario editor with task prompts and scoring criteria.",
+            "color": "#f2f6f9"
           },
           {
             "file": "images/recruitment-criteria.png",
             "frame": "plate-frame-light",
-            "caption": "Participant screening fields and recruitment quota settings."
+            "caption": "Participant screening fields and recruitment quota settings.",
+            "color": "#f2f6f9"
           },
           {
             "file": "images/day-schedule.png",
             "frame": "plate-frame-light",
-            "caption": "Daily calendar with session times and booking details."
+            "caption": "Daily calendar with session times and booking details.",
+            "color": "#f2f6f9"
           }
         ]
       }
@@ -60,7 +63,8 @@
           {
             "file": "images/session-close.png",
             "frame": "plate-frame-light",
-            "caption": "Session completion screen with task results and the recording preview."
+            "caption": "Session completion screen with task results and the recording preview.",
+            "color": "#f2f6f9"
           }
         ]
       }
@@ -78,12 +82,12 @@
         "plates": [
           {
             "file": "images/playback-and-issues.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Task replay and the issue register for linked observations."
           },
           {
             "file": "images/highlight-clips.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Highlight groups with a camera selection for each participant."
           }
         ]
@@ -94,20 +98,21 @@
     "id": "reporting-and-export",
     "paragraphs": [
       "A mean completion time can hide a participant who struggled. The efficiency table places the mean, median and individual timings on one row, so the researcher can check how much an average conceals. The satisfaction report follows the calculation from each participant's answers through the weighted scores for outcome, process and aesthetics. A written interpretation sits alongside the figures.",
-      "For export, the team can send the summary on its own or include the scripts, participant notes and issue register. A preview shows how the chosen material, headings and chart legends will appear together before the report leaves the research team."
+      "For export, the team can send the summary on its own or include the scripts, participant notes and issue register. A project lead can read the main findings in the summary. A researcher who needs to check a particular result can follow it back through the supporting material."
     ],
     "rows": [
       {
         "span": "span-2",
         "plates": [
           {
-            "file": "images/task-efficiency.png",
+            "file": "images/task-efficiency-trim.png",
             "frame": "plate-frame-light",
-            "caption": "Task timings by participant, alongside the mean and median."
+            "caption": "Task timings by participant, alongside the mean and median.",
+            "color": "#f2f6f9"
           },
           {
             "file": "images/satisfaction-report.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Participant ratings and weighted satisfaction scores by category."
           }
         ]
@@ -116,14 +121,15 @@
         "span": "span-2",
         "plates": [
           {
-            "file": "images/report-export-options.png",
-            "frame": "plate-frame-light",
-            "caption": "Export settings for the report summary and supporting appendices."
+            "file": "images/study-report.png",
+            "frame": "plate-bleed",
+            "caption": "Completed study report with task outcomes and participant summaries."
           },
           {
-            "file": "images/report-export-preview.png",
+            "file": "images/report-export-options.png",
             "frame": "plate-frame-light",
-            "caption": "Report preview with headings, charts and legends."
+            "caption": "Export settings for the report summary and supporting appendices.",
+            "color": "#d1d4d7"
           }
         ]
       }
@@ -141,17 +147,17 @@
         "plates": [
           {
             "file": "images/recording-states.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Response fields with text and single or multiple recordings."
           },
           {
             "file": "images/project-cards.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Project card states for creating, entering and managing studies."
           },
           {
             "file": "images/type-colour-foundations.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Shared colour values and type specifications for uxoffice."
           }
         ]

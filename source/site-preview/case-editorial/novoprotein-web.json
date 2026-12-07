@@ -2,7 +2,7 @@
   {
     "id": "overview",
     "paragraphs": [
-      "A returning researcher may arrive at Novoprotein's homepage with a molecule already in mind. Someone visiting for the first time needs enough context to understand the catalogue. After the company's North American brand refresh, I designed a desktop homepage at 1440 pixels and a mobile version at 390 pixels to serve both readers.",
+      "A returning researcher may arrive at Novoprotein's homepage with a molecule already in mind. Someone visiting for the first time needs enough context to understand the catalogue. After N/A Design refreshed the brand for North America, I designed a desktop homepage at 1440 pixels and a mobile version at 390 pixels to serve both readers.",
       "Both open with the Growth Factors and Cytokines heading and a scientific illustration from the new identity. Category selection and search sit directly beneath it. I also prepared reusable components so the client's team could extend the catalogue and publish updates."
     ],
     "rows": [
@@ -11,7 +11,7 @@
         "plates": [
           {
             "file": "images/desktop-mobile-hero.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Growth Factors and Cytokines homepage on desktop and mobile."
           }
         ]
@@ -24,31 +24,59 @@
       "Researchers can enter the catalogue through the experiment they are running or the molecule family they already know. Applications groups five workflows, beginning with Cell Culture. On desktop, a vertical list stays beside the related materials. On mobile, horizontal tabs place the active workflow immediately above them, marked in orange.",
       "The six Recombinant Proteins subcategories keep the same reading order across both layouts. Long scientific labels get a full row on mobile, while the shorter final pair shares one. I kept the query field and search button together and let featured products and enquiry fields stack into a single column."
     ],
-    "rows": []
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/desktop-homepage-trim.png",
+            "frame": "plate-frame-light",
+            "caption": "Desktop homepage with application navigation and recombinant protein categories.",
+            "color": "#e5e5e5"
+          },
+          {
+            "file": "images/mobile-homepage-trim.png",
+            "frame": "plate-frame-light",
+            "caption": "Mobile homepage with application tabs and stacked product cards.",
+            "color": "#e5e5e5"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "web-components",
     "paragraphs": [
       "The geometric display type used for Growth Factors and Cytokines works well in a short heading. For the longer product families I chose a serif, with a quieter sans serif for specifications, inputs and controls. Catalogue cards pair scientific illustrations with product names and applications, while news cards use laboratory photographs to identify editorial material.",
-      "The handoff brought these examples together with search variants, button states and the enquiry form. A new product and a lab update each have a recognisable place on the homepage, even as the content changes."
+      "In the services section, hovering over a service name brings its label and action into focus over a laboratory photograph. The handoff also covered search variants, button states and the enquiry form. A new product and a lab update each have a recognisable place on the homepage, even as the content changes."
     ],
     "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/services-hover.png",
+            "frame": "plate-bleed",
+            "caption": "Protein Expression Services hover state over a laboratory photograph."
+          }
+        ]
+      },
       {
         "span": "span-3up",
         "plates": [
           {
             "file": "images/web-foundations.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Colour palette and type samples for the website."
           },
           {
             "file": "images/search-and-enquiry.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Search fields, button states and the product enquiry form."
           },
           {
             "file": "images/product-and-news-cards.png",
-            "frame": "plate-frame-light",
+            "frame": "plate-bleed",
             "caption": "Illustrated catalogue cards and photographic laboratory news layouts."
           }
         ]
