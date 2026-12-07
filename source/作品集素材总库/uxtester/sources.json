@@ -1,0 +1,307 @@
+{
+  "slug": "uxtester",
+  "media": [
+    {
+      "file": "images/live-marking-closeup.png",
+      "kind": "image",
+      "width": 1250,
+      "height": 911,
+      "sha256": "6397014414d26de406bef09212706b58f050e6a150a8596db04c2c42f4ec6e74",
+      "caption_en": "Detail of the live workspace. Camera feeds sit above the mark button and the first timestamped observation."
+    },
+    {
+      "file": "images/product-design-canvas.png",
+      "kind": "image",
+      "width": 6800,
+      "height": 5426,
+      "sha256": "ff4be6db0272e671ecebf0e44ea81e90a165700c9fdd8fe79b66136807871def",
+      "caption_en": "Original design canvas with screens, components and interaction states grouped by work area."
+    },
+    {
+      "file": "images/script-and-schedule.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2285,
+      "sha256": "e73885936bb4d0b6bdc2779d10f203301b08ff2ef757494d228c1714cbf1e8fa",
+      "caption_en": "The script opens by scenario and task. Recruitment and scheduling are organised by participant and date."
+    },
+    {
+      "file": "images/scenario-editor.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 2870,
+      "sha256": "fd1531e3d55a678b0176079262d398b0717ac14f2a8b64bf12514d0f061bdb73",
+      "caption_en": "An expanded task in the scenario editor shows its prompt and the available response fields."
+    },
+    {
+      "file": "images/recruitment-criteria.png",
+      "kind": "image",
+      "width": 1100,
+      "height": 1279,
+      "sha256": "5701771f7c1bc79b7f4e23174e610bb1b27763b4f1824252ebf32c1bea474bf3",
+      "caption_en": "The recruitment field library beside age bands, selection criteria and quotas."
+    },
+    {
+      "file": "images/day-schedule.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1900,
+      "sha256": "5a135de8bf6eda7d74c1e8350b92413f2db68dbd383cc5dd922a95217f3a5a08",
+      "caption_en": "The selected day is highlighted in the calendar and its sessions are listed below."
+    },
+    {
+      "file": "images/team-range-study.png",
+      "kind": "image",
+      "width": 1798,
+      "height": 1476,
+      "sha256": "d2e9d870da1040865aa1b595a73adce32b204a2720727b52b94b579f59fcc9fb",
+      "caption_en": "Zhang Huaxi’s early observation screen with frames, marks and selectable intervals below the feeds."
+    },
+    {
+      "file": "images/team-point-study.png",
+      "kind": "image",
+      "width": 1324,
+      "height": 1152,
+      "sha256": "3edce9ac4d7160e2e949f7858b8d1f2e99e07588bba343b7f2be6521afd4ba94",
+      "caption_en": "Zhang Huaxi’s later sketch with marks along the timeline and annotation controls below."
+    },
+    {
+      "file": "images/live-observation.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2204,
+      "sha256": "ff421049c060a3dbb6e7415e8ae8c0bca955638f528bf074bea6e2a32b6be71a",
+      "caption_en": "The observation workspace places the scenario, camera feeds and notes alongside one another."
+    },
+    {
+      "file": "images/recording-toolbar-detail.png",
+      "kind": "image",
+      "width": 462,
+      "height": 189,
+      "sha256": "daeebcdcf0e6e6795b2b6dae2e78a8deedd435862b761df6c11a877c0761e95a",
+      "caption_en": "Handoff notes for pausing, resuming and ending a session."
+    },
+    {
+      "file": "images/session-close.png",
+      "kind": "image",
+      "width": 1440,
+      "height": 900,
+      "sha256": "265f814f2891299117764ee25b05122f2aae21bef8bc3fcf82d52d3ddd061ac8",
+      "caption_en": "The closing screen retains the session outline beside fields for the moderator’s observations."
+    },
+    {
+      "file": "images/playback-and-issues.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1450,
+      "sha256": "412cb386a530f25e23d1185ade93183d926ab837a0ce6229aa639b9854b2cc50",
+      "caption_en": "Replay marks keep their time and task. An issue expands to show the participants and recordings behind it."
+    },
+    {
+      "file": "images/issue-register.png",
+      "kind": "image",
+      "width": 1400,
+      "height": 875,
+      "sha256": "a5ac62ca8d019b7499563fdf311c754a03509b20ede5f8e657fd4ab84604b7c2",
+      "caption_en": "The issue register relates each scenario and task to a module, severity, principle and suggested change."
+    },
+    {
+      "file": "images/highlight-clips.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1950,
+      "sha256": "15ccd906054bec81d0290e3bc090499ab12953842e1c71608791c720eb7b3bd2",
+      "caption_en": "Highlights grouped by scenario and task, with camera selection for export."
+    },
+    {
+      "file": "images/highlight-removal-note.png",
+      "kind": "image",
+      "width": 1484,
+      "height": 586,
+      "sha256": "b86b0ad427a6fe8bc505ddd3c425c664f31d0ee469ddde4c7d60139275e2e313",
+      "caption_en": "A handoff note distinguishes removing a highlight from deleting the recording and asks engineering to confirm the linked state."
+    },
+    {
+      "file": "images/report-handoff-canvas.png",
+      "kind": "image",
+      "width": 6200,
+      "height": 4044,
+      "sha256": "a89df9def78e9fb19554ea9f8720047f9b2524baeb36436406ad2e00bd94cd7e",
+      "caption_en": "Report working canvas with prototype flows, interaction notes, chart variants and consolidated pages."
+    },
+    {
+      "file": "images/satisfaction-report.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1580,
+      "sha256": "47703f15606385c2258cb422bb08f40ed28f6b73140730b38583279d813023f0",
+      "caption_en": "The satisfaction prototype and interface organise individual ratings, weighted results and the researcher’s summary."
+    },
+    {
+      "file": "images/task-efficiency.png",
+      "kind": "image",
+      "width": 1400,
+      "height": 865,
+      "sha256": "72ae5b2e9ce282208b0a81728bf4e603362fcbcfc2273ff7a0b2f6bf12590ce3",
+      "caption_en": "The efficiency table gives mean, median and individual participant times for each task."
+    },
+    {
+      "file": "images/study-report.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2022,
+      "sha256": "a23df22b6ef4908e14bf9433750f8cb4cc34fe1be08e3717d43b682b7c6b2e1a",
+      "caption_en": "The report distinguishes issue severity, issue type and questionnaire results."
+    },
+    {
+      "file": "images/report-export-options.png",
+      "kind": "image",
+      "width": 1400,
+      "height": 875,
+      "sha256": "405070c72d352dd593cc86fa69991651c807be853978462254a94fc6f418d82e",
+      "caption_en": "The export panel lists the report and optional appendices for scripts, participant summaries and issues."
+    },
+    {
+      "file": "images/report-export-preview.png",
+      "kind": "image",
+      "width": 1400,
+      "height": 865,
+      "sha256": "2ba8a936c81d98cb9b6482f863a697772272538ed08087f4446e810250ee8cdc",
+      "caption_en": "The export preview shows the conclusion, charts and legends in reading order."
+    },
+    {
+      "file": "images/recording-states.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2232,
+      "sha256": "a4984180262054a077842cbcdeba34c0aa6420637ac7d582a832e5b099b5a396",
+      "caption_en": "The same response field accommodates typing, recording, and one or more saved clips."
+    },
+    {
+      "file": "images/project-cards.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2040,
+      "sha256": "3e24722dc7fd08beda075e7d8d508b2a2e488cb2dc136ac6a199742f0cf0f983",
+      "caption_en": "Research-type and project cards with menus and their use on the project homepage."
+    },
+    {
+      "file": "images/control-states.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2362,
+      "sha256": "42fe764a8712b90ddf62058ac07e1a97b18e601bcb24954c3d9ad3ed35b1cc97",
+      "caption_en": "Default, selected and disabled treatments for buttons, menus and selection controls."
+    },
+    {
+      "file": "images/type-colour-foundations.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1767,
+      "sha256": "63f1d917cbb1d9f1a1b6de5518f3bf915d1822505c84de767198952adc3994b2",
+      "caption_en": "Colour and type specifications for the shared interface."
+    },
+    {
+      "file": "images/identity-icons.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1726,
+      "sha256": "1a9245b4987ddd5c57c3303000abaa89635fabe85f0ee2a9e39f7299321564df",
+      "caption_en": "The uxtester signature and interface icons on light and dark grounds."
+    },
+    {
+      "file": "images/account-entry.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1653,
+      "sha256": "f01a2a42d9a75baec42d5025d562d50ce93d87a5bf9feb2ba7b1d309cf424f59",
+      "caption_en": "Account forms, validation and password-reset states alongside the illustrated sign-in screen."
+    },
+    {
+      "file": "images/account-emails.png",
+      "kind": "image",
+      "width": 3340,
+      "height": 2080,
+      "sha256": "408deeb620b0bacc1d7bcec66b022c50aeaee0c429bd3a7f897110ab9b1a531e",
+      "caption_en": "Account emails covering invitations, verification codes and password-reset confirmation."
+    }
+  ],
+  "gallery_structure": [
+    {
+      "files": [
+        "images/live-marking-closeup.png"
+      ]
+    },
+    {
+      "files": [
+        "images/product-design-canvas.png"
+      ]
+    },
+    {
+      "files": [
+        "images/script-and-schedule.png",
+        "images/scenario-editor.png"
+      ]
+    },
+    {
+      "files": [
+        "images/recruitment-criteria.png",
+        "images/day-schedule.png"
+      ]
+    },
+    {
+      "files": [
+        "images/team-range-study.png",
+        "images/team-point-study.png"
+      ]
+    },
+    {
+      "files": [
+        "images/live-observation.png",
+        "images/recording-toolbar-detail.png",
+        "images/session-close.png"
+      ]
+    },
+    {
+      "files": [
+        "images/playback-and-issues.png",
+        "images/issue-register.png"
+      ]
+    },
+    {
+      "files": [
+        "images/highlight-clips.png",
+        "images/highlight-removal-note.png"
+      ]
+    },
+    {
+      "files": [
+        "images/report-handoff-canvas.png",
+        "images/satisfaction-report.png",
+        "images/task-efficiency.png"
+      ]
+    },
+    {
+      "files": [
+        "images/study-report.png",
+        "images/report-export-options.png",
+        "images/report-export-preview.png"
+      ]
+    },
+    {
+      "files": [
+        "images/recording-states.png",
+        "images/project-cards.png",
+        "images/control-states.png"
+      ]
+    },
+    {
+      "files": [
+        "images/type-colour-foundations.png",
+        "images/identity-icons.png",
+        "images/account-entry.png",
+        "images/account-emails.png"
+      ]
+    }
+  ]
+}

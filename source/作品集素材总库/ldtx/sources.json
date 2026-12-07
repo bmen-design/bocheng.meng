@@ -1,0 +1,75 @@
+{
+  "slug": "ldtx",
+  "media": [
+    {
+      "file": "images/stage-wall-panorama.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "7659da83a0f9a1ee19b4c3079e31633729e48e171fc05b712fabe13f4bc473bd"
+    },
+    {
+      "file": "images/performance-reference.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "8c9c75c8d54498317fa14de2aa697bb7c7cc9d73f46a690b79775e59d5a5dfd9"
+    },
+    {
+      "file": "images/descending-wordmark.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "f4ca03f4f8612fd146fb8e4a594a2e6be11c28e14b9b07adbef868419b793474"
+    },
+    {
+      "file": "images/poster-pair.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "b3a4e65935691144e48c624c8e24780e2abc2c90c318c862bfb549d7b5684aee"
+    },
+    {
+      "file": "images/ticket-and-roundel.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "887169d59f5dcaabe49500bb169feb5ebbda83be910ff203177665b435808bf6"
+    },
+    {
+      "file": "images/print-pattern-detail.jpg",
+      "kind": "image",
+      "width": 2412,
+      "height": 1542,
+      "sha256": "2aba58135d12ff7b898c23cff87c2c488bd623089a2393945c77eafd071f4265"
+    },
+    {
+      "file": "images/01-printed-layouts.jpg",
+      "kind": "image",
+      "width": 2412,
+      "height": 1560,
+      "sha256": "cb7efcbaed0a78ca04bd8c3fe199f1e6c0742ab7c5e51f351896e24ade3c16e3"
+    },
+    {
+      "file": "images/posters-around-a-corner.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "12ee53f048797ecf638faa6b6f657e5d7449bb67d13f6b48af55c47833ade903"
+    },
+    {
+      "file": "images/overhead-composition.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "de0e886491d16b62c2127bb0bede936dcc276747987e317a78e6e862cd406581"
+    },
+    {
+      "file": "images/panoramic-artwork.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "bd1414fe2e53e7429f5d86c05ae9d1422aaebc21843af2148956fbe00d8f046f"
+    }
+  ]
+}

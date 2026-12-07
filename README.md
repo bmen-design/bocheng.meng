@@ -1,35 +1,38 @@
-# bocheng.meng
+# Bocheng Meng — Portfolio
 
-[Open the site](https://bmen-design.github.io/bocheng.meng/)
+[Open the interactive portfolio](https://bmen-design.github.io/bocheng.meng/) · [Read Bull User Echo](https://bmen-design.github.io/bocheng.meng/work/bull-user-echo/) · [Read The Moon Zine](https://bmen-design.github.io/bocheng.meng/work/the-moon-zine/)
 
-Bocheng Meng’s portfolio. Each homepage card opens its project page.
+The homepage is an interactive project map. Each of the ten English case studies opens with a focused view of the home map. The second map, visible between article sections, links its nodes to the corresponding chapters.
 
-## Preview
+## Review the site
 
-Run `python3 serve.py --open` or double-click `Start.command` on macOS. The preview listens on your computer. Python 3.9 or newer is sufficient.
+| What to inspect | Files |
+| --- | --- |
+| Home canvas, hierarchy, counts and layout | [Home graph and renderer](source/editions-map/) · [Authored project relationships](source/Portfolio_2026_Node_Mapping.md) |
+| Navigation, article rendering and gallery layout | [Shared shell and case renderer](source/site-preview/) |
+| M+STYLE typography, grid and toolbar | [Styles and reference markup](source/m-style-grid/dist/) |
+| Case study nodes and chapter navigation | [Native map sources and ten exports](source/case-study-nodes/) |
+| Manuscripts, chapter index and original artwork | [Project library](source/作品集素材总库/) |
+| Published English HTML and assets | [Homepage](public/index.html) · [Ten articles](public/work/) · [Published artwork](public/library/) |
 
-## Edit
+## Run locally
 
-`content/projects.json` controls the homepage, Work menu and individual project pages. The project list sets their display order. Each project has a homepage cover, an information panel and a gallery. The Work menu uses the cover unless the project supplies a separate `preview`. The gallery displays images and videos in their listed order. Click a still to open it at full size.
-
-Covers can use a supplied image directly or define a `coverCrop` with a source and rectangle in pixels, ordered as left, top, width and height. Run `python3 prepare_covers.py` with Pillow installed to rebuild the custom crops. Crops from video frames also require FFmpeg.
-
-The site name, contact links and About text are in `content/site.json`. The page shell is in `templates/page.html`, with layout and interaction code in `assets/`. Media paths resolve from the site root. The build includes only catalogue media and available responsive image variants.
-
-## Visual changes
-
-Change the properties named in the brief. A new cover can use a crop of the original artwork. Adding a border, shadow, background, badge or overlay is a separate design decision. Show the proposed change beside the current version and get the site owner's approval before publishing it.
-
-The interface uses Helvetica, with Arial as the system fallback. Section headings and Work column headers use uppercase IBM Plex Mono Regular, served from the bundled Latin webfont. The gap between the green square and its section heading is twice the width of the square. The regular desktop size is 11px with a 14.3px line height, weight 400, body tracking of 0.02em and label tracking of 0.08em. The responsive values live in `assets/css/typography.css`. Changes to type, scale or interaction require an explicit design request. Keep site copy in English and preserve lettering in the original work.
-
-Homepage cards use a 4:5 crop. On project pages, images share a width and corner radius. Each image's original aspect ratio determines its height so the whole work stays visible.
-
-Review changed images at their rendered size on desktop and mobile. Check the subject, device edges, cut-off text and empty bands, with the pointer both over and away from the card. The publishing workflow also checks the computed styles of the built pages in Chrome before deployment.
-
-## Build
+With Python 3.9 or newer, run the authoring server from the repository root:
 
 ```sh
-python3 export.py --base-path /bocheng.meng/
+python3 -B source/site-preview/preview.py --open
 ```
 
-The build writes the static site to `dist/`. A push to `main` rebuilds and publishes it through GitHub Pages.
+The authoring preview listens at [127.0.0.1:4198](http://127.0.0.1:4198/). To audit the ten manuscripts, chapter maps, images and links while it is running:
+
+```sh
+python3 -B source/site-preview/check_cases.py
+```
+
+The static snapshot can also be served directly with `python3 -m http.server 8000 --directory public`. Open [127.0.0.1:8000](http://127.0.0.1:8000/) for this preview.
+
+## Publish
+
+Edit the authoring files in `source/`. Run `python3 -B export.py --out public` to refresh the review snapshot. GitHub Actions builds a fresh copy in `dist/` from the same sources, runs the desktop and mobile Chrome checks, and deploys it to GitHub Pages on pushes to `main`. The build uses relative links so case pages, media and both embedded maps work under the repository path.
+
+The project library also includes the alternate Novoprotein Identity artwork. The site serves the images used in each published case study.

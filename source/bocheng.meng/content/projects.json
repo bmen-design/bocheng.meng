@@ -1,0 +1,244 @@
+{
+  "projects": [
+    {
+      "slug": "uxtester",
+      "gallery": []
+    },
+    {
+      "slug": "bull-user-echo",
+      "gallery": []
+    },
+    {
+      "slug": "novoprotein-web",
+      "gallery": [
+        {
+          "src": "/media/cases/novoprotein-web/01.png"
+        },
+        {
+          "src": "/media/cases/novoprotein-web/02.png"
+        },
+        {
+          "src": "/media/cases/novoprotein-web/03.png"
+        },
+        {
+          "src": "/media/cases/novoprotein-web/04.png"
+        },
+        {
+          "src": "/media/cases/novoprotein-web/05.png"
+        },
+        {
+          "src": "/media/cases/novoprotein-web/06.png"
+        }
+      ]
+    },
+    {
+      "slug": "novoprotein-identity",
+      "gallery": [
+        {
+          "src": "/media/cases/novoprotein-identity/01.png"
+        },
+        {
+          "src": "/media/cases/novoprotein-identity/02.png"
+        },
+        {
+          "src": "/media/cases/novoprotein-identity/03.png"
+        },
+        {
+          "src": "/media/cases/novoprotein-identity/07.png"
+        },
+        {
+          "src": "/media/cases/novoprotein-identity/20.png"
+        }
+      ]
+    },
+    {
+      "slug": "urban-interactions",
+      "gallery": [
+        {
+          "src": "/media/cases/urban-interactions/01.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/03.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/04.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/05.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/06.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/07.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/08.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/09.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/10.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/11.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/12.png"
+        },
+        {
+          "src": "/media/cases/urban-interactions/13.png"
+        }
+      ]
+    },
+    {
+      "slug": "the-red-pack",
+      "gallery": [
+        {
+          "src": "/media/cases/the-red-pack/02.png"
+        },
+        {
+          "src": "/media/cases/the-red-pack/03.png"
+        },
+        {
+          "src": "/media/cases/the-red-pack/04.png"
+        },
+        {
+          "src": "/media/cases/the-red-pack/05.png"
+        }
+      ]
+    },
+    {
+      "slug": "optech-museum",
+      "gallery": [
+        {
+          "src": "/media/cases/optech-museum/01.jpg"
+        },
+        {
+          "src": "/media/cases/optech-museum/02.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/03.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/04.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/05.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/06.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/07.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/08.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/09.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/10.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/11.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/12.jpg"
+        },
+        {
+          "src": "/media/cases/optech-museum/13.jpg"
+        },
+        {
+          "src": "/media/cases/optech-museum/14.jpg"
+        },
+        {
+          "src": "/media/cases/optech-museum/15.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/16.png"
+        },
+        {
+          "src": "/media/cases/optech-museum/17.jpg"
+        },
+        {
+          "src": "/media/cases/optech-museum/18.jpg"
+        },
+        {
+          "src": "/media/cases/optech-museum/19.jpg"
+        },
+        {
+          "src": "/media/cases/optech-museum/20.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "the-moon-zine",
+      "gallery": [
+        {
+          "src": "/media/cases/the-moon-zine/01.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/02.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/03.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/04.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/05.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/06.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/07.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/08.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/09.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/10.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/11.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/12.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/13.png"
+        },
+        {
+          "src": "/media/cases/the-moon-zine/14.png"
+        }
+      ]
+    },
+    {
+      "slug": "ldtx",
+      "gallery": [
+        {
+          "src": "/media/cases/ldtx/01.jpg"
+        },
+        {
+          "src": "/media/cases/ldtx/02.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "john-cage",
+      "gallery": [
+        {
+          "src": "/media/cases/john-cage/08.png"
+        }
+      ]
+    }
+  ]
+}

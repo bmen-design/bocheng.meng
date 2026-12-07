@@ -1,0 +1,62 @@
+/* Structural spacing for the two existing canvases and the reading surface. */
+main[data-case-study] {
+  --case-anchor-space: var(--space-3);
+  --reveal-height: 43svh;
+  --case-frame-height: 56svh;
+  flex: none;
+  position: relative;
+  isolation: isolate;
+  pointer-events: none;
+}
+[data-case-backdrop] {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding-block: max(0px, calc((100dvh - var(--case-frame-height)) / 2));
+  border: 0;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  background: var(--colors-background);
+  visibility: hidden;
+}
+[data-case-backdrop][data-hero-past] { visibility: visible; }
+.case-hero, [data-case-section] {
+  position: relative;
+  z-index: 1;
+  background: var(--colors-background);
+  pointer-events: auto;
+}
+.case-hero { height: 35svh; }
+.case-hero iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
+[data-reveal-window] { height: var(--reveal-height); pointer-events: none; }
+@media (max-width: 700px) {
+  main[data-case-study] { --reveal-height: 36svh; --case-frame-height: var(--reveal-height); }
+  .case-hero { height: 30svh; }
+}
+@media (max-width: 430px) and (max-aspect-ratio: 1/2) {
+  main[data-case-study] { --case-frame-height: calc(var(--reveal-height) * 1.25); }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  main[data-case-study] { --reveal-height: 40svh; }
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  main[data-case-study] { --reveal-height: 48svh; --case-frame-height: max(10.5rem, 49svh); }
+}
+[data-chapter-heading] { scroll-margin-block-start: calc(var(--case-topbar-height) + var(--case-anchor-space)); }
+body [data-case-study] .c-gBwTof :is(b, strong) { font-weight: inherit; }
+
+.case-body > * { min-width: 0; grid-column: 1 / -1; }
+.case-body > .c-gBwTof { grid-column: span 2; }
+@media (min-width: 1281px) and (max-width: 1489px) and (pointer: fine) {
+  .case-body > .c-gBwTof { grid-column: span 1; }
+}
+@media (min-width: 680px) and (max-width: 840px) {
+  .case-body > .c-gBwTof { grid-column: span 1; }
+}
+.case-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.case-body table { width: 100%; text-align: start; }
+.case-body :is(th, td) { vertical-align: top; }

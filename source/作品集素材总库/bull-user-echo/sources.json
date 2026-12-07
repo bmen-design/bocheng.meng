@@ -1,0 +1,258 @@
+{
+  "slug": "bull-user-echo",
+  "media": [
+    {
+      "file": "images/review-overview.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1900,
+      "sha256": "e0b54b5e0a8ba4d4c2e62240d105813f9ed7e82a08efc304bbf6bf03c652a168",
+      "caption_en": "Bull’s review dashboard places attitudes, review counts and a category benchmark above twelve weeks of feedback."
+    },
+    {
+      "file": "images/counting-reviews.png",
+      "kind": "image",
+      "width": 1974,
+      "height": 546,
+      "sha256": "9c563b61ecdf3b7123d94fe64c8ec4ea8171b6a129f9219bfae8da2ba697d81d",
+      "caption_en": "The three cards distinguish attitudes from reviews, then compare the negative-review rate with the category benchmark."
+    },
+    {
+      "file": "images/overview-working-board.png",
+      "kind": "image",
+      "width": 3200,
+      "height": 2304,
+      "sha256": "afd0369caa65c484025601c793007f5176059b1c7427f744976248cf4c3b8ce0",
+      "caption_en": "The working canvas groups the overview states, dimension view and alert summary in three rows."
+    },
+    {
+      "file": "images/product-filters.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1559,
+      "sha256": "6ab805737be2397df4f10cc4a3cd56a026d19a74c39a6bdce0d55e26443062ec",
+      "caption_en": "The product table and a single model’s detail page, with specifications above its review topics."
+    },
+    {
+      "file": "images/comparison-controls.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1500,
+      "sha256": "c92fb9bacba527f664a03fbf58878abbea6cf63969d22fbfa1f56420d4cc740e",
+      "caption_en": "The original comparison table includes Highlight differences, Hide identical items and a column for each model."
+    },
+    {
+      "file": "images/brand-quadrants.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1500,
+      "sha256": "3b8b58ab9393b837f0b944aa5b3b72fa58d43961af76b21db4178b58b2887fb2",
+      "caption_en": "The brand comparison plots negative-review share against relative attention. Each axis has its own definition."
+    },
+    {
+      "file": "images/category-drilldown.png",
+      "kind": "image",
+      "width": 3200,
+      "height": 2035,
+      "sha256": "e4056f34fe51b865c63df0256962bc10ec1c4d7293da8a4750987eae50ed8317",
+      "caption_en": "The selected category stays above the subcategory and model charts."
+    },
+    {
+      "file": "images/analysis-working-board.png",
+      "kind": "image",
+      "width": 3200,
+      "height": 3504,
+      "sha256": "9c0eff2f1a3802da9982f0d00de520c5ce0b8818cc7632943ddee8649ca1f014",
+      "caption_en": "The draft board lays out two paths into analysis. Successive screens extend down the canvas as a reader makes selections."
+    },
+    {
+      "file": "images/parent-and-child.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1704,
+      "sha256": "3802434527912dac391acb59fac4c6714743420a034f5f0b729b7d1c70297527",
+      "caption_en": "The dark blue bar marks Appearance. A teal series beneath it shows the subcategories within that selection."
+    },
+    {
+      "file": "images/model-series.png",
+      "kind": "image",
+      "width": 2352,
+      "height": 1372,
+      "sha256": "19d0ebe472d68c43a1b6ab258833865c4cf15c58a6578d28561107a5c8fe51ef",
+      "caption_en": "The chosen subcategory stays dark teal when the purple series of related models opens below it."
+    },
+    {
+      "file": "images/sentiment-and-terms.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1900,
+      "sha256": "30c1bffed165674901b5c5538825dd08aaa10d4c7ee65b720fa5f877de999c39",
+      "caption_en": "The dimension overview pairs the share of each category with a cloud of recurring tags."
+    },
+    {
+      "file": "images/review-topics.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1500,
+      "sha256": "36409704cfa7e6f6215bc21b52da28cdce33feb286f7e3f975fd682537d6ecbf",
+      "caption_en": "Reviews are grouped by brand and attitude. The adjacent view opens the cloud for one topic within a brand."
+    },
+    {
+      "file": "images/buyer-comments.png",
+      "kind": "image",
+      "width": 1895,
+      "height": 600,
+      "sha256": "0bb668fdd1b885ca2504e294e19f48986dc87445e8969bf00f6c5488ffe7a401",
+      "caption_en": "The review capture keeps the selected model and its quality tag above two very different comments, one a short verdict and the other a description of a failed replacement."
+    },
+    {
+      "file": "images/alert-targets.png",
+      "kind": "image",
+      "width": 1442,
+      "height": 722,
+      "sha256": "573b67b8a19b8ef98a471d6042c832ef507d825cc661698085d4b03864a6d92b",
+      "caption_en": "The alert target picker preserves the selected identifiers above the list. The original review marks the removal controls and model labels."
+    },
+    {
+      "file": "images/alert-rate-rule.png",
+      "kind": "image",
+      "width": 1946,
+      "height": 1012,
+      "sha256": "ef578a414fd38d3deb6bef0705c61728a3a582d28f318e560247a91bcf9f733f",
+      "caption_en": "A negative-share rule includes red and yellow thresholds, an optional review-count minimum and a comparison with the previous period."
+    },
+    {
+      "file": "images/alert-term-rule.png",
+      "kind": "image",
+      "width": 774,
+      "height": 198,
+      "sha256": "92baa27df8c74412331df2d32b496f706811f37f31b6be07678b8bb75b1ea3e3",
+      "caption_en": "The alternative rule specifies a monitored term and the number of occurrences. The original red outline identifies the count field."
+    },
+    {
+      "file": "images/alert-list-rules.png",
+      "kind": "image",
+      "width": 1127,
+      "height": 676,
+      "sha256": "2d97c83e7e3e1445cd84c5c058b27953a6a58ea0401da1359bafd998b59a99dd",
+      "caption_en": "Each list row pairs the monitored object with its time window and rule."
+    },
+    {
+      "file": "images/alert-trigger-summary.png",
+      "kind": "image",
+      "width": 1952,
+      "height": 1050,
+      "sha256": "2a6658061840c4f35f2854be76ec2644792c9701ed5c58d9b8e989d98cbc7328",
+      "caption_en": "The detail opens with the observed value and threshold for each model. Model tabs then lead into dimensions and subcategories."
+    },
+    {
+      "file": "images/filters-and-alert-patterns.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2022,
+      "sha256": "494e17d65b6c5429fbc5108447bc165162fa256c51e754ce4c0623c382fa4453",
+      "caption_en": "The interface inventory includes filter controls, comparison tables, chart tooltips and alerts."
+    },
+    {
+      "file": "images/chart-and-wordcloud-states.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2062,
+      "sha256": "387b8665840986953c0b912fcf2ad71a787c1d7e84d3779b267f102634e9f3d5",
+      "caption_en": "The chart and word-cloud specifications separate hover from persistent selection."
+    },
+    {
+      "file": "images/walkthrough-switch.png",
+      "kind": "image",
+      "width": 1893,
+      "height": 450,
+      "sha256": "1c95f17508975d7f487542abde64389ac512d95d940b7a990585733b8143827f",
+      "caption_en": "A design review capture marks the control for switching from a category to a model as the starting point."
+    },
+    {
+      "file": "images/walkthrough-minimum.png",
+      "kind": "image",
+      "width": 685,
+      "height": 307,
+      "sha256": "e800ff7ab3c1edddf549e4fe4a30dbfc0da720dc4146f414e04947f3dcff6955",
+      "caption_en": "The review capture singles out the minimum number of reviews required for the rate-based rule."
+    },
+    {
+      "file": "images/product-design-canvas.png",
+      "kind": "image",
+      "width": 6000,
+      "height": 4276,
+      "sha256": "4945128a0a20944cf25df41459310b8ff0862e09f76639f252283b5ef7749735",
+      "caption_en": "The final-file canvas shows the overview, product comparisons, review and alert flows, permissions, account screens and interface components."
+    }
+  ],
+  "gallery_structure": [
+    {
+      "files": [
+        "images/review-overview.png"
+      ]
+    },
+    {
+      "files": [
+        "images/counting-reviews.png",
+        "images/overview-working-board.png"
+      ]
+    },
+    {
+      "files": [
+        "images/product-filters.png",
+        "images/comparison-controls.png"
+      ]
+    },
+    {
+      "files": [
+        "images/brand-quadrants.png"
+      ]
+    },
+    {
+      "files": [
+        "images/category-drilldown.png",
+        "images/analysis-working-board.png",
+        "images/parent-and-child.png",
+        "images/model-series.png"
+      ]
+    },
+    {
+      "files": [
+        "images/sentiment-and-terms.png",
+        "images/review-topics.png",
+        "images/buyer-comments.png"
+      ]
+    },
+    {
+      "files": [
+        "images/alert-targets.png",
+        "images/alert-rate-rule.png",
+        "images/alert-term-rule.png"
+      ]
+    },
+    {
+      "files": [
+        "images/alert-list-rules.png",
+        "images/alert-trigger-summary.png"
+      ]
+    },
+    {
+      "files": [
+        "images/filters-and-alert-patterns.png",
+        "images/chart-and-wordcloud-states.png"
+      ]
+    },
+    {
+      "files": [
+        "images/walkthrough-switch.png",
+        "images/walkthrough-minimum.png"
+      ]
+    },
+    {
+      "files": [
+        "images/product-design-canvas.png"
+      ]
+    }
+  ]
+}

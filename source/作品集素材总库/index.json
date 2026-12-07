@@ -1,0 +1,64 @@
+{
+  "projects": [
+    {
+      "slug": "uxtester",
+      "title": "uxtester®",
+      "case_study": "uxtester/case-study.md",
+      "provenance": "uxtester/sources.json"
+    },
+    {
+      "slug": "bull-user-echo",
+      "title": "Bull User Echo",
+      "case_study": "bull-user-echo/case-study.md",
+      "provenance": "bull-user-echo/sources.json"
+    },
+    {
+      "slug": "novoprotein-web",
+      "title": "Novoprotein · Homepage Design",
+      "case_study": "novoprotein-web/case-study.md",
+      "provenance": "novoprotein-web/sources.json"
+    },
+    {
+      "slug": "novoprotein-identity",
+      "title": "Novoprotein · Visual Identity",
+      "case_study": "novoprotein-identity/case-study.md",
+      "provenance": "novoprotein-identity/sources.json"
+    },
+    {
+      "slug": "urban-interactions",
+      "title": "Urban Interactions, UABB",
+      "case_study": "urban-interactions/case-study.md",
+      "provenance": "urban-interactions/sources.json"
+    },
+    {
+      "slug": "the-red-pack",
+      "title": "The Red Pack",
+      "case_study": "the-red-pack/case-study.md",
+      "provenance": "the-red-pack/sources.json"
+    },
+    {
+      "slug": "optech-museum",
+      "title": "Optech Museum",
+      "case_study": "optech-museum/case-study.md",
+      "provenance": "optech-museum/sources.json"
+    },
+    {
+      "slug": "the-moon-zine",
+      "title": "The Moon Zine",
+      "case_study": "the-moon-zine/case-study.md",
+      "provenance": "the-moon-zine/sources.json"
+    },
+    {
+      "slug": "ldtx",
+      "title": "LDTX",
+      "case_study": "ldtx/case-study.md",
+      "provenance": "ldtx/sources.json"
+    },
+    {
+      "slug": "john-cage",
+      "title": "John Cage 4′33″",
+      "case_study": "john-cage/case-study.md",
+      "provenance": "john-cage/sources.json"
+    }
+  ]
+}

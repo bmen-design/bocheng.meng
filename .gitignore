@@ -1,6 +1,4 @@
 .DS_Store
 __pycache__/
-*.pyc
+*.py[cod]
 dist/
-assets/fonts/section-heading.otf
-assets/fonts/section-heading-italic.otf

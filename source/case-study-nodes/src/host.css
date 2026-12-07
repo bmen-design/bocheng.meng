@@ -1,0 +1,61 @@
+/* Apply data-case-topbar to the portfolio's existing control group. */
+[data-case-topbar] {
+  position: fixed;
+  inset-block-start: 0;
+  z-index: 10;
+}
+
+[data-case-study] {
+  --case-map-height: clamp(30rem, 76svh, 54rem);
+  --case-map-gap: var(--case-map-height);
+  --case-paper: #f5f1f0;
+  --case-anchor-space: 12px;
+  position: relative;
+  isolation: isolate;
+  padding-block-start: var(--case-topbar-height, 0px);
+}
+
+[data-case-study] > iframe[data-case-map] {
+  position: sticky;
+  inset-block-start: var(--case-topbar-height, 0px);
+  display: block;
+  width: 100%;
+  height: var(--case-map-height);
+  border: 0;
+  z-index: 0;
+  background: var(--case-paper);
+}
+
+[data-case-study] > [data-case-section] {
+  position: relative;
+  display: flow-root;
+  z-index: 1;
+  margin-block: 0;
+  background: var(--case-section-surface, var(--case-paper));
+  scroll-margin-block-start: calc(var(--case-topbar-height, 0px) + var(--case-anchor-space));
+}
+
+[data-case-study] > [data-case-section] ~ [data-case-section] {
+  margin-block-start: var(--case-map-gap);
+}
+
+[data-case-study] > [data-case-section]:focus-visible {
+  outline: 2px solid #4053dc;
+  outline-offset: -2px;
+}
+
+@media (max-width: 700px) {
+  [data-case-study] {
+    --case-map-height: clamp(28rem, 74svh, 45rem);
+  }
+}
+
+/* host.js measures the map and top bar together against the viewport. */
+[data-case-study][data-case-flow] > iframe[data-case-map] {
+  position: relative;
+  inset-block-start: auto;
+}
+
+[data-case-study][data-case-flow] > [data-case-section] ~ [data-case-section] {
+  margin-block-start: 0;
+}

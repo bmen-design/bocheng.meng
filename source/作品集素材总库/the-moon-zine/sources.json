@@ -1,0 +1,165 @@
+{
+  "slug": "the-moon-zine",
+  "media": [
+    {
+      "file": "images/04-lunar-disc.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "50ecbe50e21620a536a9a1965ac577751c644d9b0d4c13481fbbfa0a743edec3",
+      "caption_en": "A lunar disc crosses the binding behind a dark block of radio dialogue."
+    },
+    {
+      "file": "images/01-ring-binder-cover.png",
+      "kind": "image",
+      "width": 2500,
+      "height": 1664,
+      "sha256": "26218ab718ea9c49ef6ab6535d38589796cf02e74bc7d1adf823980142eb910e",
+      "caption_en": "Pale closed cover with a fine circle and a small title."
+    },
+    {
+      "file": "images/transcript-title.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "de2b146c442a944e6f8795f271ba511a13dc96f8d2c578110bc406ab0f6b3412",
+      "caption_en": "The source note sits along the lower edge of a fine rectangle opposite an empty page."
+    },
+    {
+      "file": "images/communicators-introduction.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "c9621d55539c4e2c0fd00a22fab3df090dfd6d8a58de9b6fb37586ce8baab021",
+      "caption_en": "One introductory sentence is split across a ruled rectangle."
+    },
+    {
+      "file": "images/02-crew-reference-index.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "1626d87aba643bc934286447334a57566302a9d9f8b3dd1933472e58825d455f",
+      "caption_en": "Blue horizontal rules align speaker abbreviations, roles and names across the binding."
+    },
+    {
+      "file": "images/crew-nameplate.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "9da9e75e40a56a21c4ad4b6ff9795cc91d9130e5cd03357172404b657574fc76",
+      "caption_en": "The crew’s three names sit in a small opening between black bars."
+    },
+    {
+      "file": "images/launch-structure.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "7b548dd42a27e36143b1a3497d844bbce631b781c8641d458f46798155b0c30d",
+      "caption_en": "A launch structure spans the book, with the three-name strip between white panels."
+    },
+    {
+      "file": "images/liftoff-and-spectator.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "de6f42c582b7a29cb044a021b913da303ec6442649467668d3416667d97a8da5",
+      "caption_en": "A single line on liftoff faces a spectator looking up."
+    },
+    {
+      "file": "images/rocket-and-fragments.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "b9e8d887b44637e0713602ba4c1b11bde773811cf51d06168e9ae99b6f89a4a3",
+      "caption_en": "Fragments of type and a rising rocket occupy the lower corners of facing pages."
+    },
+    {
+      "file": "images/two-tapes.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "02901adf1880dbc6523e40f5c544313c66354c1cb8b53e43e7ff63e2feef740c",
+      "caption_en": "Two transcript pages share a dense block opposite a small dark photograph."
+    },
+    {
+      "file": "images/grid-and-blue-image.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "464e0808a30611f7963a2168e98292e5e6f153aeba4b806438ce5a35f08a4106",
+      "caption_en": "A grid spans the binding and holds a compact stack of type opposite a small blue photograph."
+    },
+    {
+      "file": "images/earth-at-the-lower-edge.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "e984bc54b97fd843f98d9e897f94bf041a2ff74eebb3cad564b208168ec30056",
+      "caption_en": "A bright terrestrial curve crosses the lower edge of a dark panel beside repeated lines of type."
+    },
+    {
+      "file": "images/earth-in-dark-band.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "e324f293f6daf58bbff8767cf12a2d02877ae0aae6921d3d17e2d20b3907072a",
+      "caption_en": "A small Earth in a dark horizontal band faces a tall column of tightly set type."
+    },
+    {
+      "file": "images/rotated-log.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "9853e61073d6b10d8df6f74beabe3b7b2ead3ec26aac622702dbb58a3e7b5bc0",
+      "caption_en": "Earth appears in a vertical black strip above a field of rotated transcript type."
+    },
+    {
+      "file": "images/letters-across-dark-pages.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "8b11fb1a03cf97a10ec51f7c660d880391e8cc3710f4e2274d0f3670d894c456",
+      "caption_en": "Scattered characters surround a small Earth in two dark, white-bordered panels."
+    },
+    {
+      "file": "images/lines-in-the-letterfield.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "ca741eb0d884efb9a2b6940bb3cb3de89e6bb55c7710a4e1a9cb73e675dcbdda",
+      "caption_en": "Dense horizontal lines of type run through a wider field of separated characters."
+    },
+    {
+      "file": "images/sparse-letterfield.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "a0a77bd3f450c356632cfb93664fd8b160285e6c5d5920b2d68cfa7077b81c83",
+      "caption_en": "Characters sit further apart across two black pages around a small Earth."
+    },
+    {
+      "file": "images/05-lunar-horizon.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "fa1ea3565755d7e7194f035a509a685c4e371f820412a8694c8c075a24167e8b",
+      "caption_en": "A strip of lunar terrain crosses both pages beneath scattered white type."
+    },
+    {
+      "file": "images/03-columbia-transmission.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "44901efb36b6cccf90a98e9944e2753aae7f9c7b7bdb148dc5f55dde421a598c",
+      "caption_en": "Timed radio traffic faces a Collins nameplate and a small spacecraft photograph."
+    },
+    {
+      "file": "images/closing-nameplate.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "9499285d9063b6bb45fc8c4f7e883bc1625061432e8f1fad9451009c7c3bf080",
+      "caption_en": "A dark closing spread leaves a corner for a grey-violet image and the Armstrong and Aldrin nameplate."
+    }
+  ]
+}

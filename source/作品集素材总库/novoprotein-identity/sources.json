@@ -1,0 +1,348 @@
+{
+  "slug": "novoprotein-identity",
+  "media": [
+    {
+      "file": "images/wordmark-reversed-orange.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "044e0baebe6920b4acd3eade7b4f66634b1a4f6e47b8061869be73ba26280317",
+      "caption_en": "The final Novoprotein wordmark reversed to white on the established brand orange."
+    },
+    {
+      "file": "images/wordmark-on-cream.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "ef55ff5245176daeb1ce8d9bd96a0820140c118e009603b0ec2b28f0a285ce10",
+      "caption_en": "The orange English wordmark on a cream ground."
+    },
+    {
+      "file": "images/typefaces.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "35e4195335be3998a166ab427cddf5c15068c6641e22a4625f6c402028ad6b09",
+      "caption_en": "Orbitron Bold, IBM Plex Serif Medium and Noto Sans carry distinct levels of information."
+    },
+    {
+      "file": "images/guide-opening-light.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "c0ee46affa0b23b617c028d09c75bb9184d10685606dc5ee66faefdb0cc178e6",
+      "caption_en": "The guide’s sample opening sets “You design, we validate” above a short serif line, with orange rising from the foot of the page."
+    },
+    {
+      "file": "images/ribbon-study-transparent.png",
+      "kind": "image",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "4d7b4fc42132c1b0116eafe65557ed98de9205123dbba658f04b9dcafc205f7e",
+      "caption_en": "A square AI-assisted study on transparency. Blue and orange folds enclose a triangular opening."
+    },
+    {
+      "file": "images/open-ribbon-on-cream.jpg",
+      "kind": "image",
+      "width": 8000,
+      "height": 4500,
+      "sha256": "68379e7e7cf559218e4206248e8fbb74c4766c0c5dc75749f7e5de4912353315",
+      "caption_en": "A triangular loop leaves a wide opening between the orange and blue folds."
+    },
+    {
+      "file": "images/curved-strand-on-cream.jpg",
+      "kind": "image",
+      "width": 8000,
+      "height": 4500,
+      "sha256": "27ea5a681a1bf35ba720de3d79d510df4fc8ec154e55e859ee470ed8e3732a98",
+      "caption_en": "Two thin strands climb diagonally across the pale field, exposing the small projections on their inner edges."
+    },
+    {
+      "file": "images/branching-mass-on-cream.jpg",
+      "kind": "image",
+      "width": 8000,
+      "height": 4500,
+      "sha256": "272ce7eacfa6b2509944180dadeaff065ba06be97b65352a58d737f2abd28330",
+      "caption_en": "Rounded blue and orange masses form three branches, with a few pink particles around them."
+    },
+    {
+      "file": "images/existing-materials.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "41a49d185df95ed81f0b4926c2a74f3053ae68876cd3be986027e04a1c49e683",
+      "caption_en": "Earlier collateral brings together the existing palette, bilingual wordmark and graphics made for individual products."
+    },
+    {
+      "file": "images/research-sector-colours.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "2cdf1f454fc17c51b56d0896e4689ed4b8cb4d411c1dadc4398f46b452092640",
+      "caption_en": "N/A Design’s reference board places the navy Alloy Therapeutics site and teal Kühner site alongside brighter examples including SINOVAC. The studio’s note on the right identifies Novoprotein’s existing orange as a point of distinction. The reference images belong to the brands shown."
+    },
+    {
+      "file": "images/research-market-comparison.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "30853045c4645f9a7f8a18147ba8182ae37623ee41b63a4898ca67b0ecd66d14",
+      "caption_en": "N/A Design’s research sheet compares how NANFU presents batteries on its domestic and overseas websites. Website screenshots belong to NANFU."
+    },
+    {
+      "file": "images/client-booth-reference-photos.png",
+      "kind": "image",
+      "width": 2684,
+      "height": 1004,
+      "sha256": "c9285d9d75eebb2ac081776bec7fa7ccc25bea4067d7c8f91576a8a841060dde",
+      "caption_en": "The two booth references supplied by the client, with a short headline high on each stand."
+    },
+    {
+      "file": "images/headline-hierarchy-study.png",
+      "kind": "image",
+      "width": 2680,
+      "height": 1000,
+      "sha256": "8773f637f3aef0cb5ac0eaad098dad9b5143e03b1ccfbf95e80db44f6ac346b6",
+      "caption_en": "A large placeholder headline and a small block of supporting copy on the studio’s orange study."
+    },
+    {
+      "file": "images/booth-type-specimens.png",
+      "kind": "image",
+      "width": 2690,
+      "height": 1204,
+      "sha256": "54e9eed9f346e1f4f8ad58035f20d3cc0e3a9bde67df355b7662d22d3754d8b5",
+      "caption_en": "The same booth notice set in ITC Avant Garde and Adobe Song, with its original type labels below."
+    },
+    {
+      "file": "images/original-no-gap-study.png",
+      "kind": "image",
+      "width": 2680,
+      "height": 1000,
+      "sha256": "94e37e58b8940f93ecc9ee936d1b76daab86ebe192d6104c40940227a4d9f901",
+      "caption_en": "Two vertical guides mark the first n–o gap in the original wordmark."
+    },
+    {
+      "file": "images/research-scope-and-deliverables.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "4ef4deb24585cc62eb7c1349e38d898e9cdfd15fa9a1f1aa94ba95a0e7c13531",
+      "caption_en": "The scope page separates selective changes to the brand core from the illustration system and editable application templates."
+    },
+    {
+      "file": "images/wordmark-before-after-at-equal-x-height.png",
+      "kind": "image",
+      "width": 1730,
+      "height": 822,
+      "sha256": "4da67825d680ec58b662542ada67ac0c84d0057b86a1bbd0b42f555fa280ee2d",
+      "caption_en": "The earlier and revised wordmarks at the same lowercase height, earlier above. The r no longer touches the next o, and the final wordmark extends farther to the right."
+    },
+    {
+      "file": "images/wordmark-ro-counter-detail.png",
+      "kind": "image",
+      "width": 700,
+      "height": 738,
+      "sha256": "c42dbad1bf9ff7786228853e16336c73d3fab06ef15768151305f792e792af98",
+      "caption_en": "Earlier r and o above, revised pair below, at matching lowercase height. A narrow gap now separates the two forms and the square counter has slightly rounded corners."
+    },
+    {
+      "file": "images/wordmark-at-small-scale.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "73eff1437a12ebeb435211969a8f0ae72580ef8ca3df6619d3b761da2992eed1",
+      "caption_en": "The original guide sets the earlier mark above the final mark at small sizes, orange on white and white on orange."
+    },
+    {
+      "file": "images/wordmark-final-spacing-detail.png",
+      "kind": "image",
+      "width": 3225,
+      "height": 876,
+      "sha256": "b2006305ee91c5d01a1e5567c607eab926fbc6028cbc789c35af952df0cd21c6",
+      "caption_en": "The final spacing drawing marks o–v, v–o and r–o as 1, and uses the wider intervals 2.8 or 3.1 at the other pairs."
+    },
+    {
+      "file": "images/wordmark-clear-space.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "4c994162158e733778f9c7a897134ba12d5123c2c1786678e251c0cf13246c8d",
+      "caption_en": "Copies of the square o mark the space to keep clear on four sides of the wordmark."
+    },
+    {
+      "file": "images/guide-descriptor-position.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "63ec00da736ee052e50ed49ab786b910987cdfbf59ecd8b29753bc4f6e3a26d7",
+      "caption_en": "The single-line service descriptor aligns with the descender of the p. Dashed lines and shaded bands define its position inside the lockup."
+    },
+    {
+      "file": "images/wordmark-single-line-service.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "b2f96a65d80f1f1d241cb8c4bb84c86bde80fcfca1d3ed55421880b0559e7cbc",
+      "caption_en": "The compact service descriptor sits below the wordmark, aligned to the p."
+    },
+    {
+      "file": "images/wordmark-two-line-product.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "2ebdac4cc6a846cf458d732bb5dd5509c10eadc39cd94f5a5d64164b58544efb",
+      "caption_en": "A longer product descriptor wraps onto a second line. The dotted guide encloses the two-line text block."
+    },
+    {
+      "file": "images/novo-short-mark-origin.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "7bd63716e1587f8fc5a645e3a8625444c40a8ec790e0b2215d7b0a066d52055b",
+      "caption_en": "In the full name the first four letters stay orange while the remaining letters fade, showing where the short mark comes from."
+    },
+    {
+      "file": "images/short-mark-avatar.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "d0b65100f72d4e92786bc67f67bd4bcffc508fce3d0f38b3e3abf5ff6f045928",
+      "caption_en": "The four-letter novo mark in square and circular containers, with an optical alignment guide for the circle."
+    },
+    {
+      "file": "images/deck-photo-inset.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "94378a626a9e93f774c49c202b035d278d0e2117784732a082231702412f4a9c",
+      "caption_en": "Orange title on cream beside a photograph of a Petri dish in a rounded frame."
+    },
+    {
+      "file": "images/deck-photo-full-bleed.png",
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "8decdb4b4996dde6c9785196ce984850fc3dd319b8bbed57e8b5b9e262e85f96",
+      "caption_en": "The same Petri dish fills the slide, with the white title set over the dark left edge of the photograph."
+    },
+    {
+      "file": "images/sixteen-slide-overview.png",
+      "kind": "image",
+      "width": 6000,
+      "height": 3480,
+      "sha256": "c03d543baa913bccdc5453b06bbfe7b3df8f0b0d1311ba6c256720e6a4a1bdb9",
+      "caption_en": "Sixteen presentation layouts, including photographic covers, section dividers, text and image grids."
+    }
+  ],
+  "gallery_structure": [
+    {
+      "files": [
+        "images/wordmark-reversed-orange.png",
+        "images/wordmark-on-cream.png"
+      ]
+    },
+    {
+      "files": [
+        "images/typefaces.png",
+        "images/guide-opening-light.png"
+      ]
+    },
+    {
+      "files": [
+        "images/ribbon-study-transparent.png",
+        "images/open-ribbon-on-cream.jpg"
+      ]
+    },
+    {
+      "files": [
+        "images/curved-strand-on-cream.jpg",
+        "images/branching-mass-on-cream.jpg"
+      ]
+    },
+    {
+      "files": [
+        "images/existing-materials.png"
+      ]
+    },
+    {
+      "files": [
+        "images/research-sector-colours.png"
+      ]
+    },
+    {
+      "files": [
+        "images/research-market-comparison.png"
+      ]
+    },
+    {
+      "files": [
+        "images/client-booth-reference-photos.png"
+      ]
+    },
+    {
+      "files": [
+        "images/headline-hierarchy-study.png",
+        "images/booth-type-specimens.png"
+      ]
+    },
+    {
+      "files": [
+        "images/original-no-gap-study.png",
+        "images/research-scope-and-deliverables.png"
+      ]
+    },
+    {
+      "files": [
+        "images/wordmark-before-after-at-equal-x-height.png"
+      ]
+    },
+    {
+      "files": [
+        "images/wordmark-ro-counter-detail.png"
+      ]
+    },
+    {
+      "files": [
+        "images/wordmark-at-small-scale.png"
+      ]
+    },
+    {
+      "files": [
+        "images/wordmark-final-spacing-detail.png"
+      ]
+    },
+    {
+      "files": [
+        "images/wordmark-clear-space.png"
+      ]
+    },
+    {
+      "files": [
+        "images/guide-descriptor-position.png"
+      ]
+    },
+    {
+      "files": [
+        "images/wordmark-single-line-service.png",
+        "images/wordmark-two-line-product.png"
+      ]
+    },
+    {
+      "files": [
+        "images/novo-short-mark-origin.png",
+        "images/short-mark-avatar.png"
+      ]
+    },
+    {
+      "files": [
+        "images/deck-photo-inset.png",
+        "images/deck-photo-full-bleed.png"
+      ]
+    },
+    {
+      "files": [
+        "images/sixteen-slide-overview.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+/* Chapters can be placed on any side of a projected node. The author requested
+   one left reading edge, including wrapped names and the project title. */
+.case-map-labels .map-label[data-side] .map-label-button { text-align: left; }
+.case-map-labels .map-label[data-kind="project"] a.map-label-button { text-decoration: none; cursor: pointer; }
+.case-map-labels .map-label[data-kind="project"] a.map-label-button:focus-visible { text-decoration: underline; }

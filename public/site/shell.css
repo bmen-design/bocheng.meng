@@ -1,0 +1,48 @@
+/* Layout for the floating breadcrumb path. The replica owns each control. */
+.site-shell[data-ms-owner] {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  pointer-events: none;
+}
+.site-shell .owner-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.shell-path {
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.shell-path::-webkit-scrollbar { display: none; }
+.shell-trail, .shell-action {
+  display: flex;
+  align-items: center;
+  gap: var(--snap-gap);
+}
+.shell-trail {
+  direction: ltr;
+  width: max-content;
+  min-width: 100%;
+}
+[data-case-topbar] .shell-path { direction: rtl; }
+.shell-trail > * { flex: none; touch-action: pan-x; }
+.shell-action { justify-self: end; }
+.shell-path a, .shell-action button { pointer-events: auto; }
+.site-shell .owner-account { pointer-events: none; }
+.site-shell .owner-account > * { pointer-events: auto; }
+.site-shell .owner-account img { width: 100%; height: 100%; object-fit: cover; }
+.site-shell .owner-toolbar [hidden] { display: none; }
+.site-shell .shell-project-title { cursor: default; }
+
+.home-page { overflow: hidden; }
+.home-network {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  border: 0;
+}

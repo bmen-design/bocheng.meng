@@ -1,0 +1,23 @@
+@font-face {
+  font-family: sohne-var;
+  src: url("./assets/fonts/Sohne.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 1 1000;
+  font-display: block;
+}
+
+@font-face {
+  font-family: sohne-mono;
+  src: url("./assets/fonts/SohneMono-Buch.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: sohne-var;
+  src: url("./assets/fonts/Sohne-BuchKursiv.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+}

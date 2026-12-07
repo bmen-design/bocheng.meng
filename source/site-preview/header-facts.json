@@ -1,0 +1,72 @@
+{
+  "uxtester": {
+    "started": "By November 2023",
+    "length": "Not specified",
+    "client": "ISAR (in-house product)",
+    "role": "UI lead, three-person team",
+    "tools": "Figma"
+  },
+  "bull-user-echo": {
+    "started": "By December 2023",
+    "length": "Not documented",
+    "client": "Bull",
+    "role": "Sole UI and data visualisation designer",
+    "tools": "Figma"
+  },
+  "novoprotein-web": {
+    "started": "2026",
+    "length": "Not specified",
+    "client": "Novoprotein",
+    "role": "Web UI and component designer",
+    "tools": "Figma"
+  },
+  "novoprotein-identity": {
+    "started": "By May 2026",
+    "length": "Not specified",
+    "client": "Novoprotein",
+    "role": "Scientific illustration lead, N/A Design",
+    "tools": "Adobe Illustrator, AI image generation"
+  },
+  "urban-interactions": {
+    "started": "Feb 2021",
+    "length": "Feb–May 2021",
+    "client": "Independent exhibition concept",
+    "role": "Sole designer",
+    "tools": "p5.js, Adobe Photoshop (mock-ups)"
+  },
+  "the-red-pack": {
+    "started": "Feb 2022",
+    "length": "Feb–May 2022",
+    "client": "Academic project",
+    "role": "Sole product and interaction designer",
+    "tools": "Adobe Premiere Pro, Adobe Photoshop (film)"
+  },
+  "optech-museum": {
+    "started": "Not specified",
+    "length": "Not specified",
+    "client": "Self-initiated museum concept",
+    "role": "Sole identity, wayfinding and web designer",
+    "tools": "Adobe Photoshop (mock-ups)"
+  },
+  "the-moon-zine": {
+    "started": "2021",
+    "length": "Not specified",
+    "client": "Self-initiated publication",
+    "role": "Sole editorial designer",
+    "tools": "Adobe Photoshop (cover mock-up)"
+  },
+  "ldtx": {
+    "started": "By Mar 2021",
+    "length": "Not specified",
+    "client": "Independent study of BeijingDance/LDTX",
+    "role": "Sole identity and type designer",
+    "tools": "Not specified"
+  },
+  "john-cage": {
+    "started": "2020",
+    "length": "Not specified",
+    "client": "Academic project",
+    "role": "Sole book designer",
+    "tools": "Adobe Photoshop (book images)"
+  }
+}

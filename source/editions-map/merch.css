@@ -1,0 +1,54 @@
+@font-face {font-family:Merch Sans;src:url("./assets/neue-montreal.woff2") format("woff2");font-display:swap}
+.merch-view {box-sizing:border-box;position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100dvh;border:0;margin:0;padding:0;background:white;color:#162138;font:16px/1.35 "Merch Sans",Arial,sans-serif;overscroll-behavior:contain}
+.merch-view::backdrop {background:#fff}
+.merch-view[open] {display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,30%);align-items:center;overflow:auto}
+.merch-view :where(p,h1) {margin:0}
+.merch-view button,.merch-view a {font:inherit;color:inherit;cursor:pointer}
+.merch-view button {border:0;background:none}
+.merch-view :focus-visible {outline:2px solid #375ac9;outline-offset:3px}
+.merch-art {position:relative;align-self:stretch;min-height:400px;overflow:hidden;isolation:isolate}
+.merch-art canvas,.merch-art svg,.merch-poster {position:absolute;inset:0;width:100%;height:100%}
+.merch-art canvas {touch-action:none;cursor:grab}
+.merch-art canvas:active {cursor:grabbing}
+.merch-poster {object-fit:contain;pointer-events:none;transition:opacity .22s}
+.merch-art svg {overflow:visible;pointer-events:none}
+.merch-orbits {color:#334b9a}
+.merch-orbits path,.merch-callouts line {fill:none;stroke:currentColor;stroke-width:.8}
+.merch-orbits text {fill:currentColor;font:300 11px "Sohne Mono",monospace;letter-spacing:.45em}
+.merch-hotspot,.merch-spec {position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.merch-hotspot {padding:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.merch-hotspot::after {content:"";width:6px;height:6px;border-radius:50%;background:white;border:1px solid #475e94}
+.merch-hotspot:is(:hover,:focus-visible,[aria-pressed=true])::after {background:#2753cb}
+.merch-spec {font:300 10px/1.4 "Sohne Mono",monospace;color:#33405a;max-width:140px;pointer-events:none}
+.merch-spec strong {display:block;color:#172849;font:500 22px/1.1 "Merch Sans",sans-serif}
+.merch-view .merch-close {position:absolute;z-index:3;top:26px;right:30px;min-height:44px;padding:0 16px;font:300 13px "Sohne Mono",monospace;border-radius:30px}
+.merch-close span {margin-left:9px;font:24px/1 sans-serif;vertical-align:middle}
+.merch-close:hover {background:#e9edf6}
+.merch-info {position:relative;max-width:368px;margin:70px auto;padding:0 30px;box-sizing:border-box}
+.merch-info h1 {font:500 24px/1.1 "Merch Sans",sans-serif}
+.merch-price {font-size:clamp(44px,4vw,68px);letter-spacing:-.045em;line-height:1.1;margin:6px 0 18px}
+.merch-price small {font:300 11px "Sohne Mono",monospace;letter-spacing:0;margin-right:6px}
+.merch-view sup {font-size:.45em;position:relative;top:-.2em}
+.merch-plain,.merch-info:is(:hover,:focus-within) .merch-formula {display:none}
+.merch-info:is(:hover,:focus-within) .merch-plain {display:inline}
+.merch-description {color:#545e70;font-size:18px;line-height:1.35}
+.merch-count {display:flex;align-items:center;gap:3px;margin:24px 0 8px;font:300 13px "Sohne Mono",monospace}
+.merch-count output {min-width:24px;text-align:center}
+.merch-count button {width:36px;height:36px;border-radius:50%}
+.merch-count button:hover {background:#eef0f5}
+.merch-count button:disabled {opacity:.35;cursor:default}
+.merch-buy {display:block;padding:13px 10px;border-radius:30px;text-align:center;background:color(display-p3 .4093 .4751 .9644);color:white!important;text-decoration:none;font:300 14px "Sohne Mono",monospace!important}
+.merch-buy:hover {background:color(display-p3 .30 .66 .99)}
+.merch-fine {text-align:center;font:300 10px/1.45 "Sohne Mono",monospace;color:#687184;margin:14px 5px 0!important}
+@media(max-width:939px) {
+ .merch-view[open] {display:flex;flex-direction:column}
+ .merch-art {min-height:310px;height:52dvh;flex:none;margin:45px 0 0}
+ .merch-info {margin:4px auto 30px;max-width:490px;width:100%;padding:0 24px}
+ .merch-view .merch-close {top:8px;right:10px}
+ .merch-spec {font-size:9px;max-width:95px}
+ .merch-spec strong {font-size:16px}
+}
+@media(prefers-reduced-motion:reduce) {.merch-poster {transition:none}}
+
+.merch-art:not(.merch-live) :is(.merch-orbits,.merch-hotspot,.merch-spec,.merch-callouts) {visibility:hidden}
+.merch-poster[src$="still.png"] {box-sizing:border-box;object-fit:contain;padding:clamp(24px,7vh,64px)}

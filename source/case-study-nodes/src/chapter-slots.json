@@ -1,0 +1,103 @@
+{
+  "uxtester": {
+    "hub": "section:345422856377",
+    "chapterSlots": [
+      "update:8674847719609",
+      "update:8674847457465",
+      "update:8674855420089",
+      "update:15432934817977",
+      "update:15454871027897",
+      "update:8674855780537",
+      "update:8674851324089"
+    ]
+  },
+  "bull-user-echo": {
+    "hub": "section:345422856377",
+    "chapterSlots": [
+      "update:8674847719609",
+      "update:8674847457465",
+      "update:8674855485625",
+      "update:8674851389625",
+      "update:15432934817977",
+      "update:15454871027897",
+      "update:8674855780537",
+      "update:8674851324089"
+    ]
+  },
+  "novoprotein-web": {
+    "hub": "section:345422856377",
+    "chapterSlots": [
+      "update:8674847719609",
+      "update:8674851389625",
+      "update:8674852929721"
+    ]
+  },
+  "novoprotein-identity": {
+    "hub": "section:345422987449",
+    "chapterSlots": [
+      "update:8674854404281",
+      "update:15423108317369",
+      "update:15423108415673",
+      "update:8674856763577",
+      "update:8674854961337",
+      "update:8674854437049"
+    ]
+  },
+  "urban-interactions": {
+    "hub": "section:345422987449",
+    "chapterSlots": [
+      "update:8674854404281",
+      "update:15423108317369",
+      "update:8674856534201",
+      "update:8674854797497",
+      "update:8674855092409"
+    ]
+  },
+  "the-red-pack": {
+    "hub": "section:345422856377",
+    "chapterSlots": [
+      "update:8674847719609",
+      "update:8674847326393",
+      "update:15432934817977",
+      "update:15454871027897",
+      "update:8674855780537"
+    ]
+  },
+  "optech-museum": {
+    "hub": "section:345422987449",
+    "chapterSlots": [
+      "update:8674854404281",
+      "update:15423108350137",
+      "update:15432934916281",
+      "update:8674854797497",
+      "update:8674854437049"
+    ]
+  },
+  "the-moon-zine": {
+    "hub": "section:345422987449",
+    "chapterSlots": [
+      "update:8674854404281",
+      "update:15423108317369",
+      "update:15423108448441",
+      "update:8674854797497",
+      "update:8674854437049"
+    ]
+  },
+  "ldtx": {
+    "hub": "section:345422987449",
+    "chapterSlots": [
+      "update:8674854404281",
+      "update:15423108415673",
+      "update:8674854961337"
+    ]
+  },
+  "john-cage": {
+    "hub": "section:345422987449",
+    "chapterSlots": [
+      "update:8674854404281",
+      "update:15423108350137",
+      "update:8674856763577",
+      "update:8674852241593"
+    ]
+  }
+}

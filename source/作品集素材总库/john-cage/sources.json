@@ -1,0 +1,103 @@
+{
+  "slug": "john-cage",
+  "media": [
+    {
+      "file": "images/rings-and-letters.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2300,
+      "sha256": "0065f52787d43e440276c959993dce2948ab51e60997bf5e60d523dd01078533"
+    },
+    {
+      "file": "images/pinned-variations.png",
+      "kind": "image",
+      "width": 3024,
+      "height": 4032,
+      "sha256": "160aa9c8b9e9418e25a5a3e8f6ad445d6cb9a1bb6f0aba97a9519ab61abd9971"
+    },
+    {
+      "file": "images/04-two-squares.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2300,
+      "sha256": "90f4381a93f389acd56de858b1b19f4cfc17126aa6f00d0115e1a73df067593d"
+    },
+    {
+      "file": "images/orbiting-words.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2300,
+      "sha256": "b744c9e9a5a3154f967d407170f07a41e2af34fc44d10703ee07bad7483fb209"
+    },
+    {
+      "file": "images/03-title-spread.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2300,
+      "sha256": "387a159974732cc7df74298fff36c22e8ea9ee0a374efd78da2f90c2110f63af"
+    },
+    {
+      "file": "images/steps-and-columns.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2300,
+      "sha256": "ec6fe81b9f7ac5e5d07f9c01d15517564b51adab9eb3008a4b855fef5be0aa8b"
+    },
+    {
+      "file": "images/outline-and-arc.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2300,
+      "sha256": "1e8aaecd2267895c98a05b6080d98e0e7bff4c88d3006c97cba8a303e45e96f6"
+    },
+    {
+      "file": "images/05-repetition.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2300,
+      "sha256": "4f7a1fd82360bdda5a9b06a894deb6cb83ac81d5524d2bf33c023693af166de0"
+    },
+    {
+      "file": "images/letter-counters.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2300,
+      "sha256": "d19c9f04d293a8476c1844cd523e3596452adf45b66e83296e605db59e84aa77"
+    },
+    {
+      "file": "images/06-scattered-words.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2300,
+      "sha256": "8006cfa41afbd38062c6106f87792388f2bf4abd79d83a42ec5d81ff67bfa201"
+    },
+    {
+      "file": "images/dispersing-type.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2300,
+      "sha256": "6006ab88a434f3937ab1cdb7a157fce9ebaf012df7c5e7620aabb00b49096a2d"
+    },
+    {
+      "file": "images/01-cover.png",
+      "kind": "image",
+      "width": 8000,
+      "height": 5176,
+      "sha256": "5d828e521e1db2a8789be9a659ac3b77f82db3a4a9e96aab996a09c76711f92b"
+    },
+    {
+      "file": "images/book-credits.png",
+      "kind": "image",
+      "width": 8000,
+      "height": 5257,
+      "sha256": "c1503029ae1e2c21dde436128e6d06d821c9567a770f4c0048913973c00a14ef"
+    },
+    {
+      "file": "images/02-designers-note.png",
+      "kind": "image",
+      "width": 8000,
+      "height": 5257,
+      "sha256": "1adf11c03ce6d806617afdeecb690452f4f073ff13404a329f1f2c5f23a1dd6e"
+    }
+  ]
+}

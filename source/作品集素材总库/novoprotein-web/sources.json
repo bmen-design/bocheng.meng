@@ -1,0 +1,53 @@
+{
+  "slug": "novoprotein-web",
+  "media": [
+    {
+      "file": "images/desktop-mobile-hero.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1740,
+      "sha256": "165af63cc4a0c2dc565886d1e73e23fd0fbae65802e18cadb6abbbfaeb41d10b",
+      "caption_en": "The desktop and mobile openings keep the category selector and search field with the product feature."
+    },
+    {
+      "file": "images/desktop-homepage.png",
+      "kind": "image",
+      "width": 2040,
+      "height": 9542,
+      "sha256": "3d38c20b0222d35e232e55830081cca8faa01927a0001ba7a1fcd09f705acb30",
+      "caption_en": "Full desktop homepage, designed at 1440 px"
+    },
+    {
+      "file": "images/mobile-homepage.png",
+      "kind": "image",
+      "width": 750,
+      "height": 12013,
+      "sha256": "e3a7a8245920a945fd677a980a44e9cb8ff7a3ffd057b0439a5a69a548713476",
+      "caption_en": "Full mobile homepage, designed at 390 px"
+    },
+    {
+      "file": "images/web-foundations.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2124,
+      "sha256": "18b3e8c41cbb58288542fbc6e4bace36cfaf92824056e664ad7fc83c7ee4e56c",
+      "caption_en": "Web palette, desktop and mobile headline sizes, serif subheadings and body text."
+    },
+    {
+      "file": "images/search-and-enquiry.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2156,
+      "sha256": "21fd11398c005379c55062d5a0b8acef0ac4de1c4e5ed19c27e9de7babb0544d",
+      "caption_en": "Two arrangements for product search, button and navigation states, and the single-column mobile enquiry form."
+    },
+    {
+      "file": "images/product-and-news-cards.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 2353,
+      "sha256": "3439d1bc41a588437c351b8b09172cd3484c321b9c7b2496c6b6ceb684ce0dd8",
+      "caption_en": "Four featured cards pair each product with its application. News has a photographic treatment of its own."
+    }
+  ]
+}

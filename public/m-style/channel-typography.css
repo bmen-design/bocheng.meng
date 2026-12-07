@@ -1,0 +1,323 @@
+/* Stripe Dev type roles from the supplied stripe-dev-typography.css, bound to
+   the M+STYLE channel and its native dialogs. Font faces live in fonts.css. */
+:root {
+  --stripe-dev-sans: sohne-var, "Helvetica Neue", Arial, sans-serif;
+  --stripe-dev-mono: sohne-mono, monospace;
+  --stripe-dev-hero-size: calc(12.2807vw + 32.1053px);
+  --stripe-dev-hero-leading: 0.8;
+  --stripe-dev-section-size: calc(4.48431vw + 36.5112px);
+  --stripe-dev-count-size: calc(0.597907vw + 9.66816px);
+  --stripe-dev-intro-size: calc(1.71898vw + 13.296px);
+  --stripe-dev-feature-size: calc(2.43243vw + 14.5135px);
+  --stripe-dev-medium-size: calc(1.89189vw + 12.6216px);
+  --stripe-dev-small-size: calc(0.523169vw + 11.9596px);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --stripe-dev-hero-size: calc(5.55556vw + 46.6667px);
+    --stripe-dev-hero-leading: 0.84;
+  }
+}
+
+@media (min-width: 760px) {
+  :root {
+    --stripe-dev-feature-size: calc(0.516529vw + 24.0744px);
+    --stripe-dev-medium-size: calc(2.5vw + 3px);
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --stripe-dev-hero-size: calc(9.11458vw + 12.5px);
+    --stripe-dev-medium-size: calc(0.78125vw + 14.5px);
+  }
+}
+
+@media (min-width: 1728px) {
+  :root {
+    --stripe-dev-hero-size: 170px;
+    --stripe-dev-section-size: 114px;
+    --stripe-dev-count-size: 20px;
+    --stripe-dev-intro-size: 43px;
+    --stripe-dev-feature-size: 33px;
+    --stripe-dev-medium-size: 28px;
+    --stripe-dev-small-size: 21px;
+  }
+}
+
+.stripe-dev-hero {
+  font: 300 var(--stripe-dev-hero-size) / var(--stripe-dev-hero-leading) var(--stripe-dev-sans);
+  letter-spacing: -0.07em;
+}
+
+.stripe-dev-section {
+  font: 300 var(--stripe-dev-section-size) / 0.84 var(--stripe-dev-sans);
+  letter-spacing: -0.06em;
+}
+
+.stripe-dev-count {
+  font: 300 var(--stripe-dev-count-size) / 1 var(--stripe-dev-sans);
+  letter-spacing: -0.03em;
+}
+
+.stripe-dev-intro {
+  font: 300 var(--stripe-dev-intro-size) / 0.95 var(--stripe-dev-sans);
+  letter-spacing: -0.06em;
+}
+
+.stripe-dev-feature-title,
+body .c-dUFvmU > header {
+  font: 300 var(--stripe-dev-feature-size) / 1 var(--stripe-dev-sans);
+  letter-spacing: -0.04em;
+}
+
+.stripe-dev-medium,
+.stripe-dev-list-title,
+body [role="dialog"] :is(h1, h2) {
+  font: 300 var(--stripe-dev-medium-size) / 1 var(--stripe-dev-sans);
+  letter-spacing: -0.04em;
+}
+
+.stripe-dev-list-title {
+  line-height: 1.2;
+}
+
+.stripe-dev-summary,
+body .virtuoso-grid-item [data-grid-cell-name] {
+  font: 300 var(--stripe-dev-small-size) / 1 var(--stripe-dev-sans);
+  letter-spacing: -0.03em;
+}
+
+.stripe-dev-filter,
+body .project-detail-value,
+body .c-ilWcXl-ieJbTfQ-css dd.c-gCmjmW,
+body .c-dszZRj .c-fYQFYz {
+  font: 300 14px / 1 var(--stripe-dev-sans);
+  letter-spacing: -0.03em;
+}
+
+body .project-detail-value,
+body .c-ilWcXl-ieJbTfQ-css dd.c-gCmjmW {
+  color: var(--colors-foreground);
+}
+
+.stripe-dev-button,
+body .c-bUIkFP {
+  font: 500 14px / 1 var(--stripe-dev-sans);
+  letter-spacing: -0.42px;
+}
+
+.stripe-dev-button-large {
+  font: 500 24px / 1 var(--stripe-dev-sans);
+  letter-spacing: -0.96px;
+}
+
+.stripe-dev-label,
+.stripe-dev-tag,
+.stripe-dev-nav,
+.stripe-dev-figure,
+body .c-cUoLFD > .c-gpJXAo,
+body [cmdk-group-heading],
+body :is(dt, dd).c-gCmjmW,
+body .c-eZIjnL-iFyXTi-variant-keyboard {
+  font: 300 12px / normal var(--stripe-dev-mono);
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+}
+
+.stripe-dev-tag,
+.stripe-dev-nav {
+  line-height: 1;
+}
+
+.stripe-dev-nav,
+body [data-ms-owner] .owner-toolbar .c-bUIkFP,
+body [data-ms-owner] :is(.owner-popup [role="menuitem"], .owner-popup .c-gYGhro, .owner-submenu [role="menuitem"]) {
+  font: 300 12px / 1 var(--stripe-dev-mono);
+  text-transform: uppercase;
+  letter-spacing: -0.3px;
+}
+
+.stripe-dev-nav .stripe-dev-hotkey {
+  letter-spacing: -1px;
+}
+
+.stripe-dev-figure {
+  font-size: 8px;
+  line-height: 0;
+}
+
+/* The host's component tokens are also used by portals mounted directly in body. */
+html:root {
+  --fonts-sans: var(--stripe-dev-sans);
+  --fonts-mono: var(--stripe-dev-mono);
+  --fonts-serif: var(--stripe-dev-sans);
+  font-family: var(--fonts-sans);
+}
+body, body [data-ms-owner] {
+  font-family: var(--fonts-sans);
+  font-variation-settings: normal;
+}
+body { font-weight: 300; }
+body :is(input, textarea, select, [contenteditable="true"]) { font-family: var(--fonts-sans); }
+body :is(code, pre, kbd, samp) {
+  font-family: var(--fonts-mono);
+  font-weight: 300;
+  font-variation-settings: normal;
+}
+
+/* The native heading and some menu rows explicitly style their inner text runs. */
+body .c-dUFvmU header :is(.c-eogPdn, a, .c-PJLV),
+body :is(dt, dd).c-gCmjmW :where(div, a, span, time),
+body [data-ms-owner] :is(.owner-popup [role="menuitem"], .owner-popup .c-gYGhro, .owner-submenu [role="menuitem"]) :where(div, span):not(.c-eZIjnL) {
+  font: inherit;
+  letter-spacing: inherit;
+}
+body .c-eZIjnL-iFyXTi-variant-keyboard { font-variation-settings: normal; }
+/* Stripe's article body has a more open leading than its short homepage summaries. */
+body .c-ilWcXl-ieJbTfQ-css .c-gBwTof {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+body .c-gBwTof,
+body .c-gBwTof :where(p, li),
+body [contenteditable="true"].ProseMirror,
+body .ProseMirror :where(p, li) {
+  font: 300 16px / 20px var(--fonts-sans);
+  letter-spacing: -0.18px;
+}
+@media (min-width: 960px) {
+  body .c-gBwTof,
+  body .c-gBwTof :where(p, li),
+  body [contenteditable="true"].ProseMirror,
+  body .ProseMirror :where(p, li) {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+body .c-gBwTof :is(b, strong), body .ProseMirror strong { font-weight: 500; }
+body :is(.c-gBwTof, .ProseMirror) :is(i, em) {
+  font-style: italic;
+  font-variation-settings: normal;
+}
+
+/* Stripe Dev's section labels use a separate slash and a ruled baseline. */
+body .c-cUoLFD > .c-gpJXAo,
+body .c-ilWcXl-ieJbTfQ-css dt.c-gCmjmW > .c-PJLV,
+body [cmdk-group-heading] {
+  display: flex;
+  align-items: baseline;
+  column-gap: 4px;
+}
+body .c-cUoLFD > .c-gpJXAo {
+  padding-bottom: 6px;
+  border-bottom: 0.5px solid var(--colors-gray2);
+}
+body .c-cUoLFD > .c-gpJXAo::before,
+body .c-ilWcXl-ieJbTfQ-css dt.c-gCmjmW > .c-PJLV::before,
+body [cmdk-group-heading]::before { content: "../" / ""; }
+
+/* Detail dialogs keep their colon labels. */
+body dt.c-gCmjmW:not(.c-ilWcXl-ieJbTfQ-css dt) > .c-PJLV::after { content: ":" / ""; }
+body dd.c-gCmjmW {
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+
+body .project-facts > .c-kEVfTm {
+  padding-block: 1.5px;
+}
+body .project-facts :is(dt, dd).c-gCmjmW {
+  line-height: 20px;
+}
+body .c-ilWcXl-ieJbTfQ-css dl dd.c-gCmjmW {
+  margin-inline-start: var(--snap-gap);
+  text-align: end;
+}
+body .c-ilWcXl-ieJbTfQ-css dl dd.c-gCmjmW,
+body .c-ilWcXl-ieJbTfQ-css dl dd.c-gCmjmW > .c-PJLV {
+  white-space: normal;
+}
+
+/* The host uses the same badge component for shortcuts and numeric counts. */
+body :is([aria-label="Add block"] > .c-eZIjnL, [role="dialog"]:has([cmdk-root]) .c-eZIjnL-iFyXTi-variant-keyboard) {
+  height: auto;
+  padding: 0;
+  background: transparent;
+  font: 300 12px / 1 var(--fonts-mono);
+  letter-spacing: -1px;
+  &::before { content: "[" / ""; }
+  &::after { content: "]" / ""; }
+}
+
+body [role="tab"]:is([aria-controls$="-content-connections"], [aria-controls$="-content-comments"]) .c-eZIjnL {
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+  &::before { content: "(" / ""; }
+  &::after { content: ")" / ""; }
+}
+
+/* Status tags and text CTAs take the reference geometry in the Dawn palette. */
+body [data-ms-owner] .c-eZIjnL-bqwxNI-variant-brand {
+  box-sizing: border-box;
+  height: auto;
+  padding: 2px 5px 2.5px;
+  border: 1px dotted currentColor;
+  border-radius: 3px;
+  color: var(--colors-blue3);
+  background: var(--colors-background);
+  font: 300 12px / 1 var(--fonts-mono);
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+body :is(.c-cUoLFD, [role="dialog"]) .PJLV-iheWKNJ-css > .c-bUIkFP-jzSEFA-size-sm {
+  height: auto;
+  min-height: 30px;
+  padding: 6px 12px 8px;
+  border: 1px solid var(--colors-link);
+  border-radius: 99px;
+  background: var(--colors-background);
+}
+@media (pointer: coarse) {
+  body :is(.c-cUoLFD, [role="dialog"]) .PJLV-iheWKNJ-css > .c-bUIkFP-jzSEFA-size-sm {
+    min-height: 37px;
+  }
+}
+
+/* Keep highlights close to the text inside the existing grid and view controls. */
+body .virtuoso-grid-item [data-grid-cell-name] {
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--space-2));
+  margin-inline: auto;
+}
+
+/* Match the caption reserve on content cards and the empty add tile. */
+.c-dDmWjQ :is(.virtuoso-grid-item, [data-testid="grid-cell"]) :is(.PJLV-ijefuUN-css, .PJLV-ijigqbG-css) {
+  height: 36px;
+}
+body .c-cUoLFD .c-fYQFYz:is([aria-current="page"], [aria-pressed="true"]) {
+  width: fit-content;
+  background-color: var(--colors-link);
+  background-clip: content-box;
+  color: var(--colors-background);
+}
+body .virtuoso-grid-item:has(:focus-visible) [data-grid-cell-name],
+body :is(.c-cUoLFD, [role="dialog"]) .PJLV-iheWKNJ-css > .c-bUIkFP-jzSEFA-size-sm:focus-visible {
+  background-color: var(--colors-link);
+  color: var(--colors-background);
+}
+@media (hover: hover) and (pointer: fine) {
+  body .virtuoso-grid-item:hover [data-grid-cell-name],
+  body :is(.c-cUoLFD, [role="dialog"]) .PJLV-iheWKNJ-css > .c-bUIkFP-jzSEFA-size-sm:hover {
+    background-color: var(--colors-link);
+    color: var(--colors-background);
+  }
+}

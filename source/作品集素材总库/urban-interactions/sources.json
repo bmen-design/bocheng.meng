@@ -1,0 +1,215 @@
+{
+  "slug": "urban-interactions",
+  "media": [
+    {
+      "file": "images/platform-poster-pair.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "429570e67241e3a93deda6375a45fd8334c17d273dee556fb0a0fe776d559e52"
+    },
+    {
+      "file": "images/station-display.png",
+      "kind": "image",
+      "width": 3215,
+      "height": 2080,
+      "sha256": "3f332aef2b3195c4249bcfab163a46c3d6152b22a62a8fe0cd93e7ebc41d04fe"
+    },
+    {
+      "file": "images/04-posters-in-motion.mp4",
+      "kind": "video",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "25fa42a21cedcb38fa7ef63a81a9cc23b9a11c87056a645cbc3ee134c8380e08"
+    },
+    {
+      "file": "images/city-listening-research.png",
+      "kind": "image",
+      "width": 4380,
+      "height": 2160,
+      "sha256": "32703b61098bdf0a97c3b6f233094077d465ab188bc776bf578f2f9c7f0ceb69"
+    },
+    {
+      "file": "images/voices-to-drawings.png",
+      "kind": "image",
+      "width": 4380,
+      "height": 2160,
+      "sha256": "06d63bd5803967faf7129b83152b723b270c2132bbe30f8dd120d2e3837faaf2"
+    },
+    {
+      "file": "images/01-poster-family.png",
+      "kind": "image",
+      "width": 3215,
+      "height": 2080,
+      "sha256": "ab3e35dc2803fb0c98e2c7e46a9753d63165d169209c9e53e817a46009830b60"
+    },
+    {
+      "file": "images/02-sound-sketch-offset.png",
+      "kind": "image",
+      "width": 3215,
+      "height": 1619,
+      "sha256": "353e7a75704d5f3b4660f3f8bb4f0acb19aa5e2c03ec31ce1926d39db444c445"
+    },
+    {
+      "file": "images/03-sound-sketch-centred.png",
+      "kind": "image",
+      "width": 3295,
+      "height": 1659,
+      "sha256": "52b6b5b8c822442acf1c576345e7c0526761bc8afc761620ff6f9ceb566edb05"
+    },
+    {
+      "file": "images/poster-set-lines.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "e59998508ab990a8f27ea3a8a8145612db9fbb499afb6c77406de6d1337f0257"
+    },
+    {
+      "file": "images/poster-set-dots.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "244adf87c8d35991a309c9100403b550c0dc17525954cefe56c454abb4eee9a2"
+    },
+    {
+      "file": "images/single-shelter-motion.gif",
+      "kind": "animation",
+      "width": 740,
+      "height": 1026,
+      "sha256": "9b960c96552599b3ae6ffec61ee27241b08d15fd904ec2eb8f0728e04c6ffacf"
+    },
+    {
+      "file": "images/street-banners.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "e4b7aa21435d703f1de244cdfc5ba9f8c9a843579cf773c9846eca9286f5ff86"
+    },
+    {
+      "file": "images/four-poster-wall.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "5e821c13005866377f2700acdd411d0db73c0a7c6dc2ce19f79f4e748fa8b08f"
+    },
+    {
+      "file": "images/city-billboard.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "cec3a95f0fae01b72af26aacfbea883392a22d1e1976ac5f87c9c3899fcdc9ca"
+    },
+    {
+      "file": "images/street-lightbox.png",
+      "kind": "image",
+      "width": 3215,
+      "height": 2080,
+      "sha256": "fefd3e6dd185773a97e4caee09d2799dbbc669823b2dd3912d2f34e8f7feaa09"
+    },
+    {
+      "file": "images/street-pole.png",
+      "kind": "image",
+      "width": 3215,
+      "height": 2080,
+      "sha256": "ae082d8826de039836ebfc5ee26109cfe8f25928f04bac8822cc098da35d629f"
+    },
+    {
+      "file": "images/printed-programme.png",
+      "kind": "image",
+      "width": 3500,
+      "height": 2334,
+      "sha256": "528c6c668233308c2c21892a45b0d521838090855ed3ac3ceaea132234dc9a95"
+    },
+    {
+      "file": "images/sound-tote.png",
+      "kind": "image",
+      "width": 3215,
+      "height": 2080,
+      "sha256": "45cb31f89fa554200249391b3006464d6549a29ea6d4a6c4eb0eec89f56af6b1"
+    },
+    {
+      "file": "images/exhibition-wristbands.png",
+      "kind": "image",
+      "width": 3215,
+      "height": 2080,
+      "sha256": "b28e6a3194c0cab48d4f244bed97849be3016c14ab0d54804bc57e2793931a65"
+    },
+    {
+      "file": "images/role-passes.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "7996a5d47acb4c15121df8e5c7338eb3a0facc91c13aa9860599c752f769339b"
+    },
+    {
+      "file": "images/paired-totes.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "8b83568527c0fc3ff7ffb462afa11040fd76d675c84bdecf6968f877aa70f5bd"
+    },
+    {
+      "file": "images/cuff-patch.png",
+      "kind": "image",
+      "width": 1684,
+      "height": 1188,
+      "sha256": "e08b5599cb050a5901f57f100f279ac656c5cce83ef582914311d0cf5a921efd"
+    },
+    {
+      "file": "images/05-handheld-recorder.png",
+      "kind": "image",
+      "width": 3215,
+      "height": 2080,
+      "sha256": "2f495ad2e608a0ba00802a2cabc6ea384141fb9da88336f6eb5bded303522a8a"
+    },
+    {
+      "file": "images/06-recording-to-playback-flow.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "65a2fcb688b90dbe9caa6f48164e16b7b88f55e032ca6a5d87d928e3f24f2df1"
+    },
+    {
+      "file": "images/07-recording-screens.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "c6ac79b1ad067115852a51eec1f13044ed9b3ca8601d53140197f5fc893d14f0"
+    },
+    {
+      "file": "images/08-archive-and-object-customisation.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "8e98b3f3f18aa1453dce57fcc794de806f5dc8848e17eb92a348a926aaec5eba"
+    },
+    {
+      "file": "images/record-save-or-delete.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "75777aa8811a1522b20d0a19ca334bebac3db9a4afeb19534c86ff7e4263765d"
+    },
+    {
+      "file": "images/archive-map-playback.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "f265b282531218cb8dd99576f470c9c8fdfbefbebb657a61d09643fa56f2c8f3"
+    },
+    {
+      "file": "images/gift-resizing.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "8b2c87b39677030f950664ab01aae802d3fd0ecc90101408145a4cba2dd44c9a"
+    },
+    {
+      "file": "images/gift-preview-in-hand.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "9dd7089678cac865de5e93a2ee09f60ea9d46d55aa55df04af79f05d8e492094"
+    }
+  ]
+}

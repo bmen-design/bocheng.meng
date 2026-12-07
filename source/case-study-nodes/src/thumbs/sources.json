@@ -1,0 +1,73 @@
+{
+  "uxtester": {
+    "overview": "live-marking-closeup.png",
+    "study-setup": "scenario-editor.png",
+    "live-observation": "live-observation.png",
+    "synthesis-and-highlights": "highlight-clips.png",
+    "reporting-and-export": "study-report.png",
+    "design-system-and-handoff": "type-colour-foundations.png",
+    "reflection": "team-point-study.png"
+  },
+  "bull-user-echo": {
+    "overview": "review-overview.png",
+    "counting-reviews": "counting-reviews.png",
+    "product-comparisons": "brand-quadrants.png",
+    "drill-down-paths": "model-series.png",
+    "buyer-comments": "buyer-comments.png",
+    "alert-rules": "alert-trigger-summary.png",
+    "chart-behaviour": "chart-and-wordcloud-states.png",
+    "reflection": "walkthrough-minimum.png"
+  },
+  "novoprotein-web": {
+    "overview": "desktop-mobile-hero.png",
+    "product-navigation": "desktop-homepage.png",
+    "web-components": "product-and-news-cards.png"
+  },
+  "novoprotein-identity": {
+    "overview": "wordmark-reversed-orange.png",
+    "illustration-and-ai": "open-ribbon-on-cream.jpg",
+    "brand-audit": "research-sector-colours.png",
+    "message-and-type": "booth-type-specimens.png",
+    "wordmark-and-system": "wordmark-ro-counter-detail.png",
+    "presentation-templates": "deck-photo-full-bleed.png"
+  },
+  "urban-interactions": {
+    "overview": "platform-poster-pair.png",
+    "sound-research": "voices-to-drawings.png",
+    "graphic-system": "poster-set-dots.png",
+    "exhibition-identity": "city-billboard.png",
+    "sound-archive": "05-handheld-recorder.png"
+  },
+  "the-red-pack": {
+    "overview": "case-open-and-closed.png",
+    "personal-kit": "possible-futures.png",
+    "modular-case": "case-and-growing-module.png",
+    "plant-care": "lid-status-detail.png",
+    "mars-community": "device-icons.png"
+  },
+  "optech-museum": {
+    "overview": "museum-facade.jpg",
+    "four-corner-mark": "signature-on-blue.png",
+    "print-and-merchandise": "01-frame-on-tote.jpg",
+    "exhibition-website": "handheld-homepage.jpg",
+    "mark-at-scale": "circuit-board-mark.jpg"
+  },
+  "the-moon-zine": {
+    "overview": "04-lunar-disc.png",
+    "speaker-index": "02-crew-reference-index.png",
+    "launch-sequence": "launch-structure.png",
+    "sky-of-type": "letters-across-dark-pages.png",
+    "four-seconds": "03-columbia-transmission.png"
+  },
+  "ldtx": {
+    "overview": "stage-wall-panorama.png",
+    "movement-and-wordmark": "poster-pair.png",
+    "tickets-and-walls": "print-pattern-detail.jpg"
+  },
+  "john-cage": {
+    "overview": "rings-and-letters.png",
+    "twelve-words": "04-two-squares.png",
+    "page-rhythm": "letter-counters.png",
+    "cover-and-note": "02-designers-note.png"
+  }
+}

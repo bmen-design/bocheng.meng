@@ -1,0 +1,180 @@
+{
+  "slug": "optech-museum",
+  "media": [
+    {
+      "file": "images/museum-facade.jpg",
+      "kind": "image",
+      "width": 3600,
+      "height": 2401,
+      "sha256": "9e700bae9de56389d298cc16878a9207c2bded55418b73f081529fcf78c3eed9"
+    },
+    {
+      "file": "images/entrance-and-stairs.png",
+      "kind": "image",
+      "width": 3600,
+      "height": 2397,
+      "sha256": "dcbf1d147d89d3bdcfffd5df950165933ab539367c28ac1385e81809f1249441"
+    },
+    {
+      "file": "images/07-gallery-wayfinding.jpg",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "407fa06ea6781851f2330ffedf395d55824d2f06034a12bb865a60001c011b0d"
+    },
+    {
+      "file": "images/02-mark-construction.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "b0ad0201500d0ae366406ef010749a89c08670079c4757f9539b4109fc8acc29"
+    },
+    {
+      "file": "images/03-museum-signature.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "50a057b24e2e42c99acbabaffe65c5b50237217156b97c473ee5a5f8096cf679"
+    },
+    {
+      "file": "images/signature-on-blue.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "a8073d308d27511674b6021cfd692dc7625be10c361da22e1c6e64435a8024e7"
+    },
+    {
+      "file": "images/wayfinding-symbols.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "8f32301c90f224b660bfd306b71fecfc66b18945b4e898d8ca0a7e5430915b37"
+    },
+    {
+      "file": "images/type-specimen.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "bf0641d9695c4e1734515a60a5ac4169141cdc01280b24fd0c561adff6c6b5ad"
+    },
+    {
+      "file": "images/palette.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "9e13c7ac2764fb934077e29f8c0b63c00da6ee468eb5c2b5eda611ff4405c9e5"
+    },
+    {
+      "file": "images/stacked-cards.jpg",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "d20b1c0af4a1aff0682380d7b0a647e1307d6859d0c56bb780bcbfb64c99f593"
+    },
+    {
+      "file": "images/01-frame-on-tote.jpg",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "5faec2d065d6c5162181fe56ef0457c3d55bb625435b242686d12ea8da79db2f"
+    },
+    {
+      "file": "images/hubble-print.jpg",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "a2e1df9d31daf59d6c9446bf840aee576b7194e2c5d29b89ab5e29788f497345"
+    },
+    {
+      "file": "images/04-business-card.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "62652773247a23e1a271ec521a3a7c0e90c1a6350b01b9a7bf05a87c54358dde"
+    },
+    {
+      "file": "images/letter-and-envelope.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "e089a9f9616c7dbef74af3363c31a49e809f72df65c5c04b63d5d71c176c0406"
+    },
+    {
+      "file": "images/museum-shirts.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "82e9d75f022cb615c15e531d4ae5562090d849e2286ce17bab02b6b2d6e49451"
+    },
+    {
+      "file": "images/embroidered-cap.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "52dee94fbbc539c8e43c0feeb772a6721c0808ab5ef7c54977dccc9338ab451f"
+    },
+    {
+      "file": "images/05-exhibition-homepage.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "8eeb898da0255c2e4840758b295b89aed573b02128cb8b27dd89a1ead1472ab6"
+    },
+    {
+      "file": "images/06-mobile-navigation.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "6d0c21c92e6088fd71a074c53653c9d27c69ef512cdeeadfb203826656e07da2"
+    },
+    {
+      "file": "images/handheld-homepage.jpg",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "f83df605c5eef26588a0596a6bd0e353b244e2fa0afc18eb00c6baa2d95f9a22"
+    },
+    {
+      "file": "images/gallery-panorama.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "c3abaab4fadd28f50e6044b186d2a4a3ea199580bedb45bb9ff88f76ea69e58a"
+    },
+    {
+      "file": "images/pei-projection.jpg",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "bc99f1b470d6c45f4e080e10772431a1282af9783945480ebbf09a2c29824df4"
+    },
+    {
+      "file": "images/circuit-board-mark.jpg",
+      "kind": "image",
+      "width": 2688,
+      "height": 1792,
+      "sha256": "d20e9c80c97a46106a0a46268997351de16c81ea0ca3f5d87aaca3889506f54a"
+    },
+    {
+      "file": "images/four-corners.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "bc29c1fcacc833f6cc86184cb60f15bef7c11fb8bbcd130078544bf2923d0da4"
+    },
+    {
+      "file": "images/signature-grid.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "cee260b51700252530f16002a31bdccf859f02fc0f87782a35d67d1c0246cc34"
+    },
+    {
+      "file": "images/scaled-print-layout.png",
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "sha256": "c374987995213383ff46ad21cf3b31b0909a3d6352584fcbdc94928bc509b9ec"
+    }
+  ]
+}

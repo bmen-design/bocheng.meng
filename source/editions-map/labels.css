@@ -1,0 +1,129 @@
+@font-face {
+  font-family: "Sohne Mono";
+  src: url("./assets/sohne-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+.map-label-layer {
+  --label-ink: color(display-p3 .0063 .0167 .0937);
+  --label-muted: color(display-p3 .0063 .0167 .0937 / .6);
+  --label-accent: color(display-p3 .4093 .4751 .9644);
+  --label-ease: cubic-bezier(.4, 0, .2, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  font: 300 11px/14px "Sohne Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  letter-spacing: 0;
+  color: var(--label-ink);
+}
+
+.map-label-layer > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+}
+
+.map-label-layer > svg > line {
+  stroke: currentColor;
+  stroke-width: .5px;
+}
+
+.map-label, .map-label-sizer {
+  position: absolute;
+  box-sizing: border-box;
+  left: 0;
+  top: 0;
+  width: max-content;
+  margin: 0;
+  color: inherit;
+  background: #fff;
+}
+.map-label[hidden] { display: none }
+.map-label[data-fullsize="title"], .map-label-sizer {
+  font-size: 24px;
+  line-height: 28px;
+}
+.map-label[data-fullsize="section"], .map-label[data-fullsize="title"], .map-label[data-plain] {
+  background: transparent;
+}
+.map-label:is([data-fullsize="section"], [data-fullsize="title"]) {
+  transition-property: font-size, line-height;
+  transition-duration: 300ms;
+  transition-timing-function: var(--label-ease);
+}
+.map-label[data-fullsize="related"] { box-shadow: inset 0 0 0 1px oklab(63.5817% .00237691 -.208238 / .1) }
+.map-label[data-emphasized] {
+  --label-muted: rgb(255 255 255 / .6);
+  background: #4A4240;
+  color: white;
+}
+.map-label[data-plain] { box-shadow: none }
+.map-label[data-fullsize="detail"] {
+  font-size: 12px;
+  line-height: 16px;
+}
+.map-label[data-fullsize="center"] {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: .01em;
+}
+.map-label-button, .map-label-sizer {
+  box-sizing: border-box;
+  display: block;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  margin: 0;
+  padding: 4px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  touch-action: manipulation;
+  user-select: none;
+}
+.map-label-sizer {
+  visibility: hidden;
+  pointer-events: none;
+  font: 300 24px/28px "Sohne Mono", ui-monospace, Menlo, monospace;
+}
+.map-label-button { width: 100%; cursor: pointer }
+.map-label-button:disabled { opacity: 1; cursor: default }
+@media (min-width: 600px) {
+  .map-label[data-side="left"] .map-label-button { text-align: right }
+  .map-label:is([data-side="above"], [data-side="center"]) .map-label-button { text-align: center }
+}
+.map-label-button:focus-visible {
+  color: var(--label-accent);
+  outline: 2px solid var(--label-ink);
+  text-decoration: underline;
+}
+.map-label[data-emphasized] .map-label-button:focus-visible { color: white; outline-color: white }
+.map-caption { display: block; color: var(--label-muted) }
+.map-caption:empty { display: none }
+.map-label[data-truncated] .map-label-text {
+  display: block;
+  max-width: 24ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.map-count { margin-left: 4px; font-size: 10px; line-height: 1; vertical-align: super; color: var(--label-muted) }
+.map-count:empty { display: none }
+.map-label-ending { white-space: nowrap }
+.map-label { max-width: min(240px, calc(38vw + 8px), calc(100% - 16px)) }
+.map-label[data-kind="direction"] {
+  max-width: calc(100% - 16px);
+}
+main:not([data-project-navigation]) .map-label[data-kind="project"] .map-label-button { cursor: default }
+@media (prefers-reduced-motion: reduce) {
+  .map-label, .map-label:is([data-fullsize="section"], [data-fullsize="title"]) { transition: none }
+}

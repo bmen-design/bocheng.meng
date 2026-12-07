@@ -1,0 +1,80 @@
+[
+  {
+    "id": "cotton",
+    "label": "Cotton",
+    "anchor": {
+      "part": "leg",
+      "angle": 60,
+      "h": 0.9
+    },
+    "value": "80",
+    "unit": "%"
+  },
+  {
+    "id": "nylon",
+    "label": "Nylon",
+    "anchor": {
+      "part": "leg",
+      "angle": 250,
+      "h": 0.86
+    },
+    "value": "18",
+    "unit": "%"
+  },
+  {
+    "id": "spandex",
+    "label": "Spandex",
+    "anchor": {
+      "part": "leg",
+      "angle": 140,
+      "h": 0.45
+    },
+    "value": "2",
+    "unit": "%"
+  },
+  {
+    "id": "insideOut",
+    "label": "Turn inside out before washing",
+    "anchor": {
+      "part": "leg",
+      "angle": 310,
+      "h": 0.5
+    }
+  },
+  {
+    "id": "wash",
+    "label": "Wash in warm or cold water",
+    "anchor": {
+      "part": "leg",
+      "angle": 200,
+      "h": 0.7
+    }
+  },
+  {
+    "id": "dry",
+    "label": "Tumble dry",
+    "anchor": {
+      "part": "foot",
+      "x": 0.55,
+      "face": "bottom"
+    }
+  },
+  {
+    "id": "bleach",
+    "label": "Don't bleach",
+    "anchor": {
+      "part": "foot",
+      "x": 0.98,
+      "face": "toe"
+    }
+  },
+  {
+    "id": "iron",
+    "label": "Don't iron",
+    "anchor": {
+      "part": "foot",
+      "x": 0.3,
+      "face": "out"
+    }
+  }
+]

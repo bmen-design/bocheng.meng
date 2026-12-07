@@ -1,0 +1,102 @@
+/* Scoped layout tokens for the captured M+STYLE channel. */
+:root {
+  --snap-gap: 10px;
+  --channel-columns: 4;
+  --snap-left: max(var(--snap-gap), env(safe-area-inset-left, 0px));
+  --snap-right: max(var(--snap-gap), env(safe-area-inset-right, 0px));
+}
+#__next main > .c-dDmWjQ {
+  padding-inline: var(--snap-left) var(--snap-right);
+}
+#__next main > .c-dDmWjQ:has(.project-facts) {
+  --toolbar-title-gap: 36px;
+  --title-info-gap: 48px;
+  --info-gallery-gap: 64px;
+  padding-block-start: var(--toolbar-title-gap);
+  > .c-dUFvmU + .c-cCfVEt { height: var(--title-info-gap); }
+  > .c-cCfVEt-ikYthgw-css { height: var(--info-gallery-gap); }
+  @media (max-width: 520px) {
+    --info-gallery-gap: 36px;
+  }
+}
+#__next .c-dDmWjQ .virtuoso-grid-list {
+  grid-template-columns: repeat(var(--channel-columns), minmax(0, 1fr));
+  gap: var(--snap-gap);
+}
+/* Preserve the information section's own row spacing. */
+#__next .c-dDmWjQ .c-ilWcXl-ieJbTfQ-css {
+  grid-template-columns: repeat(var(--channel-columns), minmax(0, 1fr));
+  column-gap: var(--snap-gap);
+}
+#__next .c-ilWcXl-ieJbTfQ-css > :first-child .c-gBwTof {
+  margin-block-end: var(--snap-gap);
+}
+/* Keep the existing breathing room below the two visible facts. */
+.project-facts { padding-block-end: 25px; }
+@media (width > 840px) {
+  #__next .c-ilWcXl-ieJbTfQ-css > :first-child .c-gBwTof {
+    padding-inline-end: clamp(12px, 6%, 40px);
+  }
+}
+/* In the five-column view, Info shares its outer edges with the first two tiles. */
+@media (min-width: 1490px) {
+  :root { --channel-columns: 5; }
+  #__next .c-ilWcXl-ieJbTfQ-css > :first-child { grid-column: span 2; }
+  #__next .c-ilWcXl-ieJbTfQ-css > :first-child dl {
+    inline-size: calc((100% - var(--snap-gap)) / 2);
+  }
+}
+@media (max-width: 840px) {
+  #__next .c-dDmWjQ .virtuoso-grid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #__next .c-dDmWjQ .virtuoso-grid-list:not([class*="layout-2-up"]),
+  #__next .c-dDmWjQ .c-ilWcXl-ieJbTfQ-css { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Group the short project fields more closely than the major sections. */
+@media (max-width: 1280px), (max-width: 1489px) and (pointer: coarse) {
+  #__next main > .c-dDmWjQ:has(.project-facts) {
+    --field-gap: calc(2 * var(--snap-gap));
+    --section-gap: round(nearest, clamp(20px, 3.5vw, 32px), 4px);
+    --toolbar-title-gap: var(--section-gap);
+    --title-info-gap: var(--section-gap);
+
+    .c-ilWcXl:has(.project-facts) {
+      height: auto;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--field-gap);
+    }
+    .c-cUoLFD > .c-gpJXAo { margin-block-end: var(--snap-gap); }
+
+    /* Each half lines up with the image tracks underneath. */
+    @media (min-width: 680px) {
+      .c-ilWcXl:has(.project-facts) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: max-content max-content 1fr;
+        column-gap: var(--snap-gap);
+        align-items: start;
+      }
+      .c-ilWcXl:has(.project-facts) > :first-child { grid-row: 1 / span 3; }
+      .c-ilWcXl:has(.project-facts) > :not(:first-child) { grid-column: 2; }
+      .c-ilWcXl .c-gBwTof { padding-inline-end: clamp(12px, 6%, 40px); }
+    }
+    @media (min-width: 841px) {
+      .project-facts { inline-size: calc((100% - var(--snap-gap)) / 2); }
+    }
+  }
+}
+
+/* Adjacent controls share the gutter. Preserve internal padding, icons and heights. */
+#__next .PJLV-iheWKNJ-css,
+#__next .PJLV-iigdUtW-css,
+#__next .c-jryhps,
+#__next .PJLV-icTYvpM-css { column-gap: var(--snap-gap); }
+#__next .PJLV-icTYvpM-css {
+  padding-inline: var(--snap-left) var(--snap-right);
+}
+
+/* A touchscreen-only visit keeps the add tile without a keyboard shortcut label. */
+@media (any-hover: none) and (pointer: coarse) and (not (any-pointer: fine)) {
+  #__next .virtuoso-grid-item [aria-label="Add block"] > .c-eZIjnL-iFyXTi-variant-keyboard {
+    display: none;
+  }
+}

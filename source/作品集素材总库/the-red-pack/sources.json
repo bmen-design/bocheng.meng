@@ -1,0 +1,131 @@
+{
+  "slug": "the-red-pack",
+  "media": [
+    {
+      "file": "images/case-open-and-closed.png",
+      "kind": "image",
+      "width": 1128,
+      "height": 535,
+      "sha256": "c985b987dbce07b9d43be1fbab47268ce7c2665b6622384887d55c1967f4f6d7"
+    },
+    {
+      "file": "images/plant-panel-hero.png",
+      "kind": "image",
+      "width": 1573,
+      "height": 907,
+      "sha256": "3464663cbf196d2376fb96d6c4d295b5031843b2c51dad879eea3bb37cbe495f"
+    },
+    {
+      "file": "images/01-mars-travel-film.mp4",
+      "kind": "video",
+      "width": 3440,
+      "height": 1440,
+      "sha256": "a8d27f9533998ed367c55baac8254a8be732ba2e94f532426099649475cf0ef4"
+    },
+    {
+      "file": "images/spaceflight-and-plant-companions.png",
+      "kind": "image",
+      "width": 4380,
+      "height": 2160,
+      "sha256": "12631ba813149523292d4dc186d3283144f78fea4f457e99461a0a2de79d136d"
+    },
+    {
+      "file": "images/possible-futures.png",
+      "kind": "image",
+      "width": 2190,
+      "height": 2160,
+      "sha256": "30c41bc9a0cf5288a30ff3f2023cfa835af999dd411554ffd9c2d11d1db1c4e9"
+    },
+    {
+      "file": "images/kit-and-greenhouse.png",
+      "kind": "image",
+      "width": 2190,
+      "height": 1080,
+      "sha256": "09d50d42b846db19d3341497d20a1924eb5310db3d1cec5b89ce30948bcee49b"
+    },
+    {
+      "file": "images/criteria-and-sketches.png",
+      "kind": "image",
+      "width": 2270,
+      "height": 2160,
+      "sha256": "81683b866a08ce0b6ca88f8daadc91f802dbd16d4295ca2453584f1f4676122f"
+    },
+    {
+      "file": "images/case-and-growing-module.png",
+      "kind": "image",
+      "width": 2190,
+      "height": 1316,
+      "sha256": "867181602ccd8e28fe8eca3cc787025f8f402b3448e88e969c8ef2118804dbb2"
+    },
+    {
+      "file": "images/packing-to-cabin.png",
+      "kind": "image",
+      "width": 2190,
+      "height": 2160,
+      "sha256": "6983c651cf7f2a88f923f3d4a096ab91af1cbf5224dc806d34112d816e18dc8d"
+    },
+    {
+      "file": "images/lid-status-detail.png",
+      "kind": "image",
+      "width": 1573,
+      "height": 908,
+      "sha256": "1cf6dce9aaf95a601bdbdb9970ce5d10e26351bbed8446ef0aec63eb3aac3dd0"
+    },
+    {
+      "file": "images/care-controls.png",
+      "kind": "image",
+      "width": 2660,
+      "height": 2160,
+      "sha256": "ad37a9c7e5ea8c2f1617ec63eb8e24f2c52076c2918f6a88571999f52c228c3c"
+    },
+    {
+      "file": "images/wordmark-and-type.png",
+      "kind": "image",
+      "width": 2110,
+      "height": 1327,
+      "sha256": "956b1fd605233a250f5074e9ec8dad20cba0a83f114a0e2b516b513304c34e90"
+    },
+    {
+      "file": "images/device-icons.png",
+      "kind": "image",
+      "width": 2110,
+      "height": 825,
+      "sha256": "2a778728cea58e5752c049b5d79664da024c057eaf239fead3b4fe9af95c8827"
+    },
+    {
+      "file": "images/suitcase-turntable.mp4",
+      "kind": "video",
+      "width": 3440,
+      "height": 1440,
+      "sha256": "707ad5594158b24a9e3bfc1d056e7a3cf5d90f3b87586f7ba7e6e6c573e89f84"
+    },
+    {
+      "file": "images/02-personal-kit-map.png",
+      "kind": "image",
+      "width": 4380,
+      "height": 2160,
+      "sha256": "da18e0e1548a42c62d2388d81aaa3e77b01433c5682f57fb184fb32ce05a2742"
+    },
+    {
+      "file": "images/05-mars-community-identity.png",
+      "kind": "image",
+      "width": 4380,
+      "height": 2160,
+      "sha256": "7393e1dec7b389d56cfc9acfd34ad82f5807ebbb29e087ddc2aa0924857623ac"
+    },
+    {
+      "file": "images/03-shell-growing-module-and-panel.png",
+      "kind": "image",
+      "width": 4380,
+      "height": 2160,
+      "sha256": "fbd29c41437fe33d47f93be2e9fd61a48b5a6ed2da01ff4bf9429d6d6308e443"
+    },
+    {
+      "file": "images/04-growing-interface-and-humidity.png",
+      "kind": "image",
+      "width": 4380,
+      "height": 2160,
+      "sha256": "36ce7844de5d7f04d1ac5cd340c5fac32e12633c93c136b0429edd67736055fa"
+    }
+  ]
+}
