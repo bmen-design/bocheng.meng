@@ -19,6 +19,8 @@ from urllib.parse import parse_qs, unquote, urldefrag, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree.ElementTree import TreeBuilder
 
+from png_alpha import MATTE, needs_matte, read_index
+
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "作品集素材总库"
 PUBLISHED = ("uxtester", "bull-user-echo", "novoprotein-web", "novoprotein-identity",
@@ -223,6 +225,14 @@ class Audit:
                 else:
                     verify(bool(re.fullmatch(r"#[0-9a-fA-F]{6}", color or "")) and
                            "--plate-background: " + str(color) in frame.get("style", ""), "missing sampled matte")
+                if path.lower().endswith(".png"):
+                    sample = read_index().get(record["sha256"])
+                    verify(sample is not None, "PNG missing from the pixel audit")
+                    transparent = sample is not None and needs_matte(sample)
+                    verify(("plate-transparent" in styles) == transparent, "incorrect PNG alpha treatment")
+                    if transparent:
+                        verify(plate["frame"] == "plate-frame-light" and color == MATTE,
+                               "transparent art must use the neutral rectangular frame")
                 self.plate_styles.update(expected)
                 verify(("plate-scroll" in styles) == (height > 3 * width), "tall image treatment")
                 if height > 3 * width:

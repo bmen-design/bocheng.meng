@@ -24,7 +24,19 @@
       "One buyer can praise a charger's speed and criticise its build in the same review. That produces one review and two attitudes. I put Total Reviews and Total Attitudes next to each other so someone comparing their counts can see what each measures. The negative-review rate counts a review once even if the buyer reports several complaints.",
       "The dashboard places that rate beside the category benchmark and a twelve-week trend. Someone investigating a spike can first compare it with the category, then check the definition beside the figure without leaving the overview."
     ],
-    "rows": []
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/counting-reviews.png",
+            "frame": "plate-frame-light",
+            "caption": "Review and attitude counts beside the negative-review benchmark.",
+            "color": "#f2f6f9"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "product-comparisons",
@@ -33,6 +45,21 @@
       "For a comparison across brands, I separated relative attention from the share of negative reviews. The quadrant uses 100 as the category average for attention. A brand can attract many mentions with few complaints, while another attracts both. Hovering over either point reveals its two values together."
     ],
     "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/product-filters.png",
+            "frame": "plate-bleed",
+            "caption": "Filtered charger list and an individual model’s specification sheet."
+          },
+          {
+            "file": "images/comparisons-overview.png",
+            "frame": "plate-bleed",
+            "caption": "Charger specifications and brand positions in the finished comparison views."
+          }
+        ]
+      },
       {
         "span": "span-2",
         "plates": [
@@ -63,10 +90,20 @@
         "span": "span-2",
         "plates": [
           {
+            "file": "images/category-drilldown.png",
+            "frame": "plate-bleed",
+            "caption": "Three stages from a selected category to associated models."
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
             "file": "images/parent-and-child.png",
             "frame": "plate-frame-light",
             "caption": "Selected category and its subcategories in linked charts.",
-            "color": "#f2f6f9"
+            "color": "#eceae6"
           },
           {
             "file": "images/model-series.png",
@@ -116,6 +153,29 @@
             "file": "images/alert-setup-and-results.png",
             "frame": "plate-bleed",
             "caption": "Alert conditions, saved rules and the resulting model investigation."
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/alert-rate-rule.png",
+            "frame": "plate-frame-light",
+            "caption": "Rate-based alert thresholds and minimum review count.",
+            "color": "#ffffff"
+          },
+          {
+            "file": "images/alert-list-rules.png",
+            "frame": "plate-frame-light",
+            "caption": "Saved alert rules with models, time windows and triggers.",
+            "color": "#ffffff"
+          },
+          {
+            "file": "images/alert-trigger-summary.png",
+            "frame": "plate-frame-light",
+            "caption": "Observed review measures and thresholds grouped by affected model.",
+            "color": "#ffffff"
           }
         ]
       }

@@ -26,6 +26,16 @@
     ],
     "rows": [
       {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/script-and-schedule.png",
+            "frame": "plate-bleed",
+            "caption": "Study planning workspace with task editor, recruitment table and calendar."
+          }
+        ]
+      },
+      {
         "span": "span-3up",
         "plates": [
           {
@@ -38,7 +48,7 @@
             "file": "images/recruitment-criteria.png",
             "frame": "plate-frame-light",
             "caption": "Participant screening fields and recruitment quota settings.",
-            "color": "#f2f6f9"
+            "color": "#eceae6"
           },
           {
             "file": "images/day-schedule.png",
@@ -53,18 +63,41 @@
   {
     "id": "live-observation",
     "paragraphs": [
-      "We tried letting observers cut a clip as they watched. By the time they had set both ends of a range, the participant had often moved on. I replaced the range with a single mark that records the time, observer, scenario and task. Script progress and scoring criteria stay visible alongside the feeds, and the observer records the task outcome separately. A successful finish still has a record of the difficulty along the way.",
+      "Zhang Huaxi's early wireframes explored two ways to mark footage during a session. One let observers cut a clip as they watched. By the time they had set both ends of a range, the participant had often moved on. I replaced the range with a single mark that records the time, observer, scenario and task. Script progress and scoring criteria stay visible alongside the feeds, and the observer records the task outcome separately. A successful finish still has a record of the difficulty along the way.",
       "Pause and End Session also needed distinct behaviour. Pausing synchronises the session across remote observers. Ending it stops the live stream and recording, so we specified the effect on each observer in the engineering handoff."
     ],
     "rows": [
       {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/team-range-study.png",
+            "frame": "plate-frame-light",
+            "caption": "Zhang Huaxi's early wireframe for selecting a clip range.",
+            "color": "#ffffff"
+          },
+          {
+            "file": "images/team-point-study.png",
+            "frame": "plate-frame-light",
+            "caption": "Zhang Huaxi's timeline study with point markers and annotation controls.",
+            "color": "#ffffff"
+          }
+        ]
+      },
+      {
         "span": "span-2",
         "plates": [
+          {
+            "file": "images/live-marking-closeup.png",
+            "frame": "plate-frame-light",
+            "caption": "Camera feeds, marking control and a timestamped observation.",
+            "color": "#f2f6f9"
+          },
           {
             "file": "images/session-close.png",
             "frame": "plate-frame-light",
             "caption": "Session completion screen with task results and the recording preview.",
-            "color": "#f2f6f9"
+            "color": "#eceae6"
           }
         ]
       }
@@ -91,6 +124,17 @@
             "caption": "Highlight groups with a camera selection for each participant."
           }
         ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/issue-register.png",
+            "frame": "plate-frame-light",
+            "caption": "Issue register with task, severity, heuristic and recommendation fields.",
+            "color": "#f2f6f9"
+          }
+        ]
       }
     ]
   },
@@ -108,7 +152,7 @@
             "file": "images/task-efficiency-trim.png",
             "frame": "plate-frame-light",
             "caption": "Task timings by participant, alongside the mean and median.",
-            "color": "#f2f6f9"
+            "color": "#eceae6"
           },
           {
             "file": "images/satisfaction-report.png",
@@ -118,7 +162,7 @@
         ]
       },
       {
-        "span": "span-2",
+        "span": "span-3up",
         "plates": [
           {
             "file": "images/study-report.png",
@@ -130,6 +174,12 @@
             "frame": "plate-frame-light",
             "caption": "Export settings for the report summary and supporting appendices.",
             "color": "#d1d4d7"
+          },
+          {
+            "file": "images/report-export-preview.png",
+            "frame": "plate-frame-light",
+            "caption": "Report preview with conclusions, figures and chart legends.",
+            "color": "#eceae6"
           }
         ]
       }
@@ -159,6 +209,27 @@
             "file": "images/type-colour-foundations.png",
             "frame": "plate-bleed",
             "caption": "Shared colour values and type specifications for uxoffice."
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/control-states.png",
+            "frame": "plate-bleed",
+            "caption": "Button, input and selection states for shared controls."
+          },
+          {
+            "file": "images/identity-icons.png",
+            "frame": "plate-bleed",
+            "caption": "Product wordmark and icon variants for light and dark surfaces."
+          },
+          {
+            "file": "images/workspace-hover.png",
+            "frame": "plate-frame-light",
+            "caption": "Workspace cards for usability testing and expert evaluation.",
+            "color": "#eceae6"
           }
         ]
       }

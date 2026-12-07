@@ -14,6 +14,28 @@
             "caption": "Illuminated exhibition panels and signs in the dark gallery"
           }
         ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/museum-facade.jpg",
+            "frame": "plate-bleed",
+            "caption": "Museum name mounted on the sunlit building facade"
+          },
+          {
+            "file": "images/facade-wix-render.png",
+            "frame": "plate-frame-light",
+            "caption": "Museum signature on the facade in the Wix rendering",
+            "color": "#eceae6"
+          },
+          {
+            "file": "images/museum-facade-detail.png",
+            "frame": "plate-frame-light",
+            "caption": "Closer view of the museum signature on the facade",
+            "color": "#eceae6"
+          }
+        ]
       }
     ]
   },
@@ -32,14 +54,50 @@
             "caption": "Stroke width and gaps in the four-corner mark"
           },
           {
+            "file": "images/four-corners.png",
+            "frame": "plate-frame-light",
+            "caption": "Four separated blue corners around an empty centre",
+            "color": "#eceae6"
+          },
+          {
+            "file": "images/signature-grid.png",
+            "frame": "plate-bleed",
+            "caption": "Museum signature aligned to a pale construction grid"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/03-museum-signature.png",
+            "frame": "plate-bleed",
+            "caption": "Blue museum mark beside the black two-line name"
+          },
+          {
             "file": "images/signature-on-blue.png",
             "frame": "plate-bleed",
             "caption": "White museum signature reversed on optical blue"
-          },
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
           {
             "file": "images/wayfinding-symbols.png",
             "frame": "plate-bleed",
             "caption": "Stepped arrows and pictograms derived from the museum mark"
+          },
+          {
+            "file": "images/type-specimen.png",
+            "frame": "plate-bleed",
+            "caption": "Optician Sans and IBM Plex Sans Text type specimens"
+          },
+          {
+            "file": "images/palette.png",
+            "frame": "plate-bleed",
+            "caption": "White, grey, optical blue and black identity swatches"
           }
         ]
       }
@@ -70,6 +128,41 @@
             "caption": "Hubble exhibition print with a white title margin"
           }
         ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/04-business-card.png",
+            "frame": "plate-bleed",
+            "caption": "Front and back of the museum business card"
+          },
+          {
+            "file": "images/scaled-print-layout.png",
+            "frame": "plate-bleed",
+            "caption": "The blue print layout at three different scales"
+          },
+          {
+            "file": "images/letter-and-envelope.png",
+            "frame": "plate-bleed",
+            "caption": "Museum letterhead and matching addressed envelope"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/museum-shirts.png",
+            "frame": "plate-bleed",
+            "caption": "Museum signature printed on black and white shirts"
+          },
+          {
+            "file": "images/embroidered-cap.png",
+            "frame": "plate-bleed",
+            "caption": "Blue and white museum signature embroidered on a cap"
+          }
+        ]
       }
     ]
   },
@@ -93,6 +186,16 @@
             "caption": "Mobile exhibition listings and the blue navigation screen"
           }
         ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/handheld-homepage.jpg",
+            "frame": "plate-bleed",
+            "caption": "Exhibition homepage viewed on a phone outdoors"
+          }
+        ]
       }
     ]
   },
@@ -103,7 +206,7 @@
     ],
     "rows": [
       {
-        "span": "span-3up",
+        "span": "span-2",
         "plates": [
           {
             "file": "images/entrance-and-stairs.png",
@@ -111,10 +214,30 @@
             "caption": "Blue entrance sign above the door beside the staircase"
           },
           {
+            "file": "images/07-gallery-wayfinding.jpg",
+            "frame": "plate-bleed",
+            "caption": "Entrance and elevator directions beside the illuminated Hubble display"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
             "file": "images/pei-projection-gallery.png",
             "frame": "plate-bleed",
-            "caption": "White museum mark on the I. M. Pei projection"
+            "caption": "Blue frame and white lettering on the Pei projection"
           },
+          {
+            "file": "images/pei-projection.jpg",
+            "frame": "plate-bleed",
+            "caption": "All-white museum signature on the Pei projection"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
           {
             "file": "images/circuit-board-mark.jpg",
             "frame": "plate-bleed",

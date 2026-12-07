@@ -195,6 +195,17 @@
       "source_file": "Cargo/Cargo-Editor-Originals-20261204/bull-user-echo/08__Bull_User_Echo_07_.png",
       "source_sha256": "7917bc961dcdaf60de01e7ccf79e16b5bf9c0f64bdf669d06852a07db60320e9",
       "archive_commit": "b13900951245f996441836cb91035d939ae9686b"
+    },
+    {
+      "file": "images/comparisons-overview.png",
+      "kind": "image",
+      "width": 3000,
+      "height": 1450,
+      "sha256": "620a300da3362f09eb144252f9fedc44b207cf74f640226afb9c31b8521a5859",
+      "caption_en": "Charger specifications and brand positions in the finished comparison views.",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/bull-user-echo/04__Bull_User_Echo_03_.png",
+      "source_sha256": "620a300da3362f09eb144252f9fedc44b207cf74f640226afb9c31b8521a5859",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b"
     }
   ],
   "gallery_structure": [

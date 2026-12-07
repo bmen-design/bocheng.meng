@@ -32,9 +32,44 @@
             "caption": "Closed ring binder with a fine circular cover drawing"
           },
           {
+            "file": "images/transcript-title.png",
+            "frame": "plate-bleed",
+            "caption": "Opening title spread introduces the air-to-ground transcript"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/communicators-introduction.png",
+            "frame": "plate-bleed",
+            "caption": "Ruled introduction to the speakers in the transcript"
+          },
+          {
             "file": "images/02-crew-reference-index.png",
             "frame": "plate-bleed",
             "caption": "Blue rules connect speaker codes with crew names"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/transcript-title-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Transcript title surrounded by the taller sheet margins"
+          },
+          {
+            "file": "images/communicators-introduction-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Ruled speaker introduction on a taller presentation sheet"
+          },
+          {
+            "file": "images/02-crew-reference-index-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Blue crew index lines cross the taller binder spread"
           }
         ]
       }
@@ -60,6 +95,76 @@
             "caption": "Launch tower photograph behind the crew name strip"
           }
         ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/liftoff-and-spectator.png",
+            "frame": "plate-bleed",
+            "caption": "Liftoff announcement beside a photograph of a spectator"
+          },
+          {
+            "file": "images/rocket-and-fragments.png",
+            "frame": "plate-bleed",
+            "caption": "Ascending rocket opposite a cluster of fragmented letters"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/two-tapes.png",
+            "frame": "plate-bleed",
+            "caption": "Dense transcript block opposite a small dark photograph"
+          },
+          {
+            "file": "images/grid-and-blue-image.png",
+            "frame": "plate-bleed",
+            "caption": "Blue space photograph and transcript units on a ruled grid"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/crew-nameplate-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Stacked crew names framed by the taller sheet margins"
+          },
+          {
+            "file": "images/launch-structure-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Launch tower fills the binder within the taller presentation"
+          },
+          {
+            "file": "images/liftoff-and-spectator-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Liftoff spectator photograph on the taller white spread"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/rocket-and-fragments-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Rocket photograph and transcript fragments within the taller margins"
+          },
+          {
+            "file": "images/two-tapes-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Radio transcript and small photograph on the taller sheet"
+          },
+          {
+            "file": "images/grid-and-blue-image-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Blue spacecraft image and grid on the taller sheet"
+          }
+        ]
       }
     ]
   },
@@ -73,14 +178,14 @@
         "span": "span-2",
         "plates": [
           {
+            "file": "images/earth-at-the-lower-edge.png",
+            "frame": "plate-bleed",
+            "caption": "Earth curves above the bottom edge of the spread"
+          },
+          {
             "file": "images/earth-in-dark-band.png",
             "frame": "plate-bleed",
             "caption": "Earth inside a black band beside tightly set dialogue"
-          },
-          {
-            "file": "images/rotated-log.png",
-            "frame": "plate-bleed",
-            "caption": "Rotated transcript columns run across the binder rings"
           }
         ]
       },
@@ -88,14 +193,89 @@
         "span": "span-2",
         "plates": [
           {
+            "file": "images/rotated-log.png",
+            "frame": "plate-bleed",
+            "caption": "Rotated transcript columns run across the binder rings"
+          },
+          {
             "file": "images/letters-across-dark-pages.png",
             "frame": "plate-bleed",
             "caption": "Individual characters and timestamps scattered across two dark pages"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/lines-in-the-letterfield.png",
+            "frame": "plate-bleed",
+            "caption": "Horizontal lines of radio text run through the letterfield"
           },
+          {
+            "file": "images/sparse-letterfield.png",
+            "frame": "plate-bleed",
+            "caption": "Isolated letters scattered across an almost empty dark spread"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
           {
             "file": "images/05-lunar-horizon.png",
             "frame": "plate-bleed",
             "caption": "Lunar horizon beneath a field of scattered letters"
+          }
+        ]
+      },
+      {
+        "span": "span-4up",
+        "plates": [
+          {
+            "file": "images/earth-at-the-lower-edge-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Earth at the lower edge of the taller spread"
+          },
+          {
+            "file": "images/earth-in-dark-band-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Small Earth in a dark band on the taller sheet"
+          },
+          {
+            "file": "images/rotated-log-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Rotated radio log across the taller binder presentation"
+          },
+          {
+            "file": "images/letters-across-dark-pages-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Scattered letters across black pages with wider outer margins"
+          }
+        ]
+      },
+      {
+        "span": "span-4up",
+        "plates": [
+          {
+            "file": "images/lines-in-the-letterfield-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Horizontal transcript lines interrupt the taller letterfield composition"
+          },
+          {
+            "file": "images/sparse-letterfield-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Sparse white characters inside the taller dark spread"
+          },
+          {
+            "file": "images/05-lunar-horizon-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Lunar horizon below the letters in the taller composition"
+          },
+          {
+            "file": "images/04-lunar-disc-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Lunar disc across the rings on the taller sheet"
           }
         ]
       }
@@ -119,6 +299,31 @@
             "file": "images/closing-nameplate.png",
             "frame": "plate-bleed",
             "caption": "Armstrong and Aldrin nameplate on the closing spread"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/closing-nameplate-alternate.png",
+            "frame": "plate-bleed",
+            "caption": "Alternate dark closing spread with the nameplate and lunar image"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/03-columbia-transmission-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Columbia radio check in the taller white spread"
+          },
+          {
+            "file": "images/closing-nameplate-tall-format.png",
+            "frame": "plate-bleed",
+            "caption": "Armstrong and Aldrin nameplate in the taller closing presentation"
           }
         ]
       }

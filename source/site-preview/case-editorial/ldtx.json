@@ -14,6 +14,26 @@
             "caption": "White letterforms cross the ensemble photograph on a stage wall"
           }
         ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/cargo-stage-wall.jpg",
+            "frame": "plate-bleed",
+            "caption": "Closer wall view of the panoramic performance installation"
+          },
+          {
+            "file": "images/overhead-composition.png",
+            "frame": "plate-bleed",
+            "caption": "Oversized white letterforms cross an overhead ensemble photograph"
+          },
+          {
+            "file": "images/cargo-overhead-composition.jpg",
+            "frame": "plate-bleed",
+            "caption": "Alternative overhead crop with white strokes crossing the stage"
+          }
+        ]
       }
     ]
   },
@@ -24,7 +44,7 @@
     ],
     "rows": [
       {
-        "span": "span-3up",
+        "span": "span-2",
         "plates": [
           {
             "file": "images/performance-reference.png",
@@ -32,14 +52,44 @@
             "caption": "Ensemble performance photograph with dancers reaching across the group"
           },
           {
+            "file": "images/cargo-ensemble-reaching.jpg",
+            "frame": "plate-bleed",
+            "caption": "Company performance photograph in a closer stage crop"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
             "file": "images/descending-wordmark.png",
             "frame": "plate-bleed",
             "caption": "Four interlocking letters descending along a diagonal"
           },
           {
+            "file": "images/descending-wordmark-lower-placement.png",
+            "frame": "plate-bleed",
+            "caption": "Descending black wordmark set lower on the grey field"
+          },
+          {
+            "file": "images/cargo-descending-wordmark.jpg",
+            "frame": "plate-bleed",
+            "caption": "The interlocking black letters in the Cargo presentation"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
             "file": "images/poster-pair.png",
             "frame": "plate-bleed",
             "caption": "Two performance posters with different weights of the wordmark"
+          },
+          {
+            "file": "images/poster-pair-white-ground.png",
+            "frame": "plate-bleed",
+            "caption": "The two performance posters on a white ground"
           }
         ]
       }
@@ -52,7 +102,7 @@
     ],
     "rows": [
       {
-        "span": "span-3up",
+        "span": "span-2",
         "plates": [
           {
             "file": "images/ticket-and-roundel.png",
@@ -60,10 +110,45 @@
             "caption": "Performance ticket and circular artwork with the diagonal wordmark"
           },
           {
+            "file": "images/ticket-and-roundel-white-ground.png",
+            "frame": "plate-bleed",
+            "caption": "White presentation sheet with the ticket and circular artwork"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
             "file": "images/01-printed-layouts.jpg",
             "frame": "plate-bleed",
             "caption": "Bilingual performance details beside rows of repeated letterforms"
           },
+          {
+            "file": "images/print-pattern-detail.jpg",
+            "frame": "plate-bleed",
+            "caption": "Rows of tiny letters follow the printed dancer"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/panoramic-artwork.png",
+            "frame": "plate-bleed",
+            "caption": "Panoramic artwork with performance details at the edge"
+          },
+          {
+            "file": "images/panorama-white-ground.png",
+            "frame": "plate-bleed",
+            "caption": "The long ensemble composition on a white ground"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
           {
             "file": "images/posters-around-a-corner.png",
             "frame": "plate-bleed",

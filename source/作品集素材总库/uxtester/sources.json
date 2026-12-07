@@ -240,6 +240,17 @@
         16,
         0
       ]
+    },
+    {
+      "file": "images/workspace-hover.png",
+      "kind": "image",
+      "width": 2234,
+      "height": 970,
+      "sha256": "7ec602b07f762cf25f4f97d85ebe10ee7e20d5ec26bbbb607604ff7c97843e66",
+      "caption_en": "Workspace cards for usability testing and expert evaluation.",
+      "source_file": "Historical-Cargo/Frame-8-2.png",
+      "source_sha256": "7ec602b07f762cf25f4f97d85ebe10ee7e20d5ec26bbbb607604ff7c97843e66",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b"
     }
   ],
   "gallery_structure": [

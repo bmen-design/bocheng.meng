@@ -68,7 +68,7 @@ def render_case(project, library):
             paragraph = ET.Element("p")
             paragraph.text = text
             paragraphs.append(paragraph)
-        artwork = list(gallery_rows(section, project, media))
+        artwork = list(gallery_rows(section, project, media, library / slug))
         heading_id = anchor
         if anchor == "overview":
             heading_id = "case-title"

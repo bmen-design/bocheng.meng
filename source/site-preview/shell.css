@@ -26,7 +26,8 @@
   width: max-content;
   min-width: 100%;
 }
-[data-case-topbar] .shell-path { direction: rtl; }
+/* Begin each path at its root. Overflow scrolls toward the current project. */
+.shell-path { direction: ltr; }
 .shell-trail > * { flex: none; touch-action: pan-x; }
 .shell-action { justify-self: end; }
 .shell-path a, .shell-action button { pointer-events: auto; }
@@ -45,4 +46,16 @@
   height: 100%;
   height: 100dvh;
   border: 0;
+}
+
+@media (max-width: 840px) {
+  .site-shell[data-ms-owner] { background-color: var(--colors-background); }
+  .site-shell .shell-path {
+    inline-size: max-content;
+    max-inline-size: 100%;
+    justify-self: start;
+    pointer-events: auto;
+    scroll-snap-type: x proximity;
+  }
+  .shell-trail > * { scroll-snap-align: start; }
 }

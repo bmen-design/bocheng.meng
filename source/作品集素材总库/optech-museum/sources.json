@@ -48,7 +48,24 @@
       "kind": "image",
       "width": 5100,
       "height": 3300,
-      "sha256": "8f32301c90f224b660bfd306b71fecfc66b18945b4e898d8ca0a7e5430915b37"
+      "sha256": "8f32301c90f224b660bfd306b71fecfc66b18945b4e898d8ca0a7e5430915b37",
+      "renditions": [
+        {
+          "file": "images/wayfinding-symbols-480.webp",
+          "width": 480,
+          "sha256": "7c2a40b5b4832cf2ec870c0c6dd79f62f1420ccec2bdbe2adb49c238c89fa60d"
+        },
+        {
+          "file": "images/wayfinding-symbols-960.webp",
+          "width": 960,
+          "sha256": "c46bb3145501b19ca65eff97814d2b5015bc8cacc21cbaac5c79b25eab44b7ac"
+        },
+        {
+          "file": "images/wayfinding-symbols-1600.webp",
+          "width": 1600,
+          "sha256": "b9239f8835bff09c8bc761de0b4e61bdb380193fa97e7a4da1af486424222338"
+        }
+      ]
     },
     {
       "file": "images/type-specimen.png",
@@ -104,14 +121,48 @@
       "kind": "image",
       "width": 5100,
       "height": 3300,
-      "sha256": "82e9d75f022cb615c15e531d4ae5562090d849e2286ce17bab02b6b2d6e49451"
+      "sha256": "82e9d75f022cb615c15e531d4ae5562090d849e2286ce17bab02b6b2d6e49451",
+      "renditions": [
+        {
+          "file": "images/museum-shirts-480.webp",
+          "width": 480,
+          "sha256": "ae7d844bfe272c43421f9b0ba6dfdd0b01605b437948e68a66658193dceca375"
+        },
+        {
+          "file": "images/museum-shirts-960.webp",
+          "width": 960,
+          "sha256": "1ccd6f48fba788864bc9ada0b0b3d2112cbd9d955391d9673803456cce2de82d"
+        },
+        {
+          "file": "images/museum-shirts-1600.webp",
+          "width": 1600,
+          "sha256": "47ae5f2bc0968b5b2654dad75a2ef5cc7c9050e9d195f74bf4e4fccfcdd734ad"
+        }
+      ]
     },
     {
       "file": "images/embroidered-cap.png",
       "kind": "image",
       "width": 5100,
       "height": 3300,
-      "sha256": "52dee94fbbc539c8e43c0feeb772a6721c0808ab5ef7c54977dccc9338ab451f"
+      "sha256": "52dee94fbbc539c8e43c0feeb772a6721c0808ab5ef7c54977dccc9338ab451f",
+      "renditions": [
+        {
+          "file": "images/embroidered-cap-480.webp",
+          "width": 480,
+          "sha256": "789abadf86d8e33d080ea9673b37d0bc29f8897d8521ffa89fec121c4105c7f6"
+        },
+        {
+          "file": "images/embroidered-cap-960.webp",
+          "width": 960,
+          "sha256": "f1af395afa4e1fe07baa106cff26fab106843afd4822f79fe459b0d66af8f80b"
+        },
+        {
+          "file": "images/embroidered-cap-1600.webp",
+          "width": 1600,
+          "sha256": "dd40d098c2925d3a66d7da01e91ee1d36001b6e817c8dc220e4265ab4122baa3"
+        }
+      ]
     },
     {
       "file": "images/05-exhibition-homepage.png",
@@ -139,7 +190,29 @@
       "kind": "image",
       "width": 5100,
       "height": 3300,
-      "sha256": "c3abaab4fadd28f50e6044b186d2a4a3ea199580bedb45bb9ff88f76ea69e58a"
+      "sha256": "c3abaab4fadd28f50e6044b186d2a4a3ea199580bedb45bb9ff88f76ea69e58a",
+      "renditions": [
+        {
+          "file": "images/gallery-panorama-640.webp",
+          "width": 640,
+          "sha256": "a4522074417102e95264d507ccc185c9a37e2b503a50125fda3a52c53402be81"
+        },
+        {
+          "file": "images/gallery-panorama-1280.webp",
+          "width": 1280,
+          "sha256": "1c87b40cb6e0577d375fd2664af37973c38924b9ed94e0835a89e087b8add75a"
+        },
+        {
+          "file": "images/gallery-panorama-1920.webp",
+          "width": 1920,
+          "sha256": "8827c24c90d511bc504ac46069a2f7389f2f496f3bbbcfa01b2b2f2e10ed0d55"
+        },
+        {
+          "file": "images/gallery-panorama-3200.webp",
+          "width": 3200,
+          "sha256": "db50383366af627773f17afb212bfc0b52ae506f4125e3591bda8f6739c2e879"
+        }
+      ]
     },
     {
       "file": "images/pei-projection.jpg",
@@ -203,6 +276,28 @@
           "sha256": "24894d686342ec97222c1fa780a91cf04db6fc24258936c80cd5975002072d60"
         }
       ]
+    },
+    {
+      "file": "images/museum-facade-detail.png",
+      "kind": "image",
+      "width": 2844,
+      "height": 2401,
+      "sha256": "dd7642360ab0b0ff312f398fa49364a14edf98aba6c666cf537b7c3350a13759",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/optech/OM2.png",
+      "source_sha256": "dd7642360ab0b0ff312f398fa49364a14edf98aba6c666cf537b7c3350a13759",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Closer view of the museum signature on the facade"
+    },
+    {
+      "file": "images/facade-wix-render.png",
+      "kind": "image",
+      "width": 3600,
+      "height": 2401,
+      "sha256": "b177dce7d590294cd0da89cc370e974a119522a212d94978d8f681e62793f829",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/optech/OM1.png",
+      "source_sha256": "b177dce7d590294cd0da89cc370e974a119522a212d94978d8f681e62793f829",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Museum signature on the facade in the Wix rendering"
     }
   ]
 }

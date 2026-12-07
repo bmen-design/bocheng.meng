@@ -14,6 +14,21 @@
             "caption": "Station billboard mockup with a pedestrian crossing the sound graphic"
           }
         ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/platform-poster-pair.png",
+            "frame": "plate-bleed",
+            "caption": "A pair of exhibition posters at a tram stop"
+          },
+          {
+            "file": "images/city-billboard.png",
+            "frame": "plate-bleed",
+            "caption": "A vertical sound poster above the city street"
+          }
+        ]
       }
     ]
   },
@@ -22,7 +37,23 @@
     "paragraphs": [
       "The project started with the different sounds I associated with Beijing and New York. I recorded four city sounds and asked volunteers to draw what they heard without seeing the source. Their marks caught qualities I could hardly distinguish in an amplitude trace. A sustained sound might become a hovering line, while a rougher one broke into grains or tangles. Those differences gave me a vocabulary for making posters."
     ],
-    "rows": []
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/city-listening-research.png",
+            "frame": "plate-bleed",
+            "caption": "City recordings, visual references and the exhibition brief"
+          },
+          {
+            "file": "images/voices-to-drawings.png",
+            "frame": "plate-bleed",
+            "caption": "Listeners’ drawings alongside waveforms and studies of sound textures"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "graphic-system",
@@ -34,6 +65,11 @@
         "span": "span-3up",
         "plates": [
           {
+            "file": "images/poster-family-master.png",
+            "frame": "plate-bleed",
+            "caption": "Seven posters showing variations of the sound identity"
+          },
+          {
             "file": "images/poster-set-lines-trim.png",
             "frame": "plate-bleed",
             "caption": "Three posters built from long horizontal sound bands"
@@ -42,11 +78,76 @@
             "file": "images/poster-set-dots-trim.png",
             "frame": "plate-bleed",
             "caption": "Three posters with broken columns and dotted sound patterns"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/02-sound-sketch-offset.png",
+            "frame": "plate-bleed",
+            "caption": "Code for drawing sound bands from a shared edge"
           },
+          {
+            "file": "images/03-sound-sketch-centred.png",
+            "frame": "plate-bleed",
+            "caption": "Code for drawing bands around a central axis"
+          },
+          {
+            "file": "images/sketch-code-spread.png",
+            "frame": "plate-bleed",
+            "caption": "Two sound visualisation sketches arranged on a wide code spread"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/sketch-code-layout.png",
+            "frame": "plate-bleed",
+            "caption": "Sound visualisation code studies in a compact side-by-side layout"
+          },
+          {
+            "file": "images/interaction-route-study.png",
+            "frame": "plate-bleed",
+            "caption": "Flow from social media and archived content to exhibition features"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
           {
             "file": "images/04-posters-in-motion.mp4",
             "frame": "plate-bleed",
             "caption": "Animated sound silhouettes on two street shelter displays"
+          },
+          {
+            "file": "images/shelter-motion-wix.mp4",
+            "frame": "plate-bleed",
+            "caption": "Wix motion design with two shelter displays and exhibition dates"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/single-shelter-motion.gif",
+            "frame": "plate-bleed",
+            "caption": "Vertical motion study of a single shelter display"
+          },
+          {
+            "file": "images/paired-shelter-short.gif",
+            "frame": "plate-bleed",
+            "caption": "Short animated loop across two shelter displays"
+          },
+          {
+            "file": "images/paired-shelter-close.gif",
+            "frame": "plate-bleed",
+            "caption": "Closer horizontal loop of two alternating sound patterns"
           }
         ]
       }
@@ -58,6 +159,71 @@
       "The same mark needs different proportions on a wristband, a tote bag and a visitor pass. I stretched the bands along the wrist and let the wider bags carry a fuller sound shape. On passes the job title takes priority, so a member of staff can distinguish media, artists and volunteers at a glance. The bilingual title and compact UABB symbol keep these pieces recognisable together."
     ],
     "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/four-poster-wall.png",
+            "frame": "plate-bleed",
+            "caption": "Four sound posters mounted along a concrete wall"
+          },
+          {
+            "file": "images/colour-poster-wall.png",
+            "frame": "plate-bleed",
+            "caption": "An alternate wall of exhibition posters using colour photographs"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/street-banners.png",
+            "frame": "plate-bleed",
+            "caption": "Narrow exhibition banners suspended beside a city street"
+          },
+          {
+            "file": "images/street-lightbox.png",
+            "frame": "plate-bleed",
+            "caption": "Illuminated sound poster on a street at night"
+          },
+          {
+            "file": "images/double-shelter-layout.png",
+            "frame": "plate-bleed",
+            "caption": "Paired shelter displays with offset lines and falling dots"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/station-display.png",
+            "frame": "plate-bleed",
+            "caption": "Horizontal exhibition graphic across an illuminated station wall"
+          },
+          {
+            "file": "images/station-display-wide-view.png",
+            "frame": "plate-bleed",
+            "caption": "Wider station view showing the display and passing visitors"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/street-pole.png",
+            "frame": "plate-bleed",
+            "caption": "Sound pattern printed along a narrow street pole"
+          },
+          {
+            "file": "images/pole-wide-view.png",
+            "frame": "plate-bleed",
+            "caption": "Wider view of the pole graphic against greenery"
+          }
+        ]
+      },
       {
         "span": "span-4up",
         "plates": [
@@ -78,8 +244,29 @@
           },
           {
             "file": "images/printed-programme.png",
+            "frame": "plate-frame-light",
+            "caption": "Printed exhibition programme with a circular sound motif",
+            "color": "#eceae6"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/wristbands-grey-stage.png",
             "frame": "plate-bleed",
-            "caption": "Printed exhibition programme with a circular sound motif"
+            "caption": "Pair of sound-pattern wristbands on a grey field"
+          },
+          {
+            "file": "images/cuff-patch.png",
+            "frame": "plate-bleed",
+            "caption": "Sound mark sewn onto a white shirt cuff"
+          },
+          {
+            "file": "images/tote-fence-master.png",
+            "frame": "plate-bleed",
+            "caption": "Exhibition tote suspended against a dark wire fence"
           }
         ]
       }
@@ -92,22 +279,83 @@
     ],
     "rows": [
       {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/05-handheld-recorder.png",
+            "frame": "plate-bleed",
+            "caption": "Visitor holding a phone with the sound recorder open"
+          },
+          {
+            "file": "images/phone-screen-object.png",
+            "frame": "plate-frame-light",
+            "caption": "Isolated phone displaying the sound playback interface",
+            "color": "#eceae6"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/06-recording-to-playback-flow.png",
+            "frame": "plate-bleed",
+            "caption": "Interface flow linking the recorder, gallery, map and gifts"
+          },
+          {
+            "file": "images/archive-navigation-study.png",
+            "frame": "plate-bleed",
+            "caption": "Navigation diagram linking sound collection, profiles and gift options"
+          }
+        ]
+      },
+      {
         "span": "span-3up",
         "plates": [
+          {
+            "file": "images/07-recording-screens.png",
+            "frame": "plate-bleed",
+            "caption": "Mobile launch, sound preview, navigation and recording screens"
+          },
           {
             "file": "images/record-save-or-delete-trim.png",
             "frame": "plate-bleed",
             "caption": "Phone screens for recording and saving a sound"
           },
           {
+            "file": "images/sound-shape-previews.png",
+            "frame": "plate-bleed",
+            "caption": "Playback screens with three different sound silhouettes"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/08-archive-and-object-customisation.png",
+            "frame": "plate-bleed",
+            "caption": "Sound library and cushion customisation across four phone screens"
+          },
+          {
             "file": "images/archive-map-playback-trim.png",
             "frame": "plate-bleed",
             "caption": "Shape archive, geographic map and sound playback screens"
-          },
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
           {
             "file": "images/gift-resizing-trim.png",
             "frame": "plate-bleed",
             "caption": "Cushion preview with scale and rotation controls"
+          },
+          {
+            "file": "images/gift-preview-in-hand.png",
+            "frame": "plate-bleed",
+            "caption": "Handheld preview of the customised sound pattern on a cushion"
           }
         ]
       }

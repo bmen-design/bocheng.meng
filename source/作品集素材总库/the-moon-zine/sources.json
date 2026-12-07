@@ -31,7 +31,24 @@
       "width": 16667,
       "height": 11092,
       "sha256": "c9621d55539c4e2c0fd00a22fab3df090dfd6d8a58de9b6fb37586ce8baab021",
-      "caption_en": "One introductory sentence is split across a ruled rectangle."
+      "caption_en": "One introductory sentence is split across a ruled rectangle.",
+      "renditions": [
+        {
+          "file": "images/communicators-introduction-480.webp",
+          "width": 480,
+          "sha256": "f64ee7bbd6ee97fb4d9010500c137d713f573c61d1dca7718cd7dacc51930674"
+        },
+        {
+          "file": "images/communicators-introduction-960.webp",
+          "width": 960,
+          "sha256": "cb74aa89d100defa2c0d10b2d18cbf8969d7b2103a388becb6a3cc0629b5be6c"
+        },
+        {
+          "file": "images/communicators-introduction-1600.webp",
+          "width": 1600,
+          "sha256": "1c2d9459fdcec7075e65764a390dc3218a3a209e844374e8f886cb0ed77ab41b"
+        }
+      ]
     },
     {
       "file": "images/02-crew-reference-index.png",
@@ -71,7 +88,24 @@
       "width": 16667,
       "height": 11092,
       "sha256": "b9e8d887b44637e0713602ba4c1b11bde773811cf51d06168e9ae99b6f89a4a3",
-      "caption_en": "Fragments of type and a rising rocket occupy the lower corners of facing pages."
+      "caption_en": "Fragments of type and a rising rocket occupy the lower corners of facing pages.",
+      "renditions": [
+        {
+          "file": "images/rocket-and-fragments-480.webp",
+          "width": 480,
+          "sha256": "7b930d4d315ad0ee281fc435963a4bd93a10044e4cd2710f37e70389cd3dfebb"
+        },
+        {
+          "file": "images/rocket-and-fragments-960.webp",
+          "width": 960,
+          "sha256": "e79b89eb5e184d13f8d652bdd1cf85475c6d07981d582eabd2c506476f00d9a6"
+        },
+        {
+          "file": "images/rocket-and-fragments-1600.webp",
+          "width": 1600,
+          "sha256": "10661a6fa32b87caf60c7bb581de6150722d8d1edb04f3fcbc44989ee027d01c"
+        }
+      ]
     },
     {
       "file": "images/two-tapes.png",
@@ -79,7 +113,24 @@
       "width": 16667,
       "height": 11092,
       "sha256": "02901adf1880dbc6523e40f5c544313c66354c1cb8b53e43e7ff63e2feef740c",
-      "caption_en": "Two transcript pages share a dense block opposite a small dark photograph."
+      "caption_en": "Two transcript pages share a dense block opposite a small dark photograph.",
+      "renditions": [
+        {
+          "file": "images/two-tapes-480.webp",
+          "width": 480,
+          "sha256": "78eafb1ed8965779d715c7853446034f03a83867cff1a789ff4d6cea94a1ab11"
+        },
+        {
+          "file": "images/two-tapes-960.webp",
+          "width": 960,
+          "sha256": "539647c714e434a278d844fd97393ae68bacdd1ac2d53ee9eed2b48aa37fdeae"
+        },
+        {
+          "file": "images/two-tapes-1600.webp",
+          "width": 1600,
+          "sha256": "2b5b8803666ed4f0b5a4ef7081cd0cd6c013ffdfca5e7174e59247a86c9e2480"
+        }
+      ]
     },
     {
       "file": "images/grid-and-blue-image.png",
@@ -103,7 +154,24 @@
       "width": 16667,
       "height": 11092,
       "sha256": "e324f293f6daf58bbff8767cf12a2d02877ae0aae6921d3d17e2d20b3907072a",
-      "caption_en": "A small Earth in a dark horizontal band faces a tall column of tightly set type."
+      "caption_en": "A small Earth in a dark horizontal band faces a tall column of tightly set type.",
+      "renditions": [
+        {
+          "file": "images/earth-in-dark-band-480.webp",
+          "width": 480,
+          "sha256": "cfcefe5c19e115a7fc68a94d5201a6d851182d66928adc3c27db09dafd0747df"
+        },
+        {
+          "file": "images/earth-in-dark-band-960.webp",
+          "width": 960,
+          "sha256": "cc0c738a90900bbfa1a93a19b6f26366d8a5c95fa07fa5c2dbe4663d0189b402"
+        },
+        {
+          "file": "images/earth-in-dark-band-1600.webp",
+          "width": 1600,
+          "sha256": "b0d7ba438d94fe6bfc6ad69714882894cf15f44b41684495ffdae38683223a6b"
+        }
+      ]
     },
     {
       "file": "images/rotated-log.png",
@@ -111,7 +179,24 @@
       "width": 16667,
       "height": 11092,
       "sha256": "9853e61073d6b10d8df6f74beabe3b7b2ead3ec26aac622702dbb58a3e7b5bc0",
-      "caption_en": "Earth appears in a vertical black strip above a field of rotated transcript type."
+      "caption_en": "Earth appears in a vertical black strip above a field of rotated transcript type.",
+      "renditions": [
+        {
+          "file": "images/rotated-log-480.webp",
+          "width": 480,
+          "sha256": "e81f2e33f603c1c8ca824c244e66bf31bac8ba3a692e1c0507ab2aa5175823b0"
+        },
+        {
+          "file": "images/rotated-log-960.webp",
+          "width": 960,
+          "sha256": "5199b8cc57ad43e3b068c17cef583fc2a4196ebdbadb04c5916ff2fdb0c53726"
+        },
+        {
+          "file": "images/rotated-log-1600.webp",
+          "width": 1600,
+          "sha256": "d02ef0a14e7fb823b03b67280971f429e06f26f06d9a1e4cbce4b905a01ce77b"
+        }
+      ]
     },
     {
       "file": "images/letters-across-dark-pages.png",
@@ -159,7 +244,584 @@
       "width": 16667,
       "height": 11092,
       "sha256": "9499285d9063b6bb45fc8c4f7e883bc1625061432e8f1fad9451009c7c3bf080",
-      "caption_en": "A dark closing spread leaves a corner for a grey-violet image and the Armstrong and Aldrin nameplate."
+      "caption_en": "A dark closing spread leaves a corner for a grey-violet image and the Armstrong and Aldrin nameplate.",
+      "renditions": [
+        {
+          "file": "images/closing-nameplate-480.webp",
+          "width": 480,
+          "sha256": "398f761834104e61d77f2a1368ba396b9b6d3378a5a1e303d62fc1c4b857385c"
+        },
+        {
+          "file": "images/closing-nameplate-960.webp",
+          "width": 960,
+          "sha256": "22de52fbb0102541c730a24b060e2529c1fc2234cca1f370e9bebd7a8aababd3"
+        },
+        {
+          "file": "images/closing-nameplate-1600.webp",
+          "width": 1600,
+          "sha256": "2ec16f9634090bfd48a9c311aa9adad9db3cd061f8d9fc32e1545da7ed45e790"
+        }
+      ]
+    },
+    {
+      "file": "images/closing-nameplate-alternate.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 11092,
+      "sha256": "8ebba65c6e383be084ffeb299418542f8b2dd2315dd2ec7a01a7d0e1476323e3",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine20-be9313dd261c476f801991677e2eda77.png",
+      "source_sha256": "8ebba65c6e383be084ffeb299418542f8b2dd2315dd2ec7a01a7d0e1476323e3",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Alternate dark closing spread with the nameplate and lunar image",
+      "renditions": [
+        {
+          "file": "images/closing-nameplate-alternate-480.webp",
+          "width": 480,
+          "sha256": "3a738b80e1d5572528f5ef7869915666f332cfe531a91ffd16a7d2d62bb98e5e"
+        },
+        {
+          "file": "images/closing-nameplate-alternate-960.webp",
+          "width": 960,
+          "sha256": "04dfd480a62f99f6eb58378c61187cb07cbbf28dbdb04ac4dc97546114a047a1"
+        },
+        {
+          "file": "images/closing-nameplate-alternate-1600.webp",
+          "width": 1600,
+          "sha256": "ad9164dd3b42f062a19b3a98fcf72cc2346d33aacb258f13d07844b848035880"
+        }
+      ]
+    },
+    {
+      "file": "images/transcript-title-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "2dee418963376799d34dc80db42dfac111c260bb978a9385cf52fc0e9c4b45f3",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine.png",
+      "source_sha256": "2dee418963376799d34dc80db42dfac111c260bb978a9385cf52fc0e9c4b45f3",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Transcript title surrounded by the taller sheet margins",
+      "renditions": [
+        {
+          "file": "images/transcript-title-tall-format-480.webp",
+          "width": 480,
+          "sha256": "b7557b751e13c8da84a1f0b5a9f0a5cb828396c61c81cd40bfa3cb4bd2b8ae8b"
+        },
+        {
+          "file": "images/transcript-title-tall-format-960.webp",
+          "width": 960,
+          "sha256": "06e67140d43f92b79fb104f01541be0b07858a9eb2ec1f8f63b6e7d00190675f"
+        },
+        {
+          "file": "images/transcript-title-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "27475092c77eef88e4f158582f8f021e5d8c2e051a57086c7fc2ebeac35ab9d0"
+        }
+      ]
+    },
+    {
+      "file": "images/earth-at-the-lower-edge-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "18cb2faa5348d3343bfb3791e2c70d9c0078d79b3f9cc61c6e98b4d3df402fa2",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine10.png",
+      "source_sha256": "18cb2faa5348d3343bfb3791e2c70d9c0078d79b3f9cc61c6e98b4d3df402fa2",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Earth at the lower edge of the taller spread",
+      "renditions": [
+        {
+          "file": "images/earth-at-the-lower-edge-tall-format-480.webp",
+          "width": 480,
+          "sha256": "41bcb624d7f4abec97b7d6f2d287b8d7f8c0e43fc14e9557826cc0792ea8128a"
+        },
+        {
+          "file": "images/earth-at-the-lower-edge-tall-format-960.webp",
+          "width": 960,
+          "sha256": "24ed08eb0d4174503c77bc6469e1e4961449ca2ef5c64228949df72ab5cdb1f3"
+        },
+        {
+          "file": "images/earth-at-the-lower-edge-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "fb0458ed25b7b8ada2896a79defed2068ff10b31734fcc8f1601e50663d53daf"
+        }
+      ]
+    },
+    {
+      "file": "images/earth-in-dark-band-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "0b8cdae8a483eb0b4ee8ba9954ba05ad6559f54634d0e5e523f35ca35d18e751",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine11.png",
+      "source_sha256": "0b8cdae8a483eb0b4ee8ba9954ba05ad6559f54634d0e5e523f35ca35d18e751",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Small Earth in a dark band on the taller sheet",
+      "renditions": [
+        {
+          "file": "images/earth-in-dark-band-tall-format-480.webp",
+          "width": 480,
+          "sha256": "e76a784abd49053a76d5ede4dc4c852e6ae83b41d01301738fd7eaff5bd23722"
+        },
+        {
+          "file": "images/earth-in-dark-band-tall-format-960.webp",
+          "width": 960,
+          "sha256": "77aa305c9d4f1ae16857a56a8c927d6b054acea88cab8badadf615d3be2d32e5"
+        },
+        {
+          "file": "images/earth-in-dark-band-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "610b07107bc0eb1a622e0849265c2ed0cd9d9e40307dca0ef380f182f915b537"
+        }
+      ]
+    },
+    {
+      "file": "images/rotated-log-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "4a663497fcc51ef7f9cef3daf73a279d7652513aa81b28c138eca60c7ec2806d",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine12.png",
+      "source_sha256": "4a663497fcc51ef7f9cef3daf73a279d7652513aa81b28c138eca60c7ec2806d",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Rotated radio log across the taller binder presentation",
+      "renditions": [
+        {
+          "file": "images/rotated-log-tall-format-480.webp",
+          "width": 480,
+          "sha256": "a03f633ac7da3cc5ec5f06306c689770a7c2fc262425c885b3576bd440cf58d1"
+        },
+        {
+          "file": "images/rotated-log-tall-format-960.webp",
+          "width": 960,
+          "sha256": "91cb3b085cfd98af6c1ccd46e199b9108ae7cffc6eeca94896c0fa8458e26eea"
+        },
+        {
+          "file": "images/rotated-log-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "af5caabe6a68757a114d6bc03950467a1d40dc3e4d676fdf710e3064f943cb4d"
+        }
+      ]
+    },
+    {
+      "file": "images/letters-across-dark-pages-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "b47dfdfa3cddd60881730b2abbd3652bf23b524a675bd79e72d26a18e603d0d7",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine13.png",
+      "source_sha256": "b47dfdfa3cddd60881730b2abbd3652bf23b524a675bd79e72d26a18e603d0d7",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Scattered letters across black pages with wider outer margins",
+      "renditions": [
+        {
+          "file": "images/letters-across-dark-pages-tall-format-480.webp",
+          "width": 480,
+          "sha256": "96d6a4b28250a54b9503f2e4dd775eb541d232190176a6e3968b38a235b3bb55"
+        },
+        {
+          "file": "images/letters-across-dark-pages-tall-format-960.webp",
+          "width": 960,
+          "sha256": "f0c43228de189a341578b428753cdbc69277b6dddbd8ba13e7e6de52c87f67db"
+        },
+        {
+          "file": "images/letters-across-dark-pages-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "8ba61950d41ba16c943d43995c1d98fe5d9322b730b1a4a1a62a7f9a3f218d0f"
+        }
+      ]
+    },
+    {
+      "file": "images/lines-in-the-letterfield-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "e98be354fc306a195633584237d5f0fad0dd8dca49ae94664210336ad072ef8f",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine14.png",
+      "source_sha256": "e98be354fc306a195633584237d5f0fad0dd8dca49ae94664210336ad072ef8f",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Horizontal transcript lines interrupt the taller letterfield composition",
+      "renditions": [
+        {
+          "file": "images/lines-in-the-letterfield-tall-format-480.webp",
+          "width": 480,
+          "sha256": "a3bde95f2b95e546ebde7b907710c4f7036f8d9c1869501de56da3322476b9ee"
+        },
+        {
+          "file": "images/lines-in-the-letterfield-tall-format-960.webp",
+          "width": 960,
+          "sha256": "e0a74eb32944e8c9033d44bf9ca77d24f66082f16eb149fdc3e6922adb81e22a"
+        },
+        {
+          "file": "images/lines-in-the-letterfield-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "40fa61b841c90d872a1bd252593e81d011215c16da2acfb244a2ddbe70f4367c"
+        }
+      ]
+    },
+    {
+      "file": "images/sparse-letterfield-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "7c0a7da1abb6c29d75c445c417ae148708acc7a6c867f326cb84e01e8811944c",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine15.png",
+      "source_sha256": "7c0a7da1abb6c29d75c445c417ae148708acc7a6c867f326cb84e01e8811944c",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Sparse white characters inside the taller dark spread",
+      "renditions": [
+        {
+          "file": "images/sparse-letterfield-tall-format-480.webp",
+          "width": 480,
+          "sha256": "5537d06cf661503ab01216e7d7b8e9064ccce19538eb2a3b20749c5ca84d1dbe"
+        },
+        {
+          "file": "images/sparse-letterfield-tall-format-960.webp",
+          "width": 960,
+          "sha256": "65ebc6a57cb799b41d41556186989d55aa01cb277767874b429b211c4f4f382c"
+        },
+        {
+          "file": "images/sparse-letterfield-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "e90c964d685bc57d368cae02a079d0cc328a542c4b8007107ca014b3fe55db81"
+        }
+      ]
+    },
+    {
+      "file": "images/05-lunar-horizon-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "9c1a20473912f37a0c110d6aebd0a16a995d4215ee9b169f4330968d550747dd",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine16.png",
+      "source_sha256": "9c1a20473912f37a0c110d6aebd0a16a995d4215ee9b169f4330968d550747dd",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Lunar horizon below the letters in the taller composition",
+      "renditions": [
+        {
+          "file": "images/05-lunar-horizon-tall-format-480.webp",
+          "width": 480,
+          "sha256": "6af65e4f786e88f0955f500c6e66e74f798d07f3af44f34a6ccdbde034058285"
+        },
+        {
+          "file": "images/05-lunar-horizon-tall-format-960.webp",
+          "width": 960,
+          "sha256": "b90c4bbc80cc3d6a0483f7a0cad3013a55a338c7bb576500005de11f14514bb1"
+        },
+        {
+          "file": "images/05-lunar-horizon-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "8ec8ea8f779e9cf2ed60a7a279897bdb41fd1be5930f21a4ebb0906793973ddf"
+        }
+      ]
+    },
+    {
+      "file": "images/04-lunar-disc-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "850f2e0eb78ea7db7abbc976b22918e6c571c0d6778658a17010e8919f56644f",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine17.png",
+      "source_sha256": "850f2e0eb78ea7db7abbc976b22918e6c571c0d6778658a17010e8919f56644f",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Lunar disc across the rings on the taller sheet",
+      "renditions": [
+        {
+          "file": "images/04-lunar-disc-tall-format-480.webp",
+          "width": 480,
+          "sha256": "da44ba7fac2a4af4c27a87060927cb15402d39b781acb174d04f01242c917d94"
+        },
+        {
+          "file": "images/04-lunar-disc-tall-format-960.webp",
+          "width": 960,
+          "sha256": "40c6eee18dc8e53aa291d5ea01d2ace9804b7a6de2c3e71dc5735bdea99e0892"
+        },
+        {
+          "file": "images/04-lunar-disc-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "2b4de7f91703b150c9a4531878964faa9af31d2daed6f4678a1208b5cf321121"
+        }
+      ]
+    },
+    {
+      "file": "images/03-columbia-transmission-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "3800e4c9e9c9e323bf0b1195cafef31f1246ad3013301f5899002e2cb427f781",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine18.png",
+      "source_sha256": "3800e4c9e9c9e323bf0b1195cafef31f1246ad3013301f5899002e2cb427f781",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Columbia radio check in the taller white spread",
+      "renditions": [
+        {
+          "file": "images/03-columbia-transmission-tall-format-480.webp",
+          "width": 480,
+          "sha256": "88cf5f2c4cec24c3e7143a6b18cdfc0ab38dafbb1c881deb694bbbb843d891d7"
+        },
+        {
+          "file": "images/03-columbia-transmission-tall-format-960.webp",
+          "width": 960,
+          "sha256": "645ea59aaf0b17b937099b6eb3b213f916f356afd636a59f184a8377b1b5924b"
+        },
+        {
+          "file": "images/03-columbia-transmission-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "dac34f418aa356b497d3e16c225e9952a70b458f2a8fc6d610247782d6b6b890"
+        }
+      ]
+    },
+    {
+      "file": "images/closing-nameplate-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "daeff57af0f904b745d0dfb55d0a4bec20d7862afb323fbdca5cce144036494b",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine19.png",
+      "source_sha256": "daeff57af0f904b745d0dfb55d0a4bec20d7862afb323fbdca5cce144036494b",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Armstrong and Aldrin nameplate in the taller closing presentation",
+      "renditions": [
+        {
+          "file": "images/closing-nameplate-tall-format-480.webp",
+          "width": 480,
+          "sha256": "992555c8a2459e0e0edc2f2b280df41fd5e4bc27bfacdf7c63606af97008466a"
+        },
+        {
+          "file": "images/closing-nameplate-tall-format-960.webp",
+          "width": 960,
+          "sha256": "08a299809b158cc4a3c32d2fa908403c8e56f7305ee2c4777da7bf13bcb023a0"
+        },
+        {
+          "file": "images/closing-nameplate-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "38f0f4ad82cd855e43a6b1865b065638b52ce0a611dca13c617d29e5a52d1fb2"
+        }
+      ]
+    },
+    {
+      "file": "images/communicators-introduction-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "4f371c03083a891388a38febb0a3884782cd302ac6bf5be9270b953efc07146f",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine2.png",
+      "source_sha256": "4f371c03083a891388a38febb0a3884782cd302ac6bf5be9270b953efc07146f",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Ruled speaker introduction on a taller presentation sheet",
+      "renditions": [
+        {
+          "file": "images/communicators-introduction-tall-format-480.webp",
+          "width": 480,
+          "sha256": "b42f6656907580b5f00f9ffe43fa7fa45151eade5e9e3e79fd583ec7d8a3a321"
+        },
+        {
+          "file": "images/communicators-introduction-tall-format-960.webp",
+          "width": 960,
+          "sha256": "b6791d76e8f5802ca7baa26999feb4cdbdea07951c66c0dbb20b8331410a31eb"
+        },
+        {
+          "file": "images/communicators-introduction-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "07b1c87eca15d3955bd801c84ea286fe593ba36786decd054180c873b6b525f2"
+        }
+      ]
+    },
+    {
+      "file": "images/02-crew-reference-index-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "bdc64eb81b331fd3e07f00fe304cf64f7a9a0feaac1b725c4399aa38effd0178",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine3.png",
+      "source_sha256": "bdc64eb81b331fd3e07f00fe304cf64f7a9a0feaac1b725c4399aa38effd0178",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Blue crew index lines cross the taller binder spread",
+      "renditions": [
+        {
+          "file": "images/02-crew-reference-index-tall-format-480.webp",
+          "width": 480,
+          "sha256": "29a86435a12639c358d7a728f59665c470b60f56ddf20a654400a1c820e87a33"
+        },
+        {
+          "file": "images/02-crew-reference-index-tall-format-960.webp",
+          "width": 960,
+          "sha256": "07576b63a61dc2224cebce375fbf5badfa1071de628ca010b93968f110a5d9ea"
+        },
+        {
+          "file": "images/02-crew-reference-index-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "24240df4794d9a4d120012688aab49268858780c8d6da12d4cfc22be29286543"
+        }
+      ]
+    },
+    {
+      "file": "images/crew-nameplate-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "03fe8fa95692ff1d75b51451aa7453263825e53f8ff67fbe958170b7ad9937bf",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine4.png",
+      "source_sha256": "03fe8fa95692ff1d75b51451aa7453263825e53f8ff67fbe958170b7ad9937bf",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Stacked crew names framed by the taller sheet margins",
+      "renditions": [
+        {
+          "file": "images/crew-nameplate-tall-format-480.webp",
+          "width": 480,
+          "sha256": "f5e246e4991b4ac4c25d647d51c6ba2386ff2decb891aef763f813bdf65de6ed"
+        },
+        {
+          "file": "images/crew-nameplate-tall-format-960.webp",
+          "width": 960,
+          "sha256": "3111ed39cb5cc938bed6ae806ec106a7ff4c50581dbe472170536dcbaa475759"
+        },
+        {
+          "file": "images/crew-nameplate-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "f76f872a80cc58acda05a578b19ca180c6064e2a0acada37cf17eabfa5fccd76"
+        }
+      ]
+    },
+    {
+      "file": "images/launch-structure-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "402241caf0b4f4887c8720708f10d602a020c000c016666cfadc81292a1b1f01",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine5.png",
+      "source_sha256": "402241caf0b4f4887c8720708f10d602a020c000c016666cfadc81292a1b1f01",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Launch tower fills the binder within the taller presentation",
+      "renditions": [
+        {
+          "file": "images/launch-structure-tall-format-480.webp",
+          "width": 480,
+          "sha256": "8ea1dbd3b8788cec95e0c6c7289539b7196333723c539bdea9ad69fc62eaf58b"
+        },
+        {
+          "file": "images/launch-structure-tall-format-960.webp",
+          "width": 960,
+          "sha256": "f36517e30d2c8d289fd54937edacec371bf371bd6ded335099374f9d0bdd515d"
+        },
+        {
+          "file": "images/launch-structure-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "53b82ee1c9c7bfd6d1763a4e21f949f572994d75f2c2fb8102ce7deadf0e537f"
+        }
+      ]
+    },
+    {
+      "file": "images/liftoff-and-spectator-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "e06cc98a377ab5a93de95acef0d49e628a456a6c1336c2092a9c70c98f542094",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine6.png",
+      "source_sha256": "e06cc98a377ab5a93de95acef0d49e628a456a6c1336c2092a9c70c98f542094",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Liftoff spectator photograph on the taller white spread",
+      "renditions": [
+        {
+          "file": "images/liftoff-and-spectator-tall-format-480.webp",
+          "width": 480,
+          "sha256": "dcf25011237034ce89de0610bae8e713906b358ccb7b402876e0248ac155e9c9"
+        },
+        {
+          "file": "images/liftoff-and-spectator-tall-format-960.webp",
+          "width": 960,
+          "sha256": "0ae901575aa5b24f09b4006299983b66db9165212705ac7c6101aeb1d75ad168"
+        },
+        {
+          "file": "images/liftoff-and-spectator-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "02e6919cf79a6fc2cf79e460032dcaeef47edb439d955f72a5c99e97a45a6c60"
+        }
+      ]
+    },
+    {
+      "file": "images/rocket-and-fragments-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "4774205744d91369e8adc2c5996f9d70860da2131e1e46d5977ff6f8a8a6a4c0",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine7.png",
+      "source_sha256": "4774205744d91369e8adc2c5996f9d70860da2131e1e46d5977ff6f8a8a6a4c0",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Rocket photograph and transcript fragments within the taller margins",
+      "renditions": [
+        {
+          "file": "images/rocket-and-fragments-tall-format-480.webp",
+          "width": 480,
+          "sha256": "a7063e53a1086f905a9b7aaae248fbef3bd742e2fcfbe55bab817fd35e8a941c"
+        },
+        {
+          "file": "images/rocket-and-fragments-tall-format-960.webp",
+          "width": 960,
+          "sha256": "7173f64bdfbbf8c182a24e2322ef228ebc4d3fc7f16e0fedd6dab9c8acef0daa"
+        },
+        {
+          "file": "images/rocket-and-fragments-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "3c6546e67653d02a8e7f82a2c34a764c3f2a8222d0b6a940eb6ebe7f7c9dcc68"
+        }
+      ]
+    },
+    {
+      "file": "images/two-tapes-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "46dd81ef0153c00092247fe6cfd4264696379b5bfa0044fc905ec9214c0d04d1",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine8.png",
+      "source_sha256": "46dd81ef0153c00092247fe6cfd4264696379b5bfa0044fc905ec9214c0d04d1",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Radio transcript and small photograph on the taller sheet",
+      "renditions": [
+        {
+          "file": "images/two-tapes-tall-format-480.webp",
+          "width": 480,
+          "sha256": "88fc8ce7ac27f5db2ea1e2f90d2a29c625475c09e405045062729e34b44235cf"
+        },
+        {
+          "file": "images/two-tapes-tall-format-960.webp",
+          "width": 960,
+          "sha256": "4022da4674af8bfd4ea372e12189f51996088c1fbae2fe933c138d2dbdfa2385"
+        },
+        {
+          "file": "images/two-tapes-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "cf81697c6e8dbc3d1e1ff43afc042f672aaa2b52a58e641be240a5e1682c1410"
+        }
+      ]
+    },
+    {
+      "file": "images/grid-and-blue-image-tall-format.png",
+      "kind": "image",
+      "width": 16667,
+      "height": 12750,
+      "sha256": "e6cc4b4ec44e72a043de92f6fcc8050ed8f31bebeb3973af76e3bbf1907ceaf4",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/moon/zine9.png",
+      "source_sha256": "e6cc4b4ec44e72a043de92f6fcc8050ed8f31bebeb3973af76e3bbf1907ceaf4",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Blue spacecraft image and grid on the taller sheet",
+      "renditions": [
+        {
+          "file": "images/grid-and-blue-image-tall-format-480.webp",
+          "width": 480,
+          "sha256": "72907927b3b577bef965db8eec4244fd3d8da5f0fa2872f3059975615b8cd21e"
+        },
+        {
+          "file": "images/grid-and-blue-image-tall-format-960.webp",
+          "width": 960,
+          "sha256": "db28901c6bded5fc389a49292cd974aa3a87cefaf61a8a4f977e891fbef9211b"
+        },
+        {
+          "file": "images/grid-and-blue-image-tall-format-1600.webp",
+          "width": 1600,
+          "sha256": "e47e4aeaf8f8886dd816bfd8a70bbf24a32b01b574e7d1624199ace1d55f9f3a"
+        }
+      ]
     }
   ]
 }

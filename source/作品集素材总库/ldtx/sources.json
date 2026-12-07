@@ -6,35 +6,125 @@
       "kind": "image",
       "width": 10200,
       "height": 6600,
-      "sha256": "7659da83a0f9a1ee19b4c3079e31633729e48e171fc05b712fabe13f4bc473bd"
+      "sha256": "7659da83a0f9a1ee19b4c3079e31633729e48e171fc05b712fabe13f4bc473bd",
+      "renditions": [
+        {
+          "file": "images/stage-wall-panorama-640.webp",
+          "width": 640,
+          "sha256": "3ece7c27f2ed0f364fb6080039a40b2295869b2dbbb2ffe4afd982bcbcfae107"
+        },
+        {
+          "file": "images/stage-wall-panorama-1280.webp",
+          "width": 1280,
+          "sha256": "8b2ad7c48b1724c12d49ef90a281c9c743117db9e7ec4eacc55c83fc7ebf1a7c"
+        },
+        {
+          "file": "images/stage-wall-panorama-1920.webp",
+          "width": 1920,
+          "sha256": "0f813acd1f26eba60d43554c0983bfccb78ee91c91701909dd37dec4fca190ce"
+        },
+        {
+          "file": "images/stage-wall-panorama-3200.webp",
+          "width": 3200,
+          "sha256": "cb7f5c1ddae6d56922e3f19455365d550311b51fea8f0f27d954aba59ece98b0"
+        }
+      ]
     },
     {
       "file": "images/performance-reference.png",
       "kind": "image",
       "width": 10200,
       "height": 6600,
-      "sha256": "8c9c75c8d54498317fa14de2aa697bb7c7cc9d73f46a690b79775e59d5a5dfd9"
+      "sha256": "8c9c75c8d54498317fa14de2aa697bb7c7cc9d73f46a690b79775e59d5a5dfd9",
+      "renditions": [
+        {
+          "file": "images/performance-reference-480.webp",
+          "width": 480,
+          "sha256": "18f38f7dae6f8957e792f6728c4fdcdfb28d4f2e069196b6f88aa50eec3531b5"
+        },
+        {
+          "file": "images/performance-reference-960.webp",
+          "width": 960,
+          "sha256": "f66817667e614c08c2e7df601e7581c311a1c039b38dfb3fd326e7c400fc2f03"
+        },
+        {
+          "file": "images/performance-reference-1600.webp",
+          "width": 1600,
+          "sha256": "d9a7d3a07ae40e8b7b2343f21975ccbe17883e56c4c31690eda016d77aa3f0b8"
+        }
+      ]
     },
     {
       "file": "images/descending-wordmark.png",
       "kind": "image",
       "width": 10200,
       "height": 6600,
-      "sha256": "f4ca03f4f8612fd146fb8e4a594a2e6be11c28e14b9b07adbef868419b793474"
+      "sha256": "f4ca03f4f8612fd146fb8e4a594a2e6be11c28e14b9b07adbef868419b793474",
+      "renditions": [
+        {
+          "file": "images/descending-wordmark-480.webp",
+          "width": 480,
+          "sha256": "70ab840c9b60f20992c912f06b3b5d90c5a012f39e644523a39af04cd8c06e93"
+        },
+        {
+          "file": "images/descending-wordmark-960.webp",
+          "width": 960,
+          "sha256": "3729bf6f82f5c5eec6fd1249d8c3d358606a230f74ee458c5234097dd0d2077b"
+        },
+        {
+          "file": "images/descending-wordmark-1600.webp",
+          "width": 1600,
+          "sha256": "693c2cb347021c4c5ef550e460a12b924b69bcd4b1cbd5ad40f179063e9ec5e7"
+        }
+      ]
     },
     {
       "file": "images/poster-pair.png",
       "kind": "image",
       "width": 10200,
       "height": 6600,
-      "sha256": "b3a4e65935691144e48c624c8e24780e2abc2c90c318c862bfb549d7b5684aee"
+      "sha256": "b3a4e65935691144e48c624c8e24780e2abc2c90c318c862bfb549d7b5684aee",
+      "renditions": [
+        {
+          "file": "images/poster-pair-480.webp",
+          "width": 480,
+          "sha256": "f3f9a34cff31ca5e709b9a663ef1e2835b085e0a8d6940243b1f9effa428269b"
+        },
+        {
+          "file": "images/poster-pair-960.webp",
+          "width": 960,
+          "sha256": "57300b53843b7f9a4f66fa405fc9bda68eb0886a4949c28cdfc984547bbe7c08"
+        },
+        {
+          "file": "images/poster-pair-1600.webp",
+          "width": 1600,
+          "sha256": "35bf9cc232f7588f1d518b7ef7e46a0d16694885c4bd29bd188d4bc801a7b539"
+        }
+      ]
     },
     {
       "file": "images/ticket-and-roundel.png",
       "kind": "image",
       "width": 10200,
       "height": 6600,
-      "sha256": "887169d59f5dcaabe49500bb169feb5ebbda83be910ff203177665b435808bf6"
+      "sha256": "887169d59f5dcaabe49500bb169feb5ebbda83be910ff203177665b435808bf6",
+      "renditions": [
+        {
+          "file": "images/ticket-and-roundel-480.webp",
+          "width": 480,
+          "sha256": "ed6038bec3b9a5e20344aec7969969feabf8b0f69db8c818cb255337a21d41eb"
+        },
+        {
+          "file": "images/ticket-and-roundel-960.webp",
+          "width": 960,
+          "sha256": "2e28f23f97323a5b677e1a76c8107758715682b922cecf9fb8d7506222208db0"
+        },
+        {
+          "file": "images/ticket-and-roundel-1600.webp",
+          "width": 1600,
+          "sha256": "92804db05f848f762d9801d46ac4c401d4e13d10870a7e9db7450accf75c3fe9"
+        }
+      ]
     },
     {
       "file": "images/print-pattern-detail.jpg",
@@ -55,21 +145,316 @@
       "kind": "image",
       "width": 10200,
       "height": 6600,
-      "sha256": "12ee53f048797ecf638faa6b6f657e5d7449bb67d13f6b48af55c47833ade903"
+      "sha256": "12ee53f048797ecf638faa6b6f657e5d7449bb67d13f6b48af55c47833ade903",
+      "renditions": [
+        {
+          "file": "images/posters-around-a-corner-480.webp",
+          "width": 480,
+          "sha256": "ace353e9f592f7697d4885a0db6519522840bda58c7bf120499f266c9fcaa75a"
+        },
+        {
+          "file": "images/posters-around-a-corner-960.webp",
+          "width": 960,
+          "sha256": "c0343bba6641dbc697a69101ae08342bfca4354f215e3bbfa1836a0ee2841f94"
+        },
+        {
+          "file": "images/posters-around-a-corner-1600.webp",
+          "width": 1600,
+          "sha256": "a657212561c0fe369f60e3e0b92148a151065e57dbc1169a07a1b148679757a8"
+        }
+      ]
     },
     {
       "file": "images/overhead-composition.png",
       "kind": "image",
       "width": 10200,
       "height": 6600,
-      "sha256": "de0e886491d16b62c2127bb0bede936dcc276747987e317a78e6e862cd406581"
+      "sha256": "de0e886491d16b62c2127bb0bede936dcc276747987e317a78e6e862cd406581",
+      "renditions": [
+        {
+          "file": "images/overhead-composition-480.webp",
+          "width": 480,
+          "sha256": "673dcfbfdc806c3c2d7b29ab4fd8997019b8fed669a0bf06a32ec89e99deebe9"
+        },
+        {
+          "file": "images/overhead-composition-960.webp",
+          "width": 960,
+          "sha256": "6284fbd154c757ab52b6760a4eb1fea09f702dbfac026588756f5b99d6ce63d0"
+        },
+        {
+          "file": "images/overhead-composition-1600.webp",
+          "width": 1600,
+          "sha256": "348fd12885b4f66d9f4a8dc37d4f5175890894c5db2a098b7eb6f931cd844bce"
+        }
+      ]
     },
     {
       "file": "images/panoramic-artwork.png",
       "kind": "image",
       "width": 10200,
       "height": 6600,
-      "sha256": "bd1414fe2e53e7429f5d86c05ae9d1422aaebc21843af2148956fbe00d8f046f"
+      "sha256": "bd1414fe2e53e7429f5d86c05ae9d1422aaebc21843af2148956fbe00d8f046f",
+      "renditions": [
+        {
+          "file": "images/panoramic-artwork-480.webp",
+          "width": 480,
+          "sha256": "be1a42314191950c385ee6972e9259903a9820e2e506ce793d96844688ceea4c"
+        },
+        {
+          "file": "images/panoramic-artwork-960.webp",
+          "width": 960,
+          "sha256": "427918d297cf32a0af17052dfd4403637c12a62a172f4d19374a1e4e2842b14e"
+        },
+        {
+          "file": "images/panoramic-artwork-1600.webp",
+          "width": 1600,
+          "sha256": "0e3d742699d078b04c13f764f449a511238ff9015bbdf441a200c1c63ed6d9c2"
+        }
+      ]
+    },
+    {
+      "file": "images/cargo-stage-wall.jpg",
+      "kind": "image",
+      "width": 2412,
+      "height": 1560,
+      "sha256": "8872378ed95f8a83aa0f5d559d4cd55e278a077698ed262c9906a91d4d84455c",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/ldtx/06__5.jpg",
+      "source_sha256": "8872378ed95f8a83aa0f5d559d4cd55e278a077698ed262c9906a91d4d84455c",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Closer wall view of the panoramic performance installation",
+      "renditions": [
+        {
+          "file": "images/cargo-stage-wall-480.webp",
+          "width": 480,
+          "sha256": "4bafdf6e4e28b9deaca76879808ff779c4173bc20eec040e8d5b003507392c3a"
+        },
+        {
+          "file": "images/cargo-stage-wall-960.webp",
+          "width": 960,
+          "sha256": "f579a34a5ab41c62cc121987ef94bd12dc9dc7ac26ef437a5d230135b5cc744a"
+        },
+        {
+          "file": "images/cargo-stage-wall-1600.webp",
+          "width": 1600,
+          "sha256": "5de209d8fc9806f5d4fb4e88420432407d97d07958b239c8fddf7746a78dbe03"
+        },
+        {
+          "file": "images/cargo-stage-wall-1920.webp",
+          "width": 1920,
+          "sha256": "9a67322960556039cdb6ee343a4ac93f1de2a3ffef0ff7c23efa161343bfea85"
+        }
+      ]
+    },
+    {
+      "file": "images/cargo-overhead-composition.jpg",
+      "kind": "image",
+      "width": 2412,
+      "height": 1560,
+      "sha256": "512a455674aac826675c0f87f36c21f5c4c35f851208ba0339702d23b74a2e0e",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/ldtx/05__4.jpg",
+      "source_sha256": "512a455674aac826675c0f87f36c21f5c4c35f851208ba0339702d23b74a2e0e",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Alternative overhead crop with white strokes crossing the stage",
+      "renditions": [
+        {
+          "file": "images/cargo-overhead-composition-480.webp",
+          "width": 480,
+          "sha256": "6354d4e187553ed9a50e1b638f69c447034a2c580eb7074f07f1331893597b53"
+        },
+        {
+          "file": "images/cargo-overhead-composition-960.webp",
+          "width": 960,
+          "sha256": "a85f5346443c132a023d473a60bca437e8fbfd2909155ebced62314358672c3f"
+        },
+        {
+          "file": "images/cargo-overhead-composition-1600.webp",
+          "width": 1600,
+          "sha256": "2dff1a7261f1b34e0f5081709eacc7ace9916899491d7f46d1874132ca8aac6b"
+        },
+        {
+          "file": "images/cargo-overhead-composition-1920.webp",
+          "width": 1920,
+          "sha256": "79f731889f5744bf898e5e8e102ed436405657798fb9c9c24a269124ad90d746"
+        }
+      ]
+    },
+    {
+      "file": "images/cargo-ensemble-reaching.jpg",
+      "kind": "image",
+      "width": 3215,
+      "height": 2080,
+      "sha256": "2247463357a6c9b20b12013d49993e8903469fe6808c50dd1fcd4be898d66b0f",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/ldtx/04__3-1.jpg",
+      "source_sha256": "2247463357a6c9b20b12013d49993e8903469fe6808c50dd1fcd4be898d66b0f",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Company performance photograph in a closer stage crop",
+      "renditions": [
+        {
+          "file": "images/cargo-ensemble-reaching-480.webp",
+          "width": 480,
+          "sha256": "9142356b1141b3861248daa5d3d0265c34db333f5c10dab1d5062cd268346bd9"
+        },
+        {
+          "file": "images/cargo-ensemble-reaching-960.webp",
+          "width": 960,
+          "sha256": "85b8a392b99adeccec986b3b5bb26de98d8b5f5aa549329714d3bc93d6a32ec1"
+        },
+        {
+          "file": "images/cargo-ensemble-reaching-1600.webp",
+          "width": 1600,
+          "sha256": "053f962b968672ede85cc1fda31d4ae2839f22fe25f5f950073fa563b8980862"
+        },
+        {
+          "file": "images/cargo-ensemble-reaching-1920.webp",
+          "width": 1920,
+          "sha256": "8df43cc68c88d7ffd78b60da1b2862a267c25052de5ae084aa1b1ab08a4ac48c"
+        }
+      ]
+    },
+    {
+      "file": "images/descending-wordmark-lower-placement.png",
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "sha256": "bde17abe1f1a433dbf42fa4ed6a7a576e349772a674f116c9bde1b131282f076",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/ldtx/LDTX-bcd9bcd4ffc24ba38c81dc3e912a4c64.png",
+      "source_sha256": "bde17abe1f1a433dbf42fa4ed6a7a576e349772a674f116c9bde1b131282f076",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Descending black wordmark set lower on the grey field",
+      "renditions": [
+        {
+          "file": "images/descending-wordmark-lower-placement-480.webp",
+          "width": 480,
+          "sha256": "cbe4fee0033974d3367c14aac05a90a1b11fea1e72d0e3546a841b7c81160b29"
+        },
+        {
+          "file": "images/descending-wordmark-lower-placement-960.webp",
+          "width": 960,
+          "sha256": "b16e2aaababd01ad4bcc5f3cac3d82d69c46cf80d6bc9128beb24b4ebd3d6418"
+        },
+        {
+          "file": "images/descending-wordmark-lower-placement-1600.webp",
+          "width": 1600,
+          "sha256": "c22ec87ec00c8567c52c607aa4e459cd46e77e904fdfabdc26ec60d53623a14e"
+        }
+      ]
+    },
+    {
+      "file": "images/cargo-descending-wordmark.jpg",
+      "kind": "image",
+      "width": 3215,
+      "height": 2080,
+      "sha256": "14096a49444e27de02c6bb1d38a573c6aa3b8fe8051e5733c862c22e754f2fda",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/ldtx/03__3.jpg",
+      "source_sha256": "14096a49444e27de02c6bb1d38a573c6aa3b8fe8051e5733c862c22e754f2fda",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "The interlocking black letters in the Cargo presentation",
+      "renditions": [
+        {
+          "file": "images/cargo-descending-wordmark-480.webp",
+          "width": 480,
+          "sha256": "ea6c4ab1f300f48313209ea87ddc423166e7c116d82952b486b61abf632e818e"
+        },
+        {
+          "file": "images/cargo-descending-wordmark-960.webp",
+          "width": 960,
+          "sha256": "fbdaed8a33cb2af3d2224e6ae5fc692b61bc1ba4bb41b6add383d20fe46859e2"
+        },
+        {
+          "file": "images/cargo-descending-wordmark-1600.webp",
+          "width": 1600,
+          "sha256": "0a17457a836275cc368336c20dd5684ba79ea44bcfca553d7803ee50ff05ffc7"
+        },
+        {
+          "file": "images/cargo-descending-wordmark-1920.webp",
+          "width": 1920,
+          "sha256": "f89e1300550fefc596814b7641c7f3e4e07dd374e501ed62b23f825f95882897"
+        }
+      ]
+    },
+    {
+      "file": "images/poster-pair-white-ground.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "bb34c45673ee45171b081e350cc072531f132df0717c89d4d095110086ba8577",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/ldtx/Bocheng_Meng_LDTX.png",
+      "source_sha256": "bb34c45673ee45171b081e350cc072531f132df0717c89d4d095110086ba8577",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "The two performance posters on a white ground",
+      "renditions": [
+        {
+          "file": "images/poster-pair-white-ground-480.webp",
+          "width": 480,
+          "sha256": "0c904180a7eb0875aa474584029f5ab5c46f1d5cf503eb4200a20aa1a61332ce"
+        },
+        {
+          "file": "images/poster-pair-white-ground-960.webp",
+          "width": 960,
+          "sha256": "fcc5befd2863471f32cb03434fae8595c048300bc2360e08f9c278b6e6db1359"
+        },
+        {
+          "file": "images/poster-pair-white-ground-1600.webp",
+          "width": 1600,
+          "sha256": "fd4bf388d6c37f84071b692ff84c92ba0e3ca4f73567b00cb746d1daa58176fa"
+        }
+      ]
+    },
+    {
+      "file": "images/ticket-and-roundel-white-ground.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "c64fc73a8550c45022f5832687f001d8b209ac1942c1b07ea408312d2d44598b",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/ldtx/Bocheng_Meng_LDTX3.png",
+      "source_sha256": "c64fc73a8550c45022f5832687f001d8b209ac1942c1b07ea408312d2d44598b",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "White presentation sheet with the ticket and circular artwork",
+      "renditions": [
+        {
+          "file": "images/ticket-and-roundel-white-ground-480.webp",
+          "width": 480,
+          "sha256": "94821ec7c2bb424dcefaf9719170b7d390c78c8cd76bc40bd58582348917ac44"
+        },
+        {
+          "file": "images/ticket-and-roundel-white-ground-960.webp",
+          "width": 960,
+          "sha256": "f336ff31ba13e204acfd1fae0b66e55857bf9afc09203ae98dd0f791b13ff0f3"
+        },
+        {
+          "file": "images/ticket-and-roundel-white-ground-1600.webp",
+          "width": 1600,
+          "sha256": "85bf94b5b4cb713f69dfc3c1f44664732e3ca5afe92374b152ae75b077dfa979"
+        }
+      ]
+    },
+    {
+      "file": "images/panorama-white-ground.png",
+      "kind": "image",
+      "width": 5100,
+      "height": 3300,
+      "sha256": "8ad179b1ddbaa71fb3b72d791fc5c8d24420beb4d22e274d7a9ea8be609432e2",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/ldtx/Bocheng_Meng_LDTX2.png",
+      "source_sha256": "8ad179b1ddbaa71fb3b72d791fc5c8d24420beb4d22e274d7a9ea8be609432e2",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "The long ensemble composition on a white ground",
+      "renditions": [
+        {
+          "file": "images/panorama-white-ground-480.webp",
+          "width": 480,
+          "sha256": "37fb9f2af2c82ca8222e92b405ac364d731983b8e9009c7a1db59e6d457df7f1"
+        },
+        {
+          "file": "images/panorama-white-ground-960.webp",
+          "width": 960,
+          "sha256": "6d1809def8e1b78ec7e7ec5e198bdd0be3f179eb8613592273cba87bdba479de"
+        },
+        {
+          "file": "images/panorama-white-ground-1600.webp",
+          "width": 1600,
+          "sha256": "dd393c782d43d5f1464a1123b0e7d68f7ee012153e8c0b2508feb8c9c57d2d9e"
+        }
+      ]
     }
   ]
 }

@@ -515,6 +515,198 @@
           "sha256": "c55df8a64434c56e68ad0195cb5124e561081eac20f89f0be1f886818234fb08"
         }
       ]
+    },
+    {
+      "kind": "image",
+      "width": 6300,
+      "height": 2700,
+      "bytes": 4417974,
+      "sha256": "469813ed5e53bd3d0a6936e36837455ac894ea4bc4f897bbe62066a1b41241fc",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/objects/UABB.png",
+      "source_sha256": "469813ed5e53bd3d0a6936e36837455ac894ea4bc4f897bbe62066a1b41241fc",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/phone-screen-object.png",
+      "caption_en": "Isolated phone displaying the sound playback interface"
+    },
+    {
+      "kind": "image",
+      "width": 3864,
+      "height": 2500,
+      "bytes": 18251112,
+      "sha256": "3137fe1aebf1f314a115211be85afd0d4ec66f60515c451eb9fd7d73a5283b50",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign.png",
+      "source_sha256": "3137fe1aebf1f314a115211be85afd0d4ec66f60515c451eb9fd7d73a5283b50",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/colour-poster-wall.png",
+      "caption_en": "An alternate wall of exhibition posters using colour photographs"
+    },
+    {
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "bytes": 1798549,
+      "sha256": "347f41bc555449e723c44e0ea997b565fb7667dc4990003a20640a46097452cd",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign15.png",
+      "source_sha256": "347f41bc555449e723c44e0ea997b565fb7667dc4990003a20640a46097452cd",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/tote-fence-master.png",
+      "caption_en": "Exhibition tote suspended against a dark wire fence"
+    },
+    {
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "bytes": 288207,
+      "sha256": "cc4e9ef8f546dbd2b6a42d6f29cbdcf47b86caa4b4e0218bae840ba5e6ce1dd5",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign16.png",
+      "source_sha256": "cc4e9ef8f546dbd2b6a42d6f29cbdcf47b86caa4b4e0218bae840ba5e6ce1dd5",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/archive-navigation-study.png",
+      "caption_en": "Navigation diagram linking sound collection, profiles and gift options"
+    },
+    {
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "bytes": 579011,
+      "sha256": "ef23052a5060620f3591872a3f2a03d58ed3f97c8929707ccfc753bfeb3590b0",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign17.png",
+      "source_sha256": "ef23052a5060620f3591872a3f2a03d58ed3f97c8929707ccfc753bfeb3590b0",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/sound-shape-previews.png",
+      "caption_en": "Playback screens with three different sound silhouettes"
+    },
+    {
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "bytes": 259223,
+      "sha256": "53fe474d8e29519d8e9475e1fc48a034045c85fedb8eca2d044a86fe5157eb71",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign6.png",
+      "source_sha256": "53fe474d8e29519d8e9475e1fc48a034045c85fedb8eca2d044a86fe5157eb71",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/interaction-route-study.png",
+      "caption_en": "Flow from social media and archived content to exhibition features"
+    },
+    {
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "bytes": 592046,
+      "sha256": "e594ba9a515c3271f2715eeba60e6a8152fd3b69a3d828970efff415ec7fbe5f",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign7-0469b56e9b6a4fe1b014e16c9ebca0b9.png",
+      "source_sha256": "e594ba9a515c3271f2715eeba60e6a8152fd3b69a3d828970efff415ec7fbe5f",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/sketch-code-spread.png",
+      "caption_en": "Two sound visualisation sketches arranged on a wide code spread"
+    },
+    {
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "bytes": 592046,
+      "sha256": "b0df606aa4c893c4a3de8e834c9b2335df694da6c81fc3336522c7f76a511447",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign7.png",
+      "source_sha256": "b0df606aa4c893c4a3de8e834c9b2335df694da6c81fc3336522c7f76a511447",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/sketch-code-layout.png",
+      "caption_en": "Sound visualisation code studies in a compact side-by-side layout"
+    },
+    {
+      "kind": "image",
+      "width": 10200,
+      "height": 6600,
+      "bytes": 14356032,
+      "sha256": "2c003d46bc650009264fc55c35e06d60d62f65295620f256b7339a165ed432a8",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/Bocheng_Meng_Redesign9.png",
+      "source_sha256": "2c003d46bc650009264fc55c35e06d60d62f65295620f256b7339a165ed432a8",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/double-shelter-layout.png",
+      "caption_en": "Paired shelter displays with offset lines and falling dots"
+    },
+    {
+      "kind": "video",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 12703992,
+      "sha256": "6678c50ee245b00a97db8da1f2a748848760689dd8e5aa62f3518d8019af0d1a",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-folio/MengBochengUrbanInteractions22.mp4",
+      "source_sha256": "6678c50ee245b00a97db8da1f2a748848760689dd8e5aa62f3518d8019af0d1a",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/shelter-motion-wix.mp4",
+      "caption_en": "Wix motion design with two shelter displays and exhibition dates"
+    },
+    {
+      "kind": "image",
+      "width": 1756,
+      "height": 1080,
+      "bytes": 9355125,
+      "sha256": "b45326bbd7c6ccba50ec534aad53e8d76cdcfe2ef6dc275937ed43f3f0c7ceba",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-motion/MengBochengUrbanInteractions22.gif",
+      "source_sha256": "b45326bbd7c6ccba50ec534aad53e8d76cdcfe2ef6dc275937ed43f3f0c7ceba",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/paired-shelter-short.gif",
+      "caption_en": "Short animated loop across two shelter displays"
+    },
+    {
+      "kind": "image",
+      "width": 1524,
+      "height": 1080,
+      "bytes": 5497531,
+      "sha256": "7de597e948cc1c5b553c93ace6031cc09a1a0cbccf8f956eb9e52aae7e6eefd6",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb-motion/MengBochengUrbanInteractions222.gif",
+      "source_sha256": "7de597e948cc1c5b553c93ace6031cc09a1a0cbccf8f956eb9e52aae7e6eefd6",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/paired-shelter-close.gif",
+      "caption_en": "Closer horizontal loop of two alternating sound patterns"
+    },
+    {
+      "kind": "image",
+      "width": 3672,
+      "height": 2376,
+      "bytes": 1336883,
+      "sha256": "feba36ca1b021c4319e0321df7d2becba03fa785e888453b605cdfe550c3dc0d",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb/20.png",
+      "source_sha256": "feba36ca1b021c4319e0321df7d2becba03fa785e888453b605cdfe550c3dc0d",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/poster-family-master.png",
+      "caption_en": "Seven posters showing variations of the sound identity"
+    },
+    {
+      "kind": "image",
+      "width": 1214,
+      "height": 640,
+      "bytes": 1959322,
+      "sha256": "a3c5399f5159c50e902e160ca5251adf2d7bf61fb453a6426f919b046c7a8433",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb/SP③-18-1920x1281.png",
+      "source_sha256": "a3c5399f5159c50e902e160ca5251adf2d7bf61fb453a6426f919b046c7a8433",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/pole-wide-view.png",
+      "caption_en": "Wider view of the pole graphic against greenery"
+    },
+    {
+      "kind": "image",
+      "width": 2500,
+      "height": 2260,
+      "bytes": 6494506,
+      "sha256": "7475dd118db28b0aab47526d14a3e85563a4051f4a5f6d0e92d2c4359b8d0601",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb/_1777.png",
+      "source_sha256": "7475dd118db28b0aab47526d14a3e85563a4051f4a5f6d0e92d2c4359b8d0601",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/station-display-wide-view.png",
+      "caption_en": "Wider station view showing the display and passing visitors"
+    },
+    {
+      "kind": "image",
+      "width": 4800,
+      "height": 4800,
+      "bytes": 3709552,
+      "sha256": "e22dd5726ea27a4d4a7c51683eea258b8a6777ea49c8d4f84ba710eb6173116c",
+      "source_file": "Wix/Wix-Editor-bmeng-Originals-20261204/uabb/手环2.png",
+      "source_sha256": "e22dd5726ea27a4d4a7c51683eea258b8a6777ea49c8d4f84ba710eb6173116c",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "file": "images/wristbands-grey-stage.png",
+      "caption_en": "Pair of sound-pattern wristbands on a grey field"
     }
   ]
 }

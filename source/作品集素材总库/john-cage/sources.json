@@ -83,21 +83,362 @@
       "kind": "image",
       "width": 8000,
       "height": 5176,
-      "sha256": "5d828e521e1db2a8789be9a659ac3b77f82db3a4a9e96aab996a09c76711f92b"
+      "sha256": "5d828e521e1db2a8789be9a659ac3b77f82db3a4a9e96aab996a09c76711f92b",
+      "renditions": [
+        {
+          "file": "images/01-cover-480.webp",
+          "width": 480,
+          "sha256": "b9c2e003f45c8000cdad9903fd639d3ec633bc6e02332a658a490d58c8cf6183"
+        },
+        {
+          "file": "images/01-cover-960.webp",
+          "width": 960,
+          "sha256": "0f6df449f8178ed6441c09aac46a297c67db770361865e60e6322b965d3f18d5"
+        },
+        {
+          "file": "images/01-cover-1600.webp",
+          "width": 1600,
+          "sha256": "62d2a986155ac9316f711ab25ae6077678d61e2b59096918e9bd1913dd67752d"
+        }
+      ]
     },
     {
       "file": "images/book-credits.png",
       "kind": "image",
       "width": 8000,
       "height": 5257,
-      "sha256": "c1503029ae1e2c21dde436128e6d06d821c9567a770f4c0048913973c00a14ef"
+      "sha256": "c1503029ae1e2c21dde436128e6d06d821c9567a770f4c0048913973c00a14ef",
+      "renditions": [
+        {
+          "file": "images/book-credits-480.webp",
+          "width": 480,
+          "sha256": "e6207b0addb8847831bf5ae585930546c6752b471715eab0102f7fc57f140fdd"
+        },
+        {
+          "file": "images/book-credits-960.webp",
+          "width": 960,
+          "sha256": "827d62033f0d6d7d76b6ee3b1504f47e71aaa4883a15bea9cca0df59a0b52210"
+        },
+        {
+          "file": "images/book-credits-1600.webp",
+          "width": 1600,
+          "sha256": "14bc46c52b9e6b5373e23bc773bf153b6f2bab31e355b4550a81f0b2362cd3ce"
+        }
+      ]
     },
     {
       "file": "images/02-designers-note.png",
       "kind": "image",
       "width": 8000,
       "height": 5257,
-      "sha256": "1adf11c03ce6d806617afdeecb690452f4f073ff13404a329f1f2c5f23a1dd6e"
+      "sha256": "1adf11c03ce6d806617afdeecb690452f4f073ff13404a329f1f2c5f23a1dd6e",
+      "renditions": [
+        {
+          "file": "images/02-designers-note-480.webp",
+          "width": 480,
+          "sha256": "a2b125981d0505421d6581653e241fa7c1ab0086149c2ff6244a922c23af0aa1"
+        },
+        {
+          "file": "images/02-designers-note-960.webp",
+          "width": 960,
+          "sha256": "21dd625abfcd1ae979742978892796f177f97a48511fda63d5b0c4fe83bdcf41"
+        },
+        {
+          "file": "images/02-designers-note-1600.webp",
+          "width": 1600,
+          "sha256": "85b7d5498048977e6b5f13712dc929ec5a7006f665e73f642f2ea91b7ec60078"
+        }
+      ]
+    },
+    {
+      "file": "images/paired-spreads-black-ground.jpg",
+      "kind": "image",
+      "width": 2048,
+      "height": 1368,
+      "sha256": "b5e8d9f899520d4a8da1d622e26b51cca2b4d7a81e50435168182826e1c4dcfd",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/john-cage/06__7.jpg",
+      "source_sha256": "b5e8d9f899520d4a8da1d622e26b51cca2b4d7a81e50435168182826e1c4dcfd",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Ring study and outlined square spreads presented together",
+      "renditions": [
+        {
+          "file": "images/paired-spreads-black-ground-480.webp",
+          "width": 480,
+          "sha256": "dddecb557aa5df1248535dab2dd8497d3342b737c1f6b3c78d552e03af1983ef"
+        },
+        {
+          "file": "images/paired-spreads-black-ground-960.webp",
+          "width": 960,
+          "sha256": "0410f5d5c1eaed2ce6537241c01e19b607dabbe535af1f43813a3cc2d97c3a81"
+        },
+        {
+          "file": "images/paired-spreads-black-ground-1600.webp",
+          "width": 1600,
+          "sha256": "ce52db0874bdde94db9bda989d2631f7ddf4b443638be0d10d2eae4fd6fff36e"
+        },
+        {
+          "file": "images/paired-spreads-black-ground-1920.webp",
+          "width": 1920,
+          "sha256": "419ea5452e0f205b9b613f924659462bbdb47473a0fe45daa2302c85732d924a"
+        }
+      ]
+    },
+    {
+      "file": "images/three-spread-composition.jpg",
+      "kind": "image",
+      "width": 2048,
+      "height": 1368,
+      "sha256": "36b734dfc5f6c82e5290cf597cc51f527c3dcfcc8549f7f715dec28040f01115",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/john-cage/07__8.jpg",
+      "source_sha256": "36b734dfc5f6c82e5290cf597cc51f527c3dcfcc8549f7f715dec28040f01115",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Three spreads comparing dispersing, tapered and orbiting type",
+      "renditions": [
+        {
+          "file": "images/three-spread-composition-480.webp",
+          "width": 480,
+          "sha256": "e008a1ff2099d210d9d448c6028b1148bc0424cdbe278effc13dfd4bba75fe9a"
+        },
+        {
+          "file": "images/three-spread-composition-960.webp",
+          "width": 960,
+          "sha256": "4098b278b7815d35a1c4e65ce0eca5175c6e13793f98afb08d2dcad9c82f48bf"
+        },
+        {
+          "file": "images/three-spread-composition-1600.webp",
+          "width": 1600,
+          "sha256": "98973d12e69f60037aa95fead0df07c7ca47584f95a5e0a165f19eef619fb219"
+        },
+        {
+          "file": "images/three-spread-composition-1920.webp",
+          "width": 1920,
+          "sha256": "b221c2cb5e8005fd358e04a0a101ed2ac1e0b0c855feefb3b1c63e189e343522"
+        }
+      ]
+    },
+    {
+      "file": "images/title-black-ground.jpg",
+      "kind": "image",
+      "width": 2048,
+      "height": 1368,
+      "sha256": "9df3f693a1a7c41ce61108965e93fcce9034077d9423c86194a617813c621be6",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/john-cage/02__3.jpg",
+      "source_sha256": "9df3f693a1a7c41ce61108965e93fcce9034077d9423c86194a617813c621be6",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Quiet title spread presented against a black field",
+      "renditions": [
+        {
+          "file": "images/title-black-ground-480.webp",
+          "width": 480,
+          "sha256": "21680b125dfc284fe6b20786baf4a3f212f3dae1ee32cc43f5ff7352cb44c0f5"
+        },
+        {
+          "file": "images/title-black-ground-960.webp",
+          "width": 960,
+          "sha256": "bd9ba9b30e46bd9538866706815e9e590ebb69b8642cce9df9b3ea00fec8bce6"
+        },
+        {
+          "file": "images/title-black-ground-1600.webp",
+          "width": 1600,
+          "sha256": "b109b61b95eb8f893c13d3979b664a47df7b28531afeec96b38fa9a6539884ed"
+        },
+        {
+          "file": "images/title-black-ground-1920.webp",
+          "width": 1920,
+          "sha256": "fd51d988be31e413f5506f26bbebe94ed8ee1dbc4428615d9d32790a9936e0a7"
+        }
+      ]
+    },
+    {
+      "file": "images/steps-black-ground.png",
+      "kind": "image",
+      "width": 2500,
+      "height": 1670,
+      "sha256": "2ff57be05c741849fae594516fdcf7877ff029cf44571f0c7ed0daa13af4cc40",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/john-cage/03__4.png",
+      "source_sha256": "2ff57be05c741849fae594516fdcf7877ff029cf44571f0c7ed0daa13af4cc40",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Stepped rectangles and narrow text columns on black",
+      "renditions": [
+        {
+          "file": "images/steps-black-ground-480.webp",
+          "width": 480,
+          "sha256": "d197c18839b23e7d8c0638521ec970e13bfb93b6de0fbbccdd3a23b8d37edead"
+        },
+        {
+          "file": "images/steps-black-ground-960.webp",
+          "width": 960,
+          "sha256": "8c1d61b3efb5bb1015b7a34b99b6a16cccd607d1ebfebe7394dd2d4f02578431"
+        },
+        {
+          "file": "images/steps-black-ground-1600.webp",
+          "width": 1600,
+          "sha256": "84ad4b5eb3a3479151919b2100399c4374394caf100aca85d26a34011e2cd44b"
+        },
+        {
+          "file": "images/steps-black-ground-1920.webp",
+          "width": 1920,
+          "sha256": "eeecd5d9f798b157334e4081017a3e79e426905d587cce003cf571eaa9f49a31"
+        }
+      ]
+    },
+    {
+      "file": "images/letter-counters-black-ground.jpg",
+      "kind": "image",
+      "width": 2048,
+      "height": 1368,
+      "sha256": "406b56a99c839587146f29ad32962a40cd8056020fc26d277d0c17971ae7b46a",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/john-cage/04__5.jpg",
+      "source_sha256": "406b56a99c839587146f29ad32962a40cd8056020fc26d277d0c17971ae7b46a",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Enlarged letter counters in the black-ground edition",
+      "renditions": [
+        {
+          "file": "images/letter-counters-black-ground-480.webp",
+          "width": 480,
+          "sha256": "ef1572d19a8f15a21c90c03ad34e3c1b0ac3dc9c50a8cfce89d49e8b4afe6aeb"
+        },
+        {
+          "file": "images/letter-counters-black-ground-960.webp",
+          "width": 960,
+          "sha256": "69633b6ecc81541c3eecb03673f9bbf16d381fc0bda6e17717ed7237f4b3c953"
+        },
+        {
+          "file": "images/letter-counters-black-ground-1600.webp",
+          "width": 1600,
+          "sha256": "47bb82aa63f3e9a97091e793d8e6f2373ec7dcfa15e7420eade2d001e208ec99"
+        },
+        {
+          "file": "images/letter-counters-black-ground-1920.webp",
+          "width": 1920,
+          "sha256": "21e05a8ae1cc98bc87200403f679429009e8229d0659c12cd1ee99d061892fc6"
+        }
+      ]
+    },
+    {
+      "file": "images/repetition-black-ground.jpg",
+      "kind": "image",
+      "width": 2048,
+      "height": 1368,
+      "sha256": "146d497be488142b35bb6ff8be1788a9a88f42ba9d57ce8330426e5317801fc9",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/john-cage/05__6.jpg",
+      "source_sha256": "146d497be488142b35bb6ff8be1788a9a88f42ba9d57ce8330426e5317801fc9",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Repeating pale letters in the black-ground presentation",
+      "renditions": [
+        {
+          "file": "images/repetition-black-ground-480.webp",
+          "width": 480,
+          "sha256": "9a6383c32c9730a8de3eee1b8023d887687cc1dfd69a26b74aaf29acb4f20c3a"
+        },
+        {
+          "file": "images/repetition-black-ground-960.webp",
+          "width": 960,
+          "sha256": "ea00a80c3b8aabd67e1238eddfc73f5e53a014e2e9c2e25be7b56fbceb94f6bc"
+        },
+        {
+          "file": "images/repetition-black-ground-1600.webp",
+          "width": 1600,
+          "sha256": "79423a9dfd5b5c4f8ed55ba4e096b104a22cda4ad50678c6dc92e759688870a5"
+        },
+        {
+          "file": "images/repetition-black-ground-1920.webp",
+          "width": 1920,
+          "sha256": "cb8461ac81ae94ced837ddd1a7eac7ee3d4a049bacab652e0382ca8178e41544"
+        }
+      ]
+    },
+    {
+      "file": "images/cover-black-ground.png",
+      "kind": "image",
+      "width": 3600,
+      "height": 2405,
+      "sha256": "937974549fea1beafcf7d4654986660951b6eb2e3c3c72d64932577b281347c6",
+      "source_file": "Cargo/Cargo-Editor-Originals-20261204/john-cage/01__1.png",
+      "source_sha256": "937974549fea1beafcf7d4654986660951b6eb2e3c3c72d64932577b281347c6",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "The grey book cover on a black field",
+      "renditions": [
+        {
+          "file": "images/cover-black-ground-480.webp",
+          "width": 480,
+          "sha256": "d52fdbd861469d473a7be5a19b966edbc271caa51005107c7979d693f6fb5ae3"
+        },
+        {
+          "file": "images/cover-black-ground-960.webp",
+          "width": 960,
+          "sha256": "d53d0130641993c12dc536b487fe522cba68f1ccc3787bb2ee34d7db6f548d55"
+        },
+        {
+          "file": "images/cover-black-ground-1600.webp",
+          "width": 1600,
+          "sha256": "da4a31986b597f8554a18c0a624d93dfdf2ec79c6acc1b35e41fdd6206c458b0"
+        },
+        {
+          "file": "images/cover-black-ground-1920.webp",
+          "width": 1920,
+          "sha256": "4fd409a3b5bef75f47b16914e38cdfc44c65a7bf942559e5a3e4716c70a2ba0d"
+        }
+      ]
+    },
+    {
+      "file": "images/cover-banner.jpg",
+      "kind": "image",
+      "width": 7136,
+      "height": 370,
+      "sha256": "e7e540aadaeecaf21ff2832709389f0d15ff30cb7d4312676709233dce6b599b",
+      "source_file": "Historical-Cargo/John-Cage.jpg",
+      "source_sha256": "e7e540aadaeecaf21ff2832709389f0d15ff30cb7d4312676709233dce6b599b",
+      "archive_commit": "b13900951245f996441836cb91035d939ae9686b",
+      "caption_en": "Narrow cover detail from the original portfolio banner",
+      "renditions": [
+        {
+          "file": "images/cover-banner-480.webp",
+          "width": 480,
+          "sha256": "bcf9bad420c4f69ac4795e784fff37b2b25756255c89ce2b988d2226e9996f84"
+        },
+        {
+          "file": "images/cover-banner-960.webp",
+          "width": 960,
+          "sha256": "efb9e313a67b21dbc9d81c02fdf323fb036d700155e32d823a0586d8fb9d8d72"
+        },
+        {
+          "file": "images/cover-banner-1600.webp",
+          "width": 1600,
+          "sha256": "4a79c0ba5c2b3446565b8485970a714fa6257b0e52329c1a0911539c66cac95c"
+        }
+      ]
+    },
+    {
+      "file": "images/portrait-cover.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 1600,
+      "sha256": "5d2a0fa32c75aa779b7b90785406368731d4ffa80d93fc32e082298357e417d2",
+      "source_file": "bocheng.meng/media/cases/john-cage/finished-book-cover-1280.webp",
+      "caption_en": "Full front cover in the narrow portrait presentation",
+      "renditions": [
+        {
+          "file": "images/portrait-cover-320.webp",
+          "width": 320,
+          "sha256": "18d81400b483800c7c7e7dc4b32daccf4c38e849e5e041cacb077e9575ad7462"
+        },
+        {
+          "file": "images/portrait-cover-480.webp",
+          "width": 480,
+          "sha256": "dd3a526bd2c10b1312977d1d11908bcd00d8e2878c6fbcf67ceefc6f405f4d03"
+        },
+        {
+          "file": "images/portrait-cover-640.webp",
+          "width": 640,
+          "sha256": "424cf9e1e52d12e1a4be680b1f8fc0189d8fbced982764b0895c5d41ff577c45"
+        },
+        {
+          "file": "images/portrait-cover-960.webp",
+          "width": 960,
+          "sha256": "0a28075776f3462382f140e4ccf073c5abd4b801904b2006a4b4b21fac25c8e8"
+        }
+      ]
     }
   ]
 }

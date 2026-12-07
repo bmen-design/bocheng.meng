@@ -14,6 +14,21 @@
             "caption": "Exploded suitcase above a Martian valley in the concept film"
           }
         ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/01-mars-travel-film.mp4",
+            "frame": "plate-bleed",
+            "caption": "Mars travel concept film with the finished programme title"
+          },
+          {
+            "file": "images/spaceflight-and-plant-companions.png",
+            "frame": "plate-bleed",
+            "caption": "Spaceflight references and questions about travelling with a companion plant"
+          }
+        ]
       }
     ]
   },
@@ -26,6 +41,11 @@
       {
         "span": "span-3up",
         "plates": [
+          {
+            "file": "images/02-personal-kit-map.png",
+            "frame": "plate-bleed",
+            "caption": "Personal kit concept map and proposed traveller profile"
+          },
           {
             "file": "images/possible-futures.png",
             "frame": "plate-frame-light",
@@ -57,9 +77,29 @@
             "caption": "Closed suitcase with exploded and open views of its shell"
           },
           {
-            "file": "images/lid-status-detail.png",
+            "file": "images/suitcase-turntable.mp4",
             "frame": "plate-bleed",
-            "caption": "Journey readings on the translucent suitcase lid"
+            "caption": "Turntable animation of the separated suitcase components"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/03-shell-growing-module-and-panel.png",
+            "frame": "plate-bleed",
+            "caption": "Case design and storyboards for packing and cabin use"
+          },
+          {
+            "file": "images/case-and-growing-module.png",
+            "frame": "plate-bleed",
+            "caption": "Growing chamber, removable module and controls on the lid"
+          },
+          {
+            "file": "images/packing-to-cabin.png",
+            "frame": "plate-bleed",
+            "caption": "Journey storyboard from home packing to cabin storage"
           }
         ]
       }
@@ -72,12 +112,27 @@
     ],
     "rows": [
       {
-        "span": "span-3up",
+        "span": "span-2",
         "plates": [
+          {
+            "file": "images/lid-status-detail.png",
+            "frame": "plate-bleed",
+            "caption": "Journey readings on the translucent suitcase lid"
+          },
           {
             "file": "images/plant-panel-hero.png",
             "frame": "plate-bleed",
             "caption": "The plant visible through the tinted care display"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/04-growing-interface-and-humidity.png",
+            "frame": "plate-bleed",
+            "caption": "Complete care flow and two views of the transparent lid"
           },
           {
             "file": "images/care-controls.png",
@@ -96,7 +151,22 @@
     ],
     "rows": [
       {
-        "span": "span-3up",
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/05-mars-community-identity.png",
+            "frame": "plate-bleed",
+            "caption": "Design criteria and Mars Community visual identity board"
+          },
+          {
+            "file": "images/criteria-and-sketches.png",
+            "frame": "plate-bleed",
+            "caption": "Design criteria, form references and early suitcase sketches"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
         "plates": [
           {
             "file": "images/wordmark-and-type.png",

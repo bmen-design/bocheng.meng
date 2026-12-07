@@ -19,7 +19,7 @@ function hierarchyURL(direction, skill) {
 
 function revealCrumb(crumb) {
   const path = crumb?.closest('.shell-path');
-  if (!path || path.scrollWidth <= path.clientWidth) return;
+  if (!path || path.scrollWidth <= path.clientWidth || matchMedia("(max-width: 840px)").matches) return;
   const bounds = path.getBoundingClientRect();
   const {left, right} = crumb.getBoundingClientRect();
   if (right > bounds.right) path.scrollLeft += right - bounds.right;

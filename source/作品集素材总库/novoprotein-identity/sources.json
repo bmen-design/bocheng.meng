@@ -287,6 +287,195 @@
       "source_file": "Cargo/Cargo-Editor-Originals-20261204/novoprotein-identity/14__Novoprotein_Brand_13_Presentation_Image_Cover.png",
       "source_sha256": "c6b736323c79d00755f973f03a7b2f74452a68c67dc8b1677b3c93f57c053e50",
       "archive_commit": "b13900951245f996441836cb91035d939ae9686b"
+    },
+    {
+      "source_sha256": "07f5aefbaa5103209ed00ca4d3cbce803a746fd560aa7b9675755175ed1cbb41",
+      "kind": "image",
+      "caption_en": "Blue and orange folds pass behind three flat bands; a fine line travels around the outside on warm white.",
+      "file": "images/folded-ribbon-on-cream.jpg",
+      "width": 8000,
+      "height": 4500,
+      "bytes": 1872771,
+      "sha256": "07f5aefbaa5103209ed00ca4d3cbce803a746fd560aa7b9675755175ed1cbb41",
+      "source_file_alias": "alternates/folded-ribbon-on-cream.jpg"
+    },
+    {
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 87224,
+      "sha256": "8917fb845cdd09f0b7918d0e7c15e5c49498f4be4ea005c309a23fb63df9fbd6",
+      "caption_en": "Small-scale comparisons of the earlier and refined wordmarks on white and orange.",
+      "file": "images/wordmark-refinement.png",
+      "source_file_alias": "alternates/wordmark-refinement.png"
+    },
+    {
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 25425,
+      "sha256": "ca00fd6d0760ac2e82c4fd8b97eabe75d92c7204b42f098f89609baddb9f065b",
+      "caption_en": "The construction drawing marks spacing between individual letters.",
+      "file": "images/wordmark-spacing.png",
+      "source_file_alias": "alternates/wordmark-spacing.png"
+    },
+    {
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 399086,
+      "sha256": "5f672eb4c33688b0a7a11210be1e1bf5a5fd6cdfdab9d86f02fdc6c6985e2aba",
+      "caption_en": "Six illustrations share a warm-to-cool depth treatment across ribbon, ring and solid forms.",
+      "file": "images/illustration-family.png",
+      "source_file_alias": "alternates/illustration-family.png"
+    },
+    {
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 175905,
+      "sha256": "38f617393da7828dc7b74ab37764d6bb0b1d697c53f9d71b7b6d8aaac669fae5",
+      "caption_en": "Type hierarchy and spacing relationships for a headline, subtitle and running text.",
+      "file": "images/type-spacing.png",
+      "source_file_alias": "alternates/type-spacing.png"
+    },
+    {
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 2106461,
+      "sha256": "f184e0414410f768488f81de80d82f8fcee82287d71c787c9d579d2b8e728d83",
+      "caption_en": "Large chapter number and title beside a laboratory photograph on an orange section divider.",
+      "file": "images/photographic-section.png",
+      "source_file_alias": "alternates/photographic-section.png"
+    },
+    {
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 224903,
+      "sha256": "fa06ff8308919e924830b65db9b4e43386c266c05f46dc41760191d6f9b14e23",
+      "caption_en": "The text slide places four columns beneath a shared rule.",
+      "file": "images/four-column-layout.png",
+      "source_file_alias": "alternates/four-column-layout.png"
+    },
+    {
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 1836263,
+      "sha256": "21886061926ba47049641af1f33c27519d51149e81c405f0e6676630f3d43123",
+      "caption_en": "The image-led version retains the text structure on the left and gives the right half to photographs and captions.",
+      "file": "images/image-text-layout.png",
+      "source_file_alias": "alternates/image-text-layout.png"
+    },
+    {
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 2976290,
+      "sha256": "32774d594aec263b1a64fda13d4d90ba827443ea2f57d8203f7a659a2d311a15",
+      "caption_en": "Two rows of laboratory photography with space for titles and captions.",
+      "file": "images/laboratory-image-grid.png",
+      "source_file_alias": "alternates/laboratory-image-grid.png"
+    },
+    {
+      "kind": "image",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 137578,
+      "sha256": "711a216786a475b437b838906c6cf56d7667a79ef7172f9a0fe9723069ea9f28",
+      "caption_en": "A chapter statement set in pale serif type on orange.",
+      "file": "images/typographic-statement.png",
+      "source_file_alias": "alternates/typographic-statement.png"
+    },
+    {
+      "source_sha256": "dca0b81aa753274e11ebbd395237c0cc5feb9bc38e3caf9241762c7243af1562",
+      "kind": "image",
+      "caption_en": "The orange production wordmark on transparency.",
+      "file": "images/master-wordmark-orange.png",
+      "width": 2030,
+      "height": 361,
+      "bytes": 14830,
+      "sha256": "dca0b81aa753274e11ebbd395237c0cc5feb9bc38e3caf9241762c7243af1562",
+      "source_file_alias": "alternates/master-wordmark-orange.png"
+    },
+    {
+      "source_sha256": "3161ada7fddc9a7bc737e377f0010f4e5835ff4fbf9d7e8d33f7cca581e2db7a",
+      "kind": "image",
+      "caption_en": "The white production wordmark on transparency for dark grounds.",
+      "file": "images/master-wordmark-white.png",
+      "width": 2030,
+      "height": 361,
+      "bytes": 14213,
+      "sha256": "3161ada7fddc9a7bc737e377f0010f4e5835ff4fbf9d7e8d33f7cca581e2db7a",
+      "source_file_alias": "alternates/master-wordmark-white.png"
+    },
+    {
+      "source_sha256": "09b15e4e912a8abfd757bb9e181ad7bcd21ac7bd483f99427b6cba9fe994e0d9",
+      "kind": "image",
+      "caption_en": "The standalone four-letter novo short mark in orange.",
+      "file": "images/master-short-mark.png",
+      "width": 810,
+      "height": 170,
+      "bytes": 5619,
+      "sha256": "09b15e4e912a8abfd757bb9e181ad7bcd21ac7bd483f99427b6cba9fe994e0d9",
+      "source_file_alias": "alternates/master-short-mark.png"
+    },
+    {
+      "source_sha256": "d66da803f93fcd044eb0c01f6e623a4983fee77a50cf151661f93c7676d8fba0",
+      "kind": "image",
+      "caption_en": "The final Illustrator artboard labels a reduced wordmark at a width of 120 px.",
+      "file": "images/wordmark-120px-test.png",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 16001,
+      "sha256": "50d0e3bace46dfef4c6b5a3c7c6262cab12e463f1b0e3033102410b328dc0b4e",
+      "source_file_alias": "alternates/wordmark-120px-test.png"
+    },
+    {
+      "source_sha256": "6b52d8225ba72827666b416652f6e30f6b7d74e9ef03617a3f08c352a20868a3",
+      "kind": "image",
+      "caption_en": "A short service name fits on one line beneath the wordmark. A longer product name wraps onto a second line.",
+      "file": "images/service-name-lockups.png",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 109738,
+      "sha256": "2200e7bd213f720c47389a5e590050c83f06de995e7025069dd6df6e14494753",
+      "source_file_alias": "alternates/service-name-lockups.png"
+    },
+    {
+      "source_sha256": "6b52d8225ba72827666b416652f6e30f6b7d74e9ef03617a3f08c352a20868a3",
+      "kind": "image",
+      "caption_en": "A construction diagram uses the o from the wordmark to set its clear space on all four sides.",
+      "file": "images/guide-wordmark-clear-space.png",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 83711,
+      "sha256": "d6969eafab2721751901c7012a3ea792a492253b9fa27653d83265abd65cd44d",
+      "source_file_alias": "alternates/guide-wordmark-clear-space.png"
+    },
+    {
+      "source_sha256": "6b52d8225ba72827666b416652f6e30f6b7d74e9ef03617a3f08c352a20868a3",
+      "kind": "image",
+      "caption_en": "The Noto Sans specimen opens the leading from 110% at 80 px to 140% at 16 px.",
+      "file": "images/body-type-leading.png",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 207046,
+      "sha256": "6035741f16c81527ea70c9bba00de5004bf8ccc764531aa3824ca989d9f8f5a7",
+      "source_file_alias": "alternates/body-type-leading.png"
+    },
+    {
+      "source_sha256": "6b52d8225ba72827666b416652f6e30f6b7d74e9ef03617a3f08c352a20868a3",
+      "kind": "image",
+      "caption_en": "The guide places a complete illustration beside an edge crop and a smaller image accompanying text.",
+      "file": "images/illustration-scale-and-crop.png",
+      "width": 2400,
+      "height": 1350,
+      "bytes": 284023,
+      "sha256": "f8ee8c9deb25913666713d8d3c8e87c4aa48f8b4a653be2c1f55705a6e4930b5",
+      "source_file_alias": "alternates/illustration-scale-and-crop.png"
     }
   ],
   "gallery_structure": [

@@ -10,8 +10,9 @@
         "plates": [
           {
             "file": "images/04-two-squares.png",
-            "frame": "plate-bleed",
-            "caption": "Two black squares hold contrasting arrangements of the same words"
+            "frame": "plate-frame-light",
+            "caption": "Two black squares hold contrasting arrangements of the same words",
+            "color": "#eceae6"
           }
         ]
       }
@@ -24,17 +25,39 @@
     ],
     "rows": [
       {
-        "span": "span-2",
+        "span": "span-3up",
         "plates": [
           {
-            "file": "images/orbiting-words.png",
+            "file": "images/pinned-variations.png",
             "frame": "plate-bleed",
-            "caption": "Small words rotate around a pale oval"
+            "caption": "Pinned typography studies comparing rings, wedges, squares and columns"
+          },
+          {
+            "file": "images/orbiting-words.png",
+            "frame": "plate-frame-light",
+            "caption": "Small words rotate around a pale oval",
+            "color": "#eceae6"
           },
           {
             "file": "images/rings-and-letters.png",
+            "frame": "plate-frame-light",
+            "caption": "Concentric rings extend from a dark block of type",
+            "color": "#eceae6"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/paired-spreads-black-ground.jpg",
             "frame": "plate-bleed",
-            "caption": "Concentric rings extend from a dark block of type"
+            "caption": "Ring study and outlined square spreads presented together"
+          },
+          {
+            "file": "images/three-spread-composition.jpg",
+            "frame": "plate-bleed",
+            "caption": "Three spreads comparing dispersing, tapered and orbiting type"
           }
         ]
       }
@@ -51,13 +74,15 @@
         "plates": [
           {
             "file": "images/03-title-spread.png",
-            "frame": "plate-bleed",
-            "caption": "A small title block on an open grey spread"
+            "frame": "plate-frame-light",
+            "caption": "A small title block on an open grey spread",
+            "color": "#eceae6"
           },
           {
             "file": "images/steps-and-columns.png",
-            "frame": "plate-bleed",
-            "caption": "Small stepped rectangles opposite a block of tightly set words"
+            "frame": "plate-frame-light",
+            "caption": "Small stepped rectangles opposite a block of tightly set words",
+            "color": "#eceae6"
           }
         ]
       },
@@ -65,14 +90,74 @@
         "span": "span-2",
         "plates": [
           {
+            "file": "images/outline-and-arc.png",
+            "frame": "plate-frame-light",
+            "caption": "Outlined square and pale arc across the gutter",
+            "color": "#eceae6"
+          },
+          {
             "file": "images/05-repetition.png",
-            "frame": "plate-bleed",
-            "caption": "Repeated letterforms taper towards the book’s gutter"
+            "frame": "plate-frame-light",
+            "caption": "Repeated letterforms taper towards the book’s gutter",
+            "color": "#eceae6"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/letter-counters.png",
+            "frame": "plate-frame-light",
+            "caption": "Overlapping letter counters enclose a small block of text",
+            "color": "#eceae6"
           },
           {
             "file": "images/06-scattered-words.png",
+            "frame": "plate-frame-light",
+            "caption": "Isolated words scattered across overlapping grey rectangles",
+            "color": "#eceae6"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/dispersing-type.png",
+            "frame": "plate-frame-light",
+            "caption": "Small words dispersed within a dark rectangular field",
+            "color": "#eceae6"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/title-black-ground.jpg",
             "frame": "plate-bleed",
-            "caption": "Isolated words scattered across overlapping grey rectangles"
+            "caption": "Quiet title spread presented against a black field"
+          },
+          {
+            "file": "images/steps-black-ground.png",
+            "frame": "plate-bleed",
+            "caption": "Stepped rectangles and narrow text columns on black"
+          },
+          {
+            "file": "images/letter-counters-black-ground.jpg",
+            "frame": "plate-bleed",
+            "caption": "Enlarged letter counters in the black-ground edition"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/repetition-black-ground.jpg",
+            "frame": "plate-bleed",
+            "caption": "Repeating pale letters in the black-ground presentation"
           }
         ]
       }
@@ -85,7 +170,7 @@
     ],
     "rows": [
       {
-        "span": "span-2",
+        "span": "span-3up",
         "plates": [
           {
             "file": "images/01-cover.png",
@@ -93,9 +178,41 @@
             "caption": "Closed grey cover with Cage’s name in a black block"
           },
           {
-            "file": "images/02-designers-note.png",
+            "file": "images/cover-black-ground.png",
             "frame": "plate-bleed",
-            "caption": "The designer’s note opposite a quotation from Cage"
+            "caption": "The grey book cover on a black field"
+          },
+          {
+            "file": "images/portrait-cover.webp",
+            "frame": "plate-bleed",
+            "caption": "Full front cover in the narrow portrait presentation"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/book-credits.png",
+            "frame": "plate-frame-light",
+            "caption": "Book credits facing the abbreviated title on grey paper",
+            "color": "#eceae6"
+          },
+          {
+            "file": "images/02-designers-note.png",
+            "frame": "plate-frame-light",
+            "caption": "The designer’s note opposite a quotation from Cage",
+            "color": "#eceae6"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/cover-banner.jpg",
+            "frame": "plate-bleed",
+            "caption": "Narrow cover detail from the original portfolio banner"
           }
         ]
       }

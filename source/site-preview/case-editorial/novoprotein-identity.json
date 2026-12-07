@@ -24,6 +24,27 @@
     ],
     "rows": [
       {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/ribbon-study-transparent.png",
+            "frame": "plate-frame-light",
+            "caption": "Orange and blue ribbon study on a transparent ground",
+            "color": "#eceae6"
+          },
+          {
+            "file": "images/open-ribbon-on-cream.jpg",
+            "frame": "plate-bleed",
+            "caption": "Orange ribbon tips around an open triangular fold"
+          },
+          {
+            "file": "images/folded-ribbon-on-cream.jpg",
+            "frame": "plate-bleed",
+            "caption": "Folded ribbon with three flat bands on warm white"
+          }
+        ]
+      },
+      {
         "span": "span-2",
         "plates": [
           {
@@ -35,6 +56,21 @@
             "file": "images/branching-mass-on-cream.jpg",
             "frame": "plate-bleed",
             "caption": "Branching protein mass assembled from overlapping orange and blue lobes"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/illustration-family.png",
+            "frame": "plate-bleed",
+            "caption": "Six protein illustrations from the brand guidelines"
+          },
+          {
+            "file": "images/illustration-scale-and-crop.png",
+            "frame": "plate-bleed",
+            "caption": "Full illustration, edge crop and small editorial placement"
           }
         ]
       }
@@ -50,6 +86,41 @@
         "span": "span-3up",
         "plates": [
           {
+            "file": "images/existing-materials.png",
+            "frame": "plate-bleed",
+            "caption": "Audit of earlier palette, wordmarks and product graphics"
+          },
+          {
+            "file": "images/research-sector-colours.png",
+            "frame": "plate-bleed",
+            "caption": "Biotech reference board comparing colours across peer brands"
+          },
+          {
+            "file": "images/research-market-comparison.png",
+            "frame": "plate-bleed",
+            "caption": "Research comparison of NANFU’s domestic and overseas websites"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/research-scope-and-deliverables.png",
+            "frame": "plate-bleed",
+            "caption": "Studio research scope and proposed identity deliverables"
+          },
+          {
+            "file": "images/identity-colour-palette.png",
+            "frame": "plate-bleed",
+            "caption": "Orange, blue and neutral swatches from the identity guidelines"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
             "file": "images/wordmark-on-cream.png",
             "frame": "plate-bleed",
             "caption": "Orange English wordmark centred on a warm cream field"
@@ -58,11 +129,6 @@
             "file": "images/wordmark-reversed-orange.png",
             "frame": "plate-bleed",
             "caption": "White English wordmark on the primary orange background"
-          },
-          {
-            "file": "images/identity-colour-palette.png",
-            "frame": "plate-bleed",
-            "caption": "Orange, blue and neutral swatches from the identity guidelines"
           }
         ]
       }
@@ -78,20 +144,50 @@
         "span": "span-3up",
         "plates": [
           {
+            "file": "images/client-booth-reference-photos.png",
+            "frame": "plate-bleed",
+            "caption": "Trade show booth photographs supplied by the client"
+          },
+          {
             "file": "images/booth-type-specimens.png",
             "frame": "plate-frame-light",
             "caption": "The same booth message in two contrasting typefaces",
             "color": "#ffffff"
           },
           {
-            "file": "images/typefaces.png",
+            "file": "images/headline-hierarchy-study.png",
             "frame": "plate-bleed",
-            "caption": "Alphabet and numeral specimens for the three approved typefaces"
-          },
+            "caption": "Headline and body text scale on an orange field"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
           {
             "file": "images/guide-opening-light.png",
             "frame": "plate-bleed",
             "caption": "Geometric headline and serif introduction on a guide opener"
+          },
+          {
+            "file": "images/typefaces.png",
+            "frame": "plate-bleed",
+            "caption": "Alphabet and numeral specimens for the three approved typefaces"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/type-spacing.png",
+            "frame": "plate-bleed",
+            "caption": "Headline, subtitle and body spacing in the guide"
+          },
+          {
+            "file": "images/body-type-leading.png",
+            "frame": "plate-bleed",
+            "caption": "Noto Sans line spacing across four type sizes"
           }
         ]
       }
@@ -107,20 +203,138 @@
         "span": "span-3up",
         "plates": [
           {
+            "file": "images/original-no-gap-study.png",
+            "frame": "plate-bleed",
+            "caption": "Vertical guides mark the original spacing between n and o"
+          },
+          {
             "file": "images/wordmark-before-after-at-equal-x-height.png",
             "frame": "plate-frame-light",
             "caption": "Original and refined wordmarks aligned at equal letter height",
             "color": "#fafafa"
           },
           {
+            "file": "images/wordmark-ro-counter-detail.png",
+            "frame": "plate-bleed",
+            "caption": "Original and revised r and o at matching scale"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/wordmark-at-small-scale.png",
+            "frame": "plate-bleed",
+            "caption": "Original and revised marks on white and orange"
+          },
+          {
+            "file": "images/wordmark-refinement.png",
+            "frame": "plate-bleed",
+            "caption": "Guide variant with enlarged notes beside four small wordmarks"
+          },
+          {
+            "file": "images/wordmark-120px-test.png",
+            "frame": "plate-bleed",
+            "caption": "Reduced English wordmark at its labelled screen width"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/wordmark-spacing.png",
+            "frame": "plate-bleed",
+            "caption": "Wordmark construction with optical spacing between letter pairs"
+          },
+          {
+            "file": "images/wordmark-final-spacing-detail.png",
+            "frame": "plate-bleed",
+            "caption": "Enlarged letter spacing values in the final wordmark"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
             "file": "images/wordmark-clear-space.png",
             "frame": "plate-bleed",
             "caption": "Clear space around the wordmark measured with its o"
           },
           {
+            "file": "images/guide-wordmark-clear-space.png",
+            "frame": "plate-bleed",
+            "caption": "Guide margins measured against the width of the o"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
             "file": "images/guide-descriptor-position.png",
             "frame": "plate-bleed",
             "caption": "Service descriptor aligned beneath the lowercase p"
+          },
+          {
+            "file": "images/service-name-lockups.png",
+            "frame": "plate-bleed",
+            "caption": "Service and product descriptors in one and two lines"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/wordmark-single-line-service.png",
+            "frame": "plate-bleed",
+            "caption": "Single service descriptor aligned beneath the English wordmark"
+          },
+          {
+            "file": "images/wordmark-two-line-product.png",
+            "frame": "plate-bleed",
+            "caption": "Longer product name set on two lines"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/novo-short-mark-origin.png",
+            "frame": "plate-bleed",
+            "caption": "Four orange letters selected from the full wordmark"
+          },
+          {
+            "file": "images/short-mark-avatar.png",
+            "frame": "plate-bleed",
+            "caption": "Short novo mark aligned in square and circular containers"
+          },
+          {
+            "file": "images/master-short-mark.png",
+            "frame": "plate-frame-light",
+            "caption": "Orange novo production mark on transparency",
+            "color": "#eceae6"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/master-wordmark-orange.png",
+            "frame": "plate-frame-light",
+            "caption": "Orange Novoprotein production wordmark on transparency",
+            "color": "#eceae6"
+          },
+          {
+            "file": "images/master-wordmark-white.png",
+            "frame": "plate-frame-light",
+            "caption": "White Novoprotein production wordmark on transparency",
+            "color": "#eceae6"
           }
         ]
       }
@@ -141,9 +355,59 @@
             "caption": "Orange cover title beside an inset photograph of sample tubes"
           },
           {
+            "file": "images/photographic-section.png",
+            "frame": "plate-bleed",
+            "caption": "Orange section divider with a photograph of sample tubes"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/deck-photo-inset.png",
+            "frame": "plate-bleed",
+            "caption": "Petri dish photograph inset alongside the orange title"
+          },
+          {
             "file": "images/deck-photo-full-bleed.png",
             "frame": "plate-bleed",
             "caption": "White slide title over a full-width Petri dish photograph"
+          }
+        ]
+      },
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/typographic-statement.png",
+            "frame": "plate-bleed",
+            "caption": "Chapter introduction in cream serif lettering on orange"
+          },
+          {
+            "file": "images/four-column-layout.png",
+            "frame": "plate-bleed",
+            "caption": "Four text columns sharing a rule beneath the headline"
+          },
+          {
+            "file": "images/image-text-layout.png",
+            "frame": "plate-bleed",
+            "caption": "Two laboratory photographs alongside a headline and text"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/laboratory-image-grid.png",
+            "frame": "plate-bleed",
+            "caption": "Laboratory photo grid with individual titles and captions"
+          },
+          {
+            "file": "images/sixteen-slide-overview.png",
+            "frame": "plate-bleed",
+            "caption": "Sixteen cover, section and content layouts from the template"
           }
         ]
       }

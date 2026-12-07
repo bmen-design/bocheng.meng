@@ -2,6 +2,8 @@
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 
+from png_alpha import MATTE, png_needs_matte
+
 # The CSS collapses three columns to one, and four columns to two, on phones.
 IMAGE_SIZES = {
     "span-4": "100vw",
@@ -11,7 +13,7 @@ IMAGE_SIZES = {
 }
 
 
-def gallery_rows(section, project, media):
+def gallery_rows(section, project, media, directory):
     for row in section["rows"]:
         span = row["span"]
         gallery = ET.Element("div", {"class": f"case-gallery case-pair {span}"})
@@ -20,14 +22,18 @@ def gallery_rows(section, project, media):
             record = media[file]
             width, height = record["width"], record["height"]
             figure = ET.SubElement(gallery, "figure")
-            classes = ["case-plate", plate["frame"]]
+            transparent = png_needs_matte(directory / file, record["sha256"])
+            treatment = "plate-frame-light" if transparent else plate["frame"]
+            classes = ["case-plate", treatment]
+            if transparent:
+                classes.append("plate-transparent")
             if width < 900:
                 classes.append("plate-capped")
             if height > 3 * width:
                 classes.append("plate-scroll")
             style = f"--plate-width: {width}px"
-            if plate["frame"] != "plate-bleed":
-                style += "; --plate-background: " + plate["color"]
+            if treatment != "plate-bleed":
+                style += "; --plate-background: " + (MATTE if transparent else plate["color"])
             frame = ET.SubElement(figure, "div", {"class": " ".join(classes), "style": style})
             attrs = {"src": "/library/" + project["slug"] + "/" + quote(file),
                      "width": str(width), "height": str(height)}

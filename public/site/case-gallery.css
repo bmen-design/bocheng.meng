@@ -23,6 +23,9 @@
   border: 0;
   background: var(--plate-background);
 }
+.case-plate.plate-transparent {
+  padding: clamp(20px, 3.5vw, 44px);
+}
 .case-plate > :is(img, video) {
   display: block;
   max-width: min(100%, calc(var(--plate-width) / var(--plate-density, 1)));
