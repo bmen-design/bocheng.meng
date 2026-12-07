@@ -35,7 +35,8 @@
   scroll-margin-block-start: calc(var(--case-topbar-height, 0px) + var(--case-anchor-space));
 }
 
-[data-case-study] > [data-case-section] ~ [data-case-section] {
+/* Adjacent sections need a map opening only in the sticky host template. */
+[data-case-study] > [data-case-section] + [data-case-section] {
   margin-block-start: var(--case-map-gap);
 }
 
@@ -56,6 +57,6 @@
   inset-block-start: auto;
 }
 
-[data-case-study][data-case-flow] > [data-case-section] ~ [data-case-section] {
+[data-case-study][data-case-flow] > [data-case-section] + [data-case-section] {
   margin-block-start: 0;
 }

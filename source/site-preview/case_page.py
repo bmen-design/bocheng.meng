@@ -104,9 +104,7 @@ class Manuscript(HTMLParser):
             properties["data-narrow-layout"] = "stack"
             if "align-items:center" in attrs["style"]:
                 properties["class"] += " align-center"
-        if tag == "figcaption":
-            properties["class"] = "stripe-dev-summary"
-        elif tag == "svg" and properties.get("role") == "img":
+        if tag == "svg" and properties.get("role") == "img":
             properties["class"] = "case-image"
         elif tag == "video":
             properties["aria-label"] = FILM_CAPTIONS[Path(attrs["src"]).stem]
@@ -164,10 +162,14 @@ class Manuscript(HTMLParser):
                 self.paragraph(line)
         root = ET.fromstring("<article>" + "\n".join(self.output) + "</article>")
         for figure in root.iter("figure"):
-            caption = figure.findtext("figcaption")
-            for crop in figure.findall(".//svg[@role='img']"):
-                if caption:
-                    crop.set("aria-label", caption.strip())
+            caption = figure.find("figcaption")
+            if caption is not None:
+                figure.remove(caption)
+                figure.append(caption)
+                label = "".join(caption.itertext()).strip()
+                if label:
+                    for crop in figure.findall(".//svg[@role='img']"):
+                        crop.set("aria-label", label)
         for crop in root.findall(".//svg[@role='img']"):
             if not crop.get("aria-label"):
                 stem = Path(crop.find(".//image").get("href")).stem
@@ -190,7 +192,7 @@ class Manuscript(HTMLParser):
                 continue
             if child.get("class") == "case-caption" and group is not None:
                 child.tag = "figcaption"
-                child.set("class", "stripe-dev-summary")
+                del child.attrib["class"]
                 group.append(child)
                 group = None
                 continue

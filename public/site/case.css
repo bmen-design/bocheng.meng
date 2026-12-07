@@ -1,7 +1,10 @@
 /* Structural spacing for the two existing canvases and the reading surface. */
 main[data-case-study] {
   --case-anchor-space: var(--space-3);
-  --reveal-height: 43svh;
+  --case-caption-gap: 8px;
+  --case-heading-gap: 16px;
+  --case-block-gap: 32px;
+  --reveal-height: min(240px, 50svh);
   --case-frame-height: 56svh;
   flex: none;
   position: relative;
@@ -34,23 +37,48 @@ main[data-case-study] {
 .case-hero iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
 [data-reveal-window] { height: var(--reveal-height); pointer-events: none; }
 @media (max-width: 700px) {
-  main[data-case-study] { --reveal-height: 36svh; --case-frame-height: var(--reveal-height); }
+  main[data-case-study] { --case-frame-height: var(--reveal-height); }
   .case-hero { height: 30svh; }
 }
 @media (max-width: 430px) and (max-aspect-ratio: 1/2) {
   main[data-case-study] { --case-frame-height: calc(var(--reveal-height) * 1.25); }
 }
-@media (max-width: 360px) and (orientation: portrait) {
-  main[data-case-study] { --reveal-height: 40svh; }
-}
 @media (max-height: 450px) and (orientation: landscape) {
-  main[data-case-study] { --reveal-height: 48svh; --case-frame-height: max(10.5rem, 49svh); }
+  main[data-case-study] { --case-frame-height: max(10.5rem, 49svh); }
 }
 [data-chapter-heading] { scroll-margin-block-start: calc(var(--case-topbar-height) + var(--case-anchor-space)); }
 body [data-case-study] .c-gBwTof :is(b, strong) { font-weight: inherit; }
 
+main > [data-case-section] { padding-block: var(--case-block-gap) 0; }
+#__next main > [data-case-section]:has(.project-facts) {
+  --toolbar-title-gap: var(--case-block-gap);
+  --title-info-gap: var(--case-heading-gap);
+  --info-gallery-gap: var(--case-block-gap);
+}
+[data-case-section] .project-facts { padding-block-end: 0; }
+[data-case-section] .c-cUoLFD > h2[data-chapter-heading] {
+  font-size: 20px;
+  line-height: 24px;
+  color: var(--colors-foreground);
+  margin-block: 0 var(--case-heading-gap);
+}
+@media (min-width: 960px) {
+  [data-case-section] .c-cUoLFD > h2[data-chapter-heading] {
+    font-size: 24px;
+    line-height: 28px;
+  }
+}
+/* Full-width reading blocks provide their own trailing space. Comparison
+   rows inside them keep the two-dimensional gutter from grid.css. */
+#__next .c-dDmWjQ .case-body { row-gap: 0; }
 .case-body > * { min-width: 0; grid-column: 1 / -1; }
-.case-body > .c-gBwTof { grid-column: span 2; }
+.case-body > .c-gBwTof { grid-column: span 2; gap: 0; }
+.case-body > .c-gBwTof > :not(.case-caption) + :not(.case-caption) {
+  margin-block-start: var(--case-heading-gap);
+}
+.case-body > .c-gBwTof > :last-child:not(.case-caption) {
+  margin-block-end: var(--case-block-gap);
+}
 @media (min-width: 1281px) and (max-width: 1489px) and (pointer: fine) {
   .case-body > .c-gBwTof { grid-column: span 1; }
 }
