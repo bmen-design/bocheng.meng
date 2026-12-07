@@ -64,7 +64,8 @@ def main():
             if image.is_file() and not image.name.startswith("."):
                 paths.add("library/" + slug + "/images/" + image.name)
     paths.difference_update({"editions-map/merch.js"})
-    prefix = re.compile(r"""(?P<start>["'(,\s])/(?=(?:site|m-style|library|media|case-study-nodes|editions-map|work)(?:/|["'])|[?"'])""")
+    prefix = re.compile(r"""(?P<start>["'(,\s])/(?=(?:site|m-style|library|media|case-study-nodes|editions-map|work)(?:/|["']))""")
+    home_href = re.compile(r"""(\bhref=["'])/(?=[?#"'])""")
     def rebase(text, target):
         # The hero document's base is editions-map/, at the same depth as site/.
         parent = Path(target).parent
@@ -72,6 +73,8 @@ def main():
         # A JS module specifier must start with . or / unless it names an import-map key.
         relroot = relroot or "./"
         text = prefix.sub(lambda m: m.group("start") + relroot, text)
+        if target.endswith(".html"):
+            text = home_href.sub(lambda m: m[1] + relroot, text)
         if target == "site/home-route.js":
             # location.assign() is relative to the top-level home page, unlike module imports.
             text = text.replace("location.assign('../work/'", "location.assign('./work/'")
@@ -87,7 +90,9 @@ def main():
             raise FileNotFoundError(src)
         dst = output / path
         dst.parent.mkdir(parents=True, exist_ok=True)
-        if dst.suffix in {".css", ".js"}:
+        # Authored stylesheets use relative asset URLs. Copy their CSS verbatim,
+        # including the literal slash M+STYLE uses for its section labels.
+        if dst.suffix == ".js":
             dst.write_text(rebase(src.read_text(), path))
         elif not dst.exists() or not src.samefile(dst):
             shutil.copyfile(src, dst)

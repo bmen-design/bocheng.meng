@@ -216,7 +216,7 @@ body .c-cUoLFD > .c-gpJXAo {
 }
 body .c-cUoLFD > .c-gpJXAo::before,
 body .c-ilWcXl-ieJbTfQ-css dt.c-gCmjmW > .c-PJLV::before,
-body [cmdk-group-heading]::before { content: "../" / ""; }
+body [cmdk-group-heading]::before { content: "/" / ""; }
 
 /* Detail dialogs keep their colon labels. */
 body dt.c-gCmjmW:not(.c-ilWcXl-ieJbTfQ-css dt) > .c-PJLV::after { content: ":" / ""; }

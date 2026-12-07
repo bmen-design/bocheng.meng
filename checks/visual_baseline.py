@@ -21,6 +21,9 @@ def check(browser, base, width, font_size, line_height):
     metrics = page.locator(".PJLV-ijVENBK-css p").first.evaluate(
         "(p) => { const s = getComputedStyle(p); return [s.fontSize, s.lineHeight, s.fontWeight] }")
     assert metrics == [font_size, line_height, "300"], metrics
+    labels = page.locator(".c-cUoLFD > .c-gpJXAo, .project-facts dt > .c-PJLV")
+    prefixes = labels.evaluate_all("els => els.map(el => getComputedStyle(el, '::before').content)")
+    assert len(prefixes) == 13 and all(prefix.startswith('"/"') for prefix in prefixes), prefixes
     assert page.evaluate("document.querySelector('.shell-path').getBoundingClientRect().right <= "
                          "document.querySelector('.shell-action').getBoundingClientRect().left")
     page.locator("[data-reveal-window]").first.evaluate("el => el.scrollIntoView({block:'center'})")
