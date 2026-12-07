@@ -1,6 +1,99 @@
 """Apply the manuscript's editorial notes to the media that immediately follow."""
 import re
+from pathlib import PurePosixPath
 from xml.etree import ElementTree as ET
+
+
+# These are photographs, finished mockups, or book spreads. Unknown artwork
+# (including UI boards and identity specifications) gets a light backing.
+BLEED = {
+    "ldtx": {"stage-wall-panorama", "performance-reference", "print-pattern-detail",
+             "01-printed-layouts", "posters-around-a-corner", "overhead-composition"},
+    "optech-museum": {"museum-facade", "entrance-and-stairs", "07-gallery-wayfinding",
+                      "stacked-cards", "01-frame-on-tote", "hubble-print", "museum-shirts",
+                      "embroidered-cap", "handheld-homepage", "gallery-panorama",
+                      "pei-projection", "circuit-board-mark"},
+    "urban-interactions": {"platform-poster-pair", "station-display", "04-posters-in-motion",
+                           "street-banners", "four-poster-wall", "city-billboard", "street-lightbox",
+                           "street-pole", "printed-programme", "sound-tote", "exhibition-wristbands",
+                           "role-passes", "paired-totes", "cuff-patch", "05-handheld-recorder",
+                           "gift-preview-in-hand"},
+    "the-red-pack": {"01-mars-travel-film", "suitcase-turntable"},
+}
+DARK = {
+    "novoprotein-identity": {"ribbon-study-transparent"},
+    "the-red-pack": {"plant-panel-hero", "lid-status-detail", "device-icons"},
+}
+# Keep these four outdoor applications in their authored sequence on one row.
+STREET_APPLICATIONS = ("street-banners", "four-poster-wall", "city-billboard", "street-lightbox")
+ROW_CLASSES = {2: "span-2", 3: "span-3up", 4: "span-4up"}
+
+
+def frame_artwork(container, slug):
+    """Wrap each original once, leaving its caption outside the frame."""
+    for index, item in enumerate(container):
+        if item.tag not in {"img", "video"}:
+            frame_artwork(item, slug)
+            continue
+        stem = PurePosixPath(item.attrib["src"]).stem
+        if stem in DARK.get(slug, ()):
+            surface = "plate-frame-dark"
+        elif slug in {"john-cage", "the-moon-zine"} or stem in BLEED.get(slug, ()):
+            surface = "plate-bleed"
+        else:
+            surface = "plate-frame-light"
+        frame = ET.Element("span", {"class": "case-plate " + surface})
+        if item.tag == "img":
+            original = int(item.attrib["width"])
+            authored = re.search(r"--original-width:(\d+)px", item.get("style", ""))
+            if authored or original <= 1280 or item.get("data-image-layout") == "portrait":
+                limit = min(original, int(authored[1])) if authored else original
+                frame.set("class", frame.get("class") + " plate-capped")
+                frame.set("style", f"--plate-limit:{limit}px")
+        frame.append(item)
+        container[index] = frame
+
+
+def arrange_plates(group, slug):
+    """Keep authored rows and full plates. Pair the remaining adjacent tiles."""
+    pending = []
+    rows = []
+    def flush():
+        while pending:
+            count = min(2, len(pending))
+            if slug == "urban-interactions" and len(pending) >= 4:
+                names = tuple(PurePosixPath(p.find(".//img").attrib["src"]).stem for p in pending[:4])
+                if names == STREET_APPLICATIONS:
+                    count = 4
+            tiles = pending[:count]
+            del pending[:count]
+            if count == 1:
+                tile = tiles[0]
+                span = "span-2" if "plate-capped" in tile.get("class", "") or rows else "span-4"
+                tile.set("class", (tile.get("class", "") + " " + span).strip())
+                rows.append(tile)
+            else:
+                row = ET.Element("div", {"class": "case-pair " + ROW_CLASSES[count],
+                                         "data-layout": "comparison", "data-layout-source": "editorial"})
+                row.extend(tiles)
+                rows.append(row)
+
+    for item in group:
+        if "case-pair" in item.get("class", "").split():
+            flush()
+            item.set("class", item.get("class") + " " + ROW_CLASSES[len(item)])
+        elif item.tag != "figcaption":
+            image = item.find(".//img")
+            if image is not None and image.get("data-image-layout") != "full-width":
+                pending.append(item)
+                continue
+            flush()
+            item.set("class", (item.get("class", "") + " span-4").strip())
+        else:
+            flush()
+        rows.append(item)
+    flush()
+    group[:] = rows
 
 
 def comparison_rows(note, count):
@@ -26,12 +119,16 @@ def set_image_size(plate, treatment):
     if plate.tag != "img":
         return
     plate.set("data-image-layout", treatment)
-    if treatment.startswith("native"):
+    if treatment.startswith("native") and not plate.get("style"):
         plate.set("style", f'--original-width:{int(plate.get("width"))}px')
 
 
 def full_width_plates(note, count):
     """Locate the items described as full-width; adjacent plates keep their own size."""
+    if count == 2 and "再单列展示" in note:
+        return range(count)
+    if count and "首屏完整箱体" in note:
+        return [0, count - 1]
     if not count or not re.search(r"全宽|通栏|全幅|整行|占满内容宽度|纵向阅读", note):
         return []
     if "依次全宽" in note:
@@ -47,7 +144,7 @@ def full_width_plates(note, count):
     return [0]
 
 
-def apply_layout(group, note):
+def apply_layout(group, note, slug):
     """Keep native HTML tiles intact and interpret the remaining Markdown plates."""
     plates = [item for item in group if item.tag != "figcaption"]
     authored_rows = [p for p in plates if p.get("data-layout-source") == "html"]
@@ -66,12 +163,12 @@ def apply_layout(group, note):
 
     for index in full_width_plates(note, len(plates)):
         plate = plates[index]
-        if plate.tag in {"img", "svg", "video"} and not plate.get("data-image-layout"):
+        if plate.tag in {"img", "video"} and not plate.get("data-image-layout"):
             plate.set("data-image-layout", "full-width")
     if "纵向阅读" in note:
         layout = "vertical-sequence"
 
-    # An explicit SVG viewport, figure, grid or image width takes precedence.
+    # An explicit manuscript grid or image width takes precedence.
     # Never break apart an already combined original to manufacture a row.
     if note and not authored_rows and len(drawings) == len(plates):
         if "正文栏宽" in note and "原始像素" in note:
@@ -100,3 +197,5 @@ def apply_layout(group, note):
         if rows and layout != "design-boards":
             layout = "comparison" if len(group) == 1 else "comparison-sequence"
     group.set("data-layout", layout)
+    frame_artwork(group, slug)
+    arrange_plates(group, slug)

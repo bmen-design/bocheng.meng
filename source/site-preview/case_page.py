@@ -15,10 +15,12 @@ HAN = re.compile(r"[\u3400-\u9fff]")
 MEDIA_LINK = re.compile(r"\[!\[.*?\]\(([^)]+)\)\]\(([^)]+)\)")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 CHAPTER_ROW = re.compile(r"^\| ([^|]+) \|[^\n]*?\]\(([^/]+)/case-study\.md#[^)]+\) \| `([a-z0-9-]+)` \|$", re.M)
-MOON_CROPS = {
-    "02-crew-reference-index": "Detail of the crew index. CMP and Command module pilot align across the binding with Michael Collins.",
-    "03-columbia-transmission": "Detail of the radio exchange between Houston and Columbia at 04 04 32 36 and 04 04 32 40.",
-}
+# Disclosures publish their contents directly. The original document links in
+# the manuscripts already provide a destination for each omitted PDF viewer.
+OMITTED_HTML = re.compile(
+    r"</?details\b[^>]*>|<(?:summary|object)\b[^>]*/>|<(summary|object)\b[^>]*>.*?</\1\s*>",
+    re.IGNORECASE | re.DOTALL,
+)
 FILM_CAPTIONS = {
     "01-mars-travel-film": "The Red Pack concept film follows the plant and its suitcase on the journey to Mars.",
     "suitcase-turntable": "The 3D turntable shows how the suitcase shell, growing module and transparent panel fit together.",
@@ -58,6 +60,8 @@ class Manuscript(HTMLParser):
         source = json.loads((library / project["provenance"]).read_text())
         self.media = {entry["file"]: entry for entry in source["media"]}
         self.output = []
+        self.svg_depth = 0
+        self.referenced_originals = set()
 
     def url(self, path):
         if not path.startswith(("images/", "sources/")) or ".." in path:
@@ -79,24 +83,34 @@ class Manuscript(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "svg":
+            self.svg_depth += 1
+            return
+        if self.svg_depth:
+            # A legacy clipped viewport can reference the same original more
+            # than once. Only the underlying raster belongs in the gallery.
+            if tag == "image" and attrs.get("href"):
+                path = attrs["href"]
+                self.referenced_originals.add(self.url(path))
+                self.output.append(self.image(path))
+            return
         if tag == "img":
             self.output.append(self.image(attrs["src"], attrs))
             return
-        if tag in {"a", "details"}:
-            return  # The manuscript's artwork and supplementary plates read in place.
-        if tag not in {"p", "div", "figure", "figcaption", "svg", "image", "video"}:
+        if tag == "a":
+            return
+        if tag not in {"p", "div", "figure", "figcaption", "video"}:
             raise ValueError(f"Unexpected manuscript element {tag}")
         properties = {}
         for name, value in attrs.items():
-            if name in {"href", "src", "data"}:
+            if name == "src":
                 properties[name] = self.url(value)
             elif name in {"aria-label", "title"}:
                 label = english(value)
                 if label:
                     properties[name] = label
-            elif name in {"width", "height", "x", "y", "role", "align", "controls", "playsinline",
-                          "preload", "type", "viewbox"}:
-                properties["viewBox" if name == "viewbox" else name] = value or ""
+            elif name in {"width", "height", "align", "controls", "playsinline", "preload", "type"}:
+                properties[name] = value or ""
         if tag == "div" and "display:grid" in attrs.get("style", ""):
             properties["class"] = "case-pair"
             properties["data-layout"] = "comparison"
@@ -104,23 +118,25 @@ class Manuscript(HTMLParser):
             properties["data-narrow-layout"] = "stack"
             if "align-items:center" in attrs["style"]:
                 properties["class"] += " align-center"
-        if tag == "svg" and properties.get("role") == "img":
-            properties["class"] = "case-image"
-        elif tag == "video":
+        if tag == "video":
             properties["aria-label"] = FILM_CAPTIONS[Path(attrs["src"]).stem]
         attributes = "".join(f' {name}="{escape(value)}"' for name, value in properties.items())
         self.output.append(f"<{tag}{attributes}>")
 
     def handle_endtag(self, tag):
-        if tag not in {"img", "a", "details"}:
+        if tag == "svg":
+            self.svg_depth -= 1
+        elif not self.svg_depth and tag not in {"img", "a"}:
             self.output.append(f"</{tag}>")
 
     def handle_data(self, data):
-        self.output.append(escape(english(data), quote=False))
+        if not self.svg_depth:
+            self.output.append(escape(english(data), quote=False))
 
     def render_block(self, body):
         self.output = []
-        lines = iter(body.splitlines())
+        self.referenced_originals.clear()
+        lines = iter(OMITTED_HTML.sub("", body).splitlines())
         for raw in lines:
             line = raw.strip()
             if not line or line == "---" or line.startswith("#"):
@@ -131,9 +147,8 @@ class Manuscript(HTMLParser):
                     note += " " + next(lines)
                 self.output.append("<gallery-note>" + escape(note.split("-->", 1)[0].strip()) + "</gallery-note>")
                 continue
-            if line.startswith(("<summary>", "<object ")):
-                # The printed content follows each disclosure. The original PDF
-                # already has a manuscript link directly below its inline viewer.
+            if self.svg_depth:
+                self.feed(line)
                 continue
             if line.startswith("<pre"):
                 # Keep the original English excerpt, line breaks and character entities.
@@ -161,24 +176,41 @@ class Manuscript(HTMLParser):
             else:
                 self.paragraph(line)
         root = ET.fromstring("<article>" + "\n".join(self.output) + "</article>")
+        if self.referenced_originals:
+            self.consolidate_originals(root)
         for figure in root.iter("figure"):
             caption = figure.find("figcaption")
             if caption is not None:
                 figure.remove(caption)
                 figure.append(caption)
-                label = "".join(caption.itertext()).strip()
-                if label:
-                    for crop in figure.findall(".//svg[@role='img']"):
-                        crop.set("aria-label", label)
-        for crop in root.findall(".//svg[@role='img']"):
-            if not crop.get("aria-label"):
-                stem = Path(crop.find(".//image").get("href")).stem
-                crop.set("aria-label", MOON_CROPS[stem])
         self.group_gallery(root)
         return root
 
-    @staticmethod
-    def group_gallery(container):
+    def consolidate_originals(self, root):
+        """Keep one full original per former crop source in this chapter."""
+        parents = {child: parent for parent in root.iter() for child in parent}
+        first = {}
+        for image in list(root.iter("img")):
+            src = image.get("src")
+            if src not in self.referenced_originals:
+                continue
+            parent = parents[image]
+            if src not in first:
+                first[src] = parent
+                continue
+            parent.remove(image)
+            caption = parent.find("figcaption")
+            previous = first[src].find("figcaption")
+            if parent is not first[src] and caption is not None and previous is not None:
+                previous.text = "".join(previous.itertext()).strip() + ". " + "".join(caption.itertext()).strip()
+                parent.remove(caption)
+
+        for parent in reversed(list(root.iter())):
+            for child in list(parent):
+                if child.tag in {"div", "figure", "p"} and not len(child) and not (child.text or "").strip():
+                    parent.remove(child)
+
+    def group_gallery(self, container):
         """Keep continuous illustrated passages together, including their shared caption."""
         original = list(container)
         container[:] = []
@@ -196,7 +228,7 @@ class Manuscript(HTMLParser):
                 group.append(child)
                 group = None
                 continue
-            artwork = any(item.tag in {"img", "svg", "video"} for item in child.iter())
+            artwork = any(item.tag in {"img", "video"} for item in child.iter())
             if artwork:
                 if group is None:
                     group = ET.SubElement(container, "figure", {"class": "case-gallery"})
@@ -207,7 +239,7 @@ class Manuscript(HTMLParser):
                 group = None
                 container.append(child)
         for gallery, directive in annotated:
-            apply_layout(gallery, directive)
+            apply_layout(gallery, directive, self.slug)
 
     @staticmethod
     def table(lines):

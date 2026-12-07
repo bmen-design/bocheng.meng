@@ -35,8 +35,8 @@
   scroll-margin-block-start: calc(var(--case-topbar-height, 0px) + var(--case-anchor-space));
 }
 
-/* Adjacent sections need a map opening only in the sticky host template. */
-[data-case-study] > [data-case-section] + [data-case-section] {
+/* Only the standalone sticky embed uses margins as its map openings. */
+[data-case-study]:not([data-case-flow], :has(> [data-reveal-window])) > [data-case-section] + [data-case-section] {
   margin-block-start: var(--case-map-gap);
 }
 
@@ -55,8 +55,4 @@
 [data-case-study][data-case-flow] > iframe[data-case-map] {
   position: relative;
   inset-block-start: auto;
-}
-
-[data-case-study][data-case-flow] > [data-case-section] + [data-case-section] {
-  margin-block-start: 0;
 }

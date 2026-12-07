@@ -28,6 +28,9 @@ PUBLISHED = ("uxtester", "bull-user-echo", "novoprotein-web", "novoprotein-ident
 CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]")
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 MEDIA = {"img": "src", "image": "href", "video": "src", "object": "data"}
+PLATE_STYLES = {"plate-bleed", "plate-frame-light", "plate-frame-dark", "plate-capped"}
+ROW_SIZES = {"span-2": 2, "span-3up": 3, "span-4up": 4}
+SPANS = {"span-4", *ROW_SIZES}
 MD_IMAGE = re.compile(r"\[!\[[^\n]*?\]\(([^()]+)\)\]\(([^()]+)\)")
 MD_LINK = re.compile(r"\[([^\]]+)\]\(([^()]+)\)")
 # Parallel rows described in prose rather than with HTML grid markup.
@@ -125,6 +128,26 @@ def media_sequence(root):
             for n in root.iter() if n.tag in MEDIA]
 
 
+def manuscript_placements(root):
+    """Match each uncropped original to its first position in this chapter.
+
+    Ordinary repeated photographs retain their authored positions. Only files
+    once shown through SVG crops are consolidated when the article uses them.
+    """
+    crop_sources = {unquote(node.get("href", "")) for node in root.iter("image")}
+    placements = {}
+    seen = set()
+    for node in root.iter():
+        if node.tag not in {"img", "image", "video"}:
+            continue
+        path = unquote(node.get(MEDIA[node.tag], ""))
+        if path in crop_sources and path in seen:
+            continue
+        seen.add(path)
+        placements[node] = ("video" if node.tag == "video" else "img", path)
+    return placements
+
+
 def selected(root, attr):
     return [n for n in root.iter() if attr in n.attrib]
 
@@ -157,6 +180,8 @@ class Audit:
         self.assets = set()
         self.failures = []
         self.totals = Counter()
+        self.spans = set()
+        self.plate_styles = set()
         source = HTML((ROOT / "m-style-grid/dist/index.html").read_text()).root
         self.reference_styles = ["/m-style" + href for link in source.iter("link")
                                  if (href := link.get("href", "")).split("?")[0] in
@@ -247,7 +272,8 @@ class Audit:
         source_html = MD_IMAGE.sub(r'<a href="\2"><img src="\1"></a>', source)
         original = HTML(source_html).root
         actual = [(kind, url.removeprefix(slug + "/")) for kind, url in media_sequence(section)]
-        expected = [(kind, path) for kind, path in media_sequence(original) if kind != "object"]
+        placements = manuscript_placements(original)
+        expected = list(placements.values())
         verify(actual == expected, "manuscript media, order or chapter placement differs")
         self.totals["media placements"] += len(expected)
         expected_links = {unquote(n.get("href")) for n in original.iter("a") if n.get("href")}
@@ -256,16 +282,20 @@ class Audit:
         expected_links = {url for url in expected_links if not url.startswith("images/")}
         verify(not any(url.startswith("images/") for url in actual_links), "artwork has an image action")
         verify(expected_links <= actual_links, f"missing source links {sorted(expected_links - actual_links)}")
-        for tag, attrs in (("svg", ("viewbox", "x", "y", "width", "height")),
-                           ("image", ("x", "y", "width", "height")), ("video", ("controls", "playsinline"))):
-            layout = lambda root: [tuple(node.get(k) for k in attrs) for node in root.iter(tag)]
-            verify(layout(section) == layout(original), f"changed {tag} viewport or controls")
+        def video_controls(root):
+            return [(node.get("controls"), node.get("playsinline")) for node in root.iter("video")]
+        verify(video_controls(section) == video_controls(original), "changed video controls")
         for image in section.iter("img"):
             verify(bool(image.get("alt", "").strip()), f"missing image description for {image.get('src')}")
         groups = [n for n in section.iter() if "case-pair" in n.get("class", "").split()]
         def stems(group):
             return [Path(url).stem for _, url in media_sequence(group)]
-        native_rows = [stems(n) for n in original.iter("div") if "display:grid" in n.get("style", "")]
+        native_rows = []
+        for row in original.iter("div"):
+            if "display:grid" in row.get("style", ""):
+                names = [Path(placements[n][1]).stem for n in row.iter() if n in placements]
+                if len(names) >= 2:
+                    native_rows.append(names)
         present = {Path(url).stem for _, url in expected}
         described_rows = [row.split() for row in ROWS.get(slug, []) if row.split()[0] in present]
         for method, rows in (("html", native_rows), ("annotation", described_rows)):
@@ -275,7 +305,7 @@ class Audit:
             if method == "annotation":
                 verify(all(g.get("data-narrow-layout") == "stack" for g in generated),
                        "annotation-generated comparisons must stack on narrow screens")
-            self.totals["grid rows"] += len(rows)
+        self.totals["grid rows"] += len(groups)
         notes = list(annotated_passages(source))
         galleries = [g for g in section.iter("figure") if g.get("data-layout-source") == "annotation"]
         verify(len(notes) == len(galleries), "the number of annotated galleries differs from the manuscript")
@@ -291,7 +321,7 @@ class Audit:
                 expected_layout = {"design-boards"}
             elif re.search(r"局部放大|按图边提取|内嵌原图", note):
                 expected_layout = {"detail"}
-            elif any(row in gallery.iter() for row in groups):
+            elif any(row in gallery.iter() for row in groups if row.get("data-layout-source") != "editorial"):
                 expected_layout = {"comparison", "comparison-sequence"}
             else:
                 expected_layout = {"full-width" if len(media) == 1 else "sequence"}
@@ -354,6 +384,8 @@ class Audit:
         main = page.find(".//main")
         self.check(all(next(page.iter(tag), None) is None for tag in ("dialog", "footer", "details", "summary")),
                    f"{slug}: unrequested page controls")
+        forbidden = {n.tag for n in main.iter()} & {"object", "embed", "svg", "image"}
+        self.check(not forbidden, f"{slug}: unexpected document embed or cropped graphic {sorted(forbidden)}")
         self.check(all(not list(p.iter("strong")) and not list(p.iter("b")) for p in main.iter("p")),
                    f"{slug}: bold markup within a paragraph")
         controls = list(page.iter("button"))
@@ -370,6 +402,7 @@ class Audit:
 
     def artwork(self, page, slug):
         records = json.loads((LIBRARY / slug / "sources.json").read_text())
+        labels = json.loads((ROOT / "site-preview/image-labels.json").read_text()).get(slug, {})
         main = page.find(".//main")
         sources = {unquote(n.get(MEDIA[n.tag])) for n in main.iter() if n.tag in MEDIA}
         self.check(all(f"/library/{slug}/{row['file']}" in sources for row in records["media"]),
@@ -381,9 +414,52 @@ class Audit:
             if files:
                 self.check(files in groups, f"{slug}: authored gallery grouping {files}")
         by_file = {row["file"]:row for row in records["media"]}
+        framed = []
+        for group in main.iter("figure"):
+            if "case-gallery" not in group.get("class", "").split():
+                continue
+            for row in group:
+                if row.tag == "figcaption":
+                    continue
+                classes = set(row.get("class", "").split())
+                spans = SPANS & classes
+                self.check(len(spans) == 1, f"{slug}: missing or conflicting gallery span")
+                self.spans.update(spans)
+                if "case-pair" in classes:
+                    required = [size for span, size in ROW_SIZES.items() if span in spans]
+                    self.check(required == [len(row)], f"{slug}: row size disagrees with {sorted(spans)}")
+                else:
+                    self.check(bool(spans & {"span-2", "span-4"}), f"{slug}: invalid solo plate span")
+            for plate in group.iter():
+                classes = set(plate.get("class", "").split())
+                if "case-plate" not in classes:
+                    continue
+                media = [node for node in plate.iter() if node.tag in {"img", "video"}]
+                self.check(len(media) == 1, f"{slug}: a plate must contain exactly one original")
+                framed.extend(media)
+                styles = PLATE_STYLES & classes
+                self.plate_styles.update(styles)
+                self.check(len(styles - {"plate-capped"}) <= 1 and bool(styles),
+                           f"{slug}: missing or conflicting plate treatments {sorted(styles)}")
+                if media:
+                    item = media[0]
+                    native = re.search(r"--original-width:\s*(\d+)px", item.get("style", ""))
+                    if native:
+                        self.check("plate-capped" in styles, f"{slug}: missing native-size cap for {item.get('src')}")
+                    if "plate-capped" in styles:
+                        path = unquote(item.get("src", "")).removeprefix(f"/library/{slug}/")
+                        width = by_file.get(path, {}).get("width", 0)
+                        maximum = min(width, int(native[1])) if native else width
+                        limit = re.search(r"(?:^|;)\s*--plate-limit:\s*(\d+)px\s*(?:;|$)", plate.get("style", ""))
+                        self.check(bool(limit and 0 < int(limit[1]) <= maximum),
+                                   f"{slug}: cap exceeds authored or natural width or is undefined for {path}")
+        self.check(framed == [node for node in main.iter() if node.tag in {"img", "video"}],
+                   f"{slug}: missing, reordered or multiply framed artwork")
         for img in main.iter("img"):
             original = unquote(img.get("src")).removeprefix(f"/library/{slug}/")
             row = by_file[original]
+            self.check(img.get("alt") == (row.get("caption_en") or labels.get(original)),
+                       f"{slug}: image description differs from its English source for {original}")
             self.check((img.get("width"), img.get("height")) == (str(row["width"]), str(row["height"])),
                        f"{slug}: image dimensions differ from provenance for {original}")
             variants = img.get("srcset", "").split(",")
@@ -441,6 +517,8 @@ def main():
     audit.home(index)
     for slug in PUBLISHED:
         audit.project(slug, index[slug])
+    audit.check(audit.spans == SPANS, f"missing gallery spans {sorted(SPANS - audit.spans)}")
+    audit.check(audit.plate_styles == PLATE_STYLES, f"missing plate treatments {sorted(PLATE_STYLES - audit.plate_styles)}")
     audit.check_assets()
     for message in audit.failures:
         print("FAIL", message, file=sys.stderr)

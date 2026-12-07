@@ -3,8 +3,11 @@ main[data-case-study] {
   --case-anchor-space: var(--space-3);
   --case-caption-gap: 8px;
   --case-heading-gap: 16px;
+  --case-text-media-gap: 28px;
   --case-block-gap: 32px;
-  --reveal-height: min(240px, 50svh);
+  --case-section-start: 48px;
+  --case-section-end: 56px;
+  --reveal-height: 38svh;
   --case-frame-height: 56svh;
   flex: none;
   position: relative;
@@ -37,7 +40,12 @@ main[data-case-study] {
 .case-hero iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
 [data-reveal-window] { height: var(--reveal-height); pointer-events: none; }
 @media (max-width: 700px) {
-  main[data-case-study] { --case-frame-height: var(--reveal-height); }
+  main[data-case-study] {
+    --case-section-start: 32px;
+    --case-section-end: 40px;
+    --reveal-height: 30svh;
+    --case-frame-height: var(--reveal-height);
+  }
   .case-hero { height: 30svh; }
 }
 @media (max-width: 430px) and (max-aspect-ratio: 1/2) {
@@ -47,13 +55,22 @@ main[data-case-study] {
   main[data-case-study] { --case-frame-height: max(10.5rem, 49svh); }
 }
 [data-chapter-heading] { scroll-margin-block-start: calc(var(--case-topbar-height) + var(--case-anchor-space)); }
-body [data-case-study] .c-gBwTof :is(b, strong) { font-weight: inherit; }
+/* The reference rich-text component forces inline links to bold. */
+body [data-case-study] .c-gBwTof :is(a, b, strong) { font-weight: inherit !important; }
+[data-case-study] .c-gBwTof :is(p, li) code {
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+}
 
-main > [data-case-section] { padding-block: var(--case-block-gap) 0; }
+main > [data-case-section] {
+  margin-block: 0;
+  padding-block: var(--case-section-start) var(--case-section-end);
+}
 #__next main > [data-case-section]:has(.project-facts) {
-  --toolbar-title-gap: var(--case-block-gap);
+  --toolbar-title-gap: var(--case-section-start);
   --title-info-gap: var(--case-heading-gap);
-  --info-gallery-gap: var(--case-block-gap);
+  --info-gallery-gap: var(--case-text-media-gap);
 }
 [data-case-section] .project-facts { padding-block-end: 0; }
 [data-case-section] .c-cUoLFD > h2[data-chapter-heading] {
@@ -68,16 +85,18 @@ main > [data-case-section] { padding-block: var(--case-block-gap) 0; }
     line-height: 28px;
   }
 }
-/* Full-width reading blocks provide their own trailing space. Comparison
-   rows inside them keep the two-dimensional gutter from grid.css. */
+/* Apply space between reading blocks only. The section owns its outer padding. */
 #__next .c-dDmWjQ .case-body { row-gap: 0; }
-.case-body > * { min-width: 0; grid-column: 1 / -1; }
+.case-body > * { min-width: 0; }
+.case-body > .case-gallery { grid-column: 1 / -1; }
+.case-body > .c-gBwTof + .case-gallery { margin-block-start: var(--case-text-media-gap); }
+.case-body > .case-gallery + * { margin-block-start: var(--case-block-gap); }
 .case-body > .c-gBwTof { grid-column: span 2; gap: 0; }
 .case-body > .c-gBwTof > :not(.case-caption) + :not(.case-caption) {
   margin-block-start: var(--case-heading-gap);
 }
-.case-body > .c-gBwTof > :last-child:not(.case-caption) {
-  margin-block-end: var(--case-block-gap);
+.case-body > .c-gBwTof > .case-caption + :not(.case-caption) {
+  margin-block-start: var(--case-block-gap);
 }
 @media (min-width: 1281px) and (max-width: 1489px) and (pointer: fine) {
   .case-body > .c-gBwTof { grid-column: span 1; }
