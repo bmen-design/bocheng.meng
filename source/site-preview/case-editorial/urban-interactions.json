@@ -1,0 +1,116 @@
+[
+  {
+    "id": "overview",
+    "paragraphs": [
+      "I used the 2019 Urban Interactions architecture biennale as the brief for an independent identity project. I wanted someone passing a poster to recognise the shape of a sound before knowing where it came from. Recordings set the outlines of black-and-white graphics for the street. On a phone, visitors could follow that association in reverse, choosing a shape and playing the sound that made it."
+    ],
+    "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/platform-poster-pair.png",
+            "frame": "plate-bleed",
+            "caption": "Two street shelter posters carrying different sound silhouettes"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sound-research",
+    "paragraphs": [
+      "The project started with the different sounds I associated with Beijing and New York. I recorded four city sounds and asked volunteers to draw what they heard without seeing the source. Their marks caught qualities I could hardly distinguish in an amplitude trace. A sustained sound might become a hovering line, while a rougher one broke into grains or tangles. Those differences gave me a vocabulary for making posters."
+    ],
+    "rows": []
+  },
+  {
+    "id": "graphic-system",
+    "paragraphs": [
+      "Two p5.js sketches translate microphone frequency data into stacks of thin ellipses. In one sketch the ellipses share an edge, so changes in width make the silhouette drift sideways. In the other they grow from the middle, forming a symmetrical figure. Rings, broken columns and longer horizontal bands come from those two rules. A fixed title and information strip give the eye a familiar place to return to."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/poster-set-lines.png",
+            "frame": "plate-bleed",
+            "caption": "Three posters built from long horizontal sound bands"
+          },
+          {
+            "file": "images/poster-set-dots.png",
+            "frame": "plate-bleed",
+            "caption": "Three posters with broken columns and dotted sound patterns"
+          },
+          {
+            "file": "images/04-posters-in-motion.mp4",
+            "frame": "plate-bleed",
+            "caption": "An animated sound silhouette on a street shelter display"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exhibition-identity",
+    "paragraphs": [
+      "The same mark needs different proportions on a wristband, a tote bag and a visitor pass. I stretched the bands along the wrist and let the wider bags carry a fuller sound shape. On passes the job title takes priority, so a member of staff can distinguish media, artists and volunteers at a glance. The bilingual title and compact UABB symbol keep these pieces recognisable together."
+    ],
+    "rows": [
+      {
+        "span": "span-4up",
+        "plates": [
+          {
+            "file": "images/exhibition-wristbands.png",
+            "frame": "plate-bleed",
+            "caption": "Two printed wristbands with contrasting sound patterns"
+          },
+          {
+            "file": "images/paired-totes.png",
+            "frame": "plate-bleed",
+            "caption": "Paired canvas bags printed with different sound shapes"
+          },
+          {
+            "file": "images/role-passes.png",
+            "frame": "plate-bleed",
+            "caption": "Role badges for media, artists and volunteers"
+          },
+          {
+            "file": "images/printed-programme.png",
+            "frame": "plate-bleed",
+            "caption": "Printed exhibition programme with a circular sound motif"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sound-archive",
+    "paragraphs": [
+      "A passing sound can be gone before someone finds a menu. I placed the record control at the bottom centre, with elapsed time, pause and cancel visible during capture. Later, visitors could find a recording by its location on a map or by its silhouette in the archive. They could also place that shape on a cushion, change its scale and rotation, and receive a QR code for pickup."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/record-save-or-delete.png",
+            "frame": "plate-frame-dark",
+            "caption": "Phone screens for recording and saving a sound"
+          },
+          {
+            "file": "images/archive-map-playback.png",
+            "frame": "plate-frame-dark",
+            "caption": "Shape archive, geographic map and sound playback screens"
+          },
+          {
+            "file": "images/gift-resizing.png",
+            "frame": "plate-frame-dark",
+            "caption": "Cushion preview with scale and rotation controls"
+          }
+        ]
+      }
+    ]
+  }
+]

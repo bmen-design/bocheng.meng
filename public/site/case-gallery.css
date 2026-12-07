@@ -1,24 +1,12 @@
-/* A gallery stacks authored rows. Each comparison row owns its columns. */
-.case-gallery {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.case-gallery > * + :not(figcaption) { margin-block-start: var(--snap-gap); }
-.case-gallery > .span-4 { width: 100%; }
-.case-gallery > .span-2:not(.case-pair) {
-  width: calc((100% - var(--snap-gap)) / 2);
-  align-self: start;
-}
-.case-gallery > .span-2:has(> [data-image-layout="portrait"]) { align-self: center; }
+/* Each gallery is one authored row. Each figure owns its caption. */
 .case-pair {
   display: grid;
   grid-template-columns: repeat(var(--plate-columns), minmax(0, 1fr));
   align-items: start;
   gap: var(--snap-gap);
 }
-.case-pair > * { min-width: 0; }
-.case-pair.align-center { align-items: center; }
+.case-pair > figure { min-width: 0; margin: 0; }
+.case-pair.span-4 { --plate-columns: 1; }
 .case-pair.span-2 { --plate-columns: 2; }
 .case-pair.span-3up { --plate-columns: 3; }
 .case-pair.span-4up { --plate-columns: 4; }
@@ -38,12 +26,24 @@
 .plate-frame-dark { background: #141414; }
 .case-plate > :is(img, video) {
   display: block;
-  max-width: 100%;
+  max-width: min(100%, calc(var(--plate-width) / var(--plate-density, 1)));
   height: auto;
   object-fit: contain;
 }
-.case-plate > video { width: 100%; }
-.plate-capped > img { width: min(100%, var(--plate-limit)); }
+/* The intrinsic width and max-width shrink smaller originals without enlarging them. */
+.case-plate > :is(img, video), .plate-capped > img { width: auto; }
+@media (min-resolution: 2dppx) {
+  .case-plate { --plate-density: 2; }
+}
+@media (min-resolution: 3dppx) {
+  .case-plate { --plate-density: 3; }
+}
+.plate-scroll {
+  display: block;
+  max-height: 72vh;
+  overflow-y: auto;
+}
+.plate-scroll > img { margin-inline: auto; }
 
 .case-gallery figcaption, .case-body .case-caption {
   font-family: var(--fonts-sans);
@@ -58,7 +58,6 @@
   .case-pair.span-3up, .case-pair.span-4up { --plate-columns: 2; }
 }
 @media (max-width: 679px) {
-  .case-gallery > .span-2:not(.case-pair) { width: 100%; }
   .case-pair.span-2, .case-pair.span-3up { --plate-columns: 1; }
 }
 @media (max-width: 399px) {

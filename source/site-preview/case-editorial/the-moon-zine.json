@@ -1,0 +1,127 @@
+[
+  {
+    "id": "overview",
+    "paragraphs": [
+      "I made this ring-bound zine from GOSS NET 1, NASA’s air-to-ground transcript of Apollo 11. Up close, you can follow one voice by reading a speaker code and a timestamp. Hold the book farther away and the very same letters begin to look like points of light. The pages move between those two distances as the crew travels from the launch tower to the lunar horizon."
+    ],
+    "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/04-lunar-disc.png",
+            "frame": "plate-bleed",
+            "caption": "Lunar disc and radio transcript across the binder rings"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speaker-index",
+    "paragraphs": [
+      "In the transcript, a few letters are enough to mark a change of speaker. I wanted to keep that quick exchange on the page and still let someone new to the record follow it. Blue rules carry the eye across the binding from a code to a name. Follow CMP through “Command module pilot” and the line ends at Michael Collins."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/01-ring-binder-cover.png",
+            "frame": "plate-bleed",
+            "caption": "Closed ring binder with a fine circular cover drawing"
+          },
+          {
+            "file": "images/02-crew-reference-index.png",
+            "frame": "plate-bleed",
+            "caption": "Blue rules connect speaker codes with crew names"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "launch-sequence",
+    "paragraphs": [
+      "The crew’s three names occupy a narrow strip on an otherwise quiet spread. Turn the page and the launch tower fills the book, but the names stay in place. After liftoff, I gave each small photograph a fixed corner. The amount of type around it changes with the radio traffic, from a handful of scattered characters to a nearly solid block."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/crew-nameplate.png",
+            "frame": "plate-bleed",
+            "caption": "Three crew names set between narrow black bars"
+          },
+          {
+            "file": "images/launch-structure.png",
+            "frame": "plate-bleed",
+            "caption": "Launch tower photograph behind the crew name strip"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/rocket-and-fragments.png",
+            "frame": "plate-bleed",
+            "caption": "Rocket photograph paired with fragments of the transcript"
+          },
+          {
+            "file": "images/two-tapes.png",
+            "frame": "plate-bleed",
+            "caption": "Dense radio transcript opposite a small dark photograph"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sky-of-type",
+    "paragraphs": [
+      "As Earth recedes into a band of black, the rows of dialogue begin to come apart. I spaced the letters across both pages until the transcript read as a field of stars at arm’s length. Bring it closer and an occasional capital or piece of a timestamp gives away what the field is made of. A strip of lunar ground appears underneath it."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/earth-in-dark-band.png",
+            "frame": "plate-bleed",
+            "caption": "Earth inside a black band beside tightly set dialogue"
+          },
+          {
+            "file": "images/05-lunar-horizon.png",
+            "frame": "plate-bleed",
+            "caption": "Lunar horizon beneath a field of scattered letters"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "four-seconds",
+    "paragraphs": [
+      "The dialogue comes back into focus on white paper. At 04 04 32 36 Houston calls Columbia for a radio check. Four seconds later CMP replies that he hears Houston loud and clear. The blue index has already introduced the person behind those three letters, Michael Collins. On the final dark spread, a small nameplate gives the page back to Armstrong and Aldrin."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/03-columbia-transmission.png",
+            "frame": "plate-bleed",
+            "caption": "Houston and Columbia exchange two time-stamped radio messages"
+          },
+          {
+            "file": "images/closing-nameplate.png",
+            "frame": "plate-bleed",
+            "caption": "Armstrong and Aldrin nameplate on the closing spread"
+          }
+        ]
+      }
+    ]
+  }
+]

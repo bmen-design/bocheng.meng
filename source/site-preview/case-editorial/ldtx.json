@@ -1,0 +1,76 @@
+[
+  {
+    "id": "overview",
+    "paragraphs": [
+      "Watching BeijingDance/LDTX, I kept noticing how a dancer could reach into the space between two people and draw my attention across the stage. I used that gesture to build a wordmark for the company. The four letters step down a diagonal, close enough to read as a name on a ticket and large enough to cross a wall in a single line."
+    ],
+    "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/stage-wall-panorama.png",
+            "frame": "plate-bleed",
+            "caption": "White letterforms cross the ensemble photograph on a stage wall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "movement-and-wordmark",
+    "paragraphs": [
+      "In three company films and the rehearsal footage, I looked for moments when an outstretched arm linked one body to the next. I drew the wordmark the same way. The foot of the L meets the D, which drops into the T and then the X. One poster follows the bend of the dancers. Another repeats three weights of type around a still soloist, with the performance details along one edge."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/performance-reference.png",
+            "frame": "plate-bleed",
+            "caption": "Ensemble performance photograph with dancers reaching across the group"
+          },
+          {
+            "file": "images/descending-wordmark.png",
+            "frame": "plate-frame-light",
+            "caption": "Four interlocking letters descending along a diagonal"
+          },
+          {
+            "file": "images/poster-pair.png",
+            "frame": "plate-frame-light",
+            "caption": "Two performance posters with different weights of the wordmark"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tickets-and-walls",
+    "paragraphs": [
+      "On a ticket, I grouped entry and seat information at one end where it could be found quickly. Rows of tiny LDTX letters follow the angle of the dancer’s torso. Up close, the company name is still readable. Across several sheets pasted around a concrete corner, the rows join into longer bands, and the turn in the wall changes their direction."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/ticket-and-roundel.png",
+            "frame": "plate-frame-light",
+            "caption": "Performance ticket and circular artwork with the diagonal wordmark"
+          },
+          {
+            "file": "images/print-pattern-detail.jpg",
+            "frame": "plate-bleed",
+            "caption": "Repeated letters following the dancer across the printed ticket"
+          },
+          {
+            "file": "images/posters-around-a-corner.png",
+            "frame": "plate-bleed",
+            "caption": "Two rows of printed sheets wrap a concrete corner"
+          }
+        ]
+      }
+    ]
+  }
+]

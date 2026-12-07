@@ -1,0 +1,122 @@
+[
+  {
+    "id": "overview",
+    "paragraphs": [
+      "A visitor approaching Optech Museum needs the name of the building. Inside a dark gallery, the first thing they need is a direction. I designed an identity for this imagined museum of optical instruments around those two moments. Its four open corners can mark a building, frame an exhibition photograph or supply the short strokes of a directional sign."
+    ],
+    "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/gallery-panorama.png",
+            "frame": "plate-bleed",
+            "caption": "Illuminated exhibition panels and signs in the dark gallery"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "four-corner-mark",
+    "paragraphs": [
+      "I left a gap one stroke wide between each pair of corners. At that distance the eye can still complete the frame, even when the blue mark is small or its centre is empty. The squared ends also gave me a way to draw diagonal arrows in steps. Optician Sans carries the exhibition headings, with IBM Plex Sans Text for longer reading."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/02-mark-construction.png",
+            "frame": "plate-frame-light",
+            "caption": "Stroke width and gaps in the four-corner mark"
+          },
+          {
+            "file": "images/wayfinding-symbols.png",
+            "frame": "plate-frame-light",
+            "caption": "Stepped arrows and pictograms derived from the museum mark"
+          },
+          {
+            "file": "images/type-specimen.png",
+            "frame": "plate-frame-light",
+            "caption": "Optician Sans headings paired with IBM Plex Sans Text"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "print-and-merchandise",
+    "paragraphs": [
+      "On the tote, the unprinted cloth forms the centre of the mark. The same four strokes run off the edges of the blue business card, so a stack of cards still shows the frame. The Hubble exhibition print needed room for a photograph as well as a title. I brought the frame around the image and kept the title in a white margin."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/01-frame-on-tote.jpg",
+            "frame": "plate-bleed",
+            "caption": "Blue corners printed around the unprinted canvas tote"
+          },
+          {
+            "file": "images/stacked-cards.jpg",
+            "frame": "plate-bleed",
+            "caption": "Stacked museum cards with the frame running off the edges"
+          },
+          {
+            "file": "images/hubble-print.jpg",
+            "frame": "plate-bleed",
+            "caption": "Hubble exhibition print with a white title margin"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exhibition-website",
+    "paragraphs": [
+      "Each exhibition gets a photograph and a title that stay together as the screen narrows. On desktop, the Hubble photograph sits beside a blue title panel, and the I. M. Pei exhibition uses pale grey. I kept these pairs on the phone. Opening the menu gives navigation its own blue screen, leaving the exhibition sequence intact when the visitor returns."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/05-exhibition-homepage.png",
+            "frame": "plate-frame-dark",
+            "caption": "Desktop exhibition listings pair photographs with title panels"
+          },
+          {
+            "file": "images/06-mobile-navigation.png",
+            "frame": "plate-frame-dark",
+            "caption": "Mobile exhibition listings and the blue navigation screen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mark-at-scale",
+    "paragraphs": [
+      "I tried the signature in two places where it could easily compete with the thing on display. In the projection room it sits at the edge of the I. M. Pei image, clear of the subject. On the back of a circuit board, it sits among component codes and solder pins. The gaps between the four white corners do most of the work there."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/pei-projection.jpg",
+            "frame": "plate-bleed",
+            "caption": "Museum signature at the edge of the Pei projection"
+          },
+          {
+            "file": "images/circuit-board-mark.jpg",
+            "frame": "plate-bleed",
+            "caption": "Four white corners printed between circuit board markings"
+          }
+        ]
+      }
+    ]
+  }
+]

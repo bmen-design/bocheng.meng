@@ -1,0 +1,104 @@
+[
+  {
+    "id": "overview",
+    "paragraphs": [
+      "I made a book in response to John Cage’s 4′33″ using a sentence of just twelve words about sound, silence and composing. My first attempts to arrange them by chance looked surprisingly orderly. The book began to work when I let the words get difficult to read. A reader might pause at a dense patch of type, turn the book, then recognise a word they had seen several pages earlier."
+    ],
+    "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/04-two-squares.png",
+            "frame": "plate-bleed",
+            "caption": "Two black squares hold contrasting arrangements of the same words"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "twelve-words",
+    "paragraphs": [
+      "I tried setting the sentence so tightly that the lines merged into a shape, then separating the words until each could be read on its own. Turning a word also changed the way I held the book. On one spread, small words orbit an oval at different angles. On another, expanding rings pull the eye away from a block of type before it can settle into a line."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/orbiting-words.png",
+            "frame": "plate-bleed",
+            "caption": "Small words rotate around a pale oval"
+          },
+          {
+            "file": "images/rings-and-letters.png",
+            "frame": "plate-bleed",
+            "caption": "Concentric rings extend from a dark block of type"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "page-rhythm",
+    "paragraphs": [
+      "A small black rectangle on the almost empty title spread gave me a unit I could bring back. Sometimes it holds the words in a solid block, and sometimes only its outline remains. Between those returns I let the type take over the page. Arcs of letters tighten toward the gutter and then give way to scattered words. The time it takes to pick out a familiar word is part of the rhythm."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/03-title-spread.png",
+            "frame": "plate-bleed",
+            "caption": "A small title block on an open grey spread"
+          },
+          {
+            "file": "images/outline-and-arc.png",
+            "frame": "plate-bleed",
+            "caption": "An outlined square beside a large pale arc"
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/05-repetition.png",
+            "frame": "plate-bleed",
+            "caption": "Repeated letterforms taper towards the book’s gutter"
+          },
+          {
+            "file": "images/06-scattered-words.png",
+            "frame": "plate-bleed",
+            "caption": "Isolated words scattered across overlapping grey rectangles"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cover-and-note",
+    "paragraphs": [
+      "On the cover, Cage’s name fits inside a small black rectangle beneath the subtitle. The scale gives the reader very little to take in before opening the book. Inside, I placed my note opposite a quotation from Cage. It records something I kept learning as I worked. More than once, a layout I was ready to throw away contained the beginning of the next spread."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/01-cover.png",
+            "frame": "plate-bleed",
+            "caption": "Closed grey cover with Cage’s name in a black block"
+          },
+          {
+            "file": "images/02-designers-note.png",
+            "frame": "plate-bleed",
+            "caption": "The designer’s note opposite a quotation from Cage"
+          }
+        ]
+      }
+    ]
+  }
+]

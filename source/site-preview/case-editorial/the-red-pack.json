@@ -1,0 +1,112 @@
+[
+  {
+    "id": "overview",
+    "paragraphs": [
+      "On a seven-month trip to Mars, what would you choose to take from home? The Red Pack is a speculative suitcase for a traveller who wants to bring a living plant. Its growing chamber slides out, leaving room for other belongings when a plant is not part of the trip. A translucent lid gives the traveller a view of the leaves once the case is mounted in the cabin."
+    ],
+    "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/case-open-and-closed.png",
+            "frame": "plate-bleed",
+            "caption": "Closed suitcase with exploded and open views of its shell"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "personal-kit",
+    "paragraphs": [
+      "Astronauts’ Personal Preference Kits leave the choice of keepsakes to the person packing. A greenhouse makes almost the opposite assumption, reserving a fixed space for a plant and its equipment. I wanted the suitcase to offer a little of each. Before launch, the traveller chooses a plant and slides the chamber into place, or leaves it out to make room for something else worth carrying."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/possible-futures.png",
+            "frame": "plate-frame-light",
+            "caption": "Design futures mapped around the proposed Martian personal kit"
+          },
+          {
+            "file": "images/kit-and-greenhouse.png",
+            "frame": "plate-frame-light",
+            "caption": "Portable personal kits and fixed greenhouses compared on two axes"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modular-case",
+    "paragraphs": [
+      "The position of the suitcase changes between packing and transit. It lies flat at home, where the shell, growing chamber and lid come apart so the traveller can reach each compartment. In the cabin the case hangs upright on the wall, with the lid facing the traveller. I put the display in that surface and made its transparency adjustable so the plant could remain in view."
+    ],
+    "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/01-mars-travel-film.mp4",
+            "frame": "plate-bleed",
+            "caption": "The rotating suitcase separates into its three main parts"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plant-care",
+    "paragraphs": [
+      "The leaves give the traveller a reason to look at the case even when nothing needs adjusting. At rest, the lid shows journey readings. Opening the care controls brings up the current humidity and a suggested change, from 50 to 40 percent in the prototype. The traveller can accept the suggestion or move the slider by hand while watching the plant through the display."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/lid-status-detail.png",
+            "frame": "plate-frame-dark",
+            "caption": "Journey readings on the translucent suitcase lid"
+          },
+          {
+            "file": "images/plant-panel-hero.png",
+            "frame": "plate-frame-dark",
+            "caption": "The plant visible through the tinted care display"
+          },
+          {
+            "file": "images/care-controls.png",
+            "frame": "plate-frame-light",
+            "caption": "Guided humidity adjustments and manual controls on the lid"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mars-community",
+    "paragraphs": [
+      "Mars Community is the name of the transit programme I imagined around the suitcase. The lettering is square and compact, with a single orange arc that also appears at the end of the film. The controls on the suitcase have a different job. Thin mint-green outlines leave the centre of each symbol open, letting the traveller see the leaves behind the controls."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/wordmark-and-type.png",
+            "frame": "plate-frame-light",
+            "caption": "Mars Community wordmark, clear space and supporting type"
+          },
+          {
+            "file": "images/device-icons.png",
+            "frame": "plate-frame-light",
+            "caption": "Mint outline icons for suitcase navigation and plant care"
+          }
+        ]
+      }
+    ]
+  }
+]

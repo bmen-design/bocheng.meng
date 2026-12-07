@@ -1,0 +1,168 @@
+[
+  {
+    "id": "overview",
+    "paragraphs": [
+      "A participant can finish a task after the moderator helps. Recording only the successful outcome loses the moment that tells a researcher why help was needed. I led a three-person UI team at ISAR on uxtester® V2, a tool for planning, observing and reporting usability studies.",
+      "I watched remote sessions and worked with the UX lead and front-end engineers to follow a single observation through the product. A researcher can mark an instant during a session, return to the footage by task, and cite it alongside evidence from other participants in the final report."
+    ],
+    "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/live-observation.png",
+            "frame": "plate-frame-light",
+            "caption": "Live session with camera feeds, observation marks and task criteria."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "study-setup",
+    "paragraphs": [
+      "Even a short prompt such as “Set a ten-minute timer” has an expected route and several possible outcomes. I grouped each task under a scenario so a moderator can read the prompt and the scoring criteria together. Researchers record whether someone finished independently, needed repeated attempts, received help or failed. The scenario and task IDs carry through to the report.",
+      "Recruitment uses the same field for two different purposes. A team can collect product ownership as background information or apply a quota to it without rebuilding the form. The schedule opens on a selected day and brings together the sessions booked for that date."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/scenario-editor.png",
+            "frame": "plate-frame-light",
+            "caption": "Scenario editor with task prompts and scoring criteria."
+          },
+          {
+            "file": "images/recruitment-criteria.png",
+            "frame": "plate-frame-light",
+            "caption": "Participant screening fields and recruitment quota settings."
+          },
+          {
+            "file": "images/day-schedule.png",
+            "frame": "plate-frame-light",
+            "caption": "Daily calendar with session times and booking details."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "live-observation",
+    "paragraphs": [
+      "We tried letting observers cut a clip as they watched. By the time they had set both ends of a range, the participant had often moved on. I replaced the range with a single mark that records the time, observer, scenario and task. Script progress and scoring criteria stay visible alongside the feeds, and the observer records the task outcome separately. A successful finish still has a record of the difficulty along the way.",
+      "Pause and End Session also needed distinct behaviour. Pausing synchronises the session across remote observers. Ending it stops the live stream and recording, so we specified the effect on each observer in the engineering handoff."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/session-close.png",
+            "frame": "plate-frame-light",
+            "caption": "Session completion screen with task results and the recording preview."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "synthesis-and-highlights",
+    "paragraphs": [
+      "During replay, the researcher usually knows which task to revisit. When writing a finding, they may need evidence from several participants. I kept replay in task order and grouped recordings by finding in the issue register. Its seven columns preserve the team's existing way of documenting an observation, its severity, the relevant heuristic and a recommendation.",
+      "For a highlight reel, researchers collect clips under a scenario and task before choosing the camera angle for each participant at export. Removing a highlight clears its highlight status in replay while keeping the original recording available for another question."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/playback-and-issues.png",
+            "frame": "plate-frame-light",
+            "caption": "Task replay and the issue register for linked observations."
+          },
+          {
+            "file": "images/highlight-clips.png",
+            "frame": "plate-frame-light",
+            "caption": "Highlight groups with a camera selection for each participant."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reporting-and-export",
+    "paragraphs": [
+      "A mean completion time can hide a participant who struggled. The efficiency table places the mean, median and individual timings on one row, so the researcher can check how much an average conceals. The satisfaction report follows the calculation from each participant's answers through the weighted scores for outcome, process and aesthetics. A written interpretation sits alongside the figures.",
+      "For export, the team can send the summary on its own or include the scripts, participant notes and issue register. A preview shows how the chosen material, headings and chart legends will appear together before the report leaves the research team."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/task-efficiency.png",
+            "frame": "plate-frame-light",
+            "caption": "Task timings by participant, alongside the mean and median."
+          },
+          {
+            "file": "images/satisfaction-report.png",
+            "frame": "plate-frame-light",
+            "caption": "Participant ratings and weighted satisfaction scores by category."
+          }
+        ]
+      },
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/report-export-options.png",
+            "frame": "plate-frame-light",
+            "caption": "Export settings for the report summary and supporting appendices."
+          },
+          {
+            "file": "images/report-export-preview.png",
+            "frame": "plate-frame-light",
+            "caption": "Report preview with headings, charts and legends."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "design-system-and-handoff",
+    "paragraphs": [
+      "The engineering handoff covered the states researchers encounter between the main screens. An open response can contain typed notes and one or more audio recordings. Project cards also needed separate actions for entering a study, managing an existing one and creating another. I documented those differences alongside the colour, type and icon specifications.",
+      "The components became the shared uxoffice® library and were used on other ISAR products. I worked with engineers on front-end QA, including the first-run experience. Huawei purchased uxtester®, and teams including Tencent Games trialled it."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/recording-states.png",
+            "frame": "plate-frame-light",
+            "caption": "Response fields with text and single or multiple recordings."
+          },
+          {
+            "file": "images/project-cards.png",
+            "frame": "plate-frame-light",
+            "caption": "Project card states for creating, entering and managing studies."
+          },
+          {
+            "file": "images/type-colour-foundations.png",
+            "frame": "plate-frame-light",
+            "caption": "Shared colour values and type specifications for uxoffice."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reflection",
+    "paragraphs": [
+      "Watching researchers work changed where I placed the effort in this tool. An observer has a second to mark a hesitation, but can spend longer choosing a clip when the session is over. Bringing those decisions into the right part of the study mattered more than offering every editing control during the live session. The same principle shaped the report. Carrying the task ID forward lets the researcher return to the original observation, even after several people's recordings have been grouped under one finding."
+    ],
+    "rows": []
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "id": "overview",
+    "paragraphs": [
+      "Novoprotein’s English name once appeared alongside its Chinese logotype. In North America it would have to stand on its own, from a narrow web header to a trade show wall. N/A Design refined the wordmark and retained the orange that customers already recognised. I led the scientific illustration work, developing a way to draw proteins with the same sense of depth across product diagrams, slides and large graphics."
+    ],
+    "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/open-ribbon-on-cream.jpg",
+            "frame": "plate-frame-light",
+            "caption": "Folded protein ribbon with orange tips and recessed blue surfaces"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "illustration-and-ai",
+    "paragraphs": [
+      "A turn in a protein ribbon can disappear when both sides have the same colour. I placed orange on the forward surfaces and used three progressively darker blues for the folds behind them. Pink was reserved for small particles. A two-page prompt guide described how these rules changed for ribbons, translucent membranes and solid masses. I used the generated studies as a starting point, then refined the ribbon tips and the spaces between particles."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/curved-strand-on-cream.jpg",
+            "frame": "plate-frame-light",
+            "caption": "Short projections along the inside of a curved strand"
+          },
+          {
+            "file": "images/branching-mass-on-cream.jpg",
+            "frame": "plate-frame-light",
+            "caption": "Branching protein mass assembled from overlapping orange and blue lobes"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brand-audit",
+    "paragraphs": [
+      "Orange was already one of the easiest ways to recognise Novoprotein in a field of blue and green identities. The studio kept it, but the pale tints in the existing palette offered little contrast for secondary information. Deeper blues and dark neutrals gave diagrams and text more range. The wordmark could then stay simple, set in orange on cream or reversed in white against orange."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/wordmark-on-cream.png",
+            "frame": "plate-frame-light",
+            "caption": "Orange English wordmark centred on a warm cream field"
+          },
+          {
+            "file": "images/wordmark-reversed-orange.png",
+            "frame": "plate-frame-light",
+            "caption": "White English wordmark on the primary orange background"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "message-and-type",
+    "paragraphs": [
+      "A visitor walking past a booth has time for a headline before a product description. The studio tried the same short message in a heavy sans serif and a fine serif to see how the letters carried across an aisle. The final system gives each face a specific job. Orbitron Bold sets headlines and numbers, IBM Plex Serif introduces a supporting thought, and Noto Sans carries longer passages."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/booth-type-specimens.png",
+            "frame": "plate-frame-light",
+            "caption": "The same booth message in two contrasting typefaces"
+          },
+          {
+            "file": "images/typefaces.png",
+            "frame": "plate-frame-light",
+            "caption": "Alphabet and numeral specimens for the three approved typefaces"
+          },
+          {
+            "file": "images/guide-opening-light.png",
+            "frame": "plate-frame-light",
+            "caption": "Geometric headline and serif introduction on a guide opener"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wordmark-and-system",
+    "paragraphs": [
+      "At small sizes, the junction between the r and o made the English name hard to parse. The studio opened the gap and softened the inner corners while keeping the squared counters and distinctive p. The o sets the clear space around the finished mark. Service names align below it with the p as a guide, and the shortened novo mark fits spaces where the full name becomes too small."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/wordmark-before-after-at-equal-x-height.png",
+            "frame": "plate-frame-light",
+            "caption": "Original and refined wordmarks aligned at equal letter height"
+          },
+          {
+            "file": "images/wordmark-clear-space.png",
+            "frame": "plate-frame-light",
+            "caption": "Clear space around the wordmark measured with its o"
+          },
+          {
+            "file": "images/guide-descriptor-position.png",
+            "frame": "plate-frame-light",
+            "caption": "Service descriptor aligned beneath the lowercase p"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "presentation-templates",
+    "paragraphs": [
+      "The studio carried the identity into a 31-page presentation template. A small wordmark and a thin running header leave most of each slide for the subject. A Petri dish photograph shows how the layout changes with the image. An inset keeps the orange title on cream and clear of the specimen. With the photograph extended to the edges, the title switches to white and sits over a dark area."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/deck-photo-inset.png",
+            "frame": "plate-frame-light",
+            "caption": "Petri dish photograph inset beside an orange slide title"
+          },
+          {
+            "file": "images/deck-photo-full-bleed.png",
+            "frame": "plate-frame-dark",
+            "caption": "White slide title over a full-width Petri dish photograph"
+          }
+        ]
+      }
+    ]
+  }
+]

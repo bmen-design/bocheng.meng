@@ -1,0 +1,156 @@
+[
+  {
+    "id": "overview",
+    "paragraphs": [
+      "When poor reviews rise across a line of chargers, Bull's product team needs to know whether complaints have become more common or whether more reviews came in. It can then narrow the question to a particular model and read individual accounts of the problem. A score for the whole line gives the team little to investigate on its own.",
+      "I was the sole UI and data visualisation designer for User Echo, working with engineers on the overview, comparisons, review analysis, alerts and permissions. I kept the selected brand, model or issue visible as people moved between those views, so a chart could lead to a specific buyer's account."
+    ],
+    "rows": [
+      {
+        "span": "span-4",
+        "plates": [
+          {
+            "file": "images/review-overview.png",
+            "frame": "plate-frame-light",
+            "caption": "Review dashboard with category benchmarks and a twelve-week trend."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "counting-reviews",
+    "paragraphs": [
+      "One buyer can praise a charger's speed and criticise its build in the same review. That produces one review and two attitudes. I put Total Reviews and Total Attitudes next to each other so someone comparing their counts can see what each measures. The negative-review rate counts a review once even if the buyer reports several complaints.",
+      "The dashboard places that rate beside the category benchmark and a twelve-week trend. Someone investigating a spike can first compare it with the category, then check the definition beside the figure without leaving the overview."
+    ],
+    "rows": []
+  },
+  {
+    "id": "product-comparisons",
+    "paragraphs": [
+      "An inexpensive single-port charger makes a poor comparison for a higher-powered model with several ports. Analysts can filter by price, wattage and port count before inspecting models together. In the comparison table they can highlight different values or hide rows where every specification matches.",
+      "For a comparison across brands, I separated relative attention from the share of negative reviews. The quadrant uses 100 as the category average for attention. A brand can attract many mentions with few complaints, while another attracts both. Hovering over either point reveals its two values together."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/comparison-controls.png",
+            "frame": "plate-frame-light",
+            "caption": "Charger specifications compared across two selected models."
+          },
+          {
+            "file": "images/brand-quadrants.png",
+            "frame": "plate-frame-light",
+            "caption": "Brand attention and negative-review share on a quadrant chart."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drill-down-paths",
+    "paragraphs": [
+      "A researcher investigating complaints about appearance wants to know which models are involved. A product manager responsible for one charger is more likely to begin with the model and look for its main issues. The same analysis supports both starting points through a switch between Category-first and Model-first views.",
+      "A selected category stays deep blue as the chart opens its subcategories in teal. Linked models appear in purple. Each new chart also names its parent selection in the heading, so someone several levels into the results can still identify the question that led there."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/parent-and-child.png",
+            "frame": "plate-frame-light",
+            "caption": "Selected category and its subcategories in linked charts."
+          },
+          {
+            "file": "images/model-series.png",
+            "frame": "plate-frame-light",
+            "caption": "Subcategory results linked to individual charger models."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "buyer-comments",
+    "paragraphs": [
+      "Two reviews of the same charger appear under the same quality tag. One said only “poor quality”. The other described a cable that failed after five days, then explained that customer service sent a wall plug as the replacement. The second review gives Bull a specific component and a separate fulfilment problem to investigate.",
+      "A frequent term in the word cloud therefore works as a filter. Selecting it keeps the brand and topic in the heading and the chosen tags above the reviews. Highlighting the matching words helps readers find them again in the buyer's own account."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/sentiment-and-terms.png",
+            "frame": "plate-frame-light",
+            "caption": "Review sentiment distribution beside frequently used buyer terms."
+          },
+          {
+            "file": "images/review-topics.png",
+            "frame": "plate-frame-light",
+            "caption": "Brand-specific review topics and a selected topic’s word cloud."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alert-rules",
+    "paragraphs": [
+      "One critical review out of three is a high percentage on little evidence. When a team sets an alert, it can see the current and previous periods' review volumes and negative rates alongside the rule. An optional minimum review count keeps a small sample from triggering a rate alert. The team can also set separate warning thresholds, watch for an increase from the preceding period or count mentions of a critical term.",
+      "When several chargers trigger the same rule, each model has its own tab. The detail pairs the observed figure with its threshold so the team can see why that particular charger was flagged."
+    ],
+    "rows": [
+      {
+        "span": "span-2",
+        "plates": [
+          {
+            "file": "images/alert-rate-rule.png",
+            "frame": "plate-frame-light",
+            "caption": "Rate alert with warning thresholds and minimum review volume."
+          },
+          {
+            "file": "images/alert-trigger-summary.png",
+            "frame": "plate-frame-light",
+            "caption": "Triggered values and thresholds grouped by charger model."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chart-behaviour",
+    "paragraphs": [
+      "Hovering over a bar answers a quick question about its value. Selecting the bar changes which results appear below it, so that selection stays visible when the pointer moves away. The word cloud follows the same distinction, including a separate appearance for hovering over a term that is already selected.",
+      "I documented how long axis labels truncate after six characters and how a child chart points to its selected parent bar. The handoff also allowed a fixed pointer position if alignment proved unreliable. In QA I checked the chart entry switch and the minimum review count used by alerts."
+    ],
+    "rows": [
+      {
+        "span": "span-3up",
+        "plates": [
+          {
+            "file": "images/chart-and-wordcloud-states.png",
+            "frame": "plate-frame-light",
+            "caption": "Selection and hover states for bars and word clouds."
+          },
+          {
+            "file": "images/filters-and-alert-patterns.png",
+            "frame": "plate-frame-light",
+            "caption": "Shared controls for chart filters, comparisons and alerts."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reflection",
+    "paragraphs": [
+      "The most useful design question on this project was what someone would infer from a number. A rise in complaints looks different once you know how many reviews it came from. Likewise, a common word such as “quality” carries little meaning until you can read the review that used it. Those examples shaped both ends of the workflow. I kept definitions and sample sizes beside the figures, and made sure the route back to a buyer's account retained the model and topic the analyst had chosen."
+    ],
+    "rows": []
+  }
+]
