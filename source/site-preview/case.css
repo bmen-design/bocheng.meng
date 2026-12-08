@@ -132,6 +132,7 @@ main > [data-case-section] {
    the fluid M+STYLE scale; the copy inherits its breakpoint from the text block. */
 #__next:has(> main[data-layout-study]) {
   --layout-type-step: 2px;
+  --layout-label-size: calc(12px - var(--layout-type-step));
 }
 #__next [data-layout-study] .c-dUFvmU > header {
   font-size: calc(var(--stripe-dev-feature-size) - var(--layout-type-step));
@@ -142,7 +143,13 @@ main > [data-case-section] {
 #__next:has(> main[data-layout-study]) .owner-toolbar .c-bUIkFP,
 #__next [data-layout-study] .c-ilWcXl-ieJbTfQ-css .c-gpJXAo,
 #__next [data-layout-study] .project-facts dt {
-  font-size: calc(12px - var(--layout-type-step));
+  font-size: var(--layout-label-size);
+}
+@media (max-width: 520px) {
+  #__next:has(> main[data-layout-study]) .owner-toolbar {
+    /* The buttons and the round avatar share this M+STYLE dimension. */
+    --toolbar-button-height: calc(3 * var(--layout-label-size));
+  }
 }
 #__next [data-layout-study] .project-detail-value,
 #__next [data-layout-study] .project-facts dd {
