@@ -72,9 +72,17 @@ main > [data-case-section] {
   --title-info-gap: var(--case-heading-gap);
   --info-gallery-gap: var(--case-text-media-gap);
 }
+#__next main[data-layout-study] > [data-chapter-id="overview"] {
+  --title-info-gap: 40px;
+  --info-gallery-gap: 40px;
+}
+#__next [data-layout-study] [data-chapter-id="overview"] .c-ilWcXl-ieJbTfQ-css > :first-child > .c-gpJXAo {
+  margin-block-end: 6px;
+}
 [data-case-section] .project-facts { padding-block-end: 0; }
 /* At the single-column breakpoint all five sample facts share one list. */
 @media (width < 680px) {
+  [data-layout-study] .project-facts { row-gap: 6px; }
   [data-layout-study] [data-expanded-fact] { display: none; }
   [data-layout-study] [data-compact-fact] dd {
     min-inline-size: 0;
@@ -86,14 +94,14 @@ main > [data-case-section] {
   [data-layout-study] [data-compact-fact] { display: none; }
 }
 [data-case-section] .c-cUoLFD > h2[data-chapter-heading] {
-  font-size: 20px;
+  font-size: calc(20px - var(--layout-type-step, 0px));
   line-height: 24px;
   color: var(--colors-foreground);
   margin-block: 0 var(--case-heading-gap);
 }
 @media (min-width: 960px) {
   [data-case-section] .c-cUoLFD > h2[data-chapter-heading] {
-    font-size: 24px;
+    font-size: calc(24px - var(--layout-type-step, 0px));
     line-height: 28px;
   }
 }
@@ -119,3 +127,24 @@ main > [data-case-section] {
 .case-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .case-body table { width: 100%; text-align: start; }
 .case-body :is(th, td) { vertical-align: top; }
+
+/* Apply one size step to each text role in the layout study. The title keeps
+   the fluid M+STYLE scale; the copy inherits its breakpoint from the text block. */
+#__next:has(> main[data-layout-study]) {
+  --layout-type-step: 2px;
+}
+#__next [data-layout-study] .c-dUFvmU > header {
+  font-size: calc(var(--stripe-dev-feature-size) - var(--layout-type-step));
+}
+#__next [data-layout-study] .c-gBwTof > p {
+  font-size: calc(1em - var(--layout-type-step));
+}
+#__next:has(> main[data-layout-study]) .owner-toolbar .c-bUIkFP,
+#__next [data-layout-study] .c-ilWcXl-ieJbTfQ-css .c-gpJXAo,
+#__next [data-layout-study] .project-facts dt {
+  font-size: calc(12px - var(--layout-type-step));
+}
+#__next [data-layout-study] .project-detail-value,
+#__next [data-layout-study] .project-facts dd {
+  font-size: calc(14px - var(--layout-type-step));
+}

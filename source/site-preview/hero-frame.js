@@ -12,7 +12,7 @@ const slug = query.get('project');
 const project = portfolio.nodes.find(node => node.kind === 'project' && node.slug === slug);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
-function useLayoutCatalogue() {
+async function useLayoutCatalogue() {
   // Each hero iframe owns its module instance. Keep the IDs and edges that
   // drive the native camera and simulation, but give its renderer no images.
   const role = {person:'Portfolio', direction:'Direction', tag:'Related skill', project:'Related project'};
@@ -21,6 +21,15 @@ function useLayoutCatalogue() {
     if (node.id === project.id) title = 'Project title';
     if (node.id === project.defaultTagId) title = 'Primary skill';
     return {...node, title, thumb:null};
+  });
+  // Measure the sample's captions only after its stylesheet has loaded.
+  const style = document.createElement('link');
+  style.rel = 'stylesheet';
+  style.href = '/site/layout-map-type.css';
+  await new Promise((resolve, reject) => {
+    style.onload = resolve;
+    style.onerror = () => reject(new Error('Unable to load the sample typography.'));
+    document.head.append(style);
   });
 }
 
@@ -33,7 +42,7 @@ async function read(name) {
 async function mount() {
   if (!project) throw new Error('Unknown portfolio project.');
   if (query.get('layout') === '1') {
-    useLayoutCatalogue();
+    await useLayoutCatalogue();
     document.title = 'Project title — Project network';
   } else document.title = project.title + ' — Project network';
   const [data, config] = await Promise.all([read('graph'), read('config')]);

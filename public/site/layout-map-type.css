@@ -1,0 +1,3 @@
+/* Each native label already carries its own type scale and line height. */
+.map-label-button { font-size: calc(1em - 2px); }
+.map-count { font-size: 8px; }

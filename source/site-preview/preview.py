@@ -27,7 +27,7 @@ MOUNTS = {
     "editions-map": WORKSPACE / "editions-map",
 }
 SITE_ASSETS = {"home-route.js", "case.css", "shell.css", "case-hero.js",
-               "case-gallery.css",
+               "case-gallery.css", "layout-map-type.css",
                "case-layers.js", "case-map-input.js", "case-map-runtime.js",
                "case-reading.js",
                "hero-frame.html", "hero-frame.js", "hero-camera.js"}
@@ -50,6 +50,7 @@ def backdrop_document(export, *, sample=None):
         if len(slots) != len(sections):
             raise ValueError("The layout sample needs one section for each chapter slot")
         before = before.replace(escape(original["title"]) + " · Contents", escape(sample["title"]) + " · Contents")
+        before = before.replace("</head>", '<link rel="stylesheet" href="/site/layout-map-type.css">\n</head>')
         original["title"] = sample["title"]
         original["chapters"] = [
             {"id": slot["id"], "en": section["label"], "section": section["id"]}
