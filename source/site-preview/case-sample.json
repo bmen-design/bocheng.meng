@@ -1,0 +1,63 @@
+{
+  "title": "Project title",
+  "facts": {
+    "started": "Month, year",
+    "length": "Project duration",
+    "client": "Client or organisation",
+    "role": "Role and responsibilities",
+    "tools": "Tools and materials"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "paragraphs": [
+        "Use this space to introduce the project. Describe who it was for, what they needed and what you set out to make. Leave the specifics of the process for the sections below."
+      ],
+      "rows": [
+        {"span": "span-4", "captions": ["A caption for the opening image."]}
+      ]
+    },
+    {
+      "id": "context",
+      "label": "Context",
+      "paragraphs": [
+        "Describe the situation at the start of the project. What did a person have to do, and where did they run into difficulty?",
+        "Use a second paragraph when a constraint needs more room. The two images below can show different sides of the same problem."
+      ],
+      "rows": [
+        {"span": "span-2", "captions": ["A caption for the first view.", "A caption for the companion view."]}
+      ]
+    },
+    {
+      "id": "process",
+      "label": "Process",
+      "paragraphs": [
+        "Describe an early approach, the question it raised and the change you made next. Use the sequence below to show how one decision led to another."
+      ],
+      "rows": [
+        {"span": "span-3up", "captions": ["A caption for the initial study.", "A caption for a second approach.", "A caption for the chosen direction."]}
+      ]
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "paragraphs": [
+        "Introduce the final design. Choose one decision that matters to the person using it and explain how it works. Use the main image to show that detail.",
+        "Use the smaller images below for related views, variations or parts of the same system."
+      ],
+      "rows": [
+        {"span": "span-4", "captions": ["A caption for the main design view."]},
+        {"span": "span-4up", "captions": ["A caption for the first detail.", "A caption for the second detail.", "A caption for the third detail.", "A caption for the fourth detail."]}
+      ]
+    },
+    {
+      "id": "reflection",
+      "label": "Reflection",
+      "paragraphs": [
+        "Close with what you learned. Describe an outcome you could observe, what remains uncertain and what you would explore next."
+      ],
+      "rows": []
+    }
+  ]
+}

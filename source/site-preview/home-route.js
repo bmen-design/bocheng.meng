@@ -152,7 +152,8 @@ function connect() {
     // Keep that entrance in history so Back restores the same flower.
     commit = true;
     sync();
-    location.assign('/work/' + slug);
+    const variant = slug === 'the-red-pack' ? '/layout/' : '';
+    location.assign('/work/' + slug + variant);
   }, {signal});
 
   connection = {map, listeners, restore};

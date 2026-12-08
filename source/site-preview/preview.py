@@ -5,6 +5,7 @@ import hashlib
 import json
 import sys
 import webbrowser
+from html import escape
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -17,7 +18,7 @@ LIBRARY = WORKSPACE / "作品集素材总库"
 sys.path.insert(0, str(MEDIA_ARCHIVE))
 from media_variants import image_variants
 from serve import PortfolioRequest
-from case_page import render_case
+from case_page import layout_sample, render_case
 from shell import SHELL_STYLES, render_topbar
 
 
@@ -36,10 +37,27 @@ GRID_ASSETS = {"grid.css", "channel-typography.css", "fonts.css", "account-nav.c
 NODES = WORKSPACE / "case-study-nodes"
 
 
-def backdrop_document(export):
+def backdrop_document(export, *, sample=None):
     """Attach reader controls to the native entry point for this embed only."""
     marker = '<script type="module">'
-    head, entry = export.read_text().split(marker, 1)
+    document = export.read_text()
+    if sample is not None:
+        # The sample occupies the same frozen node slots with its own reading order.
+        before, config = document.split('<script type="application/json" id="case-content">', 1)
+        raw, after = config.split("</script>", 1)
+        original = json.loads(raw)
+        slots, sections = original["chapters"], sample["sections"]
+        if len(slots) != len(sections):
+            raise ValueError("The layout sample needs one section for each chapter slot")
+        before = before.replace(escape(original["title"]) + " · Contents", escape(sample["title"]) + " · Contents")
+        original["title"] = sample["title"]
+        original["chapters"] = [
+            {"id": slot["id"], "en": section["label"], "section": section["id"]}
+            for slot, section in zip(slots, sections)
+        ]
+        content = json.dumps(original, ensure_ascii=True).replace("<", r"\u003c")
+        document = before + '<script type="application/json" id="case-content">' + content + "</script>" + after
+    head, entry = document.split(marker, 1)
     script, foot = entry.split("</script>", 1)
     setup = """
 import {requestMapFrame as requestAnimationFrame, whenMapVisible} from '/site/case-map-runtime.js';
@@ -157,6 +175,10 @@ class SiteRequest(PortfolioRequest):
             static = self.static_root(prefix, name)
             if static == NODES and name.startswith("maps/") and parse_qs(request.query).get("backdrop") == ["1"]:
                 html = backdrop_document(NODES / name)
+            elif path == "/site/layout-map.html":
+                html = backdrop_document(NODES / "maps/the-red-pack.html", sample=layout_sample())
+            elif path in {"/work/the-red-pack/layout", "/work/the-red-pack/layout/"}:
+                html = render_case(self.server.projects["the-red-pack"], LIBRARY, layout_study=True)
             elif static is not None:
                 self.serve_file(static, name, include_body)
                 return

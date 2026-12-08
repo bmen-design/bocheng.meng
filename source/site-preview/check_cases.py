@@ -316,6 +316,25 @@ class Audit:
             self.check("/" in links and {"direction":[direction]} in params and
                        {"direction":[direction], "skill":[skill]} in params, f"{slug}: wrong primary breadcrumb links")
 
+    def layout_sample(self):
+        path = "/work/the-red-pack/layout/"
+        page = self.document(path)
+        self.add_assets(page, path)
+        study = page.find(".//main[@data-layout-study]")
+        self.check(study is not None, "layout sample missing")
+        if study is None:
+            return
+        figures = study.findall(".//figure")
+        self.check(figures and all(f.find("div[@class='case-placeholder']") is not None
+                                   and f.findtext("figcaption") for f in figures),
+                   "sample figures must be empty plates with captions")
+        self.check(not any(node.tag in MEDIA for node in study.iter()), "artwork in the layout sample")
+        backdrop = study.find("iframe[@data-case-backdrop]")
+        config = self.document(backdrop.get("src")).find(".//script[@id='case-content']")
+        chapters = [(s.get("data-chapter-id"), s.get("data-chapter-title")) for s in selected(study, "data-case-section")]
+        labels = [(n["section"], n["en"]) for n in json.loads(config.text)["chapters"]]
+        self.check(chapters == labels, "sample chapter headings disagree with its map")
+
     def home(self, index):
         for data, name in ((index, "sidebar index"), (json.loads((ROOT / "case-study-nodes/src/chapter-slots.json").read_text()), "map slots")):
             self.check(set(data) == set(PUBLISHED), f"wrong published projects in {name}")
@@ -358,6 +377,7 @@ def main():
     audit = Audit(parser.parse_args().base)
     index = book_index()
     audit.home(index)
+    audit.layout_sample()
     for slug in PUBLISHED:
         audit.project(slug, index[slug])
     audit.check(audit.spans == SPANS, f"missing gallery spans {sorted(SPANS - audit.spans)}")

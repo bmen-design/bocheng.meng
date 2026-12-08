@@ -7,9 +7,22 @@ import {frameSkill} from './hero-camera.js';
 const stage = document.querySelector('main');
 const canvas = stage.querySelector('canvas');
 const owner = window.frameElement;
-const slug = new URLSearchParams(location.search).get('project');
+const query = new URLSearchParams(location.search);
+const slug = query.get('project');
 const project = portfolio.nodes.find(node => node.kind === 'project' && node.slug === slug);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function useLayoutCatalogue() {
+  // Each hero iframe owns its module instance. Keep the IDs and edges that
+  // drive the native camera and simulation, but give its renderer no images.
+  const role = {person:'Portfolio', direction:'Direction', tag:'Related skill', project:'Related project'};
+  portfolio.nodes = portfolio.nodes.map(node => {
+    let title = role[node.kind];
+    if (node.id === project.id) title = 'Project title';
+    if (node.id === project.defaultTagId) title = 'Primary skill';
+    return {...node, title, thumb:null};
+  });
+}
 
 async function read(name) {
   const response = await fetch('./data/' + name + '.json');
@@ -19,7 +32,10 @@ async function read(name) {
 
 async function mount() {
   if (!project) throw new Error('Unknown portfolio project.');
-  document.title = project.title + ' — Project network';
+  if (query.get('layout') === '1') {
+    useLayoutCatalogue();
+    document.title = 'Project title — Project network';
+  } else document.title = project.title + ' — Project network';
   const [data, config] = await Promise.all([read('graph'), read('config')]);
   const tag = portfolio.nodes.find(node => node.id === project.defaultTagId);
   const related = new Set([...project.primary, ...project.secondary]);

@@ -65,3 +65,20 @@
 @media (max-width: 399px) {
   .case-pair.span-4up { --plate-columns: 1; }
 }
+
+[data-layout-study] .case-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--colors-gray2);
+}
+
+/* The main design view shares a row with its accompanying text. */
+@media (min-width: 841px) {
+  [data-layout-study] [data-chapter-id="design"] .case-body > .c-gBwTof {
+    grid-column: 1 / 3;
+  }
+  [data-layout-study] [data-chapter-id="design"] .case-body > .c-gBwTof + .case-gallery {
+    grid-column: 3 / -1;
+    margin-block-start: 0;
+  }
+}

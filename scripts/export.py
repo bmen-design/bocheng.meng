@@ -35,6 +35,8 @@ def main():
         path = "case-study-nodes/maps/" + slug
         read_document("/" + path + ".html", path + ".html")
         read_document("/" + path + ".html?backdrop=1", path + ".backdrop.html")
+    read_document("/work/the-red-pack/layout/", "work/the-red-pack/layout/index.html")
+    read_document("/site/layout-map.html", "site/layout-map.html")
     read_document("/site/hero-frame.html", "site/hero-frame.html")
     read_document("/editions-map/index.html", "editions-map/index.html")
     mounts = {

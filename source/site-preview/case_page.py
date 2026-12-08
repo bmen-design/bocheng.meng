@@ -51,14 +51,39 @@ def info_grid(facts, intro):
 </div>"""
 
 
-def render_case(project, library):
+def layout_sample():
+    return json.loads((HERE / "case-sample.json").read_text())
+
+
+def placeholder_rows(section):
+    for row in section["rows"]:
+        gallery = ET.Element("div", {"class": "case-gallery case-pair " + row["span"]})
+        for caption in row["captions"]:
+            figure = ET.SubElement(gallery, "figure")
+            ET.SubElement(figure, "div", {"class": "case-placeholder", "aria-hidden": "true"})
+            ET.SubElement(figure, "figcaption").text = caption
+        yield gallery
+
+
+def render_case(project, library, *, layout_study=False):
     slug = project["slug"]
-    title = escape(project["title"])
-    catalogue = json.loads((library / project["provenance"]).read_text())
-    media = {record["file"]: record for record in catalogue["media"]}
-    chapters = [(label, anchor) for label, project_slug, anchor in
-                CHAPTER_ROW.findall((library / "项目侧栏索引.md").read_text()) if project_slug == slug]
-    editorial = json.loads((HERE / "case-editorial" / (slug + ".json")).read_text())
+    if layout_study:
+        sample = layout_sample()
+        title_text, facts = sample["title"], sample["facts"]
+        editorial = sample["sections"]
+        chapters = [(section["label"], section["id"]) for section in editorial]
+        map_src = "/site/layout-map.html"
+        hero_src = f"/site/hero-frame.html?project={slug}&amp;layout=1"
+    else:
+        title_text, facts = project["title"], project["header_facts"]
+        catalogue = json.loads((library / project["provenance"]).read_text())
+        media = {record["file"]: record for record in catalogue["media"]}
+        chapters = [(label, anchor) for label, project_slug, anchor in
+                    CHAPTER_ROW.findall((library / "项目侧栏索引.md").read_text()) if project_slug == slug]
+        editorial = json.loads((HERE / "case-editorial" / (slug + ".json")).read_text())
+        map_src = f"/case-study-nodes/maps/{slug}.html?backdrop=1"
+        hero_src = f"/site/hero-frame.html?project={slug}"
+    title = escape(title_text)
     if not chapters or chapters[0][1] != "overview" or [s["id"] for s in editorial] != [a for _, a in chapters]:
         raise ValueError(f"Editorial chapters disagree with the sidebar index for {slug}")
     sections = []
@@ -68,7 +93,8 @@ def render_case(project, library):
             paragraph = ET.Element("p")
             paragraph.text = text
             paragraphs.append(paragraph)
-        artwork = list(gallery_rows(section, project, media, library / slug))
+        artwork = list(placeholder_rows(section) if layout_study else
+                       gallery_rows(section, project, media, library / slug))
         heading_id = anchor
         if anchor == "overview":
             heading_id = "case-title"
@@ -76,7 +102,7 @@ def render_case(project, library):
                        f'<h1 class="PJLV c-eogPdn c-eogPdn-jAkmBv-active-true" id="{heading_id}">{title}</h1></header></div>')
             intro = elements_html(paragraphs)
             block = (heading + '<div class="c-cCfVEt c-cCfVEt-iEswfp-css"></div>'
-                     + info_grid(project["header_facts"], intro)
+                     + info_grid(facts, intro)
                      + '<div class="c-cCfVEt c-cCfVEt-ikYthgw-css"></div>' + chapter_body(artwork))
         else:
             block = (f'<div class="PJLV c-cUoLFD"><h2 id="{anchor}" data-chapter-heading tabindex="-1" '
@@ -91,12 +117,12 @@ def render_case(project, library):
 <script type="module" src="/site/case-layers.js"></script>
 <script type="module" src="/site/case-hero.js"></script>
 </head><body><div id="__next">
-{render_topbar(project["title"], project["navigation"])}
-<main id="overview" data-case-study tabindex="-1">
+{render_topbar(title_text, project["navigation"])}
+<main id="overview" data-case-study{" data-layout-study" if layout_study else ""} tabindex="-1">
   <iframe id="chapter-map" data-case-map data-case-backdrop inert aria-hidden="true" title="{title} — Chapter map"
-    src="/case-study-nodes/maps/{slug}.html?backdrop=1"></iframe>
+    src="{map_src}"></iframe>
   <div class="case-hero" data-hero-stage><iframe data-project-hero tabindex="-1"
-    src="/site/hero-frame.html?project={slug}" title="{title} project network"></iframe></div>
+    src="{hero_src}" title="{title} project network"></iframe></div>
   {'<div data-reveal-window aria-hidden="true"></div>'.join(sections)}
 </main>
 </div></body></html>"""
