@@ -73,6 +73,18 @@ main > [data-case-section] {
   --info-gallery-gap: var(--case-text-media-gap);
 }
 [data-case-section] .project-facts { padding-block-end: 0; }
+/* At the single-column breakpoint all five sample facts share one list. */
+@media (width < 680px) {
+  [data-layout-study] [data-expanded-fact] { display: none; }
+  [data-layout-study] [data-compact-fact] dd {
+    min-inline-size: 0;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 680px) {
+  [data-layout-study] [data-compact-fact] { display: none; }
+}
 [data-case-section] .c-cUoLFD > h2[data-chapter-heading] {
   font-size: 20px;
   line-height: 24px;
