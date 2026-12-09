@@ -234,7 +234,9 @@ async function start() {
         }
         // Balance the opening composition once, then rotate about the text
         // without letting the surrounding branch drag its pivot up and down.
-        projectAnchor = {x:width/2, y:height/2+titleY-(top+bottom)/2};
+        // In landscape, place the title at the center of the second of four columns.
+        const anchorX = width > height ? width * 3 / 8 : width / 2;
+        projectAnchor = {x:anchorX, y:height/2+titleY-(top+bottom)/2};
         if (!points.some(point => point.branchLayoutSettling)) fittingAfterResize = false;
       }
       if (gesture?.anchor) {
