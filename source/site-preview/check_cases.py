@@ -329,6 +329,8 @@ class Audit:
         self.check(home_frame is not None and hero is not None and
                    hero.get("src") == home_frame.get("src") and hero.get("data-home-project") == "the-red-pack",
                    "sample hero must open The Red Pack in the homepage map")
+        self.check(hero is not None and "inert" not in hero.attrib and hero.get("tabindex") != "-1",
+                   "the sample homepage map must accept pointer and keyboard input")
         figures = study.findall(".//figure")
         self.check(figures and all(f.find("div[@class='case-placeholder']") is not None
                                    and (f.findtext("figcaption") or f.findtext("figcaption/span[@data-caption-text]"))

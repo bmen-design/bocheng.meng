@@ -45,8 +45,10 @@ main[data-case-study] {
 [data-layout-study] .case-hero { height: 75svh; overflow: clip; }
 .case-hero iframe[data-home-project] {
   position: absolute;
+  pointer-events: auto;
   left: 0;
-  top: calc((100% + var(--case-topbar-height, 0px)) / 2);
+  /* Place the interactive composition slightly below the center of the opening. */
+  top: calc((100% + var(--case-topbar-height, 0px)) / 2 + min(5%, 32px));
   height: 100dvh;
   transform: translateY(-50%);
   visibility: hidden;

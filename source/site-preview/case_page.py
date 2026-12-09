@@ -120,19 +120,21 @@ def render_case(project, library, *, layout_study=False):
                      f'class="c-lgwVNZ c-gpJXAo">{escape(label)}</h2></div>' + chapter_body([*paragraphs, *artwork]))
         sections.append(f'<section data-case-section class="PJLV c-dDmWjQ" data-chapter-id="{anchor}" '
                         f'data-chapter-title="{escape(label)}" aria-labelledby="{heading_id}">{block}</section>')
+    hero_input = f'data-home-project="{slug}"' if layout_study else 'tabindex="-1"'
+    hero_routes = '\n<script type="module" src="/site/home-route.js"></script>' if layout_study else ''
     return f"""<!doctype html>
 <html lang="en" class="t-jffJHW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — Bocheng Meng</title><link rel="icon" href="/m-style/favicon.ico">
 {SHELL_STYLES}
 <link rel="stylesheet" href="/site/case.css"><link rel="stylesheet" href="/site/case-gallery.css">
 <script type="module" src="/site/case-layers.js"></script>
-<script type="module" src="/site/case-hero.js"></script>
+<script type="module" src="/site/case-hero.js"></script>{hero_routes}
 </head><body><div id="__next">
 {render_topbar(title_text, project["navigation"])}
 <main id="overview" data-case-study{" data-layout-study" if layout_study else ""} tabindex="-1">
   <iframe id="chapter-map" data-case-map data-case-backdrop inert aria-hidden="true" title="{title} — Chapter map"
     src="{map_src}"></iframe>
-  <div class="case-hero" data-hero-stage><iframe data-project-hero tabindex="-1"{f' data-home-project="{slug}" inert' if layout_study else ''}
+  <div class="case-hero" data-hero-stage><iframe data-project-hero {hero_input}
     src="{hero_src}" title="{escape(project["title"])} project network"></iframe></div>
   {'<div data-reveal-window aria-hidden="true"></div>'.join(sections)}
 </main>

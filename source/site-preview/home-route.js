@@ -1,4 +1,5 @@
-const frame = document.querySelector('iframe.home-network');
+const frame = document.querySelector('iframe.home-network, iframe[data-home-project]');
+const onHome = frame?.classList.contains('home-network');
 const rootCrumb = document.querySelector('[data-home-root]');
 const directionCrumb = document.querySelector('[data-home-direction]');
 const skillCrumb = document.querySelector('[data-home-skill]');
@@ -61,6 +62,11 @@ function connect() {
   }
 
   function restore() {
+    if (!onHome) {
+      chosenDirection = byId.get(map.direction);
+      chosenSkill = byId.get(map.skill);
+      return;
+    }
     const params = new URLSearchParams(location.search);
     const matches = (node, key) => routeKey(node) === params.get(key);
     const direction = map.nodes.find(node => node.kind === 'direction' && matches(node, 'direction'));
@@ -90,8 +96,10 @@ function connect() {
     if (direction === chosenDirection && skill === chosenSkill) return;
     chosenDirection = direction;
     chosenSkill = skill;
-    history.pushState(history.state, '', hierarchyURL(direction, skill));
-    display(direction, skill);
+    if (onHome) {
+      history.pushState(history.state, '', hierarchyURL(direction, skill));
+      display(direction, skill);
+    }
   }
 
   function changed(selected) {
@@ -153,7 +161,7 @@ function connect() {
     commit = true;
     sync();
     const variant = slug === 'the-red-pack' ? '/layout/' : '';
-    location.assign('/work/' + slug + variant);
+    location.assign(new URL('../work/' + slug + variant, import.meta.url));
   }, {signal});
 
   connection = {map, listeners, restore};
@@ -162,7 +170,7 @@ function connect() {
 }
 
 frame?.addEventListener('portfolio:map-ready', connect);
-window.addEventListener('popstate', () => connection?.restore());
+if (onHome) window.addEventListener('popstate', () => connection?.restore());
 window.addEventListener('pageshow', event => {
   if (event.persisted) connection?.restore();
 });
