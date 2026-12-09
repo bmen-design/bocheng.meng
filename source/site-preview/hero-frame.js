@@ -1,7 +1,7 @@
 import {portfolio} from '/editions-map/data/portfolio.js';
-import {createGraph} from '/editions-map/graph-engine.js?v=c559bc61';
+import {createGraph} from '/editions-map/graph-engine.js?v=f16f2c0b';
 import {createScene} from '/editions-map/scene.js?v=83e0e088';
-import {createLabels} from '/editions-map/labels.js?v=64cf1f9f';
+import {createLabels} from '/editions-map/labels.js?v=44688b9b';
 import {frameSkill} from './hero-camera.js';
 
 const stage = document.querySelector('main');
@@ -24,7 +24,7 @@ async function mount() {
   const tag = portfolio.nodes.find(node => node.id === project.defaultTagId);
   const related = new Set([...project.primary, ...project.secondary]);
   let width = innerWidth, height = innerHeight;
-  let active = false, raf = 0, last = null, pointer = null, settled = false;
+  let active = false, raf = 0, last = null, settled = false;
 
   function branchView(id, items) {
     const view = {...scene.branchView(id), boxes:labels.visibleBounds()};
@@ -66,16 +66,14 @@ async function mount() {
     // that same live frame with this work as the scene's camera focus.
     const hasWork = frame.nodes.some(node => node.id === project.id);
     if (hasWork) frame.focusedId = project.id;
-    const hit = pointer && scene.pick(pointer.x, pointer.y);
-    const hoverId = hit && (related.has(hit.id) || hit.kind === 'project') ? hit.id : project.id;
-    const points = scene.paint(frame, dt, hoverId);
+    const points = scene.paint(frame, dt, project.id);
     frameSkill(points.find(node => node.id === tag.id));
     const focus = points.find(node => node.id === project.id);
     if (focus) {
       // Labels and thumbnails remain attached to their original projected marks.
       // Retain the selected project's peers from this fan and its real skill links.
       const local = points.filter(node =>
-        node.id === project.id || related.has(node.id) || node.id === hoverId ||
+        node.id === project.id || related.has(node.id) ||
         (width >= 600 && (node.kind === 'project' || node.id === tag.parentId))
       );
       labels.render(local, width, height, project.id, tag.id);
@@ -97,15 +95,7 @@ async function mount() {
       else {
         cancelAnimationFrame(raf);
         raf = 0;
-        this.pointer(null);
       }
-    },
-    pointer(x, y) {
-      pointer = x == null ? null : {x, y};
-      // A smaller input range retains the homepage's perspective response.
-      scene.setPointer(pointer ? width / 2 + (x - width / 2) * .35 : null,
-                       pointer ? height / 2 + (y - height / 2) * .35 : null);
-      scene.brushAt(pointer ? x : null, pointer ? y : null);
     }
   };
   stage.dataset.renderState = 'paused';

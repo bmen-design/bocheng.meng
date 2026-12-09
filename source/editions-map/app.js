@@ -1,6 +1,6 @@
 import {portfolio} from './data/portfolio.js';
-import {createGraph} from './graph-engine.js?v=c559bc61';
-import {createLabels} from './labels.js?v=64cf1f9f';
+import {createGraph} from './graph-engine.js?v=f16f2c0b';
+import {createLabels} from './labels.js?v=44688b9b';
 import {createScene} from './scene.js?v=83e0e088';
 
 const host = document.querySelector('main');
@@ -96,7 +96,7 @@ async function start() {
     const contextId = hit?.proxyId ?? hovered ?? (keepPreview || input === 'touch' || inFan ? graph.previewId : null);
     graph.hover(hovered,hit?.proxyId,wire ? id : undefined,contextId);
     scene.lockHover(!!id);
-    canvas.style.cursor = id ? 'pointer' : 'default';
+    canvas.style.cursor = id && !heroProject ? 'pointer' : 'default';
     if (keepPreview || input === 'touch' || !graph.focusedId) return;
     const node = entities.get(id);
     if (!wire && node?.kind === 'tag' && node.parentId === graph.focusedId) {
@@ -191,7 +191,7 @@ async function start() {
     routeChanged(true);
   }
   const labels = createLabels(host, {
-    onHover:hover, onSelect:select, inputMethod:() => inputMethod
+    onHover:hover, onSelect:select, inputMethod:() => inputMethod, pointerInput:!heroProject
   });
   function resize() {
     layoutReady = false;
@@ -281,7 +281,7 @@ async function start() {
 
   const touches = new Map();
   host.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
+    if (heroProject || e.pointerType === 'touch') return;
     const bounds = host.getBoundingClientRect();
     pointerPosition = {x:e.clientX-bounds.left, y:e.clientY-bounds.top};
   }, {capture:true, passive:true});
@@ -366,6 +366,7 @@ async function start() {
   }, {passive:false});
 
   host.addEventListener('pointermove', e => {
+    if (heroProject) return;
     const bounds = host.getBoundingClientRect();
     const point = mapPoint(e.clientX - bounds.left, e.clientY - bounds.top);
     graph.stirHero(point.x, point.y, e.timeStamp, e.pointerType);
@@ -419,7 +420,7 @@ async function start() {
       gesture.lastX = x; gesture.lastY = y;
       return;
     }
-    if (e.pointerType === 'touch') return;
+    if (heroProject || e.pointerType === 'touch') return;
     scene.setPointer(point.x, point.y);
     if (canvasHit && Math.hypot(x - canvasHit.x, y - canvasHit.y) < 1) return;
     const hit = scene.pick(point.x, point.y);
@@ -442,6 +443,11 @@ async function start() {
       if (anchor) graph.endDrag(cancelled);
       scene.endInteraction();
     }
+    // The embedded map accepts drags and zoom, but a tap never selects a node.
+    if (heroProject) {
+      canvas.style.cursor = 'default';
+      return;
+    }
     if (moved || cancelled) hover(null, input);
     else if (target?.kind === 'skill-wire') followWire(target,input,x,y);
     else if (target?.kind !== 'preview-stem') select(target?.id ?? null, input);
@@ -453,6 +459,7 @@ async function start() {
     if (gesture?.pointer === e.pointerId) finishGesture(true);
   });
   host.addEventListener('pointerleave', e => {
+    if (heroProject) return;
     pointerPosition = null;
     graph.stirHero(null);
     if (!gesture && e.pointerType !== 'touch') { hover(null); graph.pointer(null); scene.setPointer(null); }

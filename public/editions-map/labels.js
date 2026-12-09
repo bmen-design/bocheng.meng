@@ -295,7 +295,7 @@ function clearPhotoCaptions(rows,width,height,dt) {
   }
 }
 
-export function createLabels(container, {onHover,onSelect,inputMethod}) {
+export function createLabels(container, {onHover,onSelect,inputMethod,pointerInput=true}) {
   const layer = document.createElement('div');
   layer.className = 'map-label-layer';
   container.append(layer);
@@ -519,7 +519,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod}) {
       const keyboardFocus = entry.button === document.activeElement && inputMethod() === 'keyboard';
       entry.wrap.style.opacity = String(entry.alpha*(keyboardFocus ? 1 : node.depthOpacity ?? 1));
       entry.wrap.style.zIndex = String(priority);
-      entry.wrap.style.pointerEvents = label.interactive && entry.alpha > .15 ? 'auto':'none';
+      entry.wrap.style.pointerEvents = pointerInput && label.interactive && entry.alpha > .15 ? 'auto':'none';
       if (restoreFocus === node.id && !entry.button.disabled && entry.alpha>.3) {
         restoring = true;
         entry.button.focus({preventScroll:true});

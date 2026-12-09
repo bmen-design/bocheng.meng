@@ -129,7 +129,7 @@ function connect() {
   const content = frame.contentWindow;
   let tap = null;
   content.addEventListener('pointerdown', event => {
-    tap = event.target === surface && event.button === 0 && event.isPrimary && chosenDirection && !chosenSkill
+    tap = onHome && event.target === surface && event.button === 0 && event.isPrimary && chosenDirection && !chosenSkill
       ? {id:event.pointerId, x:event.clientX, y:event.clientY, direction:map.direction} : null;
   }, {capture:true, signal});
   content.addEventListener('pointermove', event => {
