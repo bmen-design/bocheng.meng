@@ -31,11 +31,7 @@ main[data-case-study] {
 }
 [data-case-backdrop][data-hero-past] { visibility: visible; }
 [data-layout-study] > [data-case-backdrop] {
-  bottom: auto;
-  /* Keep labels readable as an opening enters or leaves the viewport. */
-  height: clamp(calc(var(--reveal-height) / 2), var(--opening-height, var(--reveal-height)), var(--reveal-height));
-  padding: 0;
-  transform: translateY(calc(var(--opening-center, 50vh) - 50%));
+  --case-frame-height: var(--reveal-height);
 }
 .case-hero, [data-case-section] {
   position: relative;
@@ -74,6 +70,17 @@ main > [data-case-section] {
   margin-block: 0;
   padding-block: var(--case-section-start) var(--case-section-end);
 }
+/* At the end of the document, the last opening lands over the fixed map.
+   The space above the closing copy can shrink on short landscape screens. */
+main[data-layout-study] > [data-case-section]:last-child {
+  display: grid;
+  grid-template-rows: minmax(0, var(--case-section-start)) max-content max-content 1fr;
+  block-size: calc((100dvh - var(--reveal-height)) / 2);
+  min-block-size: min-content;
+  padding-block: 0;
+}
+main[data-layout-study] > [data-case-section]:last-child > :first-child { grid-row: 2; }
+main[data-layout-study] > [data-case-section]:last-child > .case-body { grid-row: 3; }
 #__next main > [data-case-section]:has(.project-facts) {
   --toolbar-title-gap: var(--case-section-start);
   --title-info-gap: var(--case-heading-gap);
