@@ -71,7 +71,7 @@
   aspect-ratio: 4 / 3;
   background-color: var(--colors-gray2);
 }
-[data-layout-study] figcaption > [data-caption-text] { font: inherit; }
+[data-layout-study] figcaption > span { font: inherit; }
 
 @media (max-width: 840px) {
   [data-layout-study] .case-pair.span-3up { --plate-columns: 1; }
@@ -89,7 +89,6 @@
   [data-layout-study] .span-4up > figure:nth-child(even):not(:last-child) > figcaption {
     margin-block-end: calc(var(--case-block-gap) - var(--case-caption-gap));
   }
-  [data-layout-study] .case-gallery .case-caption-side { margin: 0 0 6px; }
 }
 /* The main design view fills the three tracks beside the text. */
 @media (width > 840px) {

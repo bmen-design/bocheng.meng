@@ -68,9 +68,8 @@ def placeholder_rows(section):
             ET.SubElement(figure, "div", {"class": "case-placeholder", "aria-hidden": "true"})
             figcaption = ET.SubElement(figure, "figcaption")
             if row["span"] == "span-4up":
-                figcaption.set("class", "c-cUoLFD")
-                side = ET.SubElement(figcaption, "span", {"class": "case-caption-side c-lgwVNZ c-gpJXAo"})
-                side.text = "Left" if index % 2 == 0 else "Right"
+                side = ET.SubElement(figcaption, "span", {"class": "case-caption-side"})
+                side.text = "left: " if index % 2 == 0 else "right: "
                 ET.SubElement(figcaption, "span", {"data-caption-text": ""}).text = caption
             else:
                 figcaption.text = caption
