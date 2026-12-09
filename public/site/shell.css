@@ -63,7 +63,7 @@
 }
 
 @media (max-width: 840px) {
-  .site-shell[data-ms-owner] { background-color: var(--colors-background); }
+  .site-shell[data-case-topbar]:not(:has(+ [data-layout-study])) { background-color: var(--colors-background); }
   .site-shell .shell-path {
     inline-size: max-content;
     max-inline-size: 100%;
