@@ -1,6 +1,6 @@
 import {portfolio} from './data/portfolio.js';
-import {createGraph} from './graph-engine.js?v=40f9be1f';
-import {createLabels} from './labels.js?v=3a90a186';
+import {createGraph} from './graph-engine.js?v=c559bc61';
+import {createLabels} from './labels.js?v=64cf1f9f';
 import {createScene} from './scene.js?v=83e0e088';
 
 const host = document.querySelector('main');
@@ -205,8 +205,8 @@ async function start() {
   new ResizeObserver(resize).observe(host);
   resize();
   const labelLayer = heroProject && host.querySelector('.map-label-layer');
+  if (labelLayer) labelLayer.style.overflow = 'visible';
   function positionProject(points, dt) {
-    labels.render(points, width, height, graph.focusedId, graph.previewId);
     // Once the reader explores another branch, give its native camera the view.
     const projectOpen = graph.previewId === heroProject.defaultTagId;
     if (projectOpen !== framingProject) {
@@ -214,6 +214,7 @@ async function start() {
       projectAnchor = undefined;
       returningToProject = projectOpen;
     }
+    labels.render(points, width, height, graph.focusedId, graph.previewId, cropOffset, projectOpen ? heroProject.id : null);
     if (framingProject) {
       const boxes = labels.visibleBounds();
       const title = boxes.find(box => box.id === heroProject.id);

@@ -1,7 +1,7 @@
 import {portfolio} from '../editions-map/data/portfolio.js';
-import {createGraph} from '../editions-map/graph-engine.js?v=40f9be1f';
+import {createGraph} from '../editions-map/graph-engine.js?v=c559bc61';
 import {createScene} from '../editions-map/scene.js?v=83e0e088';
-import {createLabels} from '../editions-map/labels.js?v=3a90a186';
+import {createLabels} from '../editions-map/labels.js?v=64cf1f9f';
 import {frameSkill} from './hero-camera.js';
 
 const stage = document.querySelector('main');

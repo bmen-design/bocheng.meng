@@ -304,6 +304,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod}) {
   let fontRevision=0;
   document.fonts.addEventListener('loadingdone',()=>{fontRevision++;});
   let lastTime, restoreFocus, previousWidth, previousHeight, resizeSettlesAt=Infinity;
+  let viewLeft=0, viewTop=0;
   let lastGroup, lastPreview, nextObstructionCheck=0, manualView=false;
   function create(node) {
     const wrap = document.createElement('div');
@@ -368,7 +369,9 @@ export function createLabels(container, {onHover,onSelect,inputMethod}) {
     // The requested direction can still be fading in on the return flight.
     restoreFocus = id;
   }
-  function render(nodes,width,height,current,previewId) {
+  function render(nodes,width,height,current,previewId,viewOffset,pivotId) {
+    viewLeft=-(viewOffset?.x ?? 0);
+    viewTop=-(viewOffset?.y ?? 0);
     const now = performance.now();
     const dt = clamp((now-(lastTime??now-16.67))/1000,0,.05);
     lastTime = now;
@@ -496,7 +499,10 @@ export function createLabels(container, {onHover,onSelect,inputMethod}) {
     if (previewId) clearPhotoCaptions(rows,width,height,dt);
     for (const row of rows) {
       const {node,label,entry,priority,rect}=row;
-      const inView=node.x>=0 && node.x<=width && node.y>=0 && node.y<=height;
+      // A cropped case-study embed draws in translated screen coordinates.
+      // Its pivot label also supplies the translation for this frame.
+      const inView=node.id===pivotId || node.x>=viewLeft && node.x<=viewLeft+width &&
+        node.y>=viewTop && node.y<=viewTop+height;
       const {x,y} = rect;
       entry.position = rect;
       entry.markBounds = {x:node.x-row.rx, y:node.y-row.ry, w:2*row.rx, h:2*row.ry};
@@ -537,8 +543,8 @@ export function createLabels(container, {onHover,onSelect,inputMethod}) {
   function insidePreview(id,x,y,launch) {
     const angles = [];
     function include(box) {
-      const left=Math.max(0,box.x-12), right=Math.min(previousWidth,box.x+box.w+12);
-      const top=Math.max(0,box.y-12), bottom=Math.min(previousHeight,box.y+box.h+12);
+      const left=Math.max(viewLeft,box.x-12), right=Math.min(viewLeft+previousWidth,box.x+box.w+12);
+      const top=Math.max(viewTop,box.y-12), bottom=Math.min(viewTop+previousHeight,box.y+box.h+12);
       if (right<left || bottom<top) return false;
       if (x>=left && x<=right && y>=top && y<=bottom) return true;
       for (const px of [left,right]) for (const py of [top,bottom]) angles.push(Math.atan2(py-y,px-x));
