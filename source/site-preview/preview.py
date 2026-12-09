@@ -29,7 +29,7 @@ MOUNTS = {
 SITE_ASSETS = {"home-route.js", "case.css", "shell.css", "case-hero.js",
                "case-gallery.css", "layout-map-type.css",
                "case-layers.js", "case-map-input.js", "case-map-runtime.js",
-               "case-reading.js",
+               "case-reading.js", "reading-camera.js",
                "hero-frame.html", "hero-frame.js", "hero-camera.js"}
 GRID = WORKSPACE / "m-style-grid/dist"
 GRID_ASSETS = {"grid.css", "channel-typography.css", "fonts.css", "account-nav.css",
@@ -58,6 +58,13 @@ def backdrop_document(export, *, sample=None):
         ]
         content = json.dumps(original, ensure_ascii=True).replace("<", r"\u003c")
         document = before + '<script type="application/json" id="case-content">' + content + "</script>" + after
+        before, payload = document.split('<script type="importmap">', 1)
+        config, after = payload.split("</script>", 1)
+        import_map = json.loads(config)
+        imports = import_map["imports"]
+        imports["archive/camera.js"] = imports["locked/camera.js"]
+        imports["locked/camera.js"] = "/site/reading-camera.js"
+        document = before + '<script type="importmap">' + json.dumps(import_map, separators=(",", ":")) + "</script>" + after
     head, entry = document.split(marker, 1)
     script, foot = entry.split("</script>", 1)
     setup = """
@@ -66,6 +73,22 @@ await whenMapVisible();
 if (window.frameElement?.caseMapRuntime) {
   window.frameElement.caseMapRuntime.orbitBy = (dx, dy) => orbit(dx * orbitScale, dy * orbitScale, true);
 }
+"""
+    if sample is not None:
+        setup += """
+import {enableReadingOrbit} from '/site/case-map-runtime.js';
+import {pinReadingLabel, releaseReadingPivot} from '/site/reading-camera.js';
+enableReadingOrbit(yaw => {
+  if (reducedMotion.matches || gesture || hoverId || map.matches(':focus-visible, :active') ||
+      window.frameElement?.parentElement?.matches(':active')) {
+    releaseReadingPivot();
+    return false;
+  }
+  pinReadingLabel(labels.visibleBounds().find(box => box.id === activeId));
+  const pixelsPerRadian = Math.max(340, Math.min(width, height) * .85) / Math.PI;
+  orbit(yaw * pixelsPerRadian, 0, true);
+  return true;
+}, releaseReadingPivot);
 """
     return head + marker + setup + script + "</script>" + foot
 

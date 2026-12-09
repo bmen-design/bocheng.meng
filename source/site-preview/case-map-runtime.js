@@ -7,6 +7,9 @@ let onPage = true;
 let running;
 let frameId = null;
 let nextFrame = null;
+let beforeDraw;
+let releasePivot;
+let previousTime;
 let resolveFirstExposure;
 const firstExposure = new Promise(resolve => { resolveFirstExposure = resolve; });
 
@@ -17,6 +20,8 @@ function schedule() {
     if (!running) return;
     const draw = nextFrame;
     nextFrame = null;
+    if (beforeDraw && previousTime !== undefined) beforeDraw(Math.min(.05, (time - previousTime) / 1000));
+    previousTime = time;
     draw(time);
   });
 }
@@ -25,6 +30,8 @@ function synchronize() {
   const visible = exposed && onPage && !document.hidden;
   if (visible === running) return;
   running = visible;
+  previousTime = undefined;
+  if (!running) releasePivot?.();
   document.documentElement.dataset.renderState = running ? 'running' : 'paused';
   if (running) {
     resolveFirstExposure?.();
@@ -46,6 +53,16 @@ export async function whenMapVisible() {
 export function requestMapFrame(draw) {
   nextFrame = draw;
   schedule();
+}
+
+export function enableReadingOrbit(turn, release) {
+  releasePivot = release;
+  let phase = 0;
+  beforeDraw = dt => {
+    const next = phase + dt * .06;
+    // Apply only the idle increment, preserving the reader's own viewing angle.
+    if (turn(.135 * (Math.sin(next) - Math.sin(phase)))) phase = next;
+  };
 }
 
 document.addEventListener('visibilitychange', synchronize);

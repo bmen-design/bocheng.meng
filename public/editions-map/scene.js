@@ -1,4 +1,4 @@
-import {createCamera} from './camera.js?v=bf1db221';
+import {createCamera} from './camera.js?v=cdaa4e01';
 import {CanvasRenderer, createRenderer} from './vendor/graph-renderer.js?v=744a0b31';
 import {flowerOffset,createPetalClearance} from './flower-layout.js?v=11fdf5d3';
 import {createStemBrush} from './stem-brush.js';
@@ -711,6 +711,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[]) {
       surface.resize(w,h);
     }, paint,
     setReducedMotion(value) { reduced = value; camera.setReducedMotion(value); },
+    setFocusedIdleSpeed:camera.setFocusedIdleSpeed,
     brushAt(x,y) {
       if (x == null || reduced) { brush.clear(); brushed = null; }
       else brushed = brush.at(x,y);

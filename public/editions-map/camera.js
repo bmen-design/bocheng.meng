@@ -20,7 +20,7 @@ export function createCamera() {
   let cx=1,cy=1,focal=1,distance=1,shortSide=1,manualZoom=0;
   let dollyOffset=0;
   let yaw=0,pitch=0,targetYaw=0,targetPitch=0,lookYaw=0,lookPitch=0,pointerYaw=0,pointerPitch=0;
-  let quiet=0,idlePhase=0,hovered=false,grabbed=false,reduced=false;
+  let quiet=0,idlePhase=0,focusedIdleSpeed=0,hovered=false,grabbed=false,reduced=false;
   let focus=0,initialized=false,view=rotation(0,0),rest=view;
   let displayedFan=null,orbitFan=null;
   const eyeTarget={x:0,y:0,z:0};
@@ -106,8 +106,12 @@ export function createCamera() {
     const t=reduced?1:1-Math.exp(-dt*6);
     quiet=Math.max(0,quiet-dt);
     focus=mix(focus,focusPoint?1:0,t);
-    if (!reduced && !focusPoint && !hovered && !quiet) idlePhase+=dt*.12;
-    const drift=reduced?0:Math.sin(idlePhase)*.135*(1-focus);
+    // A project embed keeps its label selected while the camera drifts around it.
+    const focusedIdle = focusPoint && focusedIdleSpeed > 0;
+    if (!reduced && !quiet && (focusedIdle || (!focusPoint && !hovered))) {
+      idlePhase += dt * .12 * (focusedIdle ? focusedIdleSpeed : 1);
+    }
+    const drift = Math.sin(idlePhase) * .135 * (focusedIdle ? 1 : reduced ? 0 : 1-focus);
     yaw=mix(yaw,targetYaw+drift+.15*focus,t);
     pitch=mix(pitch,targetPitch-.10*focus,t);
     lookYaw=reduced?0:mix(lookYaw,pointerYaw,t);
@@ -122,7 +126,7 @@ export function createCamera() {
     if (focusPoint) {
       // Fit the same flower at the incoming flight's fully settled orientation.
       // This gives new labels their final local attachment before the eye arrives.
-      const finalYaw=targetYaw+.15, finalPitch=targetPitch-.10;
+      const finalYaw=targetYaw+.15+(focusedIdle ? drift : 0), finalPitch=targetPitch-.10;
       const finalRest=rotation(finalYaw,finalPitch);
       const settledPoints=entryFrame ? entryFrame.points.concat(visibleWorks) : pointsWithWorks;
       destination = reduced ? framing : fitView(entryFrame?.focus??focusPoint,settledPoints,finalRest);
@@ -207,6 +211,7 @@ export function createCamera() {
     projectRestAnchor(x,y,z){return project(world(x,y,z),rest);},
     setPointer(x,y){pointerYaw=x==null?0:-clamp(1-x/cx,-1,1)*.105;pointerPitch=y==null?0:clamp(1-y/cy,-1,1)*.07;},
     setReducedMotion(value){reduced=value;},
+    setFocusedIdleSpeed(value){focusedIdleSpeed=value;},
     lockHover(value){hovered=value;},
     orbit(dx,dy){quiet=2;orbitFan=displayedFan;const sensitivity=Math.PI/Math.max(340,shortSide*.85);targetYaw+=dx*sensitivity;targetPitch=clamp(targetPitch-dy*sensitivity,-1.2,1.2);},
     dolly(v){if(Number.isFinite(v))manualZoom=clamp(manualZoom+v,-.78,.42);},

@@ -122,6 +122,7 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
     .filter(n => !entities.has(n.id) && entities.get(n.primarySectionId)?.kind === 'direction')
     .map(n => n.id));
   const controller = new GraphController(payload,viewport);
+  const nativeOrbitSpeed = controller.simulation.settings.orbitSpeed;
   function resize(w,h) {
     width=w; height=h;
     viewport=layoutViewport(w,h);
@@ -368,6 +369,7 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
     },
     resize(w,h){lastMouse=null;resize(w,h);},
     setReducedMotion(value){reduced=!!value;controller.reducedMotion=reduced;},
+    setOrbitSpeedScale(scale){controller.simulation.configure({orbitSpeed:nativeOrbitSpeed*scale});},
     setRendererBackend(backend){controller.glyphLayers=backend==='webgpu';}
   };
 }

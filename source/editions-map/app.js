@@ -1,7 +1,7 @@
 import {portfolio} from './data/portfolio.js';
-import {createGraph} from './graph-engine.js?v=ad82bfb8';
+import {createGraph} from './graph-engine.js?v=40f9be1f';
 import {createLabels} from './labels.js?v=3a90a186';
-import {createScene} from './scene.js?v=3dfe9ab6';
+import {createScene} from './scene.js?v=83e0e088';
 
 const host = document.querySelector('main');
 const canvas = host.querySelector('canvas');
@@ -195,9 +195,10 @@ async function start() {
   const labelLayer = heroProject && host.querySelector('.map-label-layer');
   let cropOffset;
   function positionProject(points) {
-    const mark = points.find(node => node.id === heroProject.id);
-    if (!mark || mark.nearDistance < 0) return;
-    cropOffset = {x:width / 2 - mark.x, y:height / 2 - mark.y};
+    labels.render(points, width, height, graph.focusedId, graph.previewId);
+    const title = labels.visibleBounds().find(box => box.id === heroProject.id);
+    if (!title) return;
+    cropOffset = {x:(width - title.w) / 2 - title.x, y:(height - title.h) / 2 - title.y};
     labelLayer.style.transform = `translate(${cropOffset.x}px, ${cropOffset.y}px)`;
     if (!routeHost.hasAttribute('data-project-framed')) {
       routeHost.setAttribute('data-project-framed', '');
@@ -210,7 +211,7 @@ async function start() {
     lastTime = time;
     const frame = graph.frame(dt);
     const points = scene.paint(frame, dt, hovered, heroProject ? positionProject : undefined);
-    labels.render(points, width, height, frame.focusedId, graph.previewId);
+    if (!heroProject) labels.render(points, width, height, frame.focusedId, graph.previewId);
     layoutReady = true;
     frameId = requestAnimationFrame(animate);
   }
@@ -427,6 +428,9 @@ async function start() {
     };
     if (heroProject) {
       const tag = entities.get(heroProject.defaultTagId);
+      const heroOrbitSpeed = .2;
+      scene.setFocusedIdleSpeed(heroOrbitSpeed);
+      graph.setOrbitSpeedScale(heroOrbitSpeed);
       graph.setReducedMotion(true);
       scene.setReducedMotion(true);
       routeHost.portfolioMapNavigation.restore(tag.parentId, tag.id);
