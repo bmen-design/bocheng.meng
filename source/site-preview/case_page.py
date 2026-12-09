@@ -84,7 +84,7 @@ def render_case(project, library, *, layout_study=False):
         editorial = sample["sections"]
         chapters = [(section["label"], section["id"]) for section in editorial]
         map_src = "/site/layout-map.html"
-        hero_src = f"/site/hero-frame.html?project={slug}&amp;layout=1"
+        hero_src = "/editions-map/index.html"
     else:
         title_text, facts = project["title"], project["header_facts"]
         catalogue = json.loads((library / project["provenance"]).read_text())
@@ -132,8 +132,8 @@ def render_case(project, library, *, layout_study=False):
 <main id="overview" data-case-study{" data-layout-study" if layout_study else ""} tabindex="-1">
   <iframe id="chapter-map" data-case-map data-case-backdrop inert aria-hidden="true" title="{title} — Chapter map"
     src="{map_src}"></iframe>
-  <div class="case-hero" data-hero-stage><iframe data-project-hero tabindex="-1"
-    src="{hero_src}" title="{title} project network"></iframe></div>
+  <div class="case-hero" data-hero-stage><iframe data-project-hero tabindex="-1"{f' data-home-project="{slug}" inert' if layout_study else ''}
+    src="{hero_src}" title="{escape(project["title"])} project network"></iframe></div>
   {'<div data-reveal-window aria-hidden="true"></div>'.join(sections)}
 </main>
 </div></body></html>"""

@@ -1,7 +1,7 @@
 import {portfolio} from './data/portfolio.js';
 import {createGraph} from './graph-engine.js?v=ad82bfb8';
 import {createLabels} from './labels.js?v=3a90a186';
-import {createScene} from './scene.js?v=749e4d00';
+import {createScene} from './scene.js?v=3dfe9ab6';
 
 const host = document.querySelector('main');
 const canvas = host.querySelector('canvas');
@@ -29,6 +29,10 @@ async function start() {
   let gesture = null, frameId, lastTime, hovered = null, canvasHit = null;
   const entities = new Map(portfolio.nodes.map(node => [node.id, node]));
   const routeHost = window.frameElement;
+  const heroProject = routeHost?.hasAttribute('data-home-project')
+    ? portfolio.nodes.find(node => node.kind === 'project' && node.slug === routeHost.dataset.homeProject)
+    : null;
+  let inView = !heroProject;
   function routeChanged(commit = false) {
     routeHost?.portfolioMapNavigation?.onChange?.(commit);
   }
@@ -188,21 +192,37 @@ async function start() {
   }
   new ResizeObserver(resize).observe(host);
   resize();
+  const labelLayer = heroProject && host.querySelector('.map-label-layer');
+  let cropOffset;
+  function positionProject(points) {
+    const mark = points.find(node => node.id === heroProject.id);
+    if (!mark || mark.nearDistance < 0) return;
+    cropOffset = {x:width / 2 - mark.x, y:height / 2 - mark.y};
+    labelLayer.style.transform = `translate(${cropOffset.x}px, ${cropOffset.y}px)`;
+    if (!routeHost.hasAttribute('data-project-framed')) {
+      routeHost.setAttribute('data-project-framed', '');
+      motion();
+    }
+    return cropOffset;
+  }
   function animate(time) {
     const dt = lastTime == null ? 1 / 60 : Math.min(0.05, (time - lastTime) / 1000);
     lastTime = time;
     const frame = graph.frame(dt);
-    const points = scene.paint(frame, dt, hovered);
+    const points = scene.paint(frame, dt, hovered, heroProject ? positionProject : undefined);
     labels.render(points, width, height, frame.focusedId, graph.previewId);
     layoutReady = true;
     frameId = requestAnimationFrame(animate);
   }
-  frameId = requestAnimationFrame(animate);
-  document.addEventListener('visibilitychange', () => {
+  function syncAnimation() {
     cancelAnimationFrame(frameId);
     lastTime = undefined;
-    if (!document.hidden) frameId = requestAnimationFrame(animate);
-  });
+    const running = inView && !document.hidden;
+    if (heroProject) host.dataset.renderState = running ? 'running' : 'paused';
+    if (running) frameId = requestAnimationFrame(animate);
+  }
+  syncAnimation();
+  document.addEventListener('visibilitychange', syncAnimation);
 
   const touches = new Map();
   host.addEventListener('pointermove', e => {
@@ -405,6 +425,27 @@ async function start() {
         else closePreview();
       }
     };
+    if (heroProject) {
+      const tag = entities.get(heroProject.defaultTagId);
+      graph.setReducedMotion(true);
+      scene.setReducedMotion(true);
+      routeHost.portfolioMapNavigation.restore(tag.parentId, tag.id);
+      hover(heroProject.id, 'mouse', null, true);
+      routeHost.projectHero = {
+        setActive(value) {
+          if (inView === value) return;
+          inView = value;
+          syncAnimation();
+        },
+        pointer(x, y) {
+          const px = x == null ? null : x - (cropOffset?.x ?? 0);
+          const py = x == null ? null : y - (cropOffset?.y ?? 0);
+          scene.setPointer(px, py);
+          scene.brushAt(px, py);
+        }
+      };
+      routeHost.dispatchEvent(new CustomEvent('project-hero-ready'));
+    }
     routeHost.dispatchEvent(new CustomEvent('portfolio:map-ready', {bubbles:true}));
   }
 }

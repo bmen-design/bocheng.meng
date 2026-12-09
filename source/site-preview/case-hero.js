@@ -11,7 +11,7 @@ if (frame) {
     inView = entry.isIntersecting && entry.intersectionRatio >= minimumExposure;
     synchronize();
   }, {threshold:[0, minimumExposure]});
-  observer.observe(frame);
+  observer.observe(stage);
   frame.addEventListener('project-hero-ready', synchronize);
   document.addEventListener('visibilitychange', synchronize);
   window.addEventListener('pagehide', () => frame.projectHero?.setActive(false));

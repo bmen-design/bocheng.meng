@@ -334,7 +334,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[]) {
   let compactness = 0;
   let nodeBuffer = new Float32Array(), edgeBuffer = new Float32Array(32768);
 
-  function paint(frame, dt, hoveredId = null) {
+  function paint(frame, dt, hoveredId = null, positionView) {
     if (previousFocus !== frame.focusedId || reduced) {
       openings.clear();
       brushed = null;
@@ -467,6 +467,10 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[]) {
       return node;
     });
     separatePetals(projected,frame.focusedId ? labelBounds() : [],viewportWidth,viewportHeight,dt,reduced);
+    // Translate only the final drawing for a cropped embed. All geometry, picking
+    // and label placement continue to use the unscaled homepage coordinates.
+    const viewOffset = positionView?.(projected);
+    const dx = viewOffset?.x ?? 0, dy = viewOffset?.y ?? 0;
     // Draw distant marks first. Keep the data's original order for edges and
     // for marks sharing a depth, including each focus ring and its backing.
     targets = projected.slice().sort((a,b) => a.z - b.z);
@@ -477,8 +481,8 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[]) {
     for (const n of targets) {
       const j = nodeCount++ * NODE_STRIDE, source = n.index*NODE_STRIDE;
       nodeBuffer.set(packed.nodes.subarray(source,source+NODE_STRIDE),j);
-      nodeBuffer[j] = n.x;
-      nodeBuffer[j+1] = n.y;
+      nodeBuffer[j] = n.x + dx;
+      nodeBuffer[j+1] = n.y + dy;
       nodeBuffer[j+2] = n.r;
       const restingTip=n.kind==='project-hint' && !n.interactive;
       if (n.shape==='square' && (restingTip || (n.kind==='decoration' && !n.coverOf))) {
@@ -615,10 +619,10 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[]) {
     let offset = 0;
     function segment(j, ax, ay, bx, by, u, v, continues, startDepth, endDepth) {
       edgeBuffer = reserve(edgeBuffer, offset + EDGE_STRIDE);
-      edgeBuffer[offset] = ax;
-      edgeBuffer[offset+1] = ay;
-      edgeBuffer[offset+2] = bx;
-      edgeBuffer[offset+3] = by;
+      edgeBuffer[offset] = ax + dx;
+      edgeBuffer[offset+1] = ay + dy;
+      edgeBuffer[offset+2] = bx + dx;
+      edgeBuffer[offset+3] = by + dy;
       edgeBuffer[offset+4] = lerp(source[j+4],source[j+5],u);
       edgeBuffer[offset+5] = lerp(source[j+4],source[j+5],v);
       edgeBuffer[offset+6] = Number(continues);

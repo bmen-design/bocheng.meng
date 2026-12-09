@@ -324,6 +324,11 @@ class Audit:
         self.check(study is not None, "layout sample missing")
         if study is None:
             return
+        home_frame = self.document("/").find(".//iframe[@class='home-network']")
+        hero = study.find(".//iframe[@data-project-hero]")
+        self.check(home_frame is not None and hero is not None and
+                   hero.get("src") == home_frame.get("src") and hero.get("data-home-project") == "the-red-pack",
+                   "sample hero must open The Red Pack in the homepage map")
         figures = study.findall(".//figure")
         self.check(figures and all(f.find("div[@class='case-placeholder']") is not None
                                    and (f.findtext("figcaption") or f.findtext("figcaption/span[@data-caption-text]"))
