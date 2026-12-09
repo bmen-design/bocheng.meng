@@ -38,8 +38,18 @@
 .site-shell .shell-project-title { cursor: default; }
 
 :is(.home-page > #__next, #__next:has(> main[data-layout-study])) {
+  --snap-left: max(20px, env(safe-area-inset-left, 0px));
+  --snap-right: max(20px, env(safe-area-inset-right, 0px));
+  --layout-column-gap: 16px;
   --layout-type-step: 2px;
   --layout-label-size: calc(12px - var(--layout-type-step));
+}
+:is(.home-page > #__next, #__next:has(> main[data-layout-study]))
+  :is(.owner-toolbar, .shell-trail, .shell-action) {
+  column-gap: 4px;
+}
+:is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-account {
+  column-gap: var(--layout-column-gap);
 }
 :is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-toolbar .c-bUIkFP {
   font-size: var(--layout-label-size);
