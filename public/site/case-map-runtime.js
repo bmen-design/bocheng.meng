@@ -36,8 +36,11 @@ function synchronize() {
   }
 }
 
-export function whenMapVisible() {
-  return firstExposure;
+export async function whenMapVisible() {
+  await firstExposure;
+  // The frozen map reads its own fragment before painting its first label.
+  const chapter = frame?.dataset.readingChapter;
+  if (chapter) history.replaceState(history.state, '', '#' + encodeURIComponent(chapter));
 }
 
 export function requestMapFrame(draw) {

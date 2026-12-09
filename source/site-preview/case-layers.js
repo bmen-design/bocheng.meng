@@ -10,6 +10,7 @@ const minimumExposure = 0.000001;
 let pastHero = false;
 
 const reading = connectCaseReading(study, active => {
+  if (study.hasAttribute('data-layout-study')) frame.dataset.readingChapter = active;
   frame.contentWindow?.postMessage({type: 'case-map:context', active}, location.origin);
 });
 

@@ -1,4 +1,3 @@
-// Keep the original map's current chapter aligned with the section below the toolbar.
 export function connectCaseReading(study, sendActive) {
   const sections = [...study.querySelectorAll(':scope > [data-case-section]')];
   const headings = new Map(sections.map(section => {
@@ -7,14 +6,30 @@ export function connectCaseReading(study, sendActive) {
   }));
   const bar = document.querySelector('[data-case-topbar]');
   const last = sections.at(-1).dataset.chapterId;
+  const useOpenings = study.hasAttribute('data-layout-study');
+  // Each opening introduces the section immediately after it.
+  const starts = sections.slice(1).map(section => {
+    const id = section.dataset.chapterId;
+    const opening = section.previousElementSibling;
+    const marker = useOpenings && opening?.matches('[data-reveal-window]') ? opening : headings.get(id);
+    return {id, marker};
+  });
   let active = 'overview';
   let line, height, observer, raf = 0;
 
   function read() {
     raf = 0;
     let chapter = 'overview';
-    for (const [id, heading] of headings) {
-      if (heading.getBoundingClientRect().top > line + 1) break;
+    let nearest = Infinity;
+    for (const {id, marker} of starts) {
+      const {top, bottom} = marker.getBoundingClientRect();
+      if (top > line + 1) break;
+      if (useOpenings && bottom > 0) {
+        // Two openings can share a tall viewport. Follow the one over the fixed map.
+        const distance = Math.abs((top + bottom - height) / 2);
+        if (distance > nearest) break;
+        nearest = distance;
+      }
       chapter = id;
     }
     // A short closing section can reach the end of the page before the toolbar.
@@ -37,7 +52,7 @@ export function connectCaseReading(study, sendActive) {
     study.style.setProperty('--case-topbar-height', inset + 'px');
     const anchor = headings.get(last);
     const margin = parseFloat(getComputedStyle(anchor).scrollMarginBlockStart) || inset;
-    const nextLine = Math.max(0, Math.min(nextHeight - 2, Math.ceil(margin)));
+    const nextLine = useOpenings ? nextHeight - 2 : Math.max(0, Math.min(nextHeight - 2, Math.ceil(margin)));
     if (nextLine !== line || nextHeight !== height) {
       height = nextHeight;
       line = nextLine;
@@ -45,7 +60,7 @@ export function connectCaseReading(study, sendActive) {
       observer = new IntersectionObserver(schedule, {
         rootMargin: '-' + line + 'px 0px -' + (height - line - 2) + 'px 0px'
       });
-      for (const heading of headings.values()) observer.observe(heading);
+      for (const {marker} of starts) observer.observe(marker);
       for (const section of sections) observer.observe(section);
     }
     schedule();
