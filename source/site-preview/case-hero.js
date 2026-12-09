@@ -13,6 +13,10 @@ if (frame) {
   }, {threshold:[0, minimumExposure]});
   observer.observe(stage);
   frame.addEventListener('project-hero-ready', synchronize);
+  if (frame.hasAttribute('data-home-project')) {
+    // WebKit reports the exit on the iframe even when its document misses it.
+    frame.addEventListener('pointerleave', () => frame.projectHero?.clearPointer?.());
+  }
   document.addEventListener('visibilitychange', synchronize);
   window.addEventListener('pagehide', () => frame.projectHero?.setActive(false));
   window.addEventListener('pageshow', synchronize);

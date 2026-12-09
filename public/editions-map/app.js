@@ -269,16 +269,17 @@ async function start() {
     layoutReady = true;
     frameId = requestAnimationFrame(animate);
   }
+  function clearHeroPointer() {
+    graph.stirHero(null);
+    scene.setPointer(null);
+  }
   function syncAnimation() {
     cancelAnimationFrame(frameId);
     lastTime = undefined;
     const running = inView && !document.hidden;
     if (heroProject) host.dataset.renderState = running ? 'running' : 'paused';
     if (running) frameId = requestAnimationFrame(animate);
-    else if (heroProject) {
-      graph.stirHero(null);
-      scene.setPointer(null);
-    }
+    else if (heroProject) clearHeroPointer();
   }
   syncAnimation();
   document.addEventListener('visibilitychange', syncAnimation);
@@ -516,6 +517,7 @@ async function start() {
       routeHost.portfolioMapNavigation.restore(tag.parentId, tag.id);
       hover(heroProject.id, 'mouse', null, true);
       routeHost.projectHero = {
+        clearPointer: clearHeroPointer,
         setActive(value) {
           if (inView === value) return;
           inView = value;
