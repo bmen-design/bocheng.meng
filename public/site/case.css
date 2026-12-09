@@ -136,12 +136,14 @@ main[data-layout-study] > [data-case-section]:last-child > .case-body { grid-row
 @media (min-width: 1281px) and (max-width: 1489px) and (pointer: fine) {
   .case-body > .c-gBwTof { grid-column: span 1; }
 }
+@media (width > 840px) {
+  [data-layout-study] .case-body > .c-gBwTof { grid-column: span 1; }
+}
 /* Continue the layout study's four-column desktop grid across wider screens. */
 @media (min-width: 1490px) {
   main[data-layout-study] { --channel-columns: 4; }
   #__next [data-layout-study] .c-ilWcXl-ieJbTfQ-css > :first-child { grid-column: auto; }
   #__next [data-layout-study] .c-ilWcXl-ieJbTfQ-css > :first-child .project-facts { inline-size: auto; }
-  [data-layout-study] .case-body > .c-gBwTof { grid-column: span 1; }
 }
 @media (min-width: 680px) and (max-width: 840px) {
   .case-body > .c-gBwTof { grid-column: span 1; }
