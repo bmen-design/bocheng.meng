@@ -326,7 +326,8 @@ class Audit:
             return
         figures = study.findall(".//figure")
         self.check(figures and all(f.find("div[@class='case-placeholder']") is not None
-                                   and f.findtext("figcaption") for f in figures),
+                                   and (f.findtext("figcaption") or f.findtext("figcaption/span[@data-caption-text]"))
+                                   for f in figures),
                    "sample figures must be empty plates with captions")
         self.check(not any(node.tag in MEDIA for node in study.iter()), "artwork in the layout sample")
         backdrop = study.find("iframe[@data-case-backdrop]")

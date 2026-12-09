@@ -63,10 +63,17 @@ def layout_sample():
 def placeholder_rows(section):
     for row in section["rows"]:
         gallery = ET.Element("div", {"class": "case-gallery case-pair " + row["span"]})
-        for caption in row["captions"]:
+        for index, caption in enumerate(row["captions"]):
             figure = ET.SubElement(gallery, "figure")
             ET.SubElement(figure, "div", {"class": "case-placeholder", "aria-hidden": "true"})
-            ET.SubElement(figure, "figcaption").text = caption
+            figcaption = ET.SubElement(figure, "figcaption")
+            if row["span"] == "span-4up":
+                figcaption.set("class", "c-cUoLFD")
+                side = ET.SubElement(figcaption, "span", {"class": "case-caption-side c-lgwVNZ c-gpJXAo"})
+                side.text = "Left" if index % 2 == 0 else "Right"
+                ET.SubElement(figcaption, "span", {"data-caption-text": ""}).text = caption
+            else:
+                figcaption.text = caption
         yield gallery
 
 
