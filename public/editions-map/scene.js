@@ -507,13 +507,13 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[]) {
         nodeBuffer.fill(1, j+4, j+8); // opaque white, even when the ring dims on hover
         nodeCount++;
       } else if (n.focusRing > 0 && n.r > 1) {
-        // Fade the center to the page background while the colored outer edge
-        // and the original clickable footprint stay in place.
+        // Keep the filled mark's clickable footprint throughout the transition.
         const inner = j+NODE_STRIDE;
         nodeBuffer = reserve(nodeBuffer, ++nodeSlots * NODE_STRIDE);
         nodeBuffer.copyWithin(inner,j,inner);
         nodeBuffer[inner+2] = n.r-1;
-        nodeBuffer.set(backgroundInk,inner+4);
+        if (n.kind === 'tag') nodeBuffer.fill(1,inner+4,inner+7);
+        else nodeBuffer.set(backgroundInk,inner+4);
         nodeBuffer[inner+7] = n.opacity*n.focusRing*n.depthOpacity;
         nodeCount++;
       }

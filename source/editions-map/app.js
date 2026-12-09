@@ -1,7 +1,7 @@
 import {portfolio} from './data/portfolio.js';
-import {createGraph} from './graph-engine.js?v=f16f2c0b';
-import {createLabels} from './labels.js?v=44688b9b';
-import {createScene} from './scene.js?v=83e0e088';
+import {createGraph} from './graph-engine.js?v=2bc6e83d';
+import {createLabels} from './labels.js?v=cd0b72d2';
+import {createScene} from './scene.js?v=e81a4283';
 
 const host = document.querySelector('main');
 const canvas = host.querySelector('canvas');
@@ -17,9 +17,14 @@ async function start() {
   const [data, config] = await Promise.all([read('graph'), read('config')]);
   let width = host.clientWidth, height = host.clientHeight;
   let layoutReady = false;
+  const routeHost = window.frameElement;
+  const heroProject = routeHost?.hasAttribute('data-home-project')
+    ? portfolio.nodes.find(node => node.kind === 'project' && node.slug === routeHost.dataset.homeProject)
+    : null;
   const graph = createGraph(data, config, width, height,
     (id,items) => layoutReady ? branchView(id,items) : undefined,
-    id => layoutReady ? scene.branchGeometry(id) : undefined);
+    id => layoutReady ? scene.branchGeometry(id) : undefined,
+    {clickToExpandSkills: !heroProject});
   const scene = createScene(canvas, data, graph.setRendererBackend, () => labels.visibleBounds());
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function motion() { graph.setReducedMotion(reduced.matches); scene.setReducedMotion(reduced.matches); }
@@ -28,10 +33,6 @@ async function start() {
 
   let gesture = null, frameId, lastTime, hovered = null, canvasHit = null;
   const entities = new Map(portfolio.nodes.map(node => [node.id, node]));
-  const routeHost = window.frameElement;
-  const heroProject = routeHost?.hasAttribute('data-home-project')
-    ? portfolio.nodes.find(node => node.kind === 'project' && node.slug === routeHost.dataset.homeProject)
-    : null;
   let framingProject = !!heroProject, fittingAfterResize = false;
   let returningToProject = false;
   let cropOffset = {x:0, y:0}, projectAnchor;
@@ -42,27 +43,8 @@ async function start() {
     return {x:x-cropOffset.x, y:y-cropOffset.y};
   }
   let inView = !heroProject;
-  function routeChanged(commit = false) {
-    routeHost?.portfolioMapNavigation?.onChange?.(commit);
-  }
-  let closeTimer = 0, switchTimer = 0, pendingTag = null;
-  let pointerPosition = null, wireLaunch = null;
-  function cancelSwitch() {
-    clearTimeout(switchTimer);
-    switchTimer = 0;
-    pendingTag = null;
-  }
-  function cancelClose() {
-    clearTimeout(closeTimer);
-    closeTimer = 0;
-  }
-  function closePreview() {
-    cancelClose();
-    cancelSwitch();
-    wireLaunch = null;
-    const previous = graph.previewId;
-    graph.closePreview();
-    if (previous) routeChanged();
+  function routeChanged() {
+    routeHost?.portfolioMapNavigation?.onChange?.(true);
   }
   function branchView(id,items) {
     const view = {...scene.branchView(id), boxes:labels.visibleBounds()};
@@ -70,72 +52,30 @@ async function start() {
     return view;
   }
   function preview(id) {
-    cancelClose();
-    cancelSwitch();
-    const previous = graph.previewId;
-    if (previous !== id) wireLaunch = null;
     graph.previewTag(id, items => branchView(id,items));
-    if (previous !== graph.previewId) routeChanged();
   }
-  function pointerInsidePreview() {
-    if (!pointerPosition || !graph.previewId) return false;
-    const {x,y} = mapPoint(pointerPosition.x, pointerPosition.y);
-    if (labels.insidePreview(graph.previewId,x,y)) {
-      wireLaunch = null;
-      return true;
-    }
-    return !!wireLaunch && labels.insidePreview(graph.previewId,x,y,wireLaunch);
-  }
-  function hover(id, input = 'mouse', hit = null, keepPreview = false) {
+  function hover(id, hit = null) {
     scene.brushAt(null);
     if (!hit) canvasHit = null;
     const wire = hit?.kind === 'skill-wire';
     const restingProject = heroProject && graph.previewId === heroProject.defaultTagId ? heroProject.id : null;
     hovered = wire ? hit.projectId : id ?? restingProject;
-    const inFan = !keepPreview && input !== 'touch' && input !== 'keyboard' && pointerInsidePreview();
-    const contextId = hit?.proxyId ?? hovered ?? (keepPreview || input === 'touch' || inFan ? graph.previewId : null);
-    graph.hover(hovered,hit?.proxyId,wire ? id : undefined,contextId);
+    graph.hover(hovered, hit?.proxyId, wire ? id : undefined, hit?.proxyId ?? hovered ?? graph.previewId);
     scene.lockHover(!!id);
     canvas.style.cursor = id && !heroProject ? 'pointer' : 'default';
-    if (keepPreview || input === 'touch' || !graph.focusedId) return;
-    const node = entities.get(id);
-    if (!wire && node?.kind === 'tag' && node.parentId === graph.focusedId) {
-      if (inFan && graph.previewId !== id) {
-        // Crossing another skill on the way to a work should not replace the fan.
-        cancelClose();
-        if (pendingTag !== id) {
-          cancelSwitch();
-          pendingTag = id;
-          switchTimer = setTimeout(() => preview(id),240);
-        }
-      } else preview(id);
-      return;
-    }
-    cancelSwitch();
-    if (!graph.previewId) return;
-    if (wire || node?.kind === 'project' || inFan || (!id && restingProject)) cancelClose();
-    else if (!closeTimer) {
-      closeTimer = setTimeout(() => {
-        closeTimer = 0;
-        if (input === 'keyboard' || !pointerInsidePreview()) closePreview();
-      },330);
-    }
   }
   function beginViewChange() {
-    cancelSwitch();
-    cancelClose();
-    wireLaunch = null;
-    hover(null, inputMethod, null, true);
+    hover(null);
     graph.beginViewChange();
     labels.beginViewChange();
   }
   function goBack() {
     const previous = graph.focusedId;
     if (!previous) return;
-    closePreview();
+    graph.closePreview();
     hover(null);
     graph.back();
-    routeChanged(true);
+    routeChanged();
     graph.pointer(null);
     scene.setPointer(null);
     scene.resetDolly();
@@ -150,33 +90,33 @@ async function start() {
     if (id === '@back' || id === portfolio.rootId && graph.focusedId) return goBack();
     if (node?.kind === 'direction') {
       if (id === graph.focusedId) return;
-      closePreview();
+      graph.closePreview();
       hover(null);
       graph.pointer(null);
       graph.select(id);
-      routeChanged(true);
+      routeChanged();
       host.focus({preventScroll:true});
     } else if (node?.kind === 'tag' && graph.focusedId) {
       if (input === 'touch' && graph.previewId === id) {
-        closePreview();
-        hover(null, 'touch');
+        graph.closePreview();
+        hover(null);
       } else {
         preview(id);
-        if (input === 'touch') hover(id, input);
+        if (input === 'touch') hover(id);
       }
-      routeChanged(true);
+      routeChanged();
     } else if (node?.kind === 'project' && graph.previewId) {
-      hover(id, input);
+      hover(id);
       if (opensProjectPages && node.slug)
         window.parent.postMessage({type:'portfolio:open-project',slug:node.slug},location.origin);
     } else if (!id) {
       const wasOpen = !!graph.previewId;
-      closePreview();
-      hover(null, input);
-      if (wasOpen) routeChanged(true);
+      graph.closePreview();
+      hover(null);
+      if (wasOpen) routeChanged();
     }
   }
-  function followWire(target, input, x, y) {
+  function followWire(target) {
     const tag = entities.get(target.id);
     if (!tag || tag.kind !== 'tag') return;
     if (graph.focusedId !== tag.parentId) {
@@ -186,12 +126,12 @@ async function start() {
       scene.resetDolly();
     }
     preview(tag.id);
-    hover(tag.id,input);
-    wireLaunch = mapPoint(x,y);
-    routeChanged(true);
+    hover(tag.id);
+    routeChanged();
   }
   const labels = createLabels(host, {
-    onHover:hover, onSelect:select, inputMethod:() => inputMethod, pointerInput:!heroProject
+    onHover:id => hover(id), onSelect:select, inputMethod:() => inputMethod,
+    pointerInput:!heroProject, hierarchyEmphasis:true
   });
   function resize() {
     layoutReady = false;
@@ -285,11 +225,6 @@ async function start() {
   document.addEventListener('visibilitychange', syncAnimation);
 
   const touches = new Map();
-  host.addEventListener('pointermove', e => {
-    if (heroProject || e.pointerType === 'touch') return;
-    const bounds = host.getBoundingClientRect();
-    pointerPosition = {x:e.clientX-bounds.left, y:e.clientY-bounds.top};
-  }, {capture:true, passive:true});
   let pinchDistance = null, pinchMoved = false, suppressTouchClick = false;
   function fingerDistance() {
     if (touches.size < 2) return 0;
@@ -301,8 +236,6 @@ async function start() {
     event.stopImmediatePropagation();
   }
   function startGesture(event, x, y, target) {
-    cancelSwitch();
-    cancelClose();
     gesture = {pointer:event.pointerId, input:event.pointerType, x, y, lastX:x, lastY:y, target, moved:false};
     canvas.setPointerCapture(event.pointerId);
   }
@@ -329,9 +262,7 @@ async function start() {
     suppressTouchClick = true;
     if (pinchDistance === null) pinchMoved = false;
     pinchDistance = fingerDistance();
-    cancelSwitch();
-    cancelClose();
-    hover(null, 'touch');
+    hover(null);
     graph.pointer(null);
     scene.setPointer(null);
     for (const id of touches.keys()) host.setPointerCapture(id);
@@ -408,7 +339,7 @@ async function start() {
           const start = mapPoint(gesture.x, gesture.y);
           gesture.anchor = scene.dragPoint(id, start.x, start.y);
           if (gesture.anchor) graph.beginDrag(id, n.homeX, n.homeY);
-          hover(null, gesture.input);
+          hover(null);
         }
       }
       if (gesture.moved) {
@@ -431,13 +362,13 @@ async function start() {
     const hit = scene.pick(point.x, point.y);
     canvasHit = hit ? {node:hit, x, y} : null;
     graph.pointer(hit?.homeX ?? point.x, hit?.homeY ?? point.y);
-    hover(hit?.id ?? null,e.pointerType,hit);
+    hover(hit?.id ?? null, hit);
     if (!hit && e.pointerType === 'mouse' && !e.buttons) scene.brushAt(point.x,point.y);
     else scene.brushAt(null);
   });
   canvas.addEventListener('pointerleave', () => scene.brushAt(null));
   function finishGesture(cancelled) {
-    const {target, moved, orbiting, anchor, scrolling, input, x, y} = gesture;
+    const {target, moved, orbiting, anchor, scrolling, input} = gesture;
     gesture = null;
     if (scrolling) return;
     if (orbiting) {
@@ -453,8 +384,8 @@ async function start() {
       canvas.style.cursor = 'default';
       return;
     }
-    if (moved || cancelled) hover(null, input);
-    else if (target?.kind === 'skill-wire') followWire(target,input,x,y);
+    if (moved || cancelled) hover(null);
+    else if (target?.kind === 'skill-wire') followWire(target);
     else if (target?.kind !== 'preview-stem') select(target?.id ?? null, input);
   }
   canvas.addEventListener('pointerup', e => {
@@ -464,7 +395,6 @@ async function start() {
     if (gesture?.pointer === e.pointerId) finishGesture(true);
   });
   host.addEventListener('pointerleave', e => {
-    pointerPosition = null;
     graph.stirHero(null);
     if (!gesture && e.pointerType !== 'touch') {
       scene.setPointer(null);
@@ -480,8 +410,8 @@ async function start() {
       }
       if (graph.previewId) {
         const owner = graph.previewId;
-        closePreview();
-        routeChanged(true);
+        graph.closePreview();
+        routeChanged();
         hover(null);
         labels.focusNode(owner);
       } else goBack();
@@ -494,9 +424,8 @@ async function start() {
       get direction() { return graph.focusedId; },
       get skill() { return graph.previewId; },
       restore(direction, skill) {
+        if (direction === graph.focusedId && skill === graph.previewId) return;
         if (direction !== graph.focusedId) {
-          closePreview();
-          hover(null, inputMethod, null, true);
           if (direction) graph.select(direction);
           else graph.back();
           graph.pointer(null);
@@ -504,7 +433,8 @@ async function start() {
           scene.resetDolly();
         }
         if (skill) preview(skill);
-        else closePreview();
+        else graph.closePreview();
+        hover(null);
       }
     };
     if (heroProject) {
@@ -515,7 +445,7 @@ async function start() {
       graph.setReducedMotion(true);
       scene.setReducedMotion(true);
       routeHost.portfolioMapNavigation.restore(tag.parentId, tag.id);
-      hover(heroProject.id, 'mouse', null, true);
+      hover(heroProject.id);
       routeHost.projectHero = {
         clearPointer: clearHeroPointer,
         setActive(value) {

@@ -1,6 +1,8 @@
 // Labels use the same projected mark as the canvas. The attached edge is
 // chosen on first appearance and travels with that mark while it stays clear.
 const clamp = (value,lo,hi) => Math.max(lo,Math.min(hi,value));
+const hierarchyLevel = {person:0, direction:1, tag:2, project:3};
+const pathOpacity = [1, .8, .6];
 
 export function attachedLabelBox(x,y,rx,ry,w,h,side,alignment=.5,title=false) {
   const horizontal = side === 'left' || side === 'right';
@@ -295,7 +297,7 @@ function clearPhotoCaptions(rows,width,height,dt) {
   }
 }
 
-export function createLabels(container, {onHover,onSelect,inputMethod,pointerInput=true}) {
+export function createLabels(container, {onHover,onSelect,inputMethod,pointerInput=true,hierarchyEmphasis=false}) {
   const layer = document.createElement('div');
   layer.className = 'map-label-layer';
   container.append(layer);
@@ -304,7 +306,6 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
   let fontRevision=0;
   document.fonts.addEventListener('loadingdone',()=>{fontRevision++;});
   let lastTime, restoreFocus, previousWidth, previousHeight, resizeSettlesAt=Infinity;
-  let viewLeft=0, viewTop=0;
   let lastGroup, lastPreview, nextObstructionCheck=0, manualView=false;
   function create(node) {
     const wrap = document.createElement('div');
@@ -325,8 +326,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     button.append(node.title.slice(0,split),ending);
     wrap.append(button);
     layer.append(wrap);
-    // Opening a fan can move its label under a stationary mouse. Let actual
-    // pointer movement on the next label or the canvas decide when to close it.
+    // A moving label must not take hover from a stationary pointer.
     wrap.addEventListener('pointermove',event => {
       if (event.pointerType !== 'touch') onHover(node.id,event.pointerType);
     });
@@ -370,8 +370,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     restoreFocus = id;
   }
   function render(nodes,width,height,current,previewId,viewOffset,pivotId) {
-    viewLeft=-(viewOffset?.x ?? 0);
-    viewTop=-(viewOffset?.y ?? 0);
+    const viewLeft=-(viewOffset?.x ?? 0), viewTop=-(viewOffset?.y ?? 0);
     const now = performance.now();
     const dt = clamp((now-(lastTime??now-16.67))/1000,0,.05);
     lastTime = now;
@@ -389,6 +388,11 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     const refit=now>=resizeSettlesAt && !nodes.some(n=>n.branchLayoutSettling);
     if (refit) resizeSettlesAt=Infinity;
     const rows = [], visible = new Set();
+    // When the pointer leaves, the deepest open node takes emphasis again.
+    let activeLevel = hierarchyLevel.person;
+    if (pivotId) activeLevel = hierarchyLevel.project;
+    else if (previewId) activeLevel = hierarchyLevel.tag;
+    else if (current) activeLevel = hierarchyLevel.direction;
     for (const node of nodes) {
       if (!node.title || node.opacity < .006) continue;
       if (node.nearDistance < 0) continue;
@@ -421,7 +425,9 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
         }
         entry.focused=isCurrent;
       }
-      const emphasized = !!(isCurrent || node.id === previewId || node.kind === 'project' && label.hovered);
+      if (hierarchyEmphasis && node.label?.hovered) activeLevel = hierarchyLevel[node.kind];
+      const hoveredDetail = label.hovered && (node.kind === 'project' || hierarchyEmphasis && node.kind === 'tag');
+      const emphasized = !!(isCurrent || node.id === previewId || hoveredDetail);
       const mode = direction ? (isCurrent?'focused':(label.hovered?'title':'section'))
         : root ? 'section' : 'related';
       entry.wrap.dataset.fullsize = mode;
@@ -446,7 +452,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
       }
       const priority = (node.id === previewId || label.hovered || entry.button === document.activeElement) ? 4 :
         isCurrent ? 3 : node.kind === 'project' ? 1 : 2;
-      rows.push(withFootprint({label,entry,priority},node));
+      rows.push(withFootprint({label,entry,priority,emphasized},node));
       visible.add(node.id);
     }
     rows.sort((a,b) => a.node.id.localeCompare(b.node.id));
@@ -498,7 +504,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     }
     if (previewId) clearPhotoCaptions(rows,width,height,dt);
     for (const row of rows) {
-      const {node,label,entry,priority,rect}=row;
+      const {node,label,entry,priority,rect,emphasized}=row;
       // A cropped case-study embed draws in translated screen coordinates.
       // Its pivot label also supplies the translation for this frame.
       const inView=node.id===pivotId || node.x>=viewLeft && node.x<=viewLeft+width &&
@@ -517,7 +523,12 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
       entry.alpha = reduce.matches ? target : entry.alpha+clamp(target-entry.alpha,-dt*8,dt*8);
       entry.wrap.style.transform = 'translate('+x+'px,'+y+'px)';
       const keyboardFocus = entry.button === document.activeElement && inputMethod() === 'keyboard';
-      entry.wrap.style.opacity = String(entry.alpha*(keyboardFocus ? 1 : node.depthOpacity ?? 1));
+      let opacity = keyboardFocus ? 1 : node.depthOpacity ?? 1;
+      if (hierarchyEmphasis && emphasized) {
+        const distance = Math.min(2, Math.abs(hierarchyLevel[node.kind] - activeLevel));
+        opacity = pathOpacity[distance];
+      }
+      entry.wrap.style.opacity = String(entry.alpha * opacity);
       entry.wrap.style.zIndex = String(priority);
       entry.wrap.style.pointerEvents = pointerInput && label.interactive && entry.alpha > .15 ? 'auto':'none';
       if (restoreFocus === node.id && !entry.button.disabled && entry.alpha>.3) {
@@ -538,29 +549,6 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
   function visibleBounds() {
     return [...entries.values()].filter(e => !e.wrap.hidden && e.position && e.alpha>.3).map(e => e.position);
   }
-  // A straight path between any two visible parts of the open fan stays inside
-  // their convex hull, including diagonal travel from a long caption to a photo.
-  function insidePreview(id,x,y,launch) {
-    const angles = [];
-    function include(box) {
-      const left=Math.max(viewLeft,box.x-12), right=Math.min(viewLeft+previousWidth,box.x+box.w+12);
-      const top=Math.max(viewTop,box.y-12), bottom=Math.min(viewTop+previousHeight,box.y+box.h+12);
-      if (right<left || bottom<top) return false;
-      if (x>=left && x<=right && y>=top && y<=bottom) return true;
-      for (const px of [left,right]) for (const py of [top,bottom]) angles.push(Math.atan2(py-y,px-x));
-      return false;
-    }
-    if (launch && include({x:launch.x,y:launch.y,w:0,h:0})) return true;
-    for (const [nodeId,e] of entries) {
-      if (nodeId!==id && e.branchParent!==id) continue;
-      if (e.wrap.hidden || e.button.disabled || !e.position) continue;
-      if (include(e.markBounds) || include(e.position)) return true;
-    }
-    if (!angles.length) return false;
-    // An exterior point sees all of the corners within a single half-turn.
-    angles.sort((a,b)=>a-b);
-    return angles.every((a,i)=>(angles[i+1] ?? angles[0]+2*Math.PI)-a <= Math.PI);
-  }
-  return {render,visibleBounds,captionSizes,focusNode,insidePreview,
+  return {render,visibleBounds,captionSizes,focusNode,
     beginViewChange(){manualView=true;}};
 }

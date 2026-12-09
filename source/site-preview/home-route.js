@@ -35,7 +35,7 @@ function connect() {
   const {signal} = listeners;
   const byId = new Map(map.nodes.map(node => [node.id, node]));
   const projects = new Set(map.nodes.filter(node => node.kind === 'project').map(node => node.slug));
-  let chosenDirection = null, chosenSkill = null, queued = false, commit = false;
+  let chosenDirection = null, chosenSkill = null;
   let displayedId;
 
   function updateCrumb(link, node, url, current) {
@@ -73,7 +73,6 @@ function connect() {
     const skill = direction && map.nodes.find(node => node.kind === 'tag' && node.parentId === direction.id && matches(node, 'skill'));
     chosenDirection = direction;
     chosenSkill = skill;
-    commit = false;
     map.restore(direction?.id ?? null, skill?.id ?? null);
     display(direction, skill);
     const url = hierarchyURL(direction, skill);
@@ -81,16 +80,7 @@ function connect() {
   }
 
   function sync() {
-    queued = false;
     if (connection?.map !== map) return;
-    // A pointer can leave the fan while travelling to the toolbar. Restore
-    // the explicitly selected skill when the canvas ends its hover preview.
-    if (!commit && !map.skill && chosenSkill && map.direction === chosenDirection?.id) {
-      map.restore(map.direction, chosenSkill.id);
-    }
-    // Hover changes the flower's preview, while navigation records selections.
-    if (!commit) return;
-    commit = false;
     const direction = byId.get(map.direction);
     const skill = byId.get(map.skill);
     if (direction === chosenDirection && skill === chosenSkill) return;
@@ -102,16 +92,9 @@ function connect() {
     }
   }
 
-  function changed(selected) {
-    commit ||= selected;
-    if (queued) return;
-    queued = true;
-    queueMicrotask(sync);
-  }
-
   function select(direction, skill) {
     map.restore(direction, skill);
-    changed(true);
+    sync();
   }
 
   for (const crumb of [rootCrumb, directionCrumb, skillCrumb]) {
@@ -156,16 +139,12 @@ function connect() {
     if (event.origin !== location.origin || event.source !== content) return;
     const {type, slug} = event.data ?? {};
     if (type !== 'portfolio:open-project' || !projects.has(slug)) return;
-    // A project can also be selected directly from a hover-opened skill.
-    // Keep that entrance in history so Back restores the same flower.
-    commit = true;
-    sync();
     const variant = slug === 'the-red-pack' ? '/layout/' : '';
     location.assign(new URL('../work/' + slug + variant, import.meta.url));
   }, {signal});
 
   connection = {map, listeners, restore};
-  map.onChange = changed;
+  map.onChange = sync;
   restore();
 }
 

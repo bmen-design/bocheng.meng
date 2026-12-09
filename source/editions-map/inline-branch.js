@@ -1,6 +1,6 @@
 // Add inline branches to the native frame before its shared 3D paint and pick pass.
 import {restingBranchGreen, activeBranchGreen, activeBranchBlue as portfolioInk} from './vendor/graph-runtime.js?v=8226f2fd';
-import {attachedLabelBox} from './labels.js?v=44688b9b';
+import {attachedLabelBox} from './labels.js?v=cd0b72d2';
 export {portfolioInk};
 const NODE = 16, EDGE = 20;
 const update = [.2578, .3231, .8094];

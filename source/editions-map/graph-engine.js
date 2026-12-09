@@ -1,9 +1,10 @@
 import {GraphController, getExponentialGraphPayload, activeBranchGreen} from './vendor/graph-runtime.js?v=8226f2fd';
-import {createInlineBranch, portfolioInk} from './inline-branch.js?v=ee79a549';
+import {createInlineBranch, portfolioInk} from './inline-branch.js?v=9974287d';
 import {portfolio} from './data/portfolio.js';
 
 const NODE = 16, EDGE = 20;
 const tagImageScale = 4;
+const skillDotRadius = 2, skillHoverRadius = 6;
 const sectionRingAlpha = .75;
 const directionDecorationAlpha = .6;
 const twoToneBackgroundClusters = new Set([
@@ -80,7 +81,7 @@ function createHoverContext(entities, children, owners) {
   };
 }
 
-export function createGraph(data, config, width, height, getHintView, getBranchGeometry) {
+export function createGraph(data, config, width, height, getHintView, getBranchGeometry, {clickToExpandSkills = false} = {}) {
   const coarsePointer = matchMedia('(pointer: coarse)');
   function layoutViewport(w,h) {
     // Give the simulation breathing room across the short axis. Its origin
@@ -242,7 +243,9 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
       const home=1-amount, focusWeight=weights.get(id)??0;
       const linked = linkedMarks.get(id)??0;
       let radius=baseR, shape=nodeBuf[j+3];
-      const isThumb=meta?.thumb && slots.has(meta.thumb);
+      const closedSkill = clickToExpandSkills && kind === 'tag' && meta.parentId === focusedId && id !== previewId;
+      const skillHover = closedSkill ? (highlights.get(id) ?? 0) : 0;
+      const isThumb=!closedSkill && meta?.thumb && slots.has(meta.thumb);
       const slot=index.get(id);
       const restRadius=isThumb ? controller.simulation.radius[slot]*tagImageScale : undefined;
       // The native ring fades the dot's fill. An image uses that state for
@@ -255,6 +258,9 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
         // hover ring only changes their border.
         radius=restRadius*Math.max(0,controller.intro.scale[slot]);
         shape=3;
+      } else if (closedSkill) {
+        radius=mix(skillDotRadius,skillHoverRadius,skillHover)*Math.max(0,controller.intro.scale[slot]);
+        shape=1;
       }
       if (shape===0) shape=1;
       const interactive = kind === 'person' ? !!focusedId : kind === 'direction' ? !focusedId || id === focusedId
@@ -277,6 +283,7 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
         n.introParentIndex=index.get(payload.nodes[slot].primarySectionId);
       }
       if (kind === 'direction') n.focusRing = focusWeight;
+      if (closedSkill) n.focusRing = skillHover;
       if (isThumb) n.restRadius = restRadius;
       if (!controller.intro.done && focusedId && !previewId && (id===focusedId || meta?.parentId===focusedId)) {
         // The native intro rotates and shortens each spoke on the way to its
