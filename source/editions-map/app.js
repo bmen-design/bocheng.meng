@@ -275,6 +275,10 @@ async function start() {
     const running = inView && !document.hidden;
     if (heroProject) host.dataset.renderState = running ? 'running' : 'paused';
     if (running) frameId = requestAnimationFrame(animate);
+    else if (heroProject) {
+      graph.stirHero(null);
+      scene.setPointer(null);
+    }
   }
   syncAnimation();
   document.addEventListener('visibilitychange', syncAnimation);
@@ -366,10 +370,9 @@ async function start() {
   }, {passive:false});
 
   host.addEventListener('pointermove', e => {
-    if (heroProject) return;
     const bounds = host.getBoundingClientRect();
-    const point = mapPoint(e.clientX - bounds.left, e.clientY - bounds.top);
-    graph.stirHero(point.x, point.y, e.timeStamp, e.pointerType);
+    // The particle field fills the canvas even when the project is framed off-center.
+    graph.stirHero(e.clientX - bounds.left, e.clientY - bounds.top, e.timeStamp, e.pointerType);
   }, {passive: true});
   canvas.addEventListener('pointerdown', e => {
     if (e.button !== 0 || gesture) return;
@@ -420,8 +423,9 @@ async function start() {
       gesture.lastX = x; gesture.lastY = y;
       return;
     }
-    if (heroProject || e.pointerType === 'touch') return;
-    scene.setPointer(point.x, point.y);
+    if (e.pointerType === 'touch') return;
+    scene.setPointer(x, y);
+    if (heroProject) return;
     if (canvasHit && Math.hypot(x - canvasHit.x, y - canvasHit.y) < 1) return;
     const hit = scene.pick(point.x, point.y);
     canvasHit = hit ? {node:hit, x, y} : null;
@@ -459,10 +463,12 @@ async function start() {
     if (gesture?.pointer === e.pointerId) finishGesture(true);
   });
   host.addEventListener('pointerleave', e => {
-    if (heroProject) return;
     pointerPosition = null;
     graph.stirHero(null);
-    if (!gesture && e.pointerType !== 'touch') { hover(null); graph.pointer(null); scene.setPointer(null); }
+    if (!gesture && e.pointerType !== 'touch') {
+      scene.setPointer(null);
+      if (!heroProject) { hover(null); graph.pointer(null); }
+    }
   });
   window.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
