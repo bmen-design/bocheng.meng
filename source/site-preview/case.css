@@ -115,6 +115,8 @@ main[data-layout-study] > [data-case-section]:last-child > .case-body { grid-row
 #__next main[data-layout-study] > [data-chapter-id="overview"] {
   --title-info-gap: 40px;
   --info-gallery-gap: 40px;
+
+  .c-ilWcXl-ieJbTfQ-css .c-gBwTof { padding-inline-end: 0; }
 }
 #__next main[data-layout-study] > [data-case-section] :is(.c-ilWcXl:has(.project-facts), .case-body, .case-pair) {
   column-gap: var(--layout-column-gap);
