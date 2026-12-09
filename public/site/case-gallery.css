@@ -85,6 +85,8 @@
   [data-layout-study] .span-4up figcaption {
     grid-column: 1 / -1;
     margin-block: 0;
+    border-block-start: 0.5px solid var(--colors-gray2);
+    padding-block-start: 6px;
   }
   [data-layout-study] .span-4up > figure:nth-child(even):not(:last-child) > figcaption {
     margin-block-end: calc(var(--case-block-gap) - var(--case-caption-gap));
