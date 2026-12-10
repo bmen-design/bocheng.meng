@@ -1,7 +1,7 @@
 import {portfolio} from './data/portfolio.js';
 import {createGraph} from './graph-engine.js?v=2bc6e83d';
 import {createLabels} from './labels.js?v=cd0b72d2';
-import {createScene} from './scene.js?v=b134f8e7';
+import {createScene} from './scene.js?v=2cc6ace7';
 
 const host = document.querySelector('main');
 const canvas = host.querySelector('canvas');
@@ -24,9 +24,9 @@ async function start() {
   const graph = createGraph(data, config, width, height,
     (id,items) => layoutReady ? branchView(id,items) : undefined,
     id => layoutReady ? scene.branchGeometry(id) : undefined,
-    {clickToExpandSkills: !heroProject});
+    {clickToExpandSkills: true});
   const scene = createScene(canvas, data, graph.setRendererBackend, () => labels.visibleBounds(),
-    {fixedSquareSize: Boolean(heroProject)});
+    {fixedMarkSize: Boolean(heroProject)});
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function motion() { graph.setReducedMotion(reduced.matches); scene.setReducedMotion(reduced.matches); }
   motion();
@@ -34,6 +34,17 @@ async function start() {
 
   let gesture = null, frameId, lastTime, hovered = null, canvasHit = null;
   const entities = new Map(portfolio.nodes.map(node => [node.id, node]));
+  // Frame the selected work's local branch. Cross-direction links stay in the world
+  // but do not pull this opening composition away from its active project.
+  const heroBranch = new Set();
+  if (heroProject) {
+    const direction = entities.get(heroProject.defaultTagId).parentId;
+    heroBranch.add(direction).add(heroProject.defaultTagId).add(heroProject.id);
+    for (const id of [...heroProject.primary, ...heroProject.secondary]) {
+      if (entities.get(id)?.parentId === direction) heroBranch.add(id);
+    }
+  }
+  let headerHeight = 0, structureFitted = false;
   let framingProject = !!heroProject, fittingAfterResize = false;
   let returningToProject = false;
   let cropOffset = {x:0, y:0}, projectAnchor;
@@ -139,6 +150,11 @@ async function start() {
     fittingAfterResize = !!heroProject && (width !== host.clientWidth || height !== host.clientHeight);
     width = host.clientWidth; height = host.clientHeight;
     projectAnchor = undefined;
+    if (heroProject) {
+      headerHeight = routeHost.ownerDocument.querySelector('[data-case-topbar]')?.getBoundingClientRect().height ?? 0;
+      structureFitted = false;
+      scene.setStructureScale(1);
+    }
     scene.resize(width, height);
     graph.resize(width, height);
     graph.stirHero(null);
@@ -155,6 +171,21 @@ async function start() {
       projectAnchor = undefined;
       returningToProject = projectOpen;
     }
+    if (projectOpen && !structureFitted) {
+      const branch = points.filter(p => heroBranch.has(p.id) && p.nearDistance >= 0);
+      if (branch.some(p => p.id === heroProject.id) && !branch.some(p => p.branchLayoutSettling)) {
+        const xs = branch.map(p => p.x), ys = branch.map(p => p.y);
+        const spanX = Math.max(1, Math.max(...xs) - Math.min(...xs));
+        const spanY = Math.max(1, Math.max(...ys) - Math.min(...ys));
+        // Leave room for the fixed-size labels outside the first and last marks.
+        const heightShare = width > height ? .86 : .76;
+        const scale = Math.min(width * .78 / spanX, (height-headerHeight) * heightShare / spanY);
+        scene.setStructureScale(Math.min(1.65, scale));
+        structureFitted = true;
+        projectAnchor = undefined;
+        return cropOffset;
+      }
+    }
     labels.render(points, width, height, graph.focusedId, graph.previewId, cropOffset, projectOpen ? heroProject.id : null);
     if (framingProject) {
       const boxes = labels.visibleBounds();
@@ -162,13 +193,18 @@ async function start() {
       if (!title) return cropOffset;
       const titleX = title.x + title.w / 2, titleY = title.y + title.h / 2;
       if (!projectAnchor || fittingAfterResize) {
-        const path = new Set([graph.focusedId, graph.previewId, heroProject.id]);
+        let left = title.x, right = title.x + title.w;
         let top = title.y, bottom = title.y + title.h;
-        for (const box of boxes) if (path.has(box.id)) {
+        for (const box of boxes) if (heroBranch.has(box.id)) {
+          left = Math.min(left, box.x);
+          right = Math.max(right, box.x + box.w);
           top = Math.min(top, box.y);
           bottom = Math.max(bottom, box.y + box.h);
         }
-        for (const point of points) if (path.has(point.id) && point.nearDistance >= 0) {
+        for (const point of points) if (heroBranch.has(point.id) && point.nearDistance >= 0) {
+          const halfWidth = point.r * Math.min(1, point.aspect || 1);
+          left = Math.min(left, point.x - halfWidth);
+          right = Math.max(right, point.x + halfWidth);
           const halfHeight = point.r * Math.min(1, 1/(point.aspect || 1));
           top = Math.min(top, point.y - halfHeight);
           bottom = Math.max(bottom, point.y + halfHeight);
@@ -176,8 +212,10 @@ async function start() {
         // Balance the opening composition once, then rotate about the text
         // without letting the surrounding branch drag its pivot up and down.
         // In landscape, place the title at the center of the second of four columns.
-        const anchorX = width > height ? width * 3 / 8 : width / 2;
-        projectAnchor = {x:anchorX, y:height/2+titleY-(top+bottom)/2};
+        const landscape = routeHost.ownerDocument.defaultView.matchMedia('(orientation: landscape)').matches;
+        const anchorX = landscape ? width * 3 / 8 : width / 2 + titleX - (left+right)/2;
+        const centerY = headerHeight + (height-headerHeight) * .52;
+        projectAnchor = {x:anchorX, y:centerY + titleY - (top+bottom)/2};
         if (!points.some(point => point.branchLayoutSettling)) fittingAfterResize = false;
       }
       if (gesture?.anchor) {
@@ -195,7 +233,7 @@ async function start() {
       cropOffset = {x:cropOffset.x*keep, y:cropOffset.y*keep};
     }
     labelLayer.style.transform = `translate(${cropOffset.x}px, ${cropOffset.y}px)`;
-    if (!routeHost.hasAttribute('data-project-framed')) {
+    if (structureFitted && !routeHost.hasAttribute('data-project-framed')) {
       routeHost.setAttribute('data-project-framed', '');
       motion();
     }

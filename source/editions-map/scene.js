@@ -1,4 +1,4 @@
-import {createCamera} from './camera.js?v=cdaa4e01';
+import {createCamera} from './camera.js?v=0274dc5f';
 import {CanvasRenderer, createRenderer} from './vendor/graph-renderer.js?v=744a0b31';
 import {flowerOffset,createPetalClearance} from './flower-layout.js?v=11fdf5d3';
 import {createStemBrush} from './stem-brush.js';
@@ -156,7 +156,7 @@ function sampleWire(a, b, c, d, project) {
     Math.hypot(b.x - 2*c.x + d.x, b.y - 2*c.y + d.y, b.z - 2*c.z + d.z)
   );
   const start = project(a);
-  const scale = Math.max(start.scale,project(b).scale,project(c).scale,project(d).scale,1);
+  const scale = Math.max(start.positionScale,project(b).positionScale,project(c).positionScale,project(d).positionScale,1);
   const segments = clamp(Math.ceil(Math.sqrt(curvature * scale * 3)), 1, 90);
   const points = [{x:start.x,y:start.y,scale:start.scale,viewDepth:start.viewDepth,distance:0,hidden:start.nearDistance < 0}];
   let length = 0, previous = a, previousScreen = start;
@@ -245,7 +245,7 @@ function createSurface(canvas, onBackend) {
   };
 }
 
-export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedSquareSize=false}={}) {
+export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedMarkSize=false}={}) {
   const separatePetals=createPetalClearance();
   let viewportWidth=1,viewportHeight=1;
   const surface = createSurface(canvas, onBackend);
@@ -334,10 +334,10 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedS
   let compactness = 0;
   let nodeBuffer = new Float32Array(), edgeBuffer = new Float32Array(32768);
 
-  // In the case-study opening, project the square's position but keep its
-  // native size in CSS pixels. Photos retain their original perspective.
-  function markScale(node, projection) {
-    return fixedSquareSize && node.shape !== 'image' ? 1 : projection.scale;
+  // The case-study hero uses the native CSS footprint for every mark and
+  // its label attachment, including partially revealed photographs.
+  function markScale(projection) {
+    return fixedMarkSize ? 1 : projection.scale;
   }
 
   function paint(frame, dt, hoveredId = null, positionView) {
@@ -451,14 +451,14 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedS
       const {dx,dy,z,dz} = place(index);
       const worldZ = z+dz, world = camera.world(n.x+dx,n.y+dy,worldZ);
       const p = camera.project(world);
-      const node = {...n, ...p, index, worldZ, homeX:n.x, homeY:n.y, dx, dy, r:p.nearDistance < 0 ? 0 : n.r * markScale(n,p)};
+      const node = {...n, ...p, index, worldZ, homeX:n.x, homeY:n.y, dx, dy, r:p.nearDistance < 0 ? 0 : n.r * markScale(p)};
       node.depthOpacity=depthOpacity(n,p.viewDepth,compactness);
       if (frame.focusedId && (n.id===frame.focusedId || n.kind==='person' || n.parentId===frame.focusedId)) {
         const final = camera.projectDestination(entryFrame?.worlds.get(n.id)??world);
-        if (final) node.focusDestination = {...final,r:final.nearDistance<0 ? 0 : (n.restRadius??n.r)*markScale(n,final)};
+        if (final) node.focusDestination = {...final,r:final.nearDistance<0 ? 0 : (n.restRadius??n.r)*markScale(final)};
       } else if (n.branchLayout && n.interactive) {
         const final=camera.projectDestination(poses[index].branchEnd);
-        if (final) node.focusDestination={...final,r:final.nearDistance<0 ? 0 : n.restRadius*markScale(n,final)};
+        if (final) node.focusDestination={...final,r:final.nearDistance<0 ? 0 : n.restRadius*markScale(final)};
       }
       if (n.shape === 'image') {
         const aspect = surface.imageAspect(packed.nodes[index*NODE_STRIDE+12]) || 1;
@@ -468,7 +468,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedS
       if (n.label && p.nearDistance >= 0) {
         const homeX = (n.label.x ?? n.x)+dx, homeY = (n.label.y ?? n.y)+dy;
         const anchor = project(homeX,homeY,worldZ);
-        node.label = {...n.label, homeX, homeY, x:anchor.x, y:anchor.y, radius:(n.label.radius ?? n.r)*markScale(n,anchor)};
+        node.label = {...n.label, homeX, homeY, x:anchor.x, y:anchor.y, radius:(n.label.radius ?? n.r)*markScale(anchor)};
       } else if (n.label) delete node.label;
       return node;
     });
@@ -718,6 +718,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedS
     }, paint,
     setReducedMotion(value) { reduced = value; camera.setReducedMotion(value); },
     setFocusedIdleSpeed:camera.setFocusedIdleSpeed,
+    setStructureScale:camera.setStructureScale,
     brushAt(x,y) {
       if (x == null || reduced) { brush.clear(); brushed = null; }
       else brushed = brush.at(x,y);
@@ -761,7 +762,12 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedS
           return Array.from({length:7},(_,i)=>camera.project(cubicPoint(start,b,c,end,i/6)));
         },
         imageAspect:slot => surface.imageAspect(slot),
-        project:(x,y,depthOffset) => camera.project(camera.world(x+anchor.dx,y+anchor.dy,anchor.worldZ+depthOffset))
+        project(x,y,depthOffset) {
+          const point=camera.project(camera.world(x+anchor.dx,y+anchor.dy,anchor.worldZ+depthOffset));
+          // The fan planner uses this scale to reserve room for the photograph.
+          point.scale=markScale(point);
+          return point;
+        }
       };
     },
     dragPoint(id,x,y) {

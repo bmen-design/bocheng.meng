@@ -18,7 +18,7 @@ function unrotate(x,y,z,basis) {
 }
 export function createCamera() {
   let cx=1,cy=1,focal=1,distance=1,shortSide=1,manualZoom=0;
-  let dollyOffset=0;
+  let dollyOffset=0,structureScale=1;
   let yaw=0,pitch=0,targetYaw=0,targetPitch=0,lookYaw=0,lookPitch=0,pointerYaw=0,pointerPitch=0;
   let quiet=0,idlePhase=0,focusedIdleSpeed=0,hovered=false,grabbed=false,reduced=false;
   let focus=0,initialized=false,view=rotation(0,0),rest=view;
@@ -173,14 +173,16 @@ export function createCamera() {
   function project(point,basis=view,target=eyeTarget,range=distance) {
     const p=rotate(point.x-target.x,point.y-target.y,point.z-target.z,basis);
     const near=nearFraction*focal, eyeDepth=range-p.z, scale=focal/Math.max(near,eyeDepth);
-    return {x:cx+p.x*scale,y:cy+p.y*scale,z:p.z,scale,nearDistance:eyeDepth-near,
+    const positionScale=scale*structureScale;
+    return {x:cx+p.x*positionScale,y:cy+p.y*positionScale,z:p.z,scale,positionScale,nearDistance:eyeDepth-near,
       viewDepth:(dollyOffset-p.z)/shortSide};
   }
   // Differentiate the perspective projection at the branch joint. The common
   // perspective scale cancels when comparing the two incoming directions.
   function projectDirection(point,vector) {
     const p=project(point), d=rotate(vector.x,vector.y,vector.z,view);
-    return {x:d.x+(p.x-cx)*d.z/focal,y:d.y+(p.y-cy)*d.z/focal};
+    const screenFocal=focal*structureScale;
+    return {x:d.x+(p.x-cx)*d.z/screenFocal,y:d.y+(p.y-cy)*d.z/screenFocal};
   }
   // Turn a displacement along world axes, measured in local layout pixels,
   // back into the coordinates consumed by world(). Depth changes XY scale.
@@ -191,11 +193,13 @@ export function createCamera() {
       dy:(t*dy+(y-cy)*depthRatio)/(1-depthRatio),depth:t*dz*(1-z/focal)};
   }
   function shiftOnViewPlane(point,x,y,scale) {
-    const delta=unrotate(x/scale,y/scale,0,view);
+    const positionScale=scale*structureScale;
+    const delta=unrotate(x/positionScale,y/positionScale,0,view);
     point.x+=delta.x; point.y+=delta.y; point.z+=delta.z;
   }
   function dragPoint(node,x,y) {
-    const rx=(x-cx)/focal,ry=(y-cy)/focal;
+    const screenFocal=focal*structureScale;
+    const rx=(x-cx)/screenFocal,ry=(y-cy)/screenFocal;
     const {cy:c,sy:s,cp:p,sp:q}=view;
     const ex=eyeTarget.x-s*p*distance,ey=eyeTarget.y+q*distance,ez=eyeTarget.z+c*p*distance;
     const dx=c*rx+s*q*ry+s*p,dy=p*ry-q,dz=s*rx-c*q*ry-c*p;
@@ -212,6 +216,7 @@ export function createCamera() {
     setPointer(x,y){pointerYaw=x==null?0:-clamp(1-x/cx,-1,1)*.105;pointerPitch=y==null?0:clamp(1-y/cy,-1,1)*.07;},
     setReducedMotion(value){reduced=value;},
     setFocusedIdleSpeed(value){focusedIdleSpeed=value;},
+    setStructureScale(value){if (Number.isFinite(value) && value>0) structureScale=value;},
     lockHover(value){hovered=value;},
     orbit(dx,dy){quiet=2;orbitFan=displayedFan;const sensitivity=Math.PI/Math.max(340,shortSide*.85);targetYaw+=dx*sensitivity;targetPitch=clamp(targetPitch-dy*sensitivity,-1.2,1.2);},
     dolly(v){if(Number.isFinite(v))manualZoom=clamp(manualZoom+v,-.78,.42);},

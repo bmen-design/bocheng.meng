@@ -1,6 +1,6 @@
 import {portfolio} from '../editions-map/data/portfolio.js';
 import {createGraph} from '../editions-map/graph-engine.js?v=2bc6e83d';
-import {createScene} from '../editions-map/scene.js?v=b134f8e7';
+import {createScene} from '../editions-map/scene.js?v=2cc6ace7';
 import {createLabels} from '../editions-map/labels.js?v=cd0b72d2';
 import {frameSkill} from './hero-camera.js';
 
