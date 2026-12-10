@@ -55,19 +55,6 @@ main[data-case-study] {
 }
 .case-hero iframe[data-home-project][data-project-framed] { visibility: visible; }
 [data-reveal-window] { height: var(--reveal-height); pointer-events: none; }
-@media (max-width: 840px) {
-  /* Only the paper under the toolbar masks scrolling text. The openings stay clear. */
-  [data-layout-study] > [data-case-section] { clip-path: inset(0); }
-  [data-layout-study] > [data-case-section]::after {
-    content: "";
-    position: fixed;
-    inset: 0 0 auto;
-    height: var(--case-topbar-height);
-    background: var(--colors-background);
-    pointer-events: none;
-    z-index: 1;
-  }
-}
 @media (max-width: 700px) {
   main[data-case-study] {
     --case-section-start: 32px;
