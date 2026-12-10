@@ -84,16 +84,35 @@ export function connectCaseReading(study, sendActive, sendOpening) {
     schedule();
   }
 
-  function jump(id) {
+  function scrollToChapter(id, behavior) {
     const heading = headings.get(id);
     if (!heading) return;
-    const hash = '#' + encodeURIComponent(id);
-    if (location.hash !== hash) history.pushState(history.state, '', hash);
-    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
     heading.focus({preventScroll:true});
     if (id === 'overview') window.scrollTo({top:0, behavior});
-    else heading.scrollIntoView({block:'start', behavior});
+    else {
+      const marker = study.hasAttribute('data-study-stack') ? starts.find(start => start.id === id)?.marker : null;
+      (marker ?? heading).scrollIntoView({block:'start', behavior});
+    }
     schedule();
+  }
+
+  function jump(id) {
+    if (!headings.has(id)) return;
+    const hash = '#' + encodeURIComponent(id);
+    if (location.hash !== hash) history.pushState(history.state, '', hash);
+    scrollToChapter(id, matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+  }
+
+  // A native fragment targets the sticky heading. After the browser restores
+  // its scroll position, align desktop chapter links with the opening in flow.
+  function restoreChapterLink() {
+    if (location.hash) requestAnimationFrame(() => {
+      if (study.hasAttribute('data-study-stack')) scrollToChapter(location.hash.slice(1), 'instant');
+    });
+  }
+  if (useOpenings) {
+    window.addEventListener('pageshow', restoreChapterLink);
+    window.addEventListener('hashchange', restoreChapterLink);
   }
 
   // Also sample scrollbar jumps that land between two observer targets.

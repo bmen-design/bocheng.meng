@@ -51,8 +51,10 @@ frame.addEventListener('case-map-runtime-ready', () => {
 function revealKeyboardFocus(event) {
   if (!event.target.matches(':focus-visible') || !exposed.size) return;
   const rect = event.target.getBoundingClientRect();
-  const x = rect.left + rect.width / 2;
-  const y = rect.top + rect.height / 2 + parseFloat(getComputedStyle(frame).paddingTop);
+  const frameRect = frame.getBoundingClientRect();
+  const style = getComputedStyle(frame);
+  const x = frameRect.left + parseFloat(style.paddingLeft) + rect.left + rect.width / 2;
+  const y = frameRect.top + parseFloat(style.paddingTop) + rect.top + rect.height / 2;
   if (document.elementFromPoint(x, y) === frame) return;
 
   // When only a slice is exposed, Tab can focus a node behind the paper.

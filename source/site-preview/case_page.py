@@ -62,12 +62,14 @@ def layout_sample():
 
 def placeholder_rows(section):
     for row in section["rows"]:
-        gallery = ET.Element("div", {"class": "case-gallery case-pair " + row["span"]})
+        paired_details = row.get("paired_details", False)
+        classes = "case-gallery case-pair " + row["span"]
+        gallery = ET.Element("div", {"class": classes + (" case-detail-gallery" if paired_details else "")})
         for index, caption in enumerate(row["captions"]):
             figure = ET.SubElement(gallery, "figure")
             ET.SubElement(figure, "div", {"class": "case-placeholder", "aria-hidden": "true"})
             figcaption = ET.SubElement(figure, "figcaption")
-            if row["span"] == "span-4up":
+            if paired_details and index < 2:
                 side = ET.SubElement(figcaption, "span", {"class": "case-caption-side"})
                 side.text = "left: " if index % 2 == 0 else "right: "
                 ET.SubElement(figcaption, "span", {"data-caption-text": ""}).text = caption
@@ -116,17 +118,24 @@ def render_case(project, library, *, layout_study=False):
                      + info_grid(facts, intro, compact_facts=layout_study)
                      + '<div class="c-cCfVEt c-cCfVEt-ikYthgw-css"></div>' + chapter_body(artwork))
         else:
-            block = (f'<div class="PJLV c-cUoLFD"><h2 id="{anchor}" data-chapter-heading tabindex="-1" '
-                     f'class="c-lgwVNZ c-gpJXAo">{escape(label)}</h2></div>' + chapter_body([*paragraphs, *artwork]))
+            heading = (f'<div class="PJLV c-cUoLFD"><h2 id="{anchor}" data-chapter-heading tabindex="-1" '
+                       f'class="c-lgwVNZ c-gpJXAo">{escape(label)}</h2></div>')
+            if layout_study:
+                block = (f'<div class="study-chapter-copy">{heading}{chapter_body(paragraphs)}</div>'
+                         + chapter_body(artwork))
+            else:
+                block = heading + chapter_body([*paragraphs, *artwork])
         sections.append(f'<section data-case-section class="PJLV c-dDmWjQ" data-chapter-id="{anchor}" '
                         f'data-chapter-title="{escape(label)}" aria-labelledby="{heading_id}">{block}</section>')
     hero_input = f'data-home-project="{slug}"' if layout_study else 'tabindex="-1"'
     hero_routes = '\n<script type="module" src="/site/home-route.js"></script>' if layout_study else ''
+    study_assets = ('<link rel="stylesheet" href="/site/study-stack.css">'
+                    '<script type="module" src="/site/study-stack.js"></script>') if layout_study else ''
     return f"""<!doctype html>
 <html lang="en" class="t-jffJHW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — Bocheng Meng</title><link rel="icon" href="/m-style/favicon.ico">
 {SHELL_STYLES}
-<link rel="stylesheet" href="/site/case.css"><link rel="stylesheet" href="/site/case-gallery.css">
+<link rel="stylesheet" href="/site/case.css"><link rel="stylesheet" href="/site/case-gallery.css">{study_assets}
 <script type="module" src="/site/case-layers.js"></script>
 <script type="module" src="/site/case-hero.js"></script>{hero_routes}
 </head><body><div id="__next">

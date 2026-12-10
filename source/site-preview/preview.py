@@ -27,7 +27,7 @@ MOUNTS = {
     "editions-map": WORKSPACE / "editions-map",
 }
 SITE_ASSETS = {"home-route.js", "case.css", "shell.css", "case-hero.js",
-               "case-gallery.css", "layout-map-type.css",
+               "case-gallery.css", "layout-map-type.css", "study-stack.css", "study-stack.js",
                "case-layers.js", "case-map-input.js", "case-map-runtime.js",
                "case-reading.js", "reading-camera.js",
                "hero-frame.html", "hero-frame.js", "hero-camera.js"}

@@ -48,7 +48,7 @@
       ],
       "rows": [
         {"span": "span-4", "captions": ["A caption for the main design view."]},
-        {"span": "span-4up", "captions": ["A caption for the first detail.", "A caption for the second detail.", "A caption for the third detail.", "A caption for the fourth detail."]}
+        {"span": "span-3up", "paired_details": true, "captions": ["A caption for the second detail.", "A caption for the third detail.", "A caption for the fourth detail."]}
       ]
     },
     {

@@ -76,30 +76,25 @@
 
 @media (max-width: 840px) {
   [data-layout-study] .case-pair.span-3up { --plate-columns: 1; }
-  [data-layout-study] .case-pair.span-4up {
+  [data-layout-study] .case-pair.case-detail-gallery {
     --plate-columns: 2;
-    /* Fill the second image slot before the two full-width captions. */
-    grid-auto-flow: row dense;
     row-gap: var(--case-caption-gap);
   }
-  [data-layout-study] .span-4up > figure { display: contents; }
-  [data-layout-study] .span-4up figcaption {
+  [data-layout-study] .case-detail-gallery > figure:nth-child(-n + 2) { display: contents; }
+  [data-layout-study] .case-detail-gallery > figure:nth-child(-n + 2) > .case-placeholder { grid-row: 1; }
+  [data-layout-study] .case-detail-gallery > figure:nth-child(-n + 2) > figcaption {
     grid-column: 1 / -1;
     margin-block: 0;
   }
-  [data-layout-study] .span-4up > figure:nth-child(even) > figcaption {
+  [data-layout-study] .case-detail-gallery > figure:nth-child(2) > figcaption {
     border-block-start: 0.5px solid var(--colors-gray2);
     padding-block-start: var(--case-caption-gap);
   }
-  [data-layout-study] .span-4up > figure:nth-child(even):not(:last-child) > figcaption {
-    margin-block-end: calc(var(--case-block-gap) - var(--case-caption-gap));
+  [data-layout-study] .case-detail-gallery > figure:nth-child(3) {
+    grid-column: 1 / -1;
+    margin-block-start: calc(var(--case-block-gap) - var(--case-caption-gap));
   }
 }
-/* The main design view fills the three tracks beside the text. */
 @media (width > 840px) {
   [data-layout-study] .case-gallery .case-caption-side { display: none; }
-  [data-layout-study] [data-chapter-id="design"] .case-body > .c-gBwTof + .case-gallery {
-    grid-column: 2 / -1;
-    margin-block-start: 0;
-  }
 }

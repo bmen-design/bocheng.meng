@@ -1,0 +1,126 @@
+/* Keep the same chapter and caption reading order at every width. */
+.study-chapter-copy { display: contents; }
+.study-chapter-copy + .case-body { margin-block-start: var(--case-text-media-gap); }
+main[data-layout-study] > section:last-child .study-chapter-copy > :first-child { grid-row: 2; }
+main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { grid-row: 3; }
+
+@media (width > 840px) {
+  #__next main[data-study-stack] {
+    --study-title-gap: 40px;
+    --study-end-space: calc((100dvh - var(--reveal-height)) / 2);
+    display: grid;
+    overflow: clip;
+    padding-inline: var(--snap-left) var(--snap-right);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--layout-column-gap);
+    grid-template-rows: auto var(--case-section-start) calc(var(--study-title-height) + var(--study-title-gap))
+      auto auto repeat(var(--study-chapters), var(--reveal-height) auto);
+  }
+  [data-study-stack] .case-hero {
+    grid-area: 1 / 1 / 2 / -1;
+    margin-inline: calc(-1 * var(--snap-left)) calc(-1 * var(--snap-right));
+  }
+  #__next [data-study-stack] > [data-case-section],
+  #__next [data-study-stack] .c-ilWcXl-ieJbTfQ-css {
+    display: contents;
+  }
+  #__next [data-study-stack] > [data-case-section]::before,
+  #__next [data-study-stack] > [data-case-section]::after,
+  [data-study-stack] [data-chapter-id="overview"] > .c-cCfVEt { display: none; }
+
+  /* All left-hand cells extend to the end of the story. Each card can therefore
+     stick past its own gallery, while the next card slides over its body. */
+  [data-study-stack] .c-dUFvmU,
+  [data-study-stack] .c-ilWcXl-ieJbTfQ-css > :first-child,
+  [data-study-stack] .study-chapter-copy {
+    grid-column: 1;
+    grid-row-end: -1;
+    align-self: start;
+    position: sticky;
+    inset-block-start: var(--study-pin);
+    min-inline-size: 0;
+    z-index: 2;
+    background: var(--colors-background);
+    pointer-events: auto;
+  }
+  [data-study-stack] .c-dUFvmU { grid-row-start: 3; }
+  #__next [data-study-stack] .c-ilWcXl-ieJbTfQ-css > :first-child {
+    grid-column: 1;
+    grid-row: 4 / -1;
+    inset-block-start: calc(var(--study-pin) + var(--study-title-height) + var(--study-title-gap));
+  }
+  #__next [data-study-stack] .c-ilWcXl-ieJbTfQ-css .project-facts { inline-size: 100%; }
+  #__next [data-study-stack] .study-chapter-copy {
+    display: block;
+    grid-row: var(--study-row) / -1;
+    inset-block-start: var(--chapter-pin);
+  }
+  [data-study-stack] > section:last-child .study-chapter-copy {
+    margin-block-start: min(0px, calc(var(--chapter-pin) - var(--study-end-space)));
+  }
+  /* Cover any longer text belonging to a previous card. */
+  [data-study-stack] .study-chapter-copy::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 100dvh;
+    background: var(--colors-background);
+    pointer-events: none;
+  }
+  #__next [data-study-stack] .study-chapter-copy > .case-body { display: block; }
+  [data-study-stack] .study-chapter-copy .case-body,
+  [data-study-stack] .c-ilWcXl-ieJbTfQ-css > :first-child > .PJLV {
+    max-block-size: max(4em, calc(100dvh - var(--chapter-body-top) - 12px));
+    overflow-y: auto;
+  }
+
+  /* The right-hand facts scroll away with the opening image. */
+  #__next [data-study-stack] [data-expanded-fact] {
+    grid-row: 4;
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+    background: var(--colors-background);
+  }
+  #__next [data-study-stack] [data-expanded-fact]:nth-child(2) { grid-column: 2; }
+  #__next [data-study-stack] [data-expanded-fact]:nth-child(3) { grid-column: 3; }
+  #__next [data-study-stack] [data-expanded-fact]:nth-child(4) { grid-column: 4; }
+  #__next [data-study-stack] > section > .case-body {
+    grid-column: 2 / -1;
+    grid-row: calc(var(--study-row) + 1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    margin: 0;
+    padding-block: var(--case-section-start) var(--case-section-end);
+    background: linear-gradient(to bottom, transparent, var(--colors-background) var(--case-section-start),
+      var(--colors-background) calc(100% - var(--case-section-end)), transparent);
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+  }
+  #__next [data-study-stack] [data-chapter-id="overview"] > .case-body {
+    grid-row: 5;
+    padding-block-start: 40px;
+    background: linear-gradient(to bottom, var(--colors-background) calc(100% - var(--case-section-end)), transparent);
+  }
+  [data-study-stack] [data-reveal-window] {
+    grid-column: 2 / -1;
+    grid-row: var(--study-row);
+    scroll-margin-block-start: var(--chapter-pin);
+  }
+  [data-study-stack] > [data-case-backdrop] {
+    width: calc((100% - var(--snap-left) - var(--snap-right) + var(--layout-column-gap)) * .75 - var(--layout-column-gap));
+    inset-inline: auto var(--snap-right);
+  }
+  /* At the bottom the Reflection opening frames the graph at viewport centre. */
+  [data-study-stack]::after {
+    content: "";
+    grid-column: 2 / -1;
+    grid-row: -2 / -1;
+    height: var(--study-end-space);
+    background: linear-gradient(to bottom, transparent, var(--colors-background) var(--case-section-start));
+    z-index: 1;
+    pointer-events: none;
+  }
+}
