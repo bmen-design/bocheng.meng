@@ -3,7 +3,7 @@ import {createLabels} from './labels.js';
 // Give the locked fitter the same selected direction and related work roles as
 // the homepage. The case model owns chapter IDs and jump URLs.
 export function createCaseLabels(container, {
-  hubId, hubTitle, chapters, onHover, onSelect, inputMethod, hrefFor
+  hubId, hubTitle, chapters, plainHub = false, onHover, onSelect, inputMethod, hrefFor
 }) {
   const ordered = chapters.map((chapter,index)=>({...chapter,
     en:`${index+1}. ${chapter.en}`}));
@@ -35,7 +35,7 @@ export function createCaseLabels(container, {
         title:chapter.en,count:undefined,interactive:true,opacity:node.opacity??1,
         label:{opacity:1,interactive:true,related:true,current,hovered}});
     }
-    labels.render(shown,width,height,hubId,null);
+    labels.render(shown,width,height,plainHub ? null : hubId,null);
   }
   return {render,refreshHrefs:labels.refreshHrefs,visibleBounds:labels.visibleBounds,
     focusNode:labels.focusNode,captionSizes:labels.captionSizes};
