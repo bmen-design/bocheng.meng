@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Serve the integrated English portfolio from the existing workspace modules."""
 import argparse
-import hashlib
 import json
 import sys
 import webbrowser
 from html import escape
 from http.server import ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import unquote, urlsplit
 
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parent
@@ -16,21 +15,18 @@ MEDIA_ARCHIVE = WORKSPACE / "bocheng.meng"
 LIBRARY = WORKSPACE / "作品集素材总库"
 
 sys.path.insert(0, str(MEDIA_ARCHIVE))
-from media_variants import image_variants
 from serve import PortfolioRequest
 from case_page import layout_sample, render_case
 from shell import SHELL_STYLES, render_topbar
 
 
 MOUNTS = {
-    "media": MEDIA_ARCHIVE / "media",
     "editions-map": WORKSPACE / "editions-map",
 }
 SITE_ASSETS = {"home-route.js", "case.css", "shell.css", "case-hero.js",
                "case-gallery.css", "layout-map-type.css", "study-stack.css", "study-stack.js",
                "case-layers.js", "case-map-input.js", "case-map-runtime.js",
-               "case-reading.js", "reading-camera.js",
-               "hero-frame.html", "hero-frame.js", "hero-camera.js"}
+               "case-reading.js", "reading-camera.js"}
 GRID = WORKSPACE / "m-style-grid/dist"
 GRID_ASSETS = {"grid.css", "channel-typography.css", "fonts.css", "account-nav.css",
                "assets/bocheng-meng-avatar.jpg", "favicon.ico"}
@@ -97,26 +93,6 @@ enableReadingOrbit(yaw => {
     return head + marker + setup + script + "</script>" + foot
 
 
-def matching_srcsets(project, gallery):
-    """Reuse existing WebPs only for the same original artwork and crop."""
-    records = json.loads((LIBRARY / project["provenance"]).read_text())["media"]
-    by_hash = {row["sha256"]: row for row in records if row.get("kind") == "image" and "sha256" in row}
-    matches = {}
-    for figure in gallery:
-        src = figure["src"].lstrip("/")
-        variants = list(image_variants(src))
-        original = MEDIA_ARCHIVE / src
-        if not variants or not original.is_file():
-            continue
-        digest = hashlib.sha256(original.read_bytes()).hexdigest()
-        record = by_hash.get(digest)
-        if record:
-            library_file = LIBRARY / project["slug"] / record["file"]
-            if hashlib.sha256(library_file.read_bytes()).hexdigest() == digest:
-                matches[record["file"]] = ", ".join(f"/{path} {width}w" for path, width in variants)
-    return matches
-
-
 def primary_paths():
     """Read the two authored tables of directions, skills and default project entrances."""
     rows = [line.strip("|").split("|") for line in
@@ -136,22 +112,11 @@ def primary_paths():
 
 
 def catalogue():
-    # The chapter index owns the published projects. Archived galleries supply image variants.
-    published = json.loads((NODES / "src/chapter-slots.json").read_text())
-    galleries = json.loads((MEDIA_ARCHIVE / "content/projects.json").read_text())["projects"]
-    gallery_by_slug = {item["slug"]: item["gallery"] for item in galleries}
+    # Only the sample needs editorial metadata. All ten home entries live in the map.
+    slug = "the-red-pack"
     entries = json.loads((LIBRARY / "index.json").read_text())["projects"]
-    by_slug = {entry["slug"]: entry for entry in entries}
-    paths = primary_paths()
-    facts = json.loads((HERE / "header-facts.json").read_text())
-    projects = {}
-    for slug in published:
-        project = by_slug[slug]
-        project["navigation"] = paths[slug]
-        project["header_facts"] = facts[slug]
-        project["srcsets"] = matching_srcsets(project, gallery_by_slug.get(slug, []))
-        projects[slug] = project
-    return projects
+    project = next(entry for entry in entries if entry["slug"] == slug)
+    return {slug: {**project, "navigation": primary_paths()[slug]}}
 
 
 def render_home():
@@ -177,17 +142,21 @@ class SiteRequest(PortfolioRequest):
         if prefix == "m-style":
             if name in GRID_ASSETS or name.startswith("assets/fonts/"):
                 return GRID
-        if prefix == "case-study-nodes":
-            if name in {"src/host.css", "src/host.js"}:
-                return NODES
-            folder, _, filename = name.partition("/")
-            if folder == "maps" and filename.endswith(".html") and filename[:-5] in self.server.projects:
-                return NODES
-        if prefix == "library":
-            parts = name.split("/")
-            if len(parts) == 3 and parts[0] in self.server.projects and parts[1] in {"images", "sources"}:
-                return LIBRARY
+        if prefix == "case-study-nodes" and name in {"src/host.css", "src/host.js"}:
+            return NODES
         return None
+
+    def send_error(self, code, message=None, explain=None):
+        if code != 404:
+            return super().send_error(code, message, explain)
+        body = (HERE / "404.html").read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def handle_request(self, include_body):
         try:
@@ -201,27 +170,18 @@ class SiteRequest(PortfolioRequest):
                 self.send_error(404)
                 return
             static = self.static_root(prefix, name)
-            if static == NODES and name.startswith("maps/") and parse_qs(request.query).get("backdrop") == ["1"]:
-                html = backdrop_document(NODES / name)
-            elif path == "/site/layout-map.html":
+            if path == "/site/layout-map.html":
                 html = backdrop_document(NODES / "maps/the-red-pack.html", sample=layout_sample())
-            elif path in {"/work/the-red-pack/layout", "/work/the-red-pack/layout/"}:
+            elif path in {"/work/the-red-pack/layout", "/work/the-red-pack/layout/", "/work/the-red-pack/layout/index.html"}:
                 html = render_case(self.server.projects["the-red-pack"], LIBRARY, layout_study=True)
             elif static is not None:
                 self.serve_file(static, name, include_body)
                 return
-            elif path == "/":
+            elif path in {"/", "/index.html"}:
                 html = render_home()
-            elif prefix == "work" and name.removesuffix("/") in self.server.projects:
-                if name.endswith("/"):
-                    target = path[:-1] + ("?" + request.query if request.query else "")
-                    self.send_response(308)
-                    self.send_header("Location", target)
-                    self.send_header("Content-Length", "0")
-                    self.end_headers()
-                    return
-                project = self.server.projects[name]
-                html = render_case(project, LIBRARY)
+            elif path == "/404.html":
+                self.serve_file(HERE, "404.html", include_body)
+                return
             else:
                 self.send_error(404)
                 return
