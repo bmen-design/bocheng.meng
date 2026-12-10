@@ -12,6 +12,8 @@ let releasePivot;
 let previousTime;
 const unfoldDuration = 1100;
 let opening = null, unfoldTime = unfoldDuration, lastUnfoldFrame;
+let openingAngle = 0;
+const previousAngles = new Map();
 let resolveFirstExposure;
 const firstExposure = new Promise(resolve => { resolveFirstExposure = resolve; });
 
@@ -76,9 +78,19 @@ synchronize();
 
 if (embedded) {
   frame.caseMapRuntime = {
+    get openingAngle() { return openingAngle; },
     setOpening(section) {
       if (section === opening) return;
       opening = section;
+      if (section) {
+        // Separate neighboring entrances and repeat visits to the same chapter.
+        let next = (openingAngle + 48 + Math.random() * 16) % 360;
+        const previous = previousAngles.get(section);
+        if (previous !== undefined && Math.abs((next - previous + 540) % 360 - 180) < 30)
+          next = (next + 64) % 360;
+        previousAngles.set(section, next);
+        openingAngle = next;
+      }
       unfoldTime = 0;
       lastUnfoldFrame = undefined;
       releasePivot?.();

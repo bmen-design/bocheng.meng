@@ -37,6 +37,7 @@ export function createCamera() {
   const camera = createNativeCamera();
   let middleX = 0, scale = 1, orbitFactor = 1;
   let pixelsPerDegree = 1, view = chapterViews.get('overview');
+  let openingAngle = 0;
   let readerPitch = 0, appliedPitch = 0;
   function applyOrbit(horizontalPixels, direct) {
     const pitch = clampPitch(readerPitch + view.pitch);
@@ -67,14 +68,18 @@ export function createCamera() {
       camera.resize(w,layoutHeight);
     },
     advance(...args) {
-      const section = window.frameElement?.dataset.readingChapter || location.hash.slice(1);
+      const frame = window.frameElement;
+      const section = frame?.dataset.readingChapter || location.hash.slice(1);
       const next = chapterViews.get(section) ?? chapterViews.get('overview');
-      if (next !== view) {
-        // Compose the new opening before it paints, including in reduced motion.
-        // Applying just the difference keeps repeated scroll visits reversible.
+      const angle = frame?.caseMapRuntime?.openingAngle ?? 0;
+      if (next !== view || angle !== openingAngle) {
         const yawDelta = next.yaw - view.yaw;
         view = next;
         applyOrbit(yawDelta * pixelsPerDegree, true);
+        // Fit the rotated branches before their first frame. The caption
+        // fitter still works in screen space, so type stays horizontal.
+        openingAngle = angle;
+        camera.setRoll(angle * Math.PI / 180);
         dx = dy = 0;
         releaseReadingPivot();
       }

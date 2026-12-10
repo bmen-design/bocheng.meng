@@ -22,7 +22,7 @@ function framingHeight() {
   return Math.max(1, Math.round(height / scale));
 }
 let activeId = chapters[0].id, hoverId = null, keyboardId = null;
-let input = 'mouse', hostUrl, lastTime, gesture;
+let input = 'mouse', hostUrl, lastTime, gesture, lastOpeningAngle;
 let resumeHoverOnMove = false, lastPointerX, lastPointerY;
 const graph = createGraph(data, config, width, framingHeight());
 const scene = createScene(canvas, data, graph.setRendererBackend, {screenSpaceMarks});
@@ -120,7 +120,10 @@ function draw(dt) {
   const frame = chapterFrame(dt);
   if (structureScale && embedded) {
     const section = byId.get(activeId).section;
-    frame.revealProgress = window.frameElement?.caseMapRuntime?.revealProgress(section, reducedMotion.matches) ?? 1;
+    const runtime = window.frameElement?.caseMapRuntime;
+    frame.revealProgress = runtime?.revealProgress(section, reducedMotion.matches) ?? 1;
+    frame.fitOpeningCaptions = runtime?.openingAngle !== lastOpeningAngle;
+    lastOpeningAngle = runtime?.openingAngle;
   }
   const points = scene.paint(frame, dt, hoverId);
   labels.render(points, width, height, { activeId, hoverId });

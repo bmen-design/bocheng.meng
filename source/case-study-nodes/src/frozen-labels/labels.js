@@ -73,8 +73,10 @@ function fittedBox(row,side,width,height,alignment=row.entry.alignment??.5) {
 function attachNewLabels(rows,width,height,refit,repair,unlabeledMarks=[],caseMap=false) {
   // Plan at the end of the camera flight, before the labels first appear.
   // The next frame only projects the chosen attachment on the moving mark.
-  const layout = repair || caseMap ? rows : rows.map(row => row.node.focusDestination
-    ? withFootprint(row,{...row.node,...row.node.focusDestination}) : row);
+  const layout = repair ? rows : rows.map(row => {
+    const end = caseMap ? row.node.captionDestination : row.node.focusDestination;
+    return end ? withFootprint(row,{...row.node,...end}) : row;
+  });
   const view = {x:8,y:8,w:width-16,h:height-16};
   const marks = layout.filter(({node})=>node.kind!=='project' || node.interactive)
     .map(({node,rx,ry}) => ({x:node.x-rx,y:node.y-ry,w:2*rx,h:2*ry})).concat(unlabeledMarks);
@@ -282,16 +284,20 @@ export function createLabels(container, {onHover,onSelect,inputMethod,linkFor,im
       resizeSettlesAt=now+480;
     }
     previousWidth=width; previousHeight=height;
-    const refit=now>=resizeSettlesAt && !nodes.some(n=>n.branchLayoutSettling);
+    const refit=nodes.some(n=>n.captionDestination) ||
+      (now>=resizeSettlesAt && !nodes.some(n=>n.branchLayoutSettling));
     if (refit) resizeSettlesAt=Infinity;
     const rows = [], visible = new Set();
     for (const node of nodes) {
-      if (!node.title || node.opacity < .006) continue;
-      if (node.nearDistance < 0) continue;
+      // A new chapter angle fits all upright captions together while the
+      // tips are still folded. Their on-screen opacity follows the reveal.
+      const destination = node.captionDestination;
+      if (!node.title || (!destination && node.opacity < .006)) continue;
+      if ((destination ?? node).nearDistance < 0) continue;
       // The end of the return stem carries the same name as the overview root.
       const root = node.kind === 'person';
       const label = root && current ? {opacity:node.opacity,interactive:true} : node.label;
-      if (!label || (label.opacity??1) < .006) continue;
+      if (!label || (!destination && (label.opacity??1) < .006)) continue;
       const entry = entries.get(node.id) ?? create(node);
       if (entry.title !== node.title) {
         const split = node.title.lastIndexOf(' ')+1;
@@ -404,7 +410,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,linkFor,im
       const {x,y} = rect;
       entry.position = rect;
       entry.markBounds = {x:node.x-row.rx, y:node.y-row.ry, w:2*row.rx, h:2*row.ry};
-      entry.button.tabIndex = inView ? 0 : -1;
+      entry.button.tabIndex = inView && (!node.captionDestination || (label.opacity??1) >= .006) ? 0 : -1;
       let target = inView ? label.opacity ?? 1 : 0;
       // If the homepage is still unfolding, let the tips clear the title
       // before their captions fade in. Their attachments are already set.

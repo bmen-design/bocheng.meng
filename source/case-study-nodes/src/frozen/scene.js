@@ -392,6 +392,8 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
         const n = frame.nodes[i];
         if (parents.get(n.id) !== hub.id) continue;
         const pose = place(i);
+        if (frame.fitOpeningCaptions)
+          pose.captionDestination = project(n.x+pose.dx,n.y+pose.dy,pose.z+pose.dz);
         const delay = .14 * seed(n.id);
         const t = clamp((frame.revealProgress-delay)/(1-delay),0,1);
         // The homepage leaf accelerates, opens out along its stem, then
@@ -412,6 +414,8 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
       const worldZ = z+dz, world = camera.world(n.x+dx,n.y+dy,worldZ);
       const p = camera.project(world);
       const node = {...n, ...p, index, worldZ, homeX:n.x, homeY:n.y, dx, dy, r:projectedRadius(n.r,p)};
+      if (frame.fitOpeningCaptions && (n.id===frame.focusedId || parents.get(n.id)===frame.focusedId))
+        node.captionDestination = poses[index].captionDestination ?? p;
       node.depthOpacity=depthOpacity(n,p.viewDepth,compactness);
       if (reveal != null) {
         node.opacity *= reveal;

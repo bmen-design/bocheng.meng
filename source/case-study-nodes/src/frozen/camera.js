@@ -4,22 +4,26 @@ const mix = (a,b,t) => a+(b-a)*t;
 const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
 const nearFraction = .19;
 
-function rotation(yaw,pitch) {
-  return {cy:Math.cos(yaw),sy:Math.sin(yaw),cp:Math.cos(pitch),sp:Math.sin(pitch)};
+function rotation(yaw,pitch,roll=0) {
+  return {cy:Math.cos(yaw),sy:Math.sin(yaw),cp:Math.cos(pitch),sp:Math.sin(pitch),
+    cr:Math.cos(roll),sr:Math.sin(roll)};
 }
 function rotate(x,y,z,basis) {
   const horizontal=x*basis.cy+z*basis.sy;
   const away=z*basis.cy-x*basis.sy;
-  return {x:horizontal,y:y*basis.cp-away*basis.sp,z:y*basis.sp+away*basis.cp};
+  const vertical=y*basis.cp-away*basis.sp;
+  return {x:horizontal*basis.cr-vertical*basis.sr,y:horizontal*basis.sr+vertical*basis.cr,z:y*basis.sp+away*basis.cp};
 }
 function unrotate(x,y,z,basis) {
-  const away=z*basis.cp-y*basis.sp;
-  return {x:x*basis.cy-away*basis.sy,y:y*basis.cp+z*basis.sp,z:x*basis.sy+away*basis.cy};
+  const horizontal=x*basis.cr+y*basis.sr, vertical=y*basis.cr-x*basis.sr;
+  const away=z*basis.cp-vertical*basis.sp;
+  return {x:horizontal*basis.cy-away*basis.sy,y:vertical*basis.cp+z*basis.sp,z:horizontal*basis.sy+away*basis.cy};
 }
 export function createCamera() {
   let cx=1,cy=1,focal=1,distance=1,shortSide=1,manualZoom=0;
   let dollyOffset=0;
   let yaw=0,pitch=0,targetYaw=0,targetPitch=0,lookYaw=0,lookPitch=0,pointerYaw=0,pointerPitch=0;
+  let roll=0;
   let quiet=0,idlePhase=0,hovered=false,grabbed=false,reduced=false;
   let directOrbitPending=false;
   let focus=0,initialized=false,view=rotation(0,0),rest=view;
@@ -117,7 +121,7 @@ export function createCamera() {
     pitch=mix(pitch,targetPitch-.10*focus,orbitT);
     lookYaw=reduced?0:mix(lookYaw,pointerYaw,t);
     lookPitch=reduced?0:mix(lookPitch,pointerPitch,t);
-    rest=rotation(yaw,pitch); view=rotation(yaw+lookYaw,pitch+lookPitch);
+    rest=rotation(yaw,pitch,roll); view=rotation(yaw+lookYaw,pitch+lookPitch,roll);
 
     const framing = fitView(focusPoint,framePoints,focusPoint ? rest : view);
     if (visibleWorks.length) framing.distance=markDistance(visibleWorks,view,framing.target,framing.distance);
@@ -125,9 +129,9 @@ export function createCamera() {
       // Fit the same flower at the incoming flight's fully settled orientation.
       // This gives new labels their final local attachment before the eye arrives.
       const finalYaw=targetYaw+.15, finalPitch=targetPitch-.10;
-      const finalRest=rotation(finalYaw,finalPitch);
+      const finalRest=rotation(finalYaw,finalPitch,roll);
       destination = reduced ? framing : fitView(entryFrame?.focus??focusPoint,entryFrame?.points??framePoints,finalRest);
-      destination.basis = reduced ? finalRest : rotation(finalYaw+pointerYaw,finalPitch+pointerPitch);
+      destination.basis = reduced ? finalRest : rotation(finalYaw+pointerYaw,finalPitch+pointerPitch,roll);
       if (!reduced && visibleWorks.length) destination.distance=markDistance(visibleWorks,destination.basis,destination.target,destination.distance);
     } else destination = null;
     // Critical damping starts the flight at its actual velocity and lets a
@@ -167,7 +171,7 @@ export function createCamera() {
       viewDepth:(dollyOffset-p.z)/shortSide};
   }
   function dragPoint(node,x,y) {
-    const rx=(x-cx)/focal,ry=(y-cy)/focal;
+    const rx=((x-cx)*view.cr+(y-cy)*view.sr)/focal,ry=((y-cy)*view.cr-(x-cx)*view.sr)/focal;
     const {cy:c,sy:s,cp:p,sp:q}=view;
     const ex=eyeTarget.x-s*p*distance,ey=eyeTarget.y+q*distance,ez=eyeTarget.z+c*p*distance;
     const dx=c*rx+s*q*ry+s*p,dy=p*ry-q,dz=s*rx-c*q*ry-c*p;
@@ -183,6 +187,7 @@ export function createCamera() {
     projectRestAnchor(x,y,z){return project(world(x,y,z),rest);},
     setPointer(x,y){pointerYaw=x==null?0:-clamp(1-x/cx,-1,1)*.105;pointerPitch=y==null?0:clamp(1-y/cy,-1,1)*.07;},
     setReducedMotion(value){reduced=value;},
+    setRoll(angle){roll=angle;directOrbitPending=true;},
     lockHover(value){hovered=value;},
     orbit(dx,dy,direct=false){
       quiet=2;orbitFan=displayedFan;directOrbitPending=direct;
