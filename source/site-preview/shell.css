@@ -39,6 +39,7 @@
 
 :is(.home-page > #__next, #__next:has(> main[data-layout-study])) {
   --layout-page-inset: 20px;
+  --layout-toolbar-top: 16px;
   --snap-left: max(var(--layout-page-inset), env(safe-area-inset-left, 0px));
   --snap-right: max(var(--layout-page-inset), env(safe-area-inset-right, 0px));
   --layout-column-gap: 16px;
@@ -52,12 +53,17 @@
 :is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-account {
   column-gap: var(--layout-column-gap);
 }
+:is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-toolbar {
+  align-content: start;
+  padding-block-start: max(var(--layout-toolbar-top), env(safe-area-inset-top, 0px));
+}
 :is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-toolbar .c-bUIkFP {
   font-size: var(--layout-label-size);
 }
 @media (max-width: 520px) {
   :is(.home-page > #__next, #__next:has(> main[data-layout-study])) {
     --layout-page-inset: 16px;
+    --layout-toolbar-top: 12px;
   }
   :is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-toolbar {
     /* Buttons and avatar use the same height. */

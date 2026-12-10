@@ -54,6 +54,8 @@ def backdrop_document(export, *, sample=None):
         original["title"] = sample["title"]
         original["plainHub"] = True
         original["screenSpaceMarks"] = True
+        # Grow the composition in the same proportion as the chapter opening.
+        original["structureScale"] = {"breakpoint": 700, "narrow": 48 / 30, "wide": 48 / 38}
         original["chapters"] = [
             {"id": slot["id"], "en": section["label"], "section": section["id"]}
             for slot, section in zip(slots, sections)

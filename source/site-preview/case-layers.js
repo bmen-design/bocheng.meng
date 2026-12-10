@@ -3,6 +3,7 @@ import {connectCaseReading} from './case-reading.js';
 
 const frame = document.querySelector('iframe[data-case-backdrop]');
 const study = frame.parentElement;
+const layoutStudy = study.hasAttribute('data-layout-study');
 const hero = study.querySelector('[data-hero-stage]');
 const windows = study.querySelectorAll('[data-reveal-window]');
 const exposed = new Set();
@@ -10,13 +11,13 @@ const minimumExposure = 0.000001;
 let pastHero = false;
 
 const reading = connectCaseReading(study, active => {
-  if (study.hasAttribute('data-layout-study')) frame.dataset.readingChapter = active;
+  if (layoutStudy) frame.dataset.readingChapter = active;
   frame.contentWindow?.postMessage({type: 'case-map:context', active}, location.origin);
 });
 
 function sync() {
-  const visible = pastHero && exposed.size > 0;
-  frame.toggleAttribute('data-hero-past', pastHero);
+  const visible = (layoutStudy || pastHero) && exposed.size > 0;
+  frame.toggleAttribute('data-map-visible', layoutStudy ? visible : pastHero);
   frame.inert = !visible;
   if (visible) frame.removeAttribute('aria-hidden');
   else frame.setAttribute('aria-hidden', 'true');
@@ -29,7 +30,9 @@ window.addEventListener('message', ({source, origin, data}) => {
   if (data?.type === 'case-map:jump') reading.jump(data.id);
 });
 
-// Observe the openings, since the fixed iframe itself always intersects.
+// Include the fading paper around the demo's openings, even when the hero
+// and the first opening share a tall viewport.
+const fadeMargin = layoutStudy ? getComputedStyle(study).getPropertyValue('--case-section-end').trim() : '0px';
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (entry.target === hero) pastHero = entry.boundingClientRect.bottom <= 0;
@@ -37,8 +40,8 @@ const observer = new IntersectionObserver(entries => {
     else exposed.delete(entry.target);
   }
   sync();
-}, {threshold: [0, minimumExposure]});
-observer.observe(hero);
+}, {threshold: [0, minimumExposure], rootMargin: fadeMargin + ' 0px'});
+if (!layoutStudy) observer.observe(hero);
 for (const opening of windows) observer.observe(opening);
 frame.addEventListener('case-map-runtime-ready', sync);
 

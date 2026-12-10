@@ -1,5 +1,4 @@
-// The chapter map keeps its original projection. This screen-space pan makes
-// the current caption the stationary point of its native camera orbit.
+// The chapter map keeps its native perspective and orbits its current caption.
 import {createCamera as createNativeCamera} from 'archive/camera.js';
 
 let dx = 0, dy = 0, pivot;
@@ -21,20 +20,36 @@ export function pinReadingLabel(box) {
 
 export function createCamera() {
   const camera = createNativeCamera();
-  function pan(point) {
-    if (point) { point.x += dx; point.y += dy; }
+  let middleX = 0, scale = 1, orbitFactor = 1;
+  function project(point) {
+    if (point) {
+      point.x = middleX + (point.x - middleX) * scale + dx;
+      point.y = point.y * scale + dy;
+    }
     return point;
+  }
+  function layoutPoint(x,y) {
+    return {x: middleX + (x - middleX - dx) / scale, y: (y - dy) / scale};
   }
   return {
     ...camera,
-    resize(w,h) {
+    resize(w,h,layoutHeight=h) {
       dx = dy = 0;
       releaseReadingPivot();
-      camera.resize(w,h);
+      middleX = w / 2;
+      scale = h / layoutHeight;
+      orbitFactor = Math.max(340, Math.min(w,layoutHeight) * .85) / Math.max(340, Math.min(w,h) * .85);
+      camera.resize(w,layoutHeight);
     },
-    project: (...args) => pan(camera.project(...args)),
-    projectDestination: (...args) => pan(camera.projectDestination(...args)),
-    projectRestAnchor: (...args) => pan(camera.projectRestAnchor(...args)),
-    dragPoint: (node,x,y) => camera.dragPoint(node, x-dx, y-dy)
+    project: (...args) => project(camera.project(...args)),
+    projectDestination: (...args) => project(camera.projectDestination(...args)),
+    projectRestAnchor: (...args) => project(camera.projectRestAnchor(...args)),
+    layoutPoint,
+    setPointer: (x,y) => camera.setPointer(x, y == null ? null : y / scale),
+    orbit: (x,y,direct) => camera.orbit(x * orbitFactor, y * orbitFactor, direct),
+    dragPoint(node,x,y) {
+      const p = layoutPoint(x,y);
+      return camera.dragPoint(node,p.x,p.y);
+    }
   };
 }

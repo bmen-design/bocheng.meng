@@ -3,7 +3,7 @@ import { createScene } from 'locked/scene.js';
 import { restingBranchGreen } from 'locked/vendor/graph-runtime.js';
 import { createCaseLabels } from 'locked/case-labels.js';
 
-const { title, hubId, chapters, plainHub = false, screenSpaceMarks = false } = JSON.parse(document.getElementById('case-content').textContent);
+const { title, hubId, chapters, plainHub = false, screenSpaceMarks = false, structureScale } = JSON.parse(document.getElementById('case-content').textContent);
 const { data, config } = JSON.parse(document.getElementById('native-data').textContent);
 const map = document.querySelector('nav[data-case-runtime]');
 const canvas = map.querySelector('canvas');
@@ -14,10 +14,17 @@ const orbitScale = 0.8;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const embedded = window.parent !== window && location.origin !== 'null';
 let width = map.clientWidth, height = map.clientHeight;
+// Keep the authored arrangement in its own coordinate space. The sample
+// projects that arrangement into a taller canvas while keeping ink in CSS px.
+function framingHeight() {
+  if (!structureScale) return height;
+  const scale = width <= structureScale.breakpoint ? structureScale.narrow : structureScale.wide;
+  return Math.max(1, Math.round(height / scale));
+}
 let activeId = chapters[0].id, hoverId = null, keyboardId = null;
 let input = 'mouse', hostUrl, lastTime, gesture;
 let resumeHoverOnMove = false, lastPointerX, lastPointerY;
-const graph = createGraph(data, config, width, height);
+const graph = createGraph(data, config, width, framingHeight());
 const scene = createScene(canvas, data, graph.setRendererBackend, {screenSpaceMarks});
 const labels = createCaseLabels(map, {
   hubId, hubTitle: title, chapters, plainHub, onHover: hover, onSelect: select,
@@ -176,7 +183,8 @@ map.addEventListener('pointermove', event => {
   if (pointerType === 'touch' || resumeHoverOnMove || event.target.closest('.map-label')) return;
   scene.setPointer(width / 2 + (x - width / 2) * orbitScale, height / 2 + (y - height / 2) * orbitScale);
   scene.brushAt(x, y);
-  graph.stirHero(x, y, event.timeStamp, pointerType);
+  const pointer = scene.layoutPoint(x, y);
+  graph.stirHero(pointer.x, pointer.y, event.timeStamp, pointerType);
   const id = chapterAt(x, y, false);
   hover(id);
   canvas.style.cursor = id ? 'pointer' : 'grab';
@@ -224,13 +232,14 @@ document.addEventListener('visibilitychange', () => { lastTime = undefined; });
 new ResizeObserver(() => {
   if (width === map.clientWidth && height === map.clientHeight) return;
   width = map.clientWidth; height = map.clientHeight;
-  scene.resize(width, height);
-  graph.resize(width, height);
+  const layoutHeight = framingHeight();
+  scene.resize(width, height, layoutHeight);
+  graph.resize(width, layoutHeight);
 }).observe(map);
 
 syncHash();
 graph.select(hubId);
-scene.resize(width, height);
+scene.resize(width, height, framingHeight());
 scene.setReducedMotion(true);
 graph.setReducedMotion(true);
 // The archived controller warms its simulation in batches. Complete the

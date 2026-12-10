@@ -7,6 +7,7 @@ export function connectCaseReading(study, sendActive) {
   const bar = document.querySelector('[data-case-topbar]');
   const last = sections.at(-1).dataset.chapterId;
   const useOpenings = study.hasAttribute('data-layout-study');
+  const fadeBeforeOpening = useOpenings ? parseFloat(getComputedStyle(study).getPropertyValue('--case-section-end')) : 0;
   // Each opening introduces the section immediately after it.
   const starts = sections.slice(1).map(section => {
     const id = section.dataset.chapterId;
@@ -23,7 +24,7 @@ export function connectCaseReading(study, sendActive) {
     let nearest = Infinity;
     for (const {id, marker} of starts) {
       const {top, bottom} = marker.getBoundingClientRect();
-      if (top > line + 1) break;
+      if (top - fadeBeforeOpening > line + 1) break;
       if (useOpenings && bottom > 0) {
         // Two openings can share a tall viewport. Follow the one over the fixed map.
         const distance = Math.abs((top + bottom - height) / 2);

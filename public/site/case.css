@@ -29,7 +29,7 @@ main[data-case-study] {
   background: var(--colors-background);
   visibility: hidden;
 }
-[data-case-backdrop][data-hero-past] { visibility: visible; }
+[data-case-backdrop][data-map-visible] { visibility: visible; }
 [data-layout-study] > [data-case-backdrop] {
   --case-frame-height: var(--reveal-height);
 }
@@ -42,14 +42,14 @@ main[data-case-study] {
 .case-hero { height: 35svh; }
 .case-hero iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
 /* Show a crop of the homepage at its native viewport size. */
-[data-layout-study] .case-hero { height: 75svh; overflow: clip; }
+[data-layout-study] .case-hero { height: 640px; overflow: clip; }
 .case-hero iframe[data-home-project] {
   position: absolute;
   pointer-events: auto;
   left: 0;
   /* Place the interactive composition slightly below the center of the opening. */
   top: calc((100% + var(--case-topbar-height, 0px)) / 2 + min(5%, 32px));
-  height: 100dvh;
+  height: max(100dvh, calc(100% + var(--case-topbar-height, 0px) + min(10%, 64px)));
   transform: translateY(-50%);
   visibility: hidden;
 }
@@ -63,6 +63,7 @@ main[data-case-study] {
     --case-frame-height: var(--reveal-height);
   }
   .case-hero { height: 30svh; }
+  [data-layout-study] .case-hero { height: 600px; }
 }
 @media (max-width: 430px) and (max-aspect-ratio: 1/2) {
   main[data-case-study] { --case-frame-height: calc(var(--reveal-height) * 1.25); }
@@ -83,6 +84,13 @@ main > [data-case-section] {
   margin-block: 0;
   padding-block: var(--case-section-start) var(--case-section-end);
 }
+/* Fade only the padding that meets a chapter opening. */
+main[data-layout-study] > [data-case-section] {
+  background: linear-gradient(to bottom, transparent,
+    var(--colors-background) var(--case-fade-in, var(--case-section-start)),
+    var(--colors-background) calc(100% - var(--case-section-end)), transparent);
+}
+main[data-layout-study] > [data-chapter-id="overview"] { --case-fade-in: 0px; }
 /* At the end of the document, the last opening lands over the fixed map.
    The space above the closing copy can shrink on short landscape screens. */
 main[data-layout-study] > [data-case-section]:last-child {
@@ -91,9 +99,37 @@ main[data-layout-study] > [data-case-section]:last-child {
   block-size: calc((100dvh - var(--reveal-height)) / 2);
   min-block-size: min-content;
   padding-block: 0;
+  background: transparent;
+}
+/* End the fade at the heading. In a short viewport the fade can extend
+   into the opening as the first grid row shrinks. */
+main[data-layout-study] > [data-case-section]:last-child::before,
+main[data-layout-study] > [data-case-section]:last-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+main[data-layout-study] > [data-case-section]:last-child::before {
+  grid-row: 1 / 2;
+  inset-block-start: auto;
+  block-size: var(--case-section-start);
+  background: linear-gradient(to bottom, transparent, var(--colors-background));
+}
+main[data-layout-study] > [data-case-section]:last-child::after {
+  grid-row: 2 / -1;
+  background: var(--colors-background);
 }
 main[data-layout-study] > [data-case-section]:last-child > :first-child { grid-row: 2; }
 main[data-layout-study] > [data-case-section]:last-child > .case-body { grid-row: 3; }
+main[data-layout-study] {
+  --reveal-height: 48svh;
+  --case-section-end: 48px;
+  --case-caption-gap: 4px;
+  --case-text-media-gap: 16px;
+  --case-block-gap: 16px;
+}
 #__next main > [data-case-section]:has(.project-facts) {
   --toolbar-title-gap: var(--case-section-start);
   --title-info-gap: var(--case-heading-gap);
@@ -104,18 +140,20 @@ main[data-layout-study] > [data-case-section]:last-child > .case-body { grid-row
   --info-gallery-gap: 40px;
 
   .c-ilWcXl-ieJbTfQ-css .c-gBwTof { padding-inline-end: 0; }
+  [data-expanded-fact] > .c-gpJXAo { margin-block-end: 4px; }
 }
 #__next main[data-layout-study] > [data-case-section] :is(.c-ilWcXl:has(.project-facts), .case-body, .case-pair) {
   column-gap: var(--layout-column-gap);
 }
 #__next [data-layout-study] [data-chapter-id="overview"] .c-ilWcXl-ieJbTfQ-css > :first-child > .c-gpJXAo,
 #__next [data-layout-study] [data-chapter-heading] {
-  margin-block: 0 6px;
+  padding-block-end: 4px;
+  margin-block: 0 4px;
 }
 [data-case-section] .project-facts { padding-block-end: 0; }
+[data-layout-study] .project-facts { row-gap: 4px; }
 /* At the single-column breakpoint all five sample facts share one list. */
 @media (width < 680px) {
-  [data-layout-study] .project-facts { row-gap: 6px; }
   [data-layout-study] [data-expanded-fact] { display: none; }
   [data-layout-study] [data-compact-fact] dd {
     min-inline-size: 0;

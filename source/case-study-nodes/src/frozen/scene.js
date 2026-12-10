@@ -613,12 +613,13 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
   }
 
   return {
-    resize(w,h) {
-      size = Math.min(w,h);
+    resize(w,h,layoutHeight=h) {
+      size = Math.min(w,layoutHeight);
       compactness = 1-smoothStep(430,700,size);
-      camera.resize(w,h);
+      camera.resize(w,h,layoutHeight);
       surface.resize(w,h);
     }, paint,
+    layoutPoint: camera.layoutPoint ?? ((x,y) => ({x,y})),
     setReducedMotion(value) { reduced = value; camera.setReducedMotion(value); },
     brushAt(x,y) {
       if (x == null || reduced) { brush.clear(); brushed = null; }
