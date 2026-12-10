@@ -31,18 +31,17 @@ def chapter_body(elements):
     return elements_html([grid]) if len(grid) else ""
 
 
-def info_grid(facts, intro, *, compact_facts=False):
+def info_grid(facts, intro, *, single_list=False):
     detail_keys = ("client", "role", "tools")
-    row_keys = ("started", "length") + (detail_keys if compact_facts else ())
+    date_keys = ("started", "length")
+    row_keys = detail_keys + date_keys if single_list else date_keys
     rows = []
     for key in row_keys:
-        compact = " data-compact-fact" if key in detail_keys else ""
         rows.append(
-            f'<div class="c-kEVfTm"{compact}><dt class="c-lgwVNZ c-gCmjmW"><div class="c-PJLV">{key.title()}</div></dt>'
+            f'<div class="c-kEVfTm"><dt class="c-lgwVNZ c-gCmjmW"><div class="c-PJLV">{key.title()}</div></dt>'
             f'<dd class="c-lgwVNZ c-gCmjmW"><div class="c-PJLV">{escape(facts[key])}</div></dd></div>')
-    expanded = " data-expanded-fact" if compact_facts else ""
-    fields = "".join(
-        f'<div class="PJLV c-cUoLFD"{expanded}><div class="c-lgwVNZ c-gpJXAo">{key.title()}</div>'
+    fields = "" if single_list else "".join(
+        f'<div class="PJLV c-cUoLFD"><div class="c-lgwVNZ c-gpJXAo">{key.title()}</div>'
         f'<p class="project-detail-value">{escape(facts[key])}</p></div>'
         for key in detail_keys)
     return f"""
@@ -115,7 +114,7 @@ def render_case(project, library, *, layout_study=False):
                        f'<h1 class="PJLV c-eogPdn c-eogPdn-jAkmBv-active-true" id="{heading_id}">{title}</h1></header></div>')
             intro = elements_html(paragraphs)
             block = (heading + '<div class="c-cCfVEt c-cCfVEt-iEswfp-css"></div>'
-                     + info_grid(facts, intro, compact_facts=layout_study)
+                     + info_grid(facts, intro, single_list=layout_study)
                      + '<div class="c-cCfVEt c-cCfVEt-ikYthgw-css"></div>' + chapter_body(artwork))
         else:
             heading = (f'<div class="PJLV c-cUoLFD"><h2 id="{anchor}" data-chapter-heading tabindex="-1" '

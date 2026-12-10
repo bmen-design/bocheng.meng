@@ -144,19 +144,22 @@ main[data-layout-study] {
 }
 [data-case-section] .project-facts { padding-block-end: 0; }
 [data-layout-study] .project-facts { row-gap: 4px; }
-/* At the single-column breakpoint all five sample facts share one list. */
-@media (width < 680px) {
-  [data-layout-study] [data-expanded-fact] { display: none; }
-  [data-layout-study] [data-compact-fact] dd {
-    min-inline-size: 0;
-    text-align: end;
-    overflow-wrap: anywhere;
+[data-layout-study] .project-facts dd {
+  min-inline-size: 0;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+@media (680px <= width <= 840px) {
+  #__next main[data-layout-study] > [data-chapter-id="overview"] .c-ilWcXl:has(.project-facts) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  #__next main[data-layout-study] > [data-chapter-id="overview"] .c-ilWcXl:has(.project-facts) > :first-child {
+    grid-area: auto;
   }
 }
 @media (min-width: 680px) {
-  [data-layout-study] [data-compact-fact] { display: none; }
-  /* Align the first visible line under each rule across both type sizes. */
-  [data-layout-study] [data-chapter-id="overview"] :is(.c-gBwTof > p:first-child, .project-detail-value) {
+  [data-layout-study] [data-chapter-id="overview"] .c-gBwTof > p:first-child {
     text-box: trim-start cap alphabetic;
   }
 }

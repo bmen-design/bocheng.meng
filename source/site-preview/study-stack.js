@@ -4,7 +4,8 @@ const avatar = document.querySelector('.owner-account img');
 const title = study.querySelector('h1');
 const info = study.querySelector('[data-chapter-id="overview"] .c-cUoLFD');
 const facts = info.querySelector('.project-facts');
-const lengthRow = facts.children[1];
+const lengthRow = facts.lastElementChild;
+const startedRow = lengthRow.previousElementSibling;
 const chapters = [...study.querySelectorAll('.study-chapter-copy')];
 const headings = chapters.map(copy => copy.querySelector('h2'));
 const bodies = chapters.map(copy => copy.querySelector('.case-body'));
@@ -49,12 +50,13 @@ function measure() {
   const labelSteps = headings.map(heading => heading.getBoundingClientRect().height + rowGap);
   const line = parseFloat(getComputedStyle(bodies[0].querySelector('p')).lineHeight);
   const labelStack = labelSteps.reduce((total, step) => total + step, 0);
-  // On a short screen the introduction can scroll under the pinned title.
-  // Keep both fact rows visible and leave reading room below the chapter labels.
+  // Let earlier facts scroll under the title on shorter screens so that
+  // the dates and the active chapter can both be read.
+  const dateRowsHeight = lengthRow.getBoundingClientRect().bottom - startedRow.getBoundingClientRect().top;
   const readingRoom = Math.max(4 * line, bodies.at(-1).firstElementChild.getBoundingClientRect().height);
   const room = document.documentElement.clientHeight - 12 - labelStack - readingRoom;
   const infoPin = Math.min(pin + titleHeight + titleGap, Math.max(
-    titleBottom + facts.getBoundingClientRect().height - infoHeight,
+    titleBottom + dateRowsHeight - infoHeight,
     room - rowGap - infoHeight
   ));
   info.style.setProperty('--info-pin', infoPin + 'px');
@@ -76,8 +78,8 @@ function setLayout() {
 
 study.style.setProperty('--study-chapters', chapters.length);
 chapters.forEach((copy, index) => {
-  // The hero, title, facts and cover occupy the first five grid rows.
-  const row = 6 + index * 2;
+  // The overview image shares the fourth row with the info column.
+  const row = 5 + index * 2;
   copy.parentElement.style.setProperty('--study-row', row);
   copy.parentElement.previousElementSibling.style.setProperty('--study-row', row);
 });

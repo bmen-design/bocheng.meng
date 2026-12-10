@@ -15,7 +15,7 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: var(--layout-column-gap);
     grid-template-rows: auto var(--case-section-start) calc(var(--study-title-height) + var(--study-title-gap))
-      auto auto repeat(var(--study-chapters), var(--reveal-height) auto);
+      auto repeat(var(--study-chapters), var(--reveal-height) auto);
   }
   [data-study-stack] .case-hero {
     grid-area: 1 / 1 / 2 / -1;
@@ -96,15 +96,6 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     mask-image: linear-gradient(to bottom, black calc(var(--copy-edge) - var(--study-fade-depth)), transparent var(--copy-edge));
   }
 
-  /* The right-hand facts scroll away with the opening image. */
-  #__next main[data-study-stack] > section[data-chapter-id="overview"] .c-ilWcXl-ieJbTfQ-css > .c-cUoLFD[data-expanded-fact] {
-    grid-row: 4;
-    grid-column: auto;
-    position: relative;
-    z-index: 1;
-    pointer-events: auto;
-    background: var(--colors-background);
-  }
   #__next [data-study-stack] > section > .case-body {
     grid-column: 2 / -1;
     display: grid;
@@ -119,8 +110,8 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     pointer-events: auto;
   }
   #__next [data-study-stack] [data-chapter-id="overview"] > .case-body {
-    grid-row: 5;
-    padding-block-start: 40px;
+    grid-row: 4;
+    padding-block-start: 0;
     background: linear-gradient(to bottom, var(--colors-background) calc(100% - var(--case-section-end)), transparent);
   }
   [data-study-stack] [data-reveal-window],
