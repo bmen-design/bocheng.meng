@@ -2,12 +2,15 @@
 import {createCamera as createNativeCamera} from 'archive/camera.js';
 
 let dx = 0, dy = 0, pivot;
+let awaitingLayout = false;
 
 export function releaseReadingPivot() {
   pivot = undefined;
 }
 
 export function pinReadingLabel(box) {
+  // Labels still describe the old viewport until its replacement frame paints.
+  if (awaitingLayout) { awaitingLayout = false; return; }
   if (!box) return releaseReadingPivot();
   const x = box.x + box.w / 2, y = box.y + box.h / 2;
   if (!pivot || box.id !== pivot.id || box.side !== pivot.side) {
@@ -36,8 +39,9 @@ export function createCamera() {
     resize(w,h,layoutHeight=h) {
       dx = dy = 0;
       releaseReadingPivot();
+      awaitingLayout = true;
       middleX = w / 2;
-      scale = h / layoutHeight;
+      scale = Math.max(1,h) / layoutHeight;
       orbitFactor = Math.max(340, Math.min(w,layoutHeight) * .85) / Math.max(340, Math.min(w,h) * .85);
       camera.resize(w,layoutHeight);
     },

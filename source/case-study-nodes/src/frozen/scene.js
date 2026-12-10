@@ -267,6 +267,7 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
   }
   let size = 1, targets = [], reduced = false;
   let compactness = 0;
+  let clipScaleY = 1;
   let nodeBuffer = new Float32Array(), edgeBuffer = new Float32Array(32768);
 
   function projectedRadius(radius, point) {
@@ -414,6 +415,8 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
     for (const n of targets) {
       const j = nodeCount++ * NODE_STRIDE, source = n.index*NODE_STRIDE;
       nodeBuffer.set(packed.nodes.subarray(source,source+NODE_STRIDE),j);
+      nodeBuffer[j+9] *= clipScaleY;
+      nodeBuffer[j+11] *= clipScaleY;
       nodeBuffer[j] = n.x;
       nodeBuffer[j+1] = n.y;
       nodeBuffer[j+2] = n.r;
@@ -542,7 +545,10 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
         edgeBuffer[offset+11] *= nearInk(startScale);
         edgeBuffer[offset+15] *= nearInk(endScale);
       }
-      for (let k = 16; k < 20; k++) edgeBuffer[offset+k] = source[j+k];
+      edgeBuffer[offset+16] = source[j+16];
+      edgeBuffer[offset+17] = source[j+17] * clipScaleY;
+      edgeBuffer[offset+18] = source[j+18];
+      edgeBuffer[offset+19] = source[j+19] * clipScaleY;
       offset += EDGE_STRIDE;
     }
 
@@ -614,6 +620,8 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
 
   return {
     resize(w,h,layoutHeight=h) {
+      // Packed clip rectangles use layout pixels. Both renderers clip in canvas pixels.
+      clipScaleY = layoutHeight > 0 ? h / layoutHeight : 1;
       size = Math.min(w,layoutHeight);
       compactness = 1-smoothStep(430,700,size);
       camera.resize(w,h,layoutHeight);
