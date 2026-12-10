@@ -38,8 +38,9 @@
 .site-shell .shell-project-title { cursor: default; }
 
 :is(.home-page > #__next, #__next:has(> main[data-layout-study])) {
-  --snap-left: max(20px, env(safe-area-inset-left, 0px));
-  --snap-right: max(20px, env(safe-area-inset-right, 0px));
+  --layout-page-inset: 20px;
+  --snap-left: max(var(--layout-page-inset), env(safe-area-inset-left, 0px));
+  --snap-right: max(var(--layout-page-inset), env(safe-area-inset-right, 0px));
   --layout-column-gap: 16px;
   --layout-type-step: 2px;
   --layout-label-size: calc(12px - var(--layout-type-step));
@@ -55,6 +56,9 @@
   font-size: var(--layout-label-size);
 }
 @media (max-width: 520px) {
+  :is(.home-page > #__next, #__next:has(> main[data-layout-study])) {
+    --layout-page-inset: 16px;
+  }
   :is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-toolbar {
     /* Buttons and avatar use the same height. */
     --toolbar-button-height: calc(3 * var(--layout-label-size));
