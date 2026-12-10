@@ -59,6 +59,12 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     grid-row: var(--study-row) / -1;
     inset-block-start: var(--chapter-pin);
   }
+  #__next [data-study-stack] .study-chapter-copy [data-chapter-heading] {
+    box-sizing: border-box;
+    min-block-size: var(--study-row-height);
+    padding-block: 0;
+    align-items: center;
+  }
   [data-study-stack] > section:last-child .study-chapter-copy {
     margin-block-start: min(0px, calc(var(--chapter-pin) - var(--study-end-space)));
   }
@@ -73,9 +79,10 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
   }
   #__next [data-study-stack] .study-chapter-copy > .case-body { display: block; }
   [data-study-stack] .study-chapter-copy .case-body {
-    max-block-size: max(4em, calc(100dvh - var(--chapter-body-top) - 12px));
+    max-block-size: max(4em, calc(100dvh - var(--chapter-body-top) - var(--copy-bottom-gap, 12px)));
     overflow-y: auto;
   }
+  [data-study-stack] > section:last-child { --copy-bottom-gap: 0px; }
   [data-study-stack] > section:not(:last-child) .study-chapter-copy > .case-body {
     /* Without an approaching chapter --copy-edge is unset and the body is unmasked. */
     mask-image: linear-gradient(to bottom, black calc(var(--copy-edge) - var(--study-fade-depth)), transparent var(--copy-edge));
