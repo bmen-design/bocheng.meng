@@ -382,12 +382,42 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
       }
     }
     camera.advance(dt,focusPoint,framePoints,entryFrame,visibleWorks,frame.previewId);
+    // Fit the resting flower first. Only its petal positions unfold, so the
+    // hub, camera distance, mark sizes and strokes keep their reading frame.
+    if (frame.revealProgress < 1 && focusPoint) {
+      const hubIndex = frame.nodes.findIndex(n => n.id === frame.focusedId);
+      const hub = frame.nodes[hubIndex], center = place(hubIndex);
+      const hx = hub.x + center.dx, hy = hub.y + center.dy, hz = center.z + center.dz;
+      for (let i = 0; i < frame.nodes.length; i++) {
+        const n = frame.nodes[i];
+        if (parents.get(n.id) !== hub.id) continue;
+        const pose = place(i);
+        const delay = .14 * seed(n.id);
+        const t = clamp((frame.revealProgress-delay)/(1-delay),0,1);
+        // The homepage leaf accelerates, opens out along its stem, then
+        // settles into its authored angle. Stagger the tips of this flower.
+        const extent = 1 - (1+4*t)*(1-t)**4;
+        const turn = -67*Math.PI/180 * (1-t)**5;
+        const cos = Math.cos(turn), sin = Math.sin(turn);
+        const x = n.x+pose.dx-hx, y = n.y+pose.dy-hy;
+        pose.dx = hx + (x*cos-y*sin)*extent - n.x;
+        pose.dy = hy + (x*sin+y*cos)*extent - n.y;
+        pose.dz = lerp(hz,pose.z+pose.dz,extent) - pose.z;
+        pose.reveal = Math.min(1,t*6);
+        pose.captionReveal = smoothStep(.45,.8,t);
+      }
+    }
     const projected = frame.nodes.map((n,index) => {
-      const {dx,dy,z,dz} = place(index);
+      const {dx,dy,z,dz,reveal,captionReveal} = place(index);
       const worldZ = z+dz, world = camera.world(n.x+dx,n.y+dy,worldZ);
       const p = camera.project(world);
       const node = {...n, ...p, index, worldZ, homeX:n.x, homeY:n.y, dx, dy, r:projectedRadius(n.r,p)};
       node.depthOpacity=depthOpacity(n,p.viewDepth,compactness);
+      if (reveal != null) {
+        node.opacity *= reveal;
+        node.depthOpacity *= reveal;
+        node.captionReveal = captionReveal;
+      }
       if (n.fadeNearCamera) node.depthOpacity *= nearInk(p.scale);
       if (frame.focusedId && (n.id===frame.focusedId || n.kind==='person' || n.parentId===frame.focusedId)) {
         const final = camera.projectDestination(entryFrame?.worlds.get(n.id)??world);
@@ -541,6 +571,11 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
       const edge=frame.edges[j/EDGE_STRIDE];
       edgeBuffer[offset+11] *= depthOpacity(edge,startDepth,compactness);
       edgeBuffer[offset+15] *= depthOpacity(edge,endDepth,compactness);
+      const reveal = poses[edge.targetIndex]?.reveal;
+      if (reveal != null) {
+        edgeBuffer[offset+11] *= reveal;
+        edgeBuffer[offset+15] *= reveal;
+      }
       if (edge.fadeNearCamera) {
         edgeBuffer[offset+11] *= nearInk(startScale);
         edgeBuffer[offset+15] *= nearInk(endScale);

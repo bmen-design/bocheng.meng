@@ -1,7 +1,7 @@
 import {portfolio} from './data/portfolio.js';
 import {createGraph} from './graph-engine.js?v=5f565a89';
 import {createLabels} from './labels.js?v=cd0b72d2';
-import {createScene} from './scene.js?v=1d22b43d';
+import {createScene} from './scene.js?v=4020a2ba';
 
 const host = document.querySelector('main');
 const canvas = host.querySelector('canvas');
@@ -11,6 +11,33 @@ async function read(name) {
   const r = await fetch('./data/' + name + '.json');
   if (!r.ok) throw new Error('Unable to load ' + name);
   return r.json();
+}
+
+const openingSeconds = 1.1;
+const unit = value => Math.min(1, Math.max(0, value));
+
+function projectOpening(age, origin, reach) {
+  const t = unit(age / openingSeconds);
+  // The same accelerating, then decelerating stem travel as the home intro.
+  const spread = 1 - (1 + 4*t) * (1-t)**4;
+  const turn = -.55 * (1-t)**5;
+  const a = spread * Math.cos(turn), b = spread * Math.sin(turn);
+  const {x:cx, y:cy} = origin;
+  return {
+    project(x,y) {
+      const u=x-cx, v=y-cy;
+      return {x:cx+a*u-b*v, y:cy+b*u+a*v};
+    },
+    unproject(x,y) {
+      if (spread < .01) return {x:cx, y:cy};
+      const u=x-cx, v=y-cy, length=spread*spread;
+      return {x:cx+(a*u+b*v)/length, y:cy+(-b*u+a*v)/length};
+    },
+    opacity(x,y,caption=false) {
+      const delay = .30 * unit(Math.hypot(x-cx,y-cy)/reach);
+      return unit((age-delay-(caption ? .12 : 0)) / (caption ? .24 : .18));
+    }
+  };
 }
 
 async function start() {
@@ -48,10 +75,12 @@ async function start() {
   let framingProject = !!heroProject, fittingAfterResize = false;
   let returningToProject = false;
   let cropOffset = {x:0, y:0}, projectAnchor;
+  let openingAge = 0, opening = null;
   if (heroProject) host.style.touchAction = 'pan-y';
   // Picking, branches and label collision use the native map's coordinates.
   // Mouse/touch positions arrive in the translated drawing's coordinates.
   function mapPoint(x, y) {
+    if (opening) return opening.unproject(x-cropOffset.x, y-cropOffset.y);
     return {x:x-cropOffset.x, y:y-cropOffset.y};
   }
   let inView = !heroProject;
@@ -163,6 +192,38 @@ async function start() {
   resize();
   const labelLayer = heroProject && host.querySelector('.map-label-layer');
   if (labelLayer) labelLayer.style.overflow = 'visible';
+  function unfoldProject(points, dt) {
+    const origin = points.find(p => p.id === heroProject.id);
+    if (!origin || reduced.matches) openingAge = openingSeconds;
+    if (openingAge < openingSeconds) {
+      // On the way back up, wait for some of the local branch to enter the
+      // visible area, so the animation does not play beneath the fixed header.
+      if (!openingAge) {
+        const rect = routeHost.getBoundingClientRect();
+        const viewport = routeHost.ownerDocument.documentElement.clientHeight;
+        const top = Math.max(0, headerHeight - rect.top);
+        const bottom = Math.min(height, viewport - rect.top);
+        const visible = points.some(p => heroBranch.has(p.id) && p.nearDistance >= 0 &&
+          p.x+cropOffset.x >= 0 && p.x+cropOffset.x <= width &&
+          p.y+cropOffset.y >= top && p.y+cropOffset.y <= bottom);
+        if (visible) openingAge = dt;
+      } else openingAge += dt;
+    }
+    const previous = opening;
+    opening = openingAge < openingSeconds ? projectOpening(openingAge, origin, Math.min(width,height)) : null;
+    if (!opening) {
+      if (previous) for (const el of labelLayer.children) el.style.translate = '';
+      return;
+    }
+    const nodes = new Map(points.map(p => [p.id,p]));
+    for (const button of labelLayer.querySelectorAll('.map-label:not([hidden]) > button')) {
+      const el = button.parentElement, node = nodes.get(button.dataset.nodeId);
+      if (!node) { el.style.translate = ''; continue; }
+      const p = opening.project(node.x,node.y);
+      el.style.translate = (p.x-node.x)+'px '+(p.y-node.y)+'px';
+      el.style.opacity = Number(el.style.opacity) * opening.opacity(node.x,node.y,true);
+    }
+  }
   function positionProject(points, dt) {
     // Once the reader explores another branch, give its native camera the view.
     const projectOpen = graph.previewId === heroProject.defaultTagId;
@@ -237,7 +298,8 @@ async function start() {
       routeHost.setAttribute('data-project-framed', '');
       motion();
     }
-    return cropOffset;
+    unfoldProject(points, dt);
+    return opening ? {...cropOffset, opening} : cropOffset;
   }
   function animate(time) {
     const dt = lastTime == null ? 1 / 60 : Math.min(0.05, (time - lastTime) / 1000);
@@ -487,7 +549,11 @@ async function start() {
       hover(heroProject.id);
       routeHost.projectHero = {
         clearPointer: clearHeroPointer,
-        setActive(value) {
+        setActive(value, outside = !value) {
+          if (outside) {
+            openingAge = 0;
+            routeHost.removeAttribute('data-project-framed');
+          }
           if (inView === value) return;
           inView = value;
           syncAnimation();

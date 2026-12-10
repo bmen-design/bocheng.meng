@@ -707,6 +707,25 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       }
     }
     openings = nextOpenings;
+    const opening = viewOffset?.opening;
+    if (opening) {
+      const unfoldEndpoint = (buffer, index) => {
+        const x = buffer[index] - dx, y = buffer[index + 1] - dy;
+        const point = opening.project(x, y);
+        buffer[index] = point.x + dx;
+        buffer[index + 1] = point.y + dy;
+        return opening.opacity(x, y);
+      };
+      for (let j = 0; j < nodeCount * NODE_STRIDE; j += NODE_STRIDE) {
+        const opacity = unfoldEndpoint(nodeBuffer, j);
+        nodeBuffer[j + 7] *= opacity;
+        nodeBuffer[j + 13] *= opacity;
+      }
+      for (let j = 0; j < offset; j += EDGE_STRIDE) {
+        edgeBuffer[j + 11] *= unfoldEndpoint(edgeBuffer, j);
+        edgeBuffer[j + 15] *= unfoldEndpoint(edgeBuffer, j + 2);
+      }
+    }
     surface.draw({...packed, nodes:nodeBuffer, nodeCount, edges:edgeBuffer, edgeCount:offset / EDGE_STRIDE}, frame.images);
     return projected;
   }

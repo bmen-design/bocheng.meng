@@ -10,6 +10,8 @@ let nextFrame = null;
 let beforeDraw;
 let releasePivot;
 let previousTime;
+const unfoldDuration = 1100;
+let opening = null, unfoldTime = unfoldDuration, lastUnfoldFrame;
 let resolveFirstExposure;
 const firstExposure = new Promise(resolve => { resolveFirstExposure = resolve; });
 
@@ -20,7 +22,8 @@ function schedule() {
     if (!running) return;
     const draw = nextFrame;
     nextFrame = null;
-    if (beforeDraw && previousTime !== undefined) beforeDraw(Math.min(.05, (time - previousTime) / 1000));
+    if (beforeDraw && previousTime !== undefined && unfoldTime >= unfoldDuration)
+      beforeDraw(Math.min(.05, (time - previousTime) / 1000));
     previousTime = time;
     draw(time);
   });
@@ -31,6 +34,7 @@ function synchronize() {
   if (visible === running) return;
   running = visible;
   previousTime = undefined;
+  lastUnfoldFrame = undefined;
   if (!running) releasePivot?.();
   document.documentElement.dataset.renderState = running ? 'running' : 'paused';
   if (running) {
@@ -72,6 +76,27 @@ synchronize();
 
 if (embedded) {
   frame.caseMapRuntime = {
+    setOpening(section) {
+      if (section === opening) return;
+      opening = section;
+      unfoldTime = 0;
+      lastUnfoldFrame = undefined;
+      releasePivot?.();
+    },
+    revealProgress(section, reduced) {
+      if (reduced) {
+        unfoldTime = unfoldDuration;
+        return 1;
+      }
+      if (!opening || section !== opening) return 0;
+      if (unfoldTime < unfoldDuration) {
+        const now = performance.now();
+        if (lastUnfoldFrame !== undefined)
+          unfoldTime = Math.min(unfoldDuration, unfoldTime + now - lastUnfoldFrame);
+        lastUnfoldFrame = now;
+      }
+      return unfoldTime / unfoldDuration;
+    },
     setActive(value) {
       exposed = Boolean(value);
       synchronize();

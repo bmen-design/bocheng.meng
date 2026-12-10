@@ -3,13 +3,15 @@ if (frame) {
   const stage = frame.closest('[data-hero-stage]') ?? frame.parentElement;
   let inView = false;
   function synchronize() {
-    frame.projectHero?.setActive(inView && !document.hidden);
+    frame.projectHero?.setActive(inView && !document.hidden, !inView);
   }
   // A zero-area edge touch and the first painted pixel need distinct steps.
   const minimumExposure = 0.000001;
-  const observer = new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting && entry.intersectionRatio >= minimumExposure;
-    synchronize();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      inView = entry.isIntersecting && entry.intersectionRatio >= minimumExposure;
+      synchronize();
+    }
   }, {threshold:[0, minimumExposure]});
   observer.observe(stage);
   frame.addEventListener('project-hero-ready', synchronize);

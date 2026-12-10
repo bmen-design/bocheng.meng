@@ -117,7 +117,12 @@ function chapterFrame(dt) {
 }
 
 function draw(dt) {
-  const points = scene.paint(chapterFrame(dt), dt, hoverId);
+  const frame = chapterFrame(dt);
+  if (structureScale && embedded) {
+    const section = byId.get(activeId).section;
+    frame.revealProgress = window.frameElement?.caseMapRuntime?.revealProgress(section, reducedMotion.matches) ?? 1;
+  }
+  const points = scene.paint(frame, dt, hoverId);
   labels.render(points, width, height, { activeId, hoverId });
 }
 

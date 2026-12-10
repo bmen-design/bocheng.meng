@@ -13,7 +13,7 @@ let pastHero = false;
 const reading = connectCaseReading(study, active => {
   if (layoutStudy) frame.dataset.readingChapter = active;
   frame.contentWindow?.postMessage({type: 'case-map:context', active}, location.origin);
-});
+}, layoutStudy ? opening => frame.caseMapRuntime?.setOpening(opening) : undefined);
 
 function sync() {
   const visible = (layoutStudy || pastHero) && exposed.size > 0;
@@ -43,7 +43,10 @@ const observer = new IntersectionObserver(entries => {
 }, {threshold: [0, minimumExposure], rootMargin: fadeMargin + ' 0px'});
 if (!layoutStudy) observer.observe(hero);
 for (const opening of windows) observer.observe(opening);
-frame.addEventListener('case-map-runtime-ready', sync);
+frame.addEventListener('case-map-runtime-ready', () => {
+  if (layoutStudy) frame.caseMapRuntime.setOpening(reading.opening);
+  sync();
+});
 
 function revealKeyboardFocus(event) {
   if (!event.target.matches(':focus-visible') || !exposed.size) return;

@@ -33,7 +33,7 @@ export function createCaseLabels(container, {
       const current = state.activeId===node.id, hovered = state.hoverId===node.id;
       shown.push({...node,kind:'project',parentId:hubId,branchParent:hubId,branchChild:true,
         title:chapter.en,count:undefined,interactive:true,opacity:node.opacity??1,
-        label:{opacity:1,interactive:true,related:true,current,hovered}});
+        label:{opacity:node.captionReveal??1,interactive:true,related:true,current,hovered}});
     }
     labels.render(shown,width,height,plainHub ? null : hubId,null);
   }

@@ -1,4 +1,4 @@
-export function connectCaseReading(study, sendActive) {
+export function connectCaseReading(study, sendActive, sendOpening) {
   const sections = [...study.querySelectorAll(':scope > [data-case-section]')];
   const headings = new Map(sections.map(section => {
     const id = section.dataset.chapterId;
@@ -15,15 +15,17 @@ export function connectCaseReading(study, sendActive) {
     const marker = useOpenings && opening?.matches('[data-reveal-window]') ? opening : headings.get(id);
     return {id, marker};
   });
-  let active = 'overview';
+  let active = 'overview', revealedOpening = null;
   let line, height, observer, raf = 0;
 
   function read() {
     raf = 0;
     let chapter = 'overview';
+    let openingBounds;
     let nearest = Infinity;
     for (const {id, marker} of starts) {
-      const {top, bottom} = marker.getBoundingClientRect();
+      const bounds = marker.getBoundingClientRect();
+      const {top, bottom} = bounds;
       if (top - fadeBeforeOpening > line + 1) break;
       if (useOpenings && bottom > 0) {
         // Two openings can share a tall viewport. Follow the one over the fixed map.
@@ -32,14 +34,29 @@ export function connectCaseReading(study, sendActive) {
         nearest = distance;
       }
       chapter = id;
+      openingBounds = bounds;
     }
     // A short closing section can reach the end of the page before the toolbar.
     if (scrollY > 0 && Math.ceil(scrollY + height) >= document.scrollingElement.scrollHeight) {
+      if (sendOpening && chapter !== last) openingBounds = starts.at(-1)?.marker.getBoundingClientRect();
       chapter = last;
     }
     if (chapter !== active) {
       active = chapter;
       sendActive(active);
+    }
+    if (sendOpening) {
+      // Start as the opening uncovers the hub. Keep the same reveal alive
+      // until even the last painted part of that opening has passed the map.
+      const center = height / 2;
+      const reach = revealedOpening === chapter && openingBounds
+        ? openingBounds.height / 2 + fadeBeforeOpening : 16;
+      const next = openingBounds && openingBounds.top < center + reach && openingBounds.bottom > center - reach
+        ? chapter : null;
+      if (next !== revealedOpening) {
+        revealedOpening = next;
+        sendOpening(next);
+      }
     }
   }
 
@@ -87,5 +104,5 @@ export function connectCaseReading(study, sendActive) {
   sizes.observe(bar);
   for (const section of sections) sizes.observe(section);
   fit();
-  return {jump, publish: () => sendActive(active)};
+  return {jump, publish: () => sendActive(active), get opening() { return revealedOpening; }};
 }
