@@ -140,12 +140,11 @@ main[data-layout-study] {
   --info-gallery-gap: 40px;
 
   .c-ilWcXl-ieJbTfQ-css .c-gBwTof { padding-inline-end: 0; }
-  [data-expanded-fact] > .c-gpJXAo { margin-block-end: 4px; }
 }
 #__next main[data-layout-study] > [data-case-section] :is(.c-ilWcXl:has(.project-facts), .case-body, .case-pair) {
   column-gap: var(--layout-column-gap);
 }
-#__next [data-layout-study] [data-chapter-id="overview"] .c-ilWcXl-ieJbTfQ-css > :first-child > .c-gpJXAo,
+#__next [data-layout-study] [data-chapter-id="overview"] .c-ilWcXl-ieJbTfQ-css > .c-cUoLFD > .c-gpJXAo,
 #__next [data-layout-study] [data-chapter-heading] {
   padding-block-end: 4px;
   margin-block: 0 4px;
@@ -163,6 +162,10 @@ main[data-layout-study] {
 }
 @media (min-width: 680px) {
   [data-layout-study] [data-compact-fact] { display: none; }
+  /* Align the first visible line under each rule across both type sizes. */
+  [data-layout-study] [data-chapter-id="overview"] :is(.c-gBwTof > p:first-child, .project-detail-value) {
+    text-box: trim-start cap alphabetic;
+  }
 }
 [data-case-study]:not([data-layout-study]) h2[data-chapter-heading] {
   font-size: 20px;
