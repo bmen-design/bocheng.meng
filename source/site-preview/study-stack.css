@@ -7,6 +7,7 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
 @media (width > 840px) {
   #__next main[data-study-stack] {
     --study-title-gap: 40px;
+    --study-fade-depth: 32px;
     --study-end-space: calc((100dvh - var(--reveal-height)) / 2);
     display: grid;
     overflow: clip;
@@ -47,9 +48,12 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
   #__next [data-study-stack] .c-ilWcXl-ieJbTfQ-css > :first-child {
     grid-column: 1;
     grid-row: 4 / -1;
-    inset-block-start: calc(var(--study-pin) + var(--study-title-height) + var(--study-title-gap));
+    inset-block-start: var(--info-pin);
+    clip-path: inset(var(--info-clip, 0px) 0 0);
   }
-  #__next [data-study-stack] .c-ilWcXl-ieJbTfQ-css .project-facts { inline-size: 100%; }
+  #__next main[data-study-stack] > section:has(.project-facts) .c-ilWcXl-ieJbTfQ-css .project-facts {
+    inline-size: 100%;
+  }
   #__next [data-study-stack] .study-chapter-copy {
     display: block;
     grid-row: var(--study-row) / -1;
@@ -68,10 +72,13 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     pointer-events: none;
   }
   #__next [data-study-stack] .study-chapter-copy > .case-body { display: block; }
-  [data-study-stack] .study-chapter-copy .case-body,
-  [data-study-stack] .c-ilWcXl-ieJbTfQ-css > :first-child > .PJLV {
+  [data-study-stack] .study-chapter-copy .case-body {
     max-block-size: max(4em, calc(100dvh - var(--chapter-body-top) - 12px));
     overflow-y: auto;
+  }
+  [data-study-stack] > section:not(:last-child) .study-chapter-copy > .case-body {
+    /* Without an approaching chapter --copy-edge is unset and the body is unmasked. */
+    mask-image: linear-gradient(to bottom, black calc(var(--copy-edge) - var(--study-fade-depth)), transparent var(--copy-edge));
   }
 
   /* The right-hand facts scroll away with the opening image. */

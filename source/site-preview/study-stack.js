@@ -3,7 +3,33 @@ const desktop = matchMedia('(width > 840px)');
 const avatar = document.querySelector('.owner-account img');
 const title = study.querySelector('h1');
 const info = study.querySelector('[data-chapter-id="overview"] .c-cUoLFD');
+const facts = info.querySelector('.project-facts');
 const chapters = [...study.querySelectorAll('.study-chapter-copy')];
+const headings = chapters.map(copy => copy.querySelector('h2'));
+const bodies = chapters.map(copy => copy.querySelector('.case-body'));
+let titleBottom = 0;
+let fadeDepth = 0;
+let frame = 0;
+
+function updateFades() {
+  frame = 0;
+  if (!desktop.matches) return;
+  const clip = Math.max(0, titleBottom - info.getBoundingClientRect().top);
+  const edges = chapters.slice(1).map((next, index) => {
+    const body = bodies[index].getBoundingClientRect();
+    const edge = next.getBoundingClientRect().top - body.top;
+    return edge >= body.height + fadeDepth ? null : Math.max(0, edge);
+  });
+  info.style.setProperty('--info-clip', clip + 'px');
+  edges.forEach((edge, index) => {
+    if (edge === null) bodies[index].style.removeProperty('--copy-edge');
+    else bodies[index].style.setProperty('--copy-edge', edge + 'px');
+  });
+}
+
+function scheduleFades() {
+  if (desktop.matches && !frame) frame = requestAnimationFrame(updateFades);
+}
 
 function measure() {
   if (!desktop.matches) return;
@@ -12,16 +38,33 @@ function measure() {
   study.style.setProperty('--study-pin', pin + 'px');
   study.style.setProperty('--study-title-height', titleHeight + 'px');
 
-  const titleGap = parseFloat(getComputedStyle(study).getPropertyValue('--study-title-gap'));
-  let top = pin + titleHeight + titleGap + info.firstElementChild.getBoundingClientRect().height + 4;
-  info.style.setProperty('--chapter-body-top', top + 'px');
-  for (const copy of chapters) {
+  const style = getComputedStyle(study);
+  const titleGap = parseFloat(style.getPropertyValue('--study-title-gap'));
+  fadeDepth = parseFloat(style.getPropertyValue('--study-fade-depth'));
+  titleBottom = pin + titleHeight + 4;
+  const infoHeight = info.getBoundingClientRect().height;
+  const labelSteps = headings.map(heading => heading.getBoundingClientRect().height + 4);
+  const line = parseFloat(getComputedStyle(bodies[0].querySelector('p')).lineHeight);
+  const labelStack = labelSteps.reduce((total, step) => total + step, 0);
+  // On a short screen the introduction can scroll under the pinned title.
+  // Keep both fact rows visible and leave reading room below the chapter labels.
+  const contextGap = 8;
+  const readingRoom = Math.max(4 * line, bodies.at(-1).firstElementChild.getBoundingClientRect().height);
+  const room = document.documentElement.clientHeight - 12 - labelStack - readingRoom;
+  const infoPin = Math.min(pin + titleHeight + titleGap, Math.max(
+    titleBottom + facts.getBoundingClientRect().height - infoHeight,
+    room - contextGap - infoHeight
+  ));
+  info.style.setProperty('--info-pin', infoPin + 'px');
+  let top = infoPin + infoHeight + contextGap;
+  chapters.forEach((copy, index) => {
     const section = copy.parentElement;
     section.style.setProperty('--chapter-pin', top + 'px');
     section.previousElementSibling.style.setProperty('--chapter-pin', top + 'px');
-    top += copy.querySelector('h2').getBoundingClientRect().height + 4;
+    top += labelSteps[index];
     copy.style.setProperty('--chapter-body-top', top + 'px');
-  }
+  });
+  scheduleFades();
 }
 
 function setLayout() {
@@ -39,5 +82,7 @@ chapters.forEach((copy, index) => {
 setLayout();
 desktop.addEventListener('change', setLayout);
 const sizes = new ResizeObserver(measure);
-for (const element of [avatar, title, info.firstElementChild, ...study.querySelectorAll('h2')]) sizes.observe(element);
+for (const element of [avatar, title, info, facts, ...headings]) sizes.observe(element);
 window.addEventListener('resize', measure);
+window.addEventListener('scroll', scheduleFades, {passive: true});
+window.addEventListener('pageshow', measure);
