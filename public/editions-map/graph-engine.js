@@ -7,6 +7,7 @@ const tagImageScale = 4;
 const skillDotRadius = 2, skillHoverRadius = 6;
 const sectionRingAlpha = .75;
 const directionDecorationAlpha = .6;
+const projectContextOpacity = .6;
 const twoToneBackgroundClusters = new Set([
   'section:345422790841', // Agentic
   'section:507857207481'  // Sidekick
@@ -246,7 +247,11 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
       const baseR=nodeBuf[j+2], alpha=nodeBuf[j+7], parentWeight=weights.get(meta?.parentId)??0;
       const home=1-amount, focusWeight=weights.get(id)??0;
       const linked = linkedMarks.get(id)??0;
-      const relatedOpacity = projectHero && kind === 'tag' && id !== previewId ? mix(1,.6,linked) : 1;
+      let relatedOpacity = 1;
+      if (projectHero) {
+        if (kind === 'person') relatedOpacity = projectContextOpacity;
+        else if (kind === 'tag' && id !== previewId) relatedOpacity = mix(1,projectContextOpacity,linked);
+      }
       let radius=baseR, shape=nodeBuf[j+3];
       const closedSkill = clickToExpandSkills && kind === 'tag' && meta.parentId === focusedId && id !== previewId;
       const skillHover = closedSkill ? (highlights.get(id) ?? 0) : 0;
@@ -282,6 +287,7 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
       const n={...meta,id,kind,count,title:meta?.title??'',x:nodeBuf[j],y:nodeBuf[j+1],r:radius,opacity,interactive,
         homeReach:lengths[slot]??0,shape:shapes[shape]??'square',shapeValue:shape,
         green:!!native.nodeGreen[i],color:ink(nodeBuf,j+4),imageStrokeOpacity:nodeBuf[j+13]};
+      if (projectHero && kind === 'person') n.backingOpacity = opacity;
       if (!controller.intro.done && slot!=null) {
         n.introExtent=controller.intro.extent[slot];
         // Parentage is available before a delayed leaf paints its first edge.

@@ -1,7 +1,7 @@
 import {portfolio} from './data/portfolio.js';
-import {createGraph} from './graph-engine.js?v=754e6705';
+import {createGraph} from './graph-engine.js?v=5f565a89';
 import {createLabels} from './labels.js?v=cd0b72d2';
-import {createScene} from './scene.js?v=2cc6ace7';
+import {createScene} from './scene.js?v=1d22b43d';
 
 const host = document.querySelector('main');
 const canvas = host.querySelector('canvas');

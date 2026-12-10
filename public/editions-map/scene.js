@@ -510,7 +510,10 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
         nodeBuffer = reserve(nodeBuffer, ++nodeSlots * NODE_STRIDE);
         nodeBuffer.copyWithin(j+NODE_STRIDE, j, j+NODE_STRIDE);
         nodeBuffer[j+3] = 1; // filled square behind the outlined hub
-        nodeBuffer.fill(1, j+4, j+8); // opaque white, even when the ring dims on hover
+        nodeBuffer.fill(1, j+4, j+7);
+        nodeBuffer[j+7] = n.backingOpacity == null ? 1 : n.backingOpacity*n.depthOpacity;
+        // End a translucent fill at the inside edge of the one-pixel stroke.
+        if (n.backingOpacity != null) nodeBuffer[j+2] = Math.max(0,n.r-.5);
         nodeCount++;
       } else if (n.focusRing > 0 && n.r > 1) {
         // Keep the filled mark's clickable footprint throughout the transition.
