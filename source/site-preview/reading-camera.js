@@ -4,6 +4,18 @@ import {createCamera as createNativeCamera} from 'archive/camera.js';
 let dx = 0, dy = 0, pivot;
 let awaitingLayout = false;
 
+// Yaw and pitch in degrees, relative to the reader's own orbit.
+const chapterViews = new Map([
+  ['overview',   {yaw: 0, pitch: 0}],
+  ['context',    {yaw: -12, pitch: 5}],
+  ['process',    {yaw: 14, pitch: -3}],
+  ['design',     {yaw: -6, pitch: -9}],
+  ['reflection', {yaw: 9, pitch: 8}]
+]);
+// The native camera limits vertical orbit to 1.2 radians in either direction.
+const pitchLimit = 1.2 * 180 / Math.PI;
+const clampPitch = angle => Math.max(-pitchLimit, Math.min(pitchLimit, angle));
+
 export function releaseReadingPivot() {
   pivot = undefined;
 }
@@ -24,6 +36,13 @@ export function pinReadingLabel(box) {
 export function createCamera() {
   const camera = createNativeCamera();
   let middleX = 0, scale = 1, orbitFactor = 1;
+  let pixelsPerDegree = 1, view = chapterViews.get('overview');
+  let readerPitch = 0, appliedPitch = 0;
+  function applyOrbit(horizontalPixels, direct) {
+    const pitch = clampPitch(readerPitch + view.pitch);
+    camera.orbit(horizontalPixels, (appliedPitch - pitch) * pixelsPerDegree, direct);
+    appliedPitch = pitch;
+  }
   function project(point) {
     if (point) {
       point.x = middleX + (point.x - middleX) * scale + dx;
@@ -42,15 +61,34 @@ export function createCamera() {
       awaitingLayout = true;
       middleX = w / 2;
       scale = Math.max(1,h) / layoutHeight;
-      orbitFactor = Math.max(340, Math.min(w,layoutHeight) * .85) / Math.max(340, Math.min(w,h) * .85);
+      const orbitSpan = Math.max(340, Math.min(w,layoutHeight) * .85);
+      pixelsPerDegree = orbitSpan / 180;
+      orbitFactor = orbitSpan / Math.max(340, Math.min(w,h) * .85);
       camera.resize(w,layoutHeight);
+    },
+    advance(...args) {
+      const section = window.frameElement?.dataset.readingChapter || location.hash.slice(1);
+      const next = chapterViews.get(section) ?? chapterViews.get('overview');
+      if (next !== view) {
+        // Compose the new opening before it paints, including in reduced motion.
+        // Applying just the difference keeps repeated scroll visits reversible.
+        const yawDelta = next.yaw - view.yaw;
+        view = next;
+        applyOrbit(yawDelta * pixelsPerDegree, true);
+        dx = dy = 0;
+        releaseReadingPivot();
+      }
+      return camera.advance(...args);
     },
     project: (...args) => project(camera.project(...args)),
     projectDestination: (...args) => project(camera.projectDestination(...args)),
     projectRestAnchor: (...args) => project(camera.projectRestAnchor(...args)),
     layoutPoint,
     setPointer: (x,y) => camera.setPointer(x, y == null ? null : y / scale),
-    orbit: (x,y,direct) => camera.orbit(x * orbitFactor, y * orbitFactor, direct),
+    orbit(x,y,direct) {
+      readerPitch = clampPitch(readerPitch - y * orbitFactor / pixelsPerDegree);
+      applyOrbit(x * orbitFactor, direct);
+    },
     dragPoint(node,x,y) {
       const p = layoutPoint(x,y);
       return camera.dragPoint(node,p.x,p.y);
