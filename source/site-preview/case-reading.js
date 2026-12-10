@@ -13,7 +13,8 @@ export function connectCaseReading(study, sendActive, sendOpening) {
     const id = section.dataset.chapterId;
     const opening = section.previousElementSibling;
     const marker = useOpenings && opening?.matches('[data-reveal-window]') ? opening : headings.get(id);
-    return {id, marker};
+    const gallery = useOpenings && section.querySelector(':scope > .case-body > .case-gallery');
+    return {id, marker, landing: gallery || marker};
   });
   let active = 'overview', revealedOpening = null;
   let line, height, observer, raf = 0;
@@ -90,8 +91,8 @@ export function connectCaseReading(study, sendActive, sendOpening) {
     heading.focus({preventScroll:true});
     if (id === 'overview') window.scrollTo({top:0, behavior});
     else {
-      const marker = study.hasAttribute('data-study-stack') ? starts.find(start => start.id === id)?.marker : null;
-      (marker ?? heading).scrollIntoView({block:'start', behavior});
+      const landing = study.hasAttribute('data-study-stack') ? starts.find(start => start.id === id)?.landing : null;
+      (landing ?? heading).scrollIntoView({block:'start', behavior});
     }
     schedule();
   }
@@ -104,7 +105,7 @@ export function connectCaseReading(study, sendActive, sendOpening) {
   }
 
   // A native fragment targets the sticky heading. After the browser restores
-  // its scroll position, align desktop chapter links with the opening in flow.
+  // its scroll position, align desktop links with the chapter's artwork or map.
   function restoreChapterLink() {
     if (location.hash) requestAnimationFrame(() => {
       if (study.hasAttribute('data-study-stack')) scrollToChapter(location.hash.slice(1), 'instant');

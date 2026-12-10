@@ -45,7 +45,7 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     pointer-events: auto;
   }
   [data-study-stack] .c-dUFvmU { grid-row-start: 3; }
-  #__next [data-study-stack] .c-ilWcXl-ieJbTfQ-css > :first-child {
+  #__next main[data-study-stack] > section[data-chapter-id="overview"] .c-ilWcXl-ieJbTfQ-css > .c-cUoLFD:first-child {
     grid-column: 1;
     grid-row: 4 / -1;
     inset-block-start: var(--info-pin);
@@ -58,6 +58,14 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     display: block;
     grid-row: var(--study-row) / -1;
     inset-block-start: var(--chapter-pin);
+  }
+  /* A chapter with artwork starts at the top of its first image after the map. */
+  #__next [data-study-stack] .study-chapter-copy:has(+ .case-body),
+  #__next [data-study-stack] .study-chapter-copy + .case-body {
+    grid-row-start: calc(var(--study-row) + 1);
+  }
+  [data-study-stack] .study-chapter-copy:has(+ .case-body) {
+    margin-block-start: var(--case-section-start);
   }
   #__next [data-study-stack] .study-chapter-copy [data-chapter-heading] {
     box-sizing: border-box;
@@ -89,19 +97,16 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
   }
 
   /* The right-hand facts scroll away with the opening image. */
-  #__next [data-study-stack] [data-expanded-fact] {
+  #__next main[data-study-stack] > section[data-chapter-id="overview"] .c-ilWcXl-ieJbTfQ-css > .c-cUoLFD[data-expanded-fact] {
     grid-row: 4;
+    grid-column: auto;
     position: relative;
     z-index: 1;
     pointer-events: auto;
     background: var(--colors-background);
   }
-  #__next [data-study-stack] [data-expanded-fact]:nth-child(2) { grid-column: 2; }
-  #__next [data-study-stack] [data-expanded-fact]:nth-child(3) { grid-column: 3; }
-  #__next [data-study-stack] [data-expanded-fact]:nth-child(4) { grid-column: 4; }
   #__next [data-study-stack] > section > .case-body {
     grid-column: 2 / -1;
-    grid-row: calc(var(--study-row) + 1);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
@@ -118,10 +123,13 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     padding-block-start: 40px;
     background: linear-gradient(to bottom, var(--colors-background) calc(100% - var(--case-section-end)), transparent);
   }
+  [data-study-stack] [data-reveal-window],
+  [data-study-stack] .study-chapter-copy + .case-body > .case-gallery:first-child {
+    scroll-margin-block-start: var(--chapter-pin);
+  }
   [data-study-stack] [data-reveal-window] {
     grid-column: 2 / -1;
     grid-row: var(--study-row);
-    scroll-margin-block-start: var(--chapter-pin);
   }
   [data-study-stack] > [data-case-backdrop] {
     width: calc((100% - var(--snap-left) - var(--snap-right) + var(--layout-column-gap)) * .75 - var(--layout-column-gap));
