@@ -3,7 +3,7 @@ import { createScene } from 'locked/scene.js';
 import { restingBranchGreen } from 'locked/vendor/graph-runtime.js';
 import { createCaseLabels } from 'locked/case-labels.js';
 
-const { title, hubId, chapters, plainHub = false } = JSON.parse(document.getElementById('case-content').textContent);
+const { title, hubId, chapters, plainHub = false, screenSpaceMarks = false } = JSON.parse(document.getElementById('case-content').textContent);
 const { data, config } = JSON.parse(document.getElementById('native-data').textContent);
 const map = document.querySelector('nav[data-case-runtime]');
 const canvas = map.querySelector('canvas');
@@ -18,7 +18,7 @@ let activeId = chapters[0].id, hoverId = null, keyboardId = null;
 let input = 'mouse', hostUrl, lastTime, gesture;
 let resumeHoverOnMove = false, lastPointerX, lastPointerY;
 const graph = createGraph(data, config, width, height);
-const scene = createScene(canvas, data, graph.setRendererBackend);
+const scene = createScene(canvas, data, graph.setRendererBackend, {screenSpaceMarks});
 const labels = createCaseLabels(map, {
   hubId, hubTitle: title, chapters, plainHub, onHover: hover, onSelect: select,
   inputMethod: () => input,

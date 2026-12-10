@@ -245,7 +245,7 @@ function createSurface(canvas, onBackend) {
   };
 }
 
-export function createScene(canvas, data, onBackend, labelBounds=()=>[]) {
+export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedSquareSize=false}={}) {
   const separatePetals=createPetalClearance();
   let viewportWidth=1,viewportHeight=1;
   const surface = createSurface(canvas, onBackend);
@@ -333,6 +333,12 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[]) {
   let size = 1, targets = [], reduced = false;
   let compactness = 0;
   let nodeBuffer = new Float32Array(), edgeBuffer = new Float32Array(32768);
+
+  // In the case-study opening, project the square's position but keep its
+  // native size in CSS pixels. Photos retain their original perspective.
+  function markScale(node, projection) {
+    return fixedSquareSize && node.shape !== 'image' ? 1 : projection.scale;
+  }
 
   function paint(frame, dt, hoveredId = null, positionView) {
     if (previousFocus !== frame.focusedId || reduced) {
@@ -445,14 +451,14 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[]) {
       const {dx,dy,z,dz} = place(index);
       const worldZ = z+dz, world = camera.world(n.x+dx,n.y+dy,worldZ);
       const p = camera.project(world);
-      const node = {...n, ...p, index, worldZ, homeX:n.x, homeY:n.y, dx, dy, r:p.nearDistance < 0 ? 0 : n.r * p.scale};
+      const node = {...n, ...p, index, worldZ, homeX:n.x, homeY:n.y, dx, dy, r:p.nearDistance < 0 ? 0 : n.r * markScale(n,p)};
       node.depthOpacity=depthOpacity(n,p.viewDepth,compactness);
       if (frame.focusedId && (n.id===frame.focusedId || n.kind==='person' || n.parentId===frame.focusedId)) {
         const final = camera.projectDestination(entryFrame?.worlds.get(n.id)??world);
-        if (final) node.focusDestination = {...final,r:final.nearDistance<0 ? 0 : (n.restRadius??n.r)*final.scale};
+        if (final) node.focusDestination = {...final,r:final.nearDistance<0 ? 0 : (n.restRadius??n.r)*markScale(n,final)};
       } else if (n.branchLayout && n.interactive) {
         const final=camera.projectDestination(poses[index].branchEnd);
-        if (final) node.focusDestination={...final,r:final.nearDistance<0 ? 0 : n.restRadius*final.scale};
+        if (final) node.focusDestination={...final,r:final.nearDistance<0 ? 0 : n.restRadius*markScale(n,final)};
       }
       if (n.shape === 'image') {
         const aspect = surface.imageAspect(packed.nodes[index*NODE_STRIDE+12]) || 1;
@@ -462,7 +468,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[]) {
       if (n.label && p.nearDistance >= 0) {
         const homeX = (n.label.x ?? n.x)+dx, homeY = (n.label.y ?? n.y)+dy;
         const anchor = project(homeX,homeY,worldZ);
-        node.label = {...n.label, homeX, homeY, x:anchor.x, y:anchor.y, radius:(n.label.radius ?? n.r)*anchor.scale};
+        node.label = {...n.label, homeX, homeY, x:anchor.x, y:anchor.y, radius:(n.label.radius ?? n.r)*markScale(n,anchor)};
       } else if (n.label) delete node.label;
       return node;
     });

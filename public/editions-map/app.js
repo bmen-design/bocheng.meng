@@ -1,7 +1,7 @@
 import {portfolio} from './data/portfolio.js';
 import {createGraph} from './graph-engine.js?v=2bc6e83d';
 import {createLabels} from './labels.js?v=cd0b72d2';
-import {createScene} from './scene.js?v=e81a4283';
+import {createScene} from './scene.js?v=b134f8e7';
 
 const host = document.querySelector('main');
 const canvas = host.querySelector('canvas');
@@ -25,7 +25,8 @@ async function start() {
     (id,items) => layoutReady ? branchView(id,items) : undefined,
     id => layoutReady ? scene.branchGeometry(id) : undefined,
     {clickToExpandSkills: !heroProject});
-  const scene = createScene(canvas, data, graph.setRendererBackend, () => labels.visibleBounds());
+  const scene = createScene(canvas, data, graph.setRendererBackend, () => labels.visibleBounds(),
+    {fixedSquareSize: Boolean(heroProject)});
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function motion() { graph.setReducedMotion(reduced.matches); scene.setReducedMotion(reduced.matches); }
   motion();

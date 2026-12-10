@@ -53,6 +53,7 @@ def backdrop_document(export, *, sample=None):
         before = before.replace("</head>", '<link rel="stylesheet" href="/site/layout-map-type.css">\n</head>')
         original["title"] = sample["title"]
         original["plainHub"] = True
+        original["screenSpaceMarks"] = True
         original["chapters"] = [
             {"id": slot["id"], "en": section["label"], "section": section["id"]}
             for slot, section in zip(slots, sections)
