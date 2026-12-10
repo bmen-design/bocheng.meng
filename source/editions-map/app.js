@@ -1,5 +1,5 @@
 import {portfolio} from './data/portfolio.js';
-import {createGraph} from './graph-engine.js?v=2bc6e83d';
+import {createGraph} from './graph-engine.js?v=754e6705';
 import {createLabels} from './labels.js?v=cd0b72d2';
 import {createScene} from './scene.js?v=2cc6ace7';
 
@@ -24,7 +24,7 @@ async function start() {
   const graph = createGraph(data, config, width, height,
     (id,items) => layoutReady ? branchView(id,items) : undefined,
     id => layoutReady ? scene.branchGeometry(id) : undefined,
-    {clickToExpandSkills: true});
+    {clickToExpandSkills: true, projectHero: Boolean(heroProject)});
   const scene = createScene(canvas, data, graph.setRendererBackend, () => labels.visibleBounds(),
     {fixedMarkSize: Boolean(heroProject)});
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');

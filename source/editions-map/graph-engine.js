@@ -1,5 +1,5 @@
 import {GraphController, getExponentialGraphPayload, activeBranchGreen} from './vendor/graph-runtime.js?v=8226f2fd';
-import {createInlineBranch, portfolioInk} from './inline-branch.js?v=9974287d';
+import {createInlineBranch, portfolioInk} from './inline-branch.js?v=73016c30';
 import {portfolio} from './data/portfolio.js';
 
 const NODE = 16, EDGE = 20;
@@ -19,7 +19,7 @@ const mix = (a,b,t) => a+(b-a)*t;
 
 // Share a hover weight across the segments of each authored relation. The
 // renderer uses each segment's camera depth to turn this weight into opacity.
-function createHoverContext(entities, children, owners) {
+function createHoverContext(entities, children, owners, showsProjectLink) {
   const items = [null,...entities.values(),...portfolio.edges];
   const fades = new Map(items.map(item => [item,{from:0,to:0,weight:0}]));
   // An unnamed tip on a portfolio direction still belongs to the interactive flower.
@@ -36,6 +36,7 @@ function createHoverContext(entities, children, owners) {
       if (target?.id) {
         for (const edge of portfolio.edges) {
           if (edge.source !== target.id && edge.target !== target.id) continue;
+          if (target.kind === 'project' && !showsProjectLink(edge.source,direction)) continue;
           lit.add(edge);
           lit.add(entities.get(edge.source));
           lit.add(entities.get(edge.target));
@@ -81,7 +82,7 @@ function createHoverContext(entities, children, owners) {
   };
 }
 
-export function createGraph(data, config, width, height, getHintView, getBranchGeometry, {clickToExpandSkills = false} = {}) {
+export function createGraph(data, config, width, height, getHintView, getBranchGeometry, {clickToExpandSkills = false, projectHero = false} = {}) {
   const coarsePointer = matchMedia('(pointer: coarse)');
   function layoutViewport(w,h) {
     // Give the simulation breathing room across the short axis. Its origin
@@ -163,8 +164,9 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
   ));
   const fine = globalThis.matchMedia?.('(hover: hover) and (pointer: fine)');
   const weights = new Map(), highlights = new Map(), wireHighlights = new Map(), branches = new Map();
-  const inline = createInlineBranch();
-  const applyHoverContext = createHoverContext(entities,children,owners);
+  const showsProjectLink = (tagId,direction) => !projectHero || entities.get(tagId)?.parentId === direction;
+  const inline = createInlineBranch(showsProjectLink);
+  const applyHoverContext = createHoverContext(entities,children,owners,showsProjectLink);
   let focusedId = null, previewId = null, hoveredId = null, homeTagId = null, reduced = false, dragTarget, lastMouse;
   let hoveredWire = null, detailTarget = null;
   let nodeBuf = new Float32Array(), edgeBuf = new Float32Array();
@@ -223,7 +225,9 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
     for (const [id,weight] of highlights) {
       const project = entities.get(id);
       if (project?.kind !== 'project' || !previewId) continue;
-      for (const tag of [...project.primary,...project.secondary]) lightMark(tag,weight);
+      for (const tag of [...project.primary,...project.secondary]) {
+        if (showsProjectLink(tag,focusedId)) lightMark(tag,weight);
+      }
     }
     for (const [wire,weight] of wireHighlights) {
       lightMark(wire.source,weight);
@@ -242,6 +246,7 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
       const baseR=nodeBuf[j+2], alpha=nodeBuf[j+7], parentWeight=weights.get(meta?.parentId)??0;
       const home=1-amount, focusWeight=weights.get(id)??0;
       const linked = linkedMarks.get(id)??0;
+      const relatedOpacity = projectHero && kind === 'tag' && id !== previewId ? mix(1,.6,linked) : 1;
       let radius=baseR, shape=nodeBuf[j+3];
       const closedSkill = clickToExpandSkills && kind === 'tag' && meta.parentId === focusedId && id !== previewId;
       const skillHover = closedSkill ? (highlights.get(id) ?? 0) : 0;
@@ -252,7 +257,7 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
       // its outline, while its pixels keep the ordinary reveal/context alpha.
       const ring = isThumb && (shape===0 || shape===2) ? childRings[i] : 0;
       const imageAlpha = alpha / mix(1,sectionRingAlpha,ring);
-      const opacity = imageAlpha*Math.max(contextOpacity(id),.62*linked);
+      const opacity = imageAlpha*Math.max(contextOpacity(id),.62*linked)*relatedOpacity;
       if (isThumb) {
         // Mapped thumbnails inherit the entrance scale, but the underlying dot's
         // hover ring only changes their border.
@@ -294,7 +299,7 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
       }
       const labelReveal = !focusedId && kind === 'direction'
         ? (controller.labelFrame.labels.find(label => label.id === id)?.alpha ?? 0) : alpha;
-      const labelAlpha = labelReveal*(kind==='person' ? 1 : kind==='direction' ? Math.min(1,home+focusWeight) : kind==='tag' ? Math.max(parentWeight,linked) : 0);
+      const labelAlpha = relatedOpacity*labelReveal*(kind==='person' ? 1 : kind==='direction' ? Math.min(1,home+focusWeight) : kind==='tag' ? Math.max(parentWeight,linked) : 0);
       if (labelAlpha>.006) n.label={id,text:n.title,x:n.x,y:n.y,radius,alpha:labelAlpha,opacity:labelAlpha,
         style:kind,count,full:true,focusable:interactive,interactive,related:linked>.006,hovered:id===hoveredId && !homeTagId};
       nodes.push(n);

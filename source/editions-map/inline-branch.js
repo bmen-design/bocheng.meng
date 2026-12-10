@@ -546,7 +546,7 @@ function placeFan(anchor, items, obstacles, width, height, view, previousPoses, 
   return new Map(items.map((item,i)=>[item.id,points[i]]));
 }
 
-export function createInlineBranch() {
+export function createInlineBranch(showsProjectLink = () => true) {
   const groups = new Map(), drags = new Map(), draggable = new Map(), hoverWeights = new Map();
   const compactLayouts = new Map();
   let activationOrder=0;
@@ -935,11 +935,11 @@ export function createInlineBranch() {
       }
       accent(ai,group.progress);
     }
-    // Both directions live in the same world: an authored cross-direction
-    // link ends at its real tag even when that tag is outside the viewport.
+    // The homepage spans both directions. The project hero shows its local skills.
     for (const id of poses.keys()) {
       const selected = slots.get(id), project = nodes[selected];
       for (const relation of ['primary','secondary']) for (const tagId of project[relation]) {
+        if (!showsProjectLink(tagId,frame.focusedId)) continue;
         const ai = slots.get(tagId);
         if (ai != null && tagId !== project.branchParent) {
           addEdge(ai,selected,relation,project.photoReveal*project.opacity,undefined,'cross');
