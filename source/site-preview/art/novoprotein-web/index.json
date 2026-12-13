@@ -1,0 +1,221 @@
+{
+ "catalogue": {
+  "width": 1440,
+  "height": 1031,
+  "variants": [
+   [
+    "catalogue-bcb38df9-768.webp",
+    768,
+    550
+   ],
+   [
+    "catalogue-bcb38df9-1440.webp",
+    1440,
+    1031
+   ]
+  ]
+ },
+ "catalogue-phone": {
+  "width": 390,
+  "height": 1013,
+  "variants": [
+   [
+    "catalogue-phone-2fe773c1-390.webp",
+    390,
+    1013
+   ]
+  ]
+ },
+ "controls": {
+  "width": 2380,
+  "height": 1796,
+  "variants": [
+   [
+    "controls-2e9011bd-768.webp",
+    768,
+    580
+   ],
+   [
+    "controls-2e9011bd-1440.webp",
+    1440,
+    1087
+   ],
+   [
+    "controls-2e9011bd-2380.webp",
+    2380,
+    1796
+   ]
+  ]
+ },
+ "desktop": {
+  "width": 1440,
+  "height": 8942,
+  "variants": [
+   [
+    "desktop-c9c3dd4e-1440.webp",
+    1440,
+    8942
+   ]
+  ]
+ },
+ "lower": {
+  "width": 2626,
+  "height": 4860,
+  "variants": [
+   [
+    "lower-deb26a90-768.webp",
+    768,
+    1421
+   ],
+   [
+    "lower-deb26a90-1440.webp",
+    1440,
+    2665
+   ],
+   [
+    "lower-deb26a90-2626.webp",
+    2626,
+    4860
+   ]
+  ]
+ },
+ "lower-phone": {
+  "width": 390,
+  "height": 1317,
+  "variants": [
+   [
+    "lower-phone-f3aad1ee-390.webp",
+    390,
+    1317
+   ]
+  ]
+ },
+ "opening": {
+  "width": 3000,
+  "height": 1740,
+  "variants": [
+   [
+    "opening-ed3cda35-768.webp",
+    768,
+    445
+   ],
+   [
+    "opening-ed3cda35-1440.webp",
+    1440,
+    835
+   ],
+   [
+    "opening-ed3cda35-3000.webp",
+    3000,
+    1740
+   ]
+  ]
+ },
+ "phone": {
+  "width": 390,
+  "height": 11653,
+  "variants": [
+   [
+    "phone-efacf893-390.webp",
+    390,
+    11653
+   ]
+  ]
+ },
+ "routes": {
+  "width": 1440,
+  "height": 1889,
+  "variants": [
+   [
+    "routes-8cec1371-768.webp",
+    768,
+    1007
+   ],
+   [
+    "routes-8cec1371-1440.webp",
+    1440,
+    1889
+   ]
+  ]
+ },
+ "routes-mobile-short": {
+  "width": 390,
+  "height": 721,
+  "variants": [
+   [
+    "routes-mobile-short-a00d27eb-390.webp",
+    390,
+    721
+   ]
+  ]
+ },
+ "routes-phone": {
+  "width": 390,
+  "height": 3385,
+  "variants": [
+   [
+    "routes-phone-e80e3724-390.webp",
+    390,
+    3385
+   ]
+  ]
+ },
+ "services": {
+  "width": 1440,
+  "height": 600,
+  "variants": [
+   [
+    "services-142d2cf3-768.webp",
+    768,
+    320
+   ],
+   [
+    "services-142d2cf3-1440.webp",
+    1440,
+    600
+   ]
+  ]
+ },
+ "services-phone": {
+  "width": 390,
+  "height": 620,
+  "variants": [
+   [
+    "services-phone-e1c534ac-390.webp",
+    390,
+    620
+   ]
+  ]
+ },
+ "type": {
+  "width": 2380,
+  "height": 1764,
+  "variants": [
+   [
+    "type-c02b3d55-768.webp",
+    768,
+    569
+   ],
+   [
+    "type-c02b3d55-1440.webp",
+    1440,
+    1067
+   ],
+   [
+    "type-c02b3d55-2380.webp",
+    2380,
+    1764
+   ]
+  ]
+ },
+ "visitors": {
+  "svg": "visitors-971ecc75.svg",
+  "width": 960,
+  "height": 366
+ },
+ "visitors-phone": {
+  "svg": "visitors-phone-18b765dc.svg",
+  "width": 344,
+  "height": 720
+ }
+}

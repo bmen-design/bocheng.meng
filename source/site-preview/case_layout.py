@@ -1,58 +1,96 @@
-"""Render the selected original plates on the M+STYLE column grid."""
-from urllib.parse import quote
+"""Responsive art direction for full-width plates and groups on the reading grid."""
 from xml.etree import ElementTree as ET
 
-from png_alpha import MATTE, png_needs_matte
-
-# The CSS collapses three columns to one, and four columns to two, on phones.
-IMAGE_SIZES = {
-    "span-4": "100vw",
-    "span-2": "(max-width: 679px) 100vw, 50vw",
-    "span-3up": "(max-width: 679px) 100vw, (max-width: 840px) 50vw, 34vw",
-    "span-4up": "(max-width: 399px) 100vw, (max-width: 840px) 50vw, 25vw",
-}
+SPANS = {1: 'span-4', 2: 'span-2', 3: 'span-3up'}
 
 
-def gallery_rows(section, project, media, directory):
-    for row in section["rows"]:
-        span = row["span"]
-        gallery = ET.Element("div", {"class": f"case-gallery case-pair {span}"})
-        for plate in row["plates"]:
-            file = plate["file"]
-            record = media[file]
-            width, height = record["width"], record["height"]
-            figure = ET.SubElement(gallery, "figure")
-            transparent = png_needs_matte(directory / file, record["sha256"])
-            treatment = "plate-frame-light" if transparent else plate["frame"]
-            classes = ["case-plate", treatment]
-            if transparent:
-                classes.append("plate-transparent")
-            if width < 900:
-                classes.append("plate-capped")
-            if height > 3 * width:
-                classes.append("plate-scroll")
-            style = f"--plate-width: {width}px"
-            if treatment != "plate-bleed":
-                style += "; --plate-background: " + (MATTE if transparent else plate["color"])
-            frame = ET.SubElement(figure, "div", {"class": " ".join(classes), "style": style})
-            attrs = {"src": "/library/" + project["slug"] + "/" + quote(file),
-                     "width": str(width), "height": str(height)}
-            if record.get("kind") == "video":
-                attrs.update(controls="", playsinline="", preload="metadata")
-                ET.SubElement(frame, "video", {**attrs, "aria-label": plate["caption"]})
+def file_names(plate):
+    if 'video' in plate:
+        return [plate['video']]
+    if 'svg' in plate:
+        return [plate['svg']]
+    return [variant[0] for variant in plate['variants']]
+
+
+def picture(figure, item, slug, media, columns, first):
+    root = f'/art/{slug}/'
+    key = item['art']
+    plate = media[key]
+    size = {k: str(plate[k]) for k in ('width', 'height')}
+    alt = item['alt']
+    attrs = {'class': 'case-plate plate-bleed', 'data-art': key}
+    if 'video' in plate:
+        container = ET.SubElement(figure, 'div', attrs)
+        poster = file_names(media[plate['poster']])[-1]
+        video = ET.SubElement(container, 'video', {
+            **size, 'controls': '', 'playsinline': '', 'preload': 'none',
+            'aria-label': alt, 'poster': root + poster, 'src': root + plate['video']
+        })
+        ET.SubElement(video, 'a', {'href': root + plate['video']}).text = alt
+        return
+    url = root + file_names(plate)[-1]
+    art = ET.SubElement(figure, 'a', {
+        **attrs, 'href': url, 'target': '_blank', 'rel': 'noopener',
+        'aria-label': alt + ' Open full size in a new tab.'
+    })
+    img = {**size, 'alt': alt, 'decoding': 'async', 'loading': 'eager' if first else 'lazy'}
+    if first:
+        img['fetchpriority'] = 'high'
+    if 'variants' in plate:
+        variants = plate['variants']
+        img['srcset'] = ', '.join(f'{root}{f} {w}w' for f, w, h in variants)
+        desktop = f'{round(75 / columns)}vw'
+        tablet = '50vw' if columns == 2 else '100vw'
+        sizes = f'(max-width: 679px) 100vw, (max-width: 840px) {tablet}, {desktop}'
+        img['sizes'] = sizes if first else 'auto, ' + sizes
+        img['src'] = root + variants[min(1, len(variants)-1)][0]
+    else:
+        img['src'] = url
+    # The caption rail narrows the available art space just above 840px.
+    # Give a detailed figure an intermediate size before using its phone version.
+    layouts = [
+        ('compact', '(min-width: 540px) and (max-width: 719px), (min-width: 841px) and (max-width: 999px)'),
+        ('mobile', '(max-width: 679px)'),
+    ]
+    if any(item.get(name) for name, _ in layouts):
+        art = ET.SubElement(art, 'picture')
+        for name, condition in layouts:
+            if not item.get(name):
+                continue
+            version = media[item[name]]
+            source = {k: str(version[k]) for k in ('width', 'height')}
+            source['media'] = condition
+            if version.get('svg'):
+                source['srcset'] = root + version['svg']
             else:
-                attrs["alt"] = plate["caption"]
-                attrs["loading"] = "eager" if section["id"] == "overview" and row is section["rows"][0] else "lazy"
-                candidates = project["srcsets"].get(file, "")
-                if record.get("renditions"):
-                    candidates = ", ".join(
-                        f"/library/{project['slug']}/{quote(variant['file'])} {variant['width']}w"
-                        for variant in record["renditions"])
-                if candidates:
-                    largest = max(int(item.split()[-1][:-1]) for item in candidates.split(","))
-                    if largest < width:
-                        candidates += f", {attrs['src']} {width}w"
-                    attrs.update(srcset=candidates, sizes=IMAGE_SIZES[span])
-                ET.SubElement(frame, "img", attrs)
-            ET.SubElement(figure, "figcaption").text = plate["caption"]
+                source['srcset'] = ', '.join(f'{root}{f} {w}w' for f, w, h in version['variants'])
+                source['sizes'] = '100vw'
+            ET.SubElement(art, 'source', source)
+    ET.SubElement(art, 'img', img)
+
+
+def gallery_rows(section, slug, media):
+    for i, row in enumerate(section['rows']):
+        layout = section.get('layout', {}).get(str(i), '')
+        if layout not in ('', 'case-detail-gallery', 'wide-first', 'wide-last', 'proportional'):
+            raise ValueError(f'Unknown image group {layout}')
+        classes = f'case-gallery case-pair {SPANS[len(row)]} {layout}'.rstrip()
+        gallery = ET.Element('div', {'class': classes})
+        if layout == 'proportional':
+            ratios = [media[x['art']]['width'] / media[x['art']]['height'] for x in row]
+            # Fractional tracks that add up to less than 1 leave space unused.
+            scale = 1 / min(ratios)
+            gallery.set('style', ' '.join(f'--ratio-{i}:{ratio * scale:.6f}fr;' for i, ratio in enumerate(ratios)))
+        for j, item in enumerate(row):
+            figure = ET.SubElement(gallery, 'figure')
+            first = section['id'] == 'overview' and i == 0
+            picture(figure, item, slug, media, len(row), first)
+            if item.get('caption'):
+                caption = ET.SubElement(figure, 'figcaption')
+                caption.text = item['caption']
+                if 'link' in item:
+                    label, detail = item['link']
+                    caption.text += ' '
+                    url = f'/art/{slug}/' + file_names(media[detail])[-1]
+                    ET.SubElement(caption, 'a', {'href': url, 'target': '_blank', 'rel': 'noopener'}).text = label
         yield gallery

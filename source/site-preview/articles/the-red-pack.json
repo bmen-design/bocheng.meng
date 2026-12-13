@@ -1,0 +1,121 @@
+{
+  "facts": [
+    [
+      "Project",
+      "Independent study"
+    ],
+    [
+      "Design",
+      "Product, interface and identity"
+    ],
+    [
+      "Instructors",
+      "Shawn Hasto and Anthony Scerri"
+    ],
+    [
+      "Date",
+      "February to May 2022"
+    ]
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "paragraphs": [
+        "For an imagined seven-month trip to Mars, I designed a suitcase you’d keep using after you unpacked. It hangs on the cabin wall, where the lid becomes a window onto a plant you brought from Earth."
+      ],
+      "rows": [
+        [
+          {
+            "art": "plant-window",
+            "alt": "A tuft of grass seen through the pink light of the suitcase lid, with touch controls along the edge."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "modular-case",
+      "label": "Packing for Mars",
+      "paragraphs": [
+        "I started with the Personal Preference Kit, a small bag Apollo astronauts could fill with keepsakes. What would it take to bring something alive?",
+        "I gave the plant its own box. You can slide it into the case at home. On board, a magnetic panel on the back holds the case to the wall and supplies power to the grow light."
+      ],
+      "rows": [
+        [
+          {
+            "art": "case",
+            "alt": "The closed case, the three parts of the shell pulled apart and the dark panel on the back."
+          },
+          {
+            "art": "module",
+            "alt": "A planting box slides into a recess inside the suitcase. The same grass appears in white and pink light."
+          }
+        ],
+        [
+          {
+            "art": "journey",
+            "alt": "Blue line drawings of the cases in storage and a hand fitting the optional planting box."
+          },
+          {
+            "art": "wall",
+            "alt": "The case follows a passenger, then attaches to the cabin wall."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "plant-care",
+      "label": "Through the lid",
+      "paragraphs": [
+        "The lid usually displays space weather. Switch to the plant view and the glass clears. I put the menu along the bottom edge to leave room for the grass.",
+        "I also imagined giving the plant a voice. It could ask you to turn the humidity down."
+      ],
+      "rows": [
+        [
+          {
+            "art": "readout",
+            "alt": "Solar wind speed and radio flux on the lid, with the voice assistant selected."
+          },
+          {
+            "art": "humidity",
+            "alt": "Two views of the transparent lid. Turning a circular dial lowers the humidity setting from 50% to 40%.",
+            "caption": "The humidity dial moves from 50% to 40%.",
+            "link": [
+              "See all 13 screens",
+              "controls"
+            ]
+          }
+        ]
+      ],
+      "layout": {
+        "0": "proportional"
+      }
+    },
+    {
+      "id": "mars-community",
+      "label": "Mars Community",
+      "paragraphs": [
+        "I called the travel programme Mars Community. The loop of its logo appears on the lid before you unlock it. I used segments of a circle to draw the controls inside."
+      ],
+      "rows": [
+        [
+          {
+            "art": "wordmark",
+            "alt": "An orange loop beside the angular Mars Community lettering."
+          },
+          {
+            "art": "icons",
+            "alt": "Construction grid and eighteen turquoise symbols for functions including power, voice and plant care."
+          }
+        ],
+        [
+          {
+            "art": "flight",
+            "alt": "The suitcase comes apart above a rocky Martian landscape. A low rumble accompanies the rotating parts.",
+            "caption": "The Red Pack, 15 seconds. I made this short film to show how the parts fit together."
+          }
+        ]
+      ]
+    }
+  ]
+}

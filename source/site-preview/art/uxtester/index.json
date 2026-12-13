@@ -1,0 +1,227 @@
+{
+ "calendar": {
+  "width": 2400,
+  "height": 1900,
+  "variants": [
+   [
+    "calendar-10866ee7-768.webp",
+    768,
+    608
+   ],
+   [
+    "calendar-10866ee7-1440.webp",
+    1440,
+    1140
+   ],
+   [
+    "calendar-10866ee7-2400.webp",
+    2400,
+    1900
+   ]
+  ]
+ },
+ "canvas": {
+  "width": 6000,
+  "height": 5661,
+  "variants": [
+   [
+    "canvas-c1876d57-900.webp",
+    900,
+    849
+   ],
+   [
+    "canvas-c1876d57-1600.webp",
+    1600,
+    1510
+   ],
+   [
+    "canvas-c1876d57-2700.webp",
+    2700,
+    2547
+   ],
+   [
+    "canvas-c1876d57-6000.webp",
+    6000,
+    5661
+   ]
+  ]
+ },
+ "icons": {
+  "width": 3000,
+  "height": 1726,
+  "variants": [
+   [
+    "icons-66262e5f-768.webp",
+    768,
+    442
+   ],
+   [
+    "icons-66262e5f-1440.webp",
+    1440,
+    828
+   ],
+   [
+    "icons-66262e5f-3000.webp",
+    3000,
+    1726
+   ]
+  ]
+ },
+ "mark": {
+  "width": 1250,
+  "height": 911,
+  "variants": [
+   [
+    "mark-78c5b5c9-768.webp",
+    768,
+    560
+   ],
+   [
+    "mark-78c5b5c9-1250.webp",
+    1250,
+    911
+   ]
+  ]
+ },
+ "playback": {
+  "width": 2400,
+  "height": 1500,
+  "variants": [
+   [
+    "playback-6470a0ef-768.webp",
+    768,
+    480
+   ],
+   [
+    "playback-6470a0ef-1440.webp",
+    1440,
+    900
+   ],
+   [
+    "playback-6470a0ef-2400.webp",
+    2400,
+    1500
+   ]
+  ]
+ },
+ "report": {
+  "width": 2400,
+  "height": 1744,
+  "variants": [
+   [
+    "report-8aa720b0-768.webp",
+    768,
+    558
+   ],
+   [
+    "report-8aa720b0-1440.webp",
+    1440,
+    1046
+   ],
+   [
+    "report-8aa720b0-2400.webp",
+    2400,
+    1744
+   ]
+  ]
+ },
+ "roles": {
+  "svg": "roles-b98dcaf4.svg",
+  "width": 960,
+  "height": 328
+ },
+ "roles-phone": {
+  "svg": "roles-phone-f033819e.svg",
+  "width": 344,
+  "height": 400
+ },
+ "room": {
+  "width": 2400,
+  "height": 1990,
+  "variants": [
+   [
+    "room-a45c81f6-768.webp",
+    768,
+    637
+   ],
+   [
+    "room-a45c81f6-1440.webp",
+    1440,
+    1194
+   ],
+   [
+    "room-a45c81f6-2400.webp",
+    2400,
+    1990
+   ]
+  ]
+ },
+ "script": {
+  "width": 2400,
+  "height": 2870,
+  "variants": [
+   [
+    "script-dca3c32d-768.webp",
+    768,
+    918
+   ],
+   [
+    "script-dca3c32d-1440.webp",
+    1440,
+    1722
+   ],
+   [
+    "script-dca3c32d-2400.webp",
+    2400,
+    2870
+   ]
+  ]
+ },
+ "study": {
+  "svg": "study-c1d5ba40.svg",
+  "width": 960,
+  "height": 194
+ },
+ "study-phone": {
+  "svg": "study-phone-05478447.svg",
+  "width": 344,
+  "height": 436
+ },
+ "timing": {
+  "width": 1116,
+  "height": 293,
+  "variants": [
+   [
+    "timing-8ad18998-768.webp",
+    768,
+    202
+   ],
+   [
+    "timing-8ad18998-1116.webp",
+    1116,
+    293
+   ]
+  ]
+ },
+ "voice": {
+  "width": 2200,
+  "height": 1872,
+  "variants": [
+   [
+    "voice-da907a87-768.webp",
+    768,
+    653
+   ],
+   [
+    "voice-da907a87-1440.webp",
+    1440,
+    1225
+   ],
+   [
+    "voice-da907a87-2200.webp",
+    2200,
+    1872
+   ]
+  ]
+ }
+}

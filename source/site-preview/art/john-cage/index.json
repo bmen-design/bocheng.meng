@@ -1,0 +1,296 @@
+{
+ "cover": {
+  "width": 8000,
+  "height": 5176,
+  "variants": [
+   [
+    "cover-bf68e4dd-768.webp",
+    768,
+    497
+   ],
+   [
+    "cover-bf68e4dd-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "cover-bf68e4dd-3100.webp",
+    3100,
+    2006
+   ]
+  ]
+ },
+ "spread-01": {
+  "width": 8000,
+  "height": 5257,
+  "variants": [
+   [
+    "spread-01-34e0b367-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-01-34e0b367-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-01-34e0b367-4000.webp",
+    4000,
+    2629
+   ]
+  ]
+ },
+ "spread-02": {
+  "width": 8000,
+  "height": 5257,
+  "variants": [
+   [
+    "spread-02-31c7e75c-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-02-31c7e75c-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-02-31c7e75c-4000.webp",
+    4000,
+    2629
+   ]
+  ]
+ },
+ "spread-03": {
+  "width": 3500,
+  "height": 2300,
+  "variants": [
+   [
+    "spread-03-aef6d1b8-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-03-aef6d1b8-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-03-aef6d1b8-3100.webp",
+    3100,
+    2037
+   ]
+  ]
+ },
+ "spread-04": {
+  "width": 3500,
+  "height": 2300,
+  "variants": [
+   [
+    "spread-04-93e35fcc-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-04-93e35fcc-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-04-93e35fcc-3100.webp",
+    3100,
+    2037
+   ]
+  ]
+ },
+ "spread-05": {
+  "width": 3500,
+  "height": 2300,
+  "variants": [
+   [
+    "spread-05-57085621-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-05-57085621-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-05-57085621-3100.webp",
+    3100,
+    2037
+   ]
+  ]
+ },
+ "spread-06": {
+  "width": 3500,
+  "height": 2300,
+  "variants": [
+   [
+    "spread-06-c05c6914-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-06-c05c6914-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-06-c05c6914-3100.webp",
+    3100,
+    2037
+   ]
+  ]
+ },
+ "spread-07": {
+  "width": 3500,
+  "height": 2300,
+  "variants": [
+   [
+    "spread-07-c3d2033a-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-07-c3d2033a-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-07-c3d2033a-3100.webp",
+    3100,
+    2037
+   ]
+  ]
+ },
+ "spread-08": {
+  "width": 3500,
+  "height": 2300,
+  "variants": [
+   [
+    "spread-08-fdb0876c-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-08-fdb0876c-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-08-fdb0876c-3100.webp",
+    3100,
+    2037
+   ]
+  ]
+ },
+ "spread-09": {
+  "width": 3500,
+  "height": 2300,
+  "variants": [
+   [
+    "spread-09-d5d23059-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-09-d5d23059-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-09-d5d23059-3100.webp",
+    3100,
+    2037
+   ]
+  ]
+ },
+ "spread-10": {
+  "width": 3500,
+  "height": 2300,
+  "variants": [
+   [
+    "spread-10-87a7ac25-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-10-87a7ac25-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-10-87a7ac25-3100.webp",
+    3100,
+    2037
+   ]
+  ]
+ },
+ "spread-11": {
+  "width": 3500,
+  "height": 2300,
+  "variants": [
+   [
+    "spread-11-76e426c0-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-11-76e426c0-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-11-76e426c0-3100.webp",
+    3100,
+    2037
+   ]
+  ]
+ },
+ "spread-12": {
+  "width": 3500,
+  "height": 2300,
+  "variants": [
+   [
+    "spread-12-97cf569b-768.webp",
+    768,
+    505
+   ],
+   [
+    "spread-12-97cf569b-1440.webp",
+    1440,
+    946
+   ],
+   [
+    "spread-12-97cf569b-3100.webp",
+    3100,
+    2037
+   ]
+  ]
+ },
+ "studies": {
+  "width": 3024,
+  "height": 4032,
+  "variants": [
+   [
+    "studies-913d7a70-768.webp",
+    768,
+    1024
+   ],
+   [
+    "studies-913d7a70-1440.webp",
+    1440,
+    1920
+   ],
+   [
+    "studies-913d7a70-2304.webp",
+    2304,
+    3072
+   ]
+  ]
+ }
+}

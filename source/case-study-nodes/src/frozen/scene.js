@@ -382,32 +382,55 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
       }
     }
     camera.advance(dt,focusPoint,framePoints,entryFrame,visibleWorks,frame.previewId);
-    // Fit the resting flower first. Only its petal positions unfold, so the
-    // hub, camera distance, mark sizes and strokes keep their reading frame.
+    // Fit the resting flower first so the camera never chases the opening.
     if (frame.revealProgress < 1 && focusPoint) {
       const hubIndex = frame.nodes.findIndex(n => n.id === frame.focusedId);
       const hub = frame.nodes[hubIndex], center = place(hubIndex);
       const hx = hub.x + center.dx, hy = hub.y + center.dy, hz = center.z + center.dz;
+      const drift = frame.openingDrift;
+      if (frame.fitOpeningCaptions) center.captionDestination = project(hx,hy,hz);
       for (let i = 0; i < frame.nodes.length; i++) {
         const n = frame.nodes[i];
         if (parents.get(n.id) !== hub.id) continue;
         const pose = place(i);
         if (frame.fitOpeningCaptions)
           pose.captionDestination = project(n.x+pose.dx,n.y+pose.dy,pose.z+pose.dz);
-        const delay = .14 * seed(n.id);
-        const t = clamp((frame.revealProgress-delay)/(1-delay),0,1);
+        // The reader can give each stem its own start and duration, without
+        // moving the endpoints used by the camera and caption fitter above.
+        const delay = n.unfoldDelay ?? .14 * seed(n.id);
+        const duration = n.unfoldDuration ?? (1-delay);
+        const t = clamp((frame.revealProgress-delay)/duration,0,1);
         // The homepage leaf accelerates, opens out along its stem, then
         // settles into its authored angle. Stagger the tips of this flower.
-        const extent = 1 - (1+4*t)*(1-t)**4;
-        const turn = -67*Math.PI/180 * (1-t)**5;
+        // Each stem flexes a little past its resting angle. Both the bend
+        // and its velocity reach zero before the reading orbit takes over.
+        const variation = seed(n.id), crest = .59 + .14*variation;
+        const flex = (drift?.strength ?? 0) * smoothStep(.2,crest,t) * (1-smoothStep(crest,1,t));
+        const extent = 1 - (1+4*t)*(1-t)**4 + .035*flex;
+        const turn = -67*Math.PI/180 * (1-t)**5 + (.032 + .032*variation)*flex;
         const cos = Math.cos(turn), sin = Math.sin(turn);
         const x = n.x+pose.dx-hx, y = n.y+pose.dy-hy;
-        pose.dx = hx + (x*cos-y*sin)*extent - n.x;
-        pose.dy = hy + (x*sin+y*cos)*extent - n.y;
+        pose.dx = hx + (x*cos-y*sin)*extent - n.x + (drift?.x ?? 0);
+        pose.dy = hy + (x*sin+y*cos)*extent - n.y + (drift?.y ?? 0);
         pose.dz = lerp(hz,pose.z+pose.dz,extent) - pose.z;
         pose.reveal = Math.min(1,t*6);
         pose.captionReveal = smoothStep(.45,.8,t);
       }
+      // Move the hub last. Children inherit its resting pose in place().
+      if (drift) {
+        center.dx += drift.x;
+        center.dy += drift.y;
+      }
+    }
+    // Decorative ink yields to the moving text without adding a label backing
+    // or shifting a clickable chapter. Keep a trace of line under each name.
+    function captionClearance(x,y) {
+      let distance = 10;
+      for (const box of frame.captionBounds) {
+        const d = Math.max(box.x-x, x-box.x-box.w, box.y-y, y-box.y-box.h);
+        distance = Math.min(distance,d);
+      }
+      return smoothStep(-2,6,distance);
     }
     const projected = frame.nodes.map((n,index) => {
       const {dx,dy,z,dz,reveal,captionReveal} = place(index);
@@ -423,6 +446,9 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
         node.captionReveal = captionReveal;
       }
       if (n.fadeNearCamera) node.depthOpacity *= nearInk(p.scale);
+      if (frame.captionBounds && n.behindCaption) {
+        node.depthOpacity *= captionClearance(p.x,p.y);
+      }
       if (frame.focusedId && (n.id===frame.focusedId || n.kind==='person' || n.parentId===frame.focusedId)) {
         const final = camera.projectDestination(entryFrame?.worlds.get(n.id)??world);
         if (final) node.focusDestination = {...final,r:projectedRadius(n.restRadius??n.r,final)};
@@ -442,6 +468,7 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
       } else if (n.label) delete node.label;
       return node;
     });
+    frame.branchMotion?.advance(projected,poses,dt,frame);
     // Draw distant marks first. Keep the data's original order for edges and
     // for marks sharing a depth, including each focus ring and its backing.
     targets = projected.slice().sort((a,b) => a.z - b.z);
@@ -544,6 +571,7 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
         }
       } else handles=stemControls(start,end,directions,variation,chord*unit,bendScale,opening,unit);
       const wire = sampleWire(start,...handles,end,camera.project);
+      frame.branchMotion?.bend(a,b,wire);
       if (frame.focusedId && a.opacity*b.opacity>.04) {
         layoutPaths.push({source:a.id,target:b.id,kind:projectStem ? 'hint' : e.kind,points:wire.points});
       }
@@ -583,6 +611,14 @@ export function createScene(canvas, data, onBackend, {screenSpaceMarks = false} 
       if (edge.fadeNearCamera) {
         edgeBuffer[offset+11] *= nearInk(startScale);
         edgeBuffer[offset+15] *= nearInk(endScale);
+      }
+      if (frame.captionBounds && edge.behindCaption) {
+        edgeBuffer[offset+11] *= .18 + .82*captionClearance(ax,ay);
+        edgeBuffer[offset+15] *= .18 + .82*captionClearance(bx,by);
+      }
+      if (frame.stemOpacity) {
+        edgeBuffer[offset+11] *= frame.stemOpacity(edge,u);
+        edgeBuffer[offset+15] *= frame.stemOpacity(edge,v);
       }
       edgeBuffer[offset+16] = source[j+16];
       edgeBuffer[offset+17] = source[j+17] * clipScaleY;

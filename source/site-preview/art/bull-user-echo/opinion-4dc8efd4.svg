@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="960" height="244" font-family="Helvetica Neue, Arial, sans-serif">
+<title>One review with two opinions</title>
+<rect x="0" y="0" width="960" height="244" rx="0" fill="#fafcfe"/>
+<rect x="24" y="26" width="358" height="192" rx="7" fill="#e8eef7"/>
+<text x="203" y="102" text-anchor="middle" font-size="22" fill="#192b42" font-weight="400">One review</text>
+<text x="203" y="146" text-anchor="middle" font-size="28" fill="#192b42" font-weight="500">“Charges fast, runs hot.”</text>
+<path d="M382 122H438V70h56m-56 52v52h56" stroke="#7f9dbf" fill="none" stroke-width="2"/>
+<rect x="494" y="26" width="442" height="88" rx="7" fill="#e0edff"/>
+<text x="519" y="80" text-anchor="start" font-size="27" fill="#0f54b7" font-weight="500">Speed</text>
+<text x="908" y="79" text-anchor="end" font-size="23" fill="#0f54b7" font-weight="400">Positive mention</text>
+<rect x="494" y="130" width="442" height="88" rx="7" fill="#ffe6ec"/>
+<text x="519" y="184" text-anchor="start" font-size="27" fill="#ae2d54" font-weight="500">Heat</text>
+<text x="908" y="183" text-anchor="end" font-size="23" fill="#ae2d54" font-weight="400">Negative mention</text>
+</svg>

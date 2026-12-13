@@ -6,36 +6,75 @@
   pointer-events: none;
 }
 .site-shell .owner-toolbar {
+  --toolbar-highlight: #584c4b22; /* Original gray2 (#E0DBDA) over the page, with glass. */
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
 }
-.shell-path {
-  min-inline-size: 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
+.site-shell .owner-toolbar .c-bUIkFP,
+.site-shell .owner-toolbar button.c-bUIkFP:active {
+  background-color: var(--toolbar-glass);
+  color: var(--colors-link);
 }
-.shell-path::-webkit-scrollbar { display: none; }
-.shell-trail, .shell-action {
+.site-shell .shell-trail > .c-bUIkFP[aria-current]:not(.owner-name) {
+  background-color: var(--toolbar-highlight);
+  color: var(--colors-foreground);
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-shell .owner-toolbar :is(.c-bUIkFP:hover, .owner-account:hover + .shell-trail .owner-name,
+                                .shell-action:hover .c-bUIkFP) {
+    background-color: var(--toolbar-highlight);
+    color: var(--colors-foreground);
+  }
+}
+.shell-path, .shell-trail, .shell-action {
   display: flex;
   align-items: center;
   gap: var(--snap-gap);
 }
-.shell-trail {
-  direction: ltr;
-  width: max-content;
-  min-width: 100%;
+.shell-path {
+  min-inline-size: 0;
+  gap: var(--layout-column-gap);
 }
-/* Begin each path at its root. Overflow scrolls toward the current project. */
-.shell-path { direction: ltr; }
-.shell-trail > * { flex: none; touch-action: pan-x; }
-.shell-action { justify-self: end; }
-.shell-path a, .shell-action button { pointer-events: auto; }
-.site-shell .owner-account { pointer-events: none; }
-.site-shell .owner-account > * { pointer-events: auto; }
+.site-shell .owner-account { flex: none; pointer-events: auto; }
 .site-shell .owner-account img { width: 100%; height: 100%; object-fit: cover; }
+.shell-trail {
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-padding-inline: 20px;
+  pointer-events: auto;
+}
+.shell-trail::-webkit-scrollbar { display: none; }
+.shell-trail > * { flex: none; }
+.shell-trail[data-overflow] {
+  --edge-mask: linear-gradient(to right, transparent, black var(--fade-left),
+    black calc(100% - var(--fade-right)), transparent);
+  -webkit-mask-image: var(--edge-mask);
+  mask-image: var(--edge-mask);
+  /* Keep the glass visible across the masked strip's backdrop boundary. */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.shell-action { justify-self: end; }
+.site-shell .shell-action .c-bUIkFP { pointer-events: auto; }
 .site-shell .owner-toolbar [hidden] { display: none; }
 .site-shell .shell-project-title { cursor: default; }
+.site-shell .shell-path a:focus-visible {
+  outline: 1px solid var(--branch-accent, #448cff);
+  outline-offset: -1px;
+}
+html[data-branch="green"] { --branch-accent: #00dd95; }
+html[data-branch="blue"] { --branch-accent: #448cff; }
+
+/* Direct visitors get the full opening. A visitor from the map has already
+   explored this branch, so bring the first plate into the initial view. */
+html[data-from-map] [data-layout-study] .case-hero {
+  height: clamp(280px, 44svh, 480px);
+}
+html[data-from-map] .case-hero iframe {
+  mask-image: linear-gradient(black calc(100% - 16px), transparent);
+}
 
 :is(.home-page > #__next, #__next:has(> main[data-layout-study])) {
   --layout-page-inset: 20px;
@@ -50,15 +89,23 @@
   :is(.owner-toolbar, .shell-trail, .shell-action) {
   column-gap: 4px;
 }
-:is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-account {
-  column-gap: var(--layout-column-gap);
-}
 :is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-toolbar {
   align-content: start;
   padding-block-start: max(var(--layout-toolbar-top), env(safe-area-inset-top, 0px));
 }
 :is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-toolbar .c-bUIkFP {
   font-size: var(--layout-label-size);
+  padding-inline: 12px;
+  column-gap: 4px;
+}
+.shell-trail sup {
+  font: inherit;
+  font-size: .83em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: inherit;
+  position: relative;
+  top: -.4em;
 }
 @media (max-width: 520px) {
   :is(.home-page > #__next, #__next:has(> main[data-layout-study])) {
@@ -84,12 +131,11 @@
 
 @media (max-width: 840px) {
   .site-shell[data-case-topbar]:not(:has(+ [data-layout-study])) { background-color: var(--colors-background); }
-  .site-shell .shell-path {
-    inline-size: max-content;
-    max-inline-size: 100%;
-    justify-self: start;
-    pointer-events: auto;
-    scroll-snap-type: x proximity;
-  }
-  .shell-trail > * { scroll-snap-align: start; }
+}
+
+/* Keep the original colours over the page and enough contrast when
+   a dark photograph passes behind a floating breadcrumb. */
+.site-shell[data-case-topbar] .owner-toolbar {
+  --toolbar-glass: rgb(232 228 227 / 86%);
+  --toolbar-highlight: rgb(221 216 215 / 87%);
 }

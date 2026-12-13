@@ -1,5 +1,22 @@
 const turn = 2*Math.PI;
 
+// Nudge neighbouring skills apart on their own arc. The sine changes sign
+// continuously if a dragged tip passes a sibling. Preserve each stem's length.
+export function skillTurn(center, tip, siblings) {
+  const x=tip.x-center.x, y=tip.y-center.y;
+  const radius=Math.hypot(x,y);
+  if (radius<1) return 0;
+  let angle=0;
+  for (const other of siblings) {
+    if (tip===other || other.parentId!==tip.parentId) continue;
+    const u=other.x-center.x, v=other.y-center.y;
+    const area=radius*Math.max(1,Math.hypot(u,v));
+    const cosine=(x*u+y*v)/area;
+    if (cosine>.4) angle+=(u*y-v*x)/area * (cosine-.4)**2 * (other.introExtent ?? 1);
+  }
+  return .29*Math.tanh(9*angle)*(tip.introExtent ?? 1);
+}
+
 // A hub shares its seed with all its tips. Variation belongs to the individual
 // tip. All distances are local to the hub and use the input coordinate units.
 export function flowerOffset(sourceX, sourceY, sourceZ, targetX, targetY, targetZ, seed, variation, strength = 1) {
@@ -21,8 +38,10 @@ export function flowerOffset(sourceX, sourceY, sourceZ, targetX, targetY, target
   const phase = lobes*angle + .72*Math.sin(angle+.8) + .28*Math.sin(2*angle-heading);
   const crest = Math.cos(phase);
   const tip = 2*variation-1;
-  const bend = -.15*Math.sin(phase)*latitude;
-  const radial = 1 + latitude*(.082*crest+.033*Math.cos(angle-.6)) + .023*tip;
+  // Offset the long tips slightly in the direction of the curl. Varying
+  // reach more than angle keeps a little sky between adjacent filaments.
+  const bend = (.055*crest - .10*Math.sin(phase))*latitude;
+  const radial = 1 + latitude*(.128*crest+.045*Math.cos(angle-.6)) + .035*tip;
   const du = radial*(u*Math.cos(bend)-v*Math.sin(bend)) - u;
   const dv = radial*(v*Math.cos(bend)+u*Math.sin(bend)) - v;
   const lift = reach*(.037*Math.sin(2*angle+.4*crest)+.017*tip)
@@ -145,7 +164,7 @@ export function createPetalClearance() {
       const reach=Math.hypot(n.homeX-parent.homeX,n.homeY-parent.homeY,n.branchDepthOffset);
       if (reach<.01 || n.x+rx<0 || n.x-rx>width || n.y+ry<0 || n.y-ry>height) continue;
       const nearby=[], neighbours=siblings.get(n.branchParent) ?? [];
-      const gap=n.kind==='project-hint' ? 5 : 4;
+      const gap=n.kind==='project-hint' ? 5 : 5 + (width < 600 ? 5 : 11)*(n.photoReveal ?? 1);
       const margin=Math.max(42,Math.min(110,3*Math.max(rx,ry)+28));
       function avoid(o) {
         const dx=o.x-n.x, dy=o.y-n.y, w=rx+o.rx+gap, h=ry+o.ry+gap;
@@ -153,6 +172,8 @@ export function createPetalClearance() {
           nearby.push({left:dx-w,right:dx+w,top:dy-h,bottom:dy+h});
       }
       for (const o of obstacles) avoid(o);
+      // The skill and its tips both grow on hover, including when viewed edge-on.
+      if (n.ringWeight>0 || n.photoReveal>0) avoid(extent(parent));
       const bx=n.x-parent.x, by=n.y-parent.y;
       function obstruction(x,y) {
         let cost=0;
@@ -172,8 +193,13 @@ export function createPetalClearance() {
       }
       const fan=spread.get(n);
       const within=(v,lo,hi)=>Math.max(Math.min(0,lo),Math.min(Math.max(0,hi),v));
-      const wantedX=within(fan?.x??0,rx+3-n.x,width-rx-3-n.x);
-      const wantedY=within(fan?.y??0,ry+3-n.y,height-ry-3-n.y);
+      // A spoke turning into the camera can almost disappear. Let its
+      // photograph keep a short, visible stem even in that projection.
+      const distance=Math.hypot(bx,by);
+      const minReach=parent.r + n.r + (width<600 ? 26 : 42);
+      const push=Math.max(0,minReach-distance)*(n.photoReveal??0)/Math.max(1,distance);
+      const wantedX=within((fan?.x??0)+bx*push,rx+3-n.x,width-rx-3-n.x);
+      const wantedY=within((fan?.y??0)+by*push,ry+3-n.y,height-ry-3-n.y);
       let bestX=wantedX,bestY=wantedY;
       if (obstruction(wantedX,wantedY)>.01) {
         let best=Infinity;

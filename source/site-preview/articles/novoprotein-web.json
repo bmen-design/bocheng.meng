@@ -1,0 +1,156 @@
+{
+  "facts": [
+    [
+      "Client",
+      "Novoprotein"
+    ],
+    [
+      "Studio",
+      "N/A Design"
+    ],
+    [
+      "Homepage design",
+      "Bocheng Meng"
+    ],
+    [
+      "Format",
+      "Desktop 1440 px and mobile 390 px"
+    ]
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "paragraphs": [
+        "After Zack Luo and I finished Novoprotein’s [visual identity](/work/novoprotein-identity/), the client asked to see it on the web. I made a homepage prototype at two sizes and brought both pages from HTML into Figma."
+      ],
+      "rows": [
+        [
+          {
+            "art": "opening",
+            "alt": "Two versions of the homepage with the orange wordmark, a ribbon illustration and a search field. On the phone, the field sits below the illustration.",
+            "caption": "The category and search fields share a row on desktop and stack on a phone.",
+            "link": [
+              "View the full desktop page.",
+              "desktop"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "visitors",
+      "label": "Three ways in",
+      "paragraphs": [
+        "A scientist with a product name can go straight to search. A project lead can start with Services. I gave Quality its own link in the main menu so buyers could check certifications before getting in touch."
+      ],
+      "rows": [
+        [
+          {
+            "art": "visitors",
+            "alt": "A lab scientist looking for a product, a project lead looking for a service and a buyer checking quality standards.",
+            "mobile": "visitors-phone"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "browse",
+      "label": "Browsing the catalogue",
+      "paragraphs": [
+        "I put research areas before the product list. On a wide screen the five areas sit beside a short description of the selected one. On a phone they become a row of tabs above it."
+      ],
+      "rows": [
+        [
+          {
+            "art": "routes",
+            "alt": "Desktop research area selector and a row of four illustrated product cards."
+          },
+          {
+            "art": "routes-phone",
+            "alt": "The same research areas arranged in a horizontal row above the description.",
+            "mobile": "routes-mobile-short"
+          }
+        ],
+        [
+          {
+            "art": "catalogue",
+            "alt": "A selected orange category tab, one large protein illustration and links to the product groups below."
+          },
+          {
+            "art": "catalogue-phone",
+            "alt": "The category tabs continue off the right edge of the phone. The links below the illustration wrap onto several lines."
+          }
+        ]
+      ],
+      "layout": {
+        "0": "proportional",
+        "1": "proportional"
+      }
+    },
+    {
+      "id": "services",
+      "label": "One photograph",
+      "paragraphs": [
+        "Four more cards would have looked too much like the products above. I used a single photograph for all four services. Hover over a column and its title and link come forward. The phone layout gives one service the full width."
+      ],
+      "rows": [
+        [
+          {
+            "art": "services",
+            "alt": "Desktop services banner with four headings over a laboratory photograph. The first heading is active."
+          },
+          {
+            "art": "services-phone",
+            "alt": "Vertical crop of the same photograph with one service title and a link."
+          }
+        ]
+      ],
+      "layout": {
+        "0": "proportional"
+      }
+    },
+    {
+      "id": "details",
+      "label": "Type and controls",
+      "paragraphs": [
+        "I kept Orbitron’s square letters for the largest headings and used IBM Plex Serif for product names. The controls use Noto Sans. A tab turns orange when you select it, and the same orange appears when you hover over a button."
+      ],
+      "rows": [
+        [
+          {
+            "art": "type",
+            "alt": "Colour swatches, spacing and type samples for desktop and mobile, including the two headline sizes."
+          }
+        ],
+        [
+          {
+            "art": "controls",
+            "alt": "Search fields, buttons in their default and hover states, category tabs and the mobile enquiry form."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "enquiry",
+      "label": "Quick Inquiry",
+      "paragraphs": [
+        "I put the enquiry form on the page itself. On desktop it sits beside a faint version of the opening illustration. On mobile the heading moves above the form and the two name fields get a line each."
+      ],
+      "rows": [
+        [
+          {
+            "art": "lower",
+            "alt": "The Quick Inquiry section with a message field and an orange Submit button.",
+            "caption": "Quick Inquiry at the foot of the homepage.",
+            "link": [
+              "View the full mobile page.",
+              "phone"
+            ],
+            "mobile": "lower-phone"
+          }
+        ]
+      ]
+    }
+  ]
+}

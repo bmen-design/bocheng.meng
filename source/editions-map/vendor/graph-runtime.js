@@ -1,5 +1,7 @@
 /* Shopify Editions Fall 2026 graph simulation, public build 5204604. Standalone edition with frame identifiers and local rendering. */
 
+import {restingBranchBlue, restingBranchGreen, activeBranchBlue, activeBranchGreen, blueTip} from '../branch-colours.js?v=72d2189d';
+
 // local/frame-D9XWMqrL.js
 var a = 16;
 var c = 12;
@@ -411,28 +413,26 @@ var f = {
 };
 var h2 = /^color\(\s*display-p3\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+)(%?))?\s*\)$/i;
 var s = m(o.blue.displayP3);
-const restingBranchGreen = [0.38, 0.89, 0.635];
-const activeBranchBlue = [0.51, 0.49, 1];
-const activeBranchGreen = [0.4975, 0.9331, 0.5992];
 const greenBranchInk = `color(display-p3 ${restingBranchGreen.join(" ")} / 0.4)`;
+const blueBranchInk = `color(display-p3 ${restingBranchBlue.join(" ")} / 0.4)`;
 var b2 = {
-  inkColor: "color(display-p3 0.2187 0.2992 0.9102)",
+  inkColor: `color(display-p3 ${restingBranchBlue.join(" ")})`,
   hoverColor: `color(display-p3 ${activeBranchGreen.join(" ")} / 0.4)`,
-  sectionColor: "color(display-p3 0.4093 0.4751 0.9644)",
-  updateColor: "color(display-p3 0.2578 0.3231 0.8094)",
+  sectionColor: `color(display-p3 ${restingBranchBlue.join(" ")})`,
+  updateColor: `color(display-p3 ${blueTip.join(" ")})`,
   featuredColor: "#00ffdf",
   glowStrength: 1,
   imageStrokeColor: "color(display-p3 1 1 1 / 0.4)",
   sectionRingColor: "color(display-p3 1 1 1 / 0.75)",
-  tetherStartColor: "color(display-p3 0.4093 0.4751 0.9644)",
-  tetherEndColor: "color(display-p3 0.4093 0.4751 0.9644 / 0.4)",
+  tetherStartColor: `color(display-p3 ${restingBranchBlue.join(" ")} / 0.5)`,
+  tetherEndColor: blueBranchInk,
   relatedColor: "color(display-p3 0.7596 0.788 1)",
-  sectionInk1: "color(display-p3 0.1078 0.4878 0.8202)",
+  sectionInk1: `color(display-p3 ${restingBranchBlue.join(" ")})`,
   sectionInk2: greenBranchInk,
-  sectionInk3: "color(display-p3 0.4199 0.5707 0.9855 / 0.4)",
-  sectionInk1End: "color(display-p3 0.4093 0.4751 0.9644 / 0.4)",
+  sectionInk3: blueBranchInk,
+  sectionInk1End: blueBranchInk,
   sectionInk2End: greenBranchInk,
-  sectionInk3End: "color(display-p3 0.4093 0.4751 0.9644 / 0.4)",
+  sectionInk3End: blueBranchInk,
   tetherWidth: 1,
   relatedWidth: 0.75 * 0.6,
   relatedHoverWidth: 0.75,
@@ -750,6 +750,13 @@ var wo = class {
     };
     this.frame.nodeGreen = this.#greenMarks = new Uint8Array(n2 + 1);
     this.#classifyMarks();
+    // The shared root has no branch of its own. Colour each green stem
+    // and its travelling glints from the destination, retaining the ramp.
+    for (const link of this.links) {
+      if (link.from !== this.#d || !this.isGreen(link.to)) continue;
+      link.green = true;
+      link.ink = link.inkEnd = this.#s.sectionInks[1];
+    }
     // Only opted-in background stems share the accent palette.
     const decorativeStems = new Map();
     for (const link of this.links) {
@@ -1605,6 +1612,40 @@ var xe = {
   hoverFadeDuration: 0.3,
   sectionRingStagger: 0.02
 };
+// Both the simulation's direction tips and the inline work tips bloom in
+// clockwise order. Freeze the order on entry, even as the map rotates.
+class SectionBloom {
+  static radius = l;
+  #rings = new Map();
+  #order = [];
+  set(tips, time, stagger) {
+    const schedule = (order, target) => {
+      // Keep a readable sweep even when the flower has dozens of tips.
+      const gap = Math.min(stagger, (target ? .21 : .07) / Math.max(1, order.length-1));
+      for (const [rank, id] of order.entries()) {
+        const alpha = this.weight(id);
+        const offset = (target ? rank : order.length-1-rank)*gap;
+        this.#rings.set(id, {alpha, alphaFrom:alpha, alphaTarget:target, alphaStartedAt:time + offset});
+      }
+    };
+    schedule(this.#order, 0);
+    this.#order = tips.map(({id,dx,dy}) => {
+      const turn = (Math.atan2(dy,dx) + Math.PI/2) / (Math.PI*2);
+      return {id, angle:turn - Math.floor(turn)};
+    }).sort((a,b) => a.angle - b.angle || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).map(tip => tip.id);
+    schedule(this.#order, 1);
+  }
+  step(time, duration, output) {
+    let moving = false;
+    for (const [id, ring] of this.#rings) {
+      moving = zt(ring, ring.alphaTarget, time, ring.alphaTarget ? duration : .7*duration) || moving;
+      if (!ring.alphaTarget && !ring.alpha) this.#rings.delete(id);
+      else if (output) output[id] = ring.alpha;
+    }
+    return moving;
+  }
+  weight(id) { return this.#rings.get(id)?.alpha ?? 0; }
+}
 var To = class {
   neighbors;
   nodes;
@@ -1629,8 +1670,7 @@ var To = class {
   #r = -1;
   #h;
   #f = /* @__PURE__ */ new Map();
-  #c = /* @__PURE__ */ new Map();
-  #l = [];
+  #bloom = new SectionBloom();
   #d = [];
   #s = [];
   #g;
@@ -1689,7 +1729,7 @@ var To = class {
     let n2 = zt(this.#t, this.#e >= 0 && this.#e !== this.#r ? 1 : 0, i3, t3 ? 0 : this.settings.hoverFadeDuration);
     n2 = Vn(this.#f, this.#e, i3, t3 ? 0 : this.settings.hoverFadeDuration) || n2;
     for (const [a4, o2] of this.#f) this.rings[a4] = o2.alpha;
-    for (const [a4, o2] of this.#c) n2 = zt(o2, o2.alphaTarget, i3, t3 ? 0 : this.settings.hoverFadeDuration) || n2, o2.alphaTarget === 0 && o2.alpha === 0 ? this.#c.delete(a4) : this.sectionRings[a4] = o2.alpha;
+    n2 = this.#bloom.step(i3, t3 ? 0 : this.settings.hoverFadeDuration, this.sectionRings) || n2;
     for (const [a4, o2] of this.connections) {
       if (n2 = zt(o2, o2.active ? 1 : 0, i3, t3 ? 0 : this.settings.hoverFadeDuration) || n2, !o2.active && o2.alpha === 0) {
         this.connections.delete(a4);
@@ -1730,26 +1770,11 @@ var To = class {
       });
     }
   }
-  #m(t3, s3, i3, n2) {
-    const a4 = (o2, h4, r3) => {
-      const c3 = this.#c.get(o2) ?? {
-        alpha: 0,
-        alphaFrom: 0,
-        alphaTarget: 0,
-        alphaStartedAt: i3
-      };
-      c3.alphaFrom = c3.alpha, c3.alphaTarget = h4, c3.alphaStartedAt = i3 + r3, this.#c.set(o2, c3);
-    };
-    for (const [o2, h4] of this.#l.entries()) this.#c.get(h4)?.alphaTarget === 1 && a4(h4, 0, o2 * n2);
-    this.#l = t3 < 0 ? [] : this.#S(t3, s3);
-    for (const [o2, h4] of this.#l.entries()) a4(h4, 1, o2 * n2);
-  }
-  #S(t3, s3) {
-    const i3 = s3[t3 * k], n2 = s3[t3 * k + 1], a4 = (o2) => {
-      const r3 = (Math.atan2(s3[o2 * k + 1] - n2, s3[o2 * k] - i3) + Math.PI / 2) / (Math.PI * 2);
-      return r3 - Math.floor(r3);
-    };
-    return [...this.neighbors[t3] ?? []].sort((o2, h4) => a4(o2) - a4(h4) || o2 - h4);
+  #m(anchor, positions, time, stagger) {
+    const tips = Array.from(this.neighbors[anchor] ?? [], id => ({
+      id, dx:positions[id*k] - positions[anchor*k], dy:positions[id*k+1] - positions[anchor*k+1]
+    }));
+    this.#bloom.set(tips, time, stagger);
   }
   related(t3, s3, i3) {
     const n2 = this.neighbors[t3] ?? [];
@@ -4923,9 +4948,7 @@ function Qs2(a4) {
   return a4.reduced || a4.journey || a4.sectionId !== a4.firstSectionId || t3.label >= 1 ? 0 : 1 - r(a2(t3.scroll, _t, _t + Js2));
 }
 var ti = 0.35;
-var ct2 = 5;
-var si = 5;
-var ii = 2.5;
+const ambientBloomDuration = 2.15;
 var Nt2 = [];
 var ei = [];
 var Ct = 3;
@@ -4974,10 +4997,12 @@ var bi2 = class {
   }
   ambientSections = false;
   ambientSectionIndices;
+  #lastAmbient = -1;
+  #repeatedAmbient = false;
   #n;
   #e = null;
-  #s = ct2;
-  #h = 0;
+  #nextBloomAt = null;
+  #bloomEndsAt = 0;
   #c = false;
   #i;
   #l;
@@ -5379,7 +5404,7 @@ var bi2 = class {
   step(t3) {
     const s3 = Number.isFinite(t3) && t3 > 0 ? Math.min(t3, 0.05) : 0;
     if (this.#m += s3, this.#d) {
-      this.glow.clear(), this.#s = this.simulation.time + ct2, this.#c && (this.#U(-1), this.relations.step(true, this.simulation.positions, this.simulation.time));
+      this.glow.clear(), this.#nextBloomAt = null, this.#c && (this.#U(-1), this.relations.step(true, this.simulation.positions, this.simulation.time));
       const u3 = this.simulation.warming;
       u3 && !this.#X() && this.simulation.warm() && (this.simulation.spreadHome(this.#r), this.#F.reset()), u3 || this.intro.step(t3 * ot, this.simulation.positions, this.reducedMotion), this.#v = this.#J();
       const f3 = this.pluck.step(s3);
@@ -5401,12 +5426,28 @@ var bi2 = class {
     const l2 = !this.reducedMotion && (this.simulation.settings.orbitOn || this.simulation.settings.driftOn || this.flow.settings.flowOn);
     return o2 || !this.intro.done || this.#b < 1 || e3 || n2 || h4 || r3 || this.simulation.hoverEasing || this.simulation.time < this.#j || l2 || this.#z && this.#I.animating(this.#m, this.#k) || i3;
   }
-  #ot(t3) {
-    const s3 = this.simulation.pointer, i3 = s3 !== this.#e || this.#x.hovered >= 0 || this.simulation.dragging >= 0;
-    if (this.#e = s3, !(this.ambientSections && !this.reducedMotion && this.intro.done && !this.scene.active && !this.#i && !this.#a) || i3) return this.#s = t3 + ct2, this.#U(-1), false;
-    if (t3 >= this.#h && this.#U(-1), t3 >= this.#s) {
-      const n2 = (this.ambientSectionIndices ?? this.#n).filter((h4) => h4 !== this.relations.ambientSection);
-      this.#U(n2[Math.floor(Math.random() * n2.length)] ?? -1), this.#h = t3 + ii, this.#s = t3 + si;
+  #ot(now) {
+    const pointer = this.simulation.pointer;
+    const interacting = pointer !== this.#e || this.#x.hovered >= 0 || this.simulation.dragging >= 0;
+    this.#e = pointer;
+    if (!this.ambientSections || this.reducedMotion || !this.intro.done || this.scene.active || this.#i || this.#a || interacting) {
+      this.#nextBloomAt = null;
+      this.#U(-1);
+      return false;
+    }
+    // Sample once when the map goes quiet, then leave longer pauses between blooms.
+    this.#nextBloomAt ??= now + 4 + Math.random() * 4;
+    if (this.#c && now >= this.#bloomEndsAt) this.#U(-1);
+    if (now >= this.#nextBloomAt) {
+      const choices = this.ambientSectionIndices ?? this.#n;
+      // With two branches, excluding the last pick every time forces alternation.
+      const pool = this.#repeatedAmbient && choices.length > 1 ? choices.filter(id => id !== this.#lastAmbient) : choices;
+      const next = pool[Math.floor(Math.random() * pool.length)] ?? -1;
+      this.#repeatedAmbient = next === this.#lastAmbient;
+      this.#lastAmbient = next;
+      this.#U(next);
+      this.#bloomEndsAt = now + ambientBloomDuration;
+      this.#nextBloomAt = now + 8 + Math.random() * 8;
     }
     return true;
   }
@@ -5784,6 +5825,7 @@ function u2(o2) {
   };
 }
 export {
+  SectionBloom,
   restingBranchGreen,
   activeBranchBlue,
   activeBranchGreen,

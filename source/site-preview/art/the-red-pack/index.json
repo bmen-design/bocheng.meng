@@ -1,0 +1,184 @@
+{
+ "case": {
+  "width": 1128,
+  "height": 535,
+  "variants": [
+   [
+    "case-c1d241a8-768.webp",
+    768,
+    364
+   ],
+   [
+    "case-c1d241a8-1128.webp",
+    1128,
+    535
+   ]
+  ]
+ },
+ "controls": {
+  "width": 2660,
+  "height": 2160,
+  "variants": [
+   [
+    "controls-ad1aa08d-2660.webp",
+    2660,
+    2160
+   ]
+  ]
+ },
+ "flight": {
+  "video": "flight-feafb0ed.mp4",
+  "width": 3440,
+  "height": 1440,
+  "poster": "flight-still"
+ },
+ "flight-still": {
+  "width": 3440,
+  "height": 1440,
+  "variants": [
+   [
+    "flight-still-bfdf955a-2100.webp",
+    2100,
+    879
+   ]
+  ]
+ },
+ "humidity": {
+  "width": 752,
+  "height": 501,
+  "variants": [
+   [
+    "humidity-7de14e7a-752.webp",
+    752,
+    501
+   ]
+  ]
+ },
+ "icons": {
+  "width": 2110,
+  "height": 639,
+  "variants": [
+   [
+    "icons-f97641ab-768.webp",
+    768,
+    233
+   ],
+   [
+    "icons-f97641ab-1440.webp",
+    1440,
+    436
+   ],
+   [
+    "icons-f97641ab-2110.webp",
+    2110,
+    639
+   ]
+  ]
+ },
+ "journey": {
+  "width": 971,
+  "height": 464,
+  "variants": [
+   [
+    "journey-3d4d6b33-768.webp",
+    768,
+    367
+   ],
+   [
+    "journey-3d4d6b33-971.webp",
+    971,
+    464
+   ]
+  ]
+ },
+ "module": {
+  "width": 1128,
+  "height": 536,
+  "variants": [
+   [
+    "module-bde0da3f-768.webp",
+    768,
+    365
+   ],
+   [
+    "module-bde0da3f-1128.webp",
+    1128,
+    536
+   ]
+  ]
+ },
+ "plant-window": {
+  "width": 1573,
+  "height": 907,
+  "variants": [
+   [
+    "plant-window-deb92c1e-768.webp",
+    768,
+    443
+   ],
+   [
+    "plant-window-deb92c1e-1440.webp",
+    1440,
+    830
+   ],
+   [
+    "plant-window-deb92c1e-1573.webp",
+    1573,
+    907
+   ]
+  ]
+ },
+ "readout": {
+  "width": 1573,
+  "height": 908,
+  "variants": [
+   [
+    "readout-f322f2af-768.webp",
+    768,
+    443
+   ],
+   [
+    "readout-f322f2af-1440.webp",
+    1440,
+    831
+   ],
+   [
+    "readout-f322f2af-1573.webp",
+    1573,
+    908
+   ]
+  ]
+ },
+ "wall": {
+  "width": 971,
+  "height": 464,
+  "variants": [
+   [
+    "wall-d51b1d21-768.webp",
+    768,
+    367
+   ],
+   [
+    "wall-d51b1d21-971.webp",
+    971,
+    464
+   ]
+  ]
+ },
+ "wordmark": {
+  "width": 960,
+  "height": 291,
+  "variants": [
+   [
+    "wordmark-e080505b-768.webp",
+    768,
+    233
+   ],
+   [
+    "wordmark-e080505b-960.webp",
+    960,
+    291
+   ]
+  ]
+ }
+}

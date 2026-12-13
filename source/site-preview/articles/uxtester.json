@@ -1,0 +1,170 @@
+{
+  "facts": [
+    [
+      "Company",
+      "ISAR"
+    ],
+    [
+      "Role",
+      "UI design intern and UI team lead"
+    ],
+    [
+      "Team",
+      "Three UI designers"
+    ],
+    [
+      "Date",
+      "August 2023 to March 2024"
+    ]
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "paragraphs": [
+        "Say you’re taking notes while someone tries a new fridge. By the time you finish a sentence, they’ve moved on. How do you keep watching and still find that moment later?",
+        "I designed every screen of uxtester v2, ISAR’s software for moderated usability tests. As the UI lead, I made the final visual decisions."
+      ],
+      "rows": [
+        [
+          {
+            "art": "room",
+            "alt": "The live session screen. A task list sits on the left, three camera views and a log in the middle, and a form on the right."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "study",
+      "label": "Before a session",
+      "paragraphs": [
+        "The first prototype I saw was one big white surface. I worked with our UX lead to separate the things a researcher needs to do at each stage.",
+        "Take a test of a running watch. First you write the prompt the participant will hear. Under it you can keep the steps you expect them to take and decide how to record whether they finish."
+      ],
+      "rows": [
+        [
+          {
+            "art": "study",
+            "alt": "Six stages from setting up a study and preparing the script to running, reviewing, reporting and archiving it.",
+            "mobile": "study-phone"
+          }
+        ],
+        [
+          {
+            "art": "script",
+            "alt": "A study of a watch and its companion app. The open task shows a prompt, a reference path and four possible outcomes.",
+            "caption": "A task can be completed on the first try, after several tries, with help or not at all."
+          }
+        ],
+        [
+          {
+            "art": "calendar",
+            "alt": "Monthly calendar with the selected day’s sessions on the right and progress by city below.",
+            "caption": "The session list sits beside the calendar so a moderator can enter the room from the schedule."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "live",
+      "label": "Mark the moment",
+      "paragraphs": [
+        "I put Mark just below the video. One click adds a time and a task number to the log. The note-taker can fill in the severity and type of problem when there’s a pause in the conversation.",
+        "The log sits below the video and the moderator’s questions stay to the right. You can write and still see all three camera feeds."
+      ],
+      "rows": [
+        [
+          {
+            "art": "roles",
+            "alt": "The moderator guides the participant, the note-taker logs observations and a remote observer watches the session.",
+            "mobile": "roles-phone"
+          }
+        ],
+        [
+          {
+            "art": "mark",
+            "alt": "The Mark button at the lower right of the video and an entry for task 1-1 in the first row of the log.",
+            "caption": "In this sample entry the note-taker flagged unclear wording at 00:43:06."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "playback",
+      "label": "Back to the recording",
+      "paragraphs": [
+        "On playback the log moves beside the video. Select a time to return to the same moment, switch camera angles or save a clip."
+      ],
+      "rows": [
+        [
+          {
+            "art": "playback",
+            "alt": "A recording with three camera thumbnails, a list of time marks and a tray of saved images and clips.",
+            "caption": "The playback view shown here is from ISAR’s March 2025 update, after my internship."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "reports",
+      "label": "Reading the results",
+      "paragraphs": [
+        "The first question in a review might be how many serious issues came up. The next could be how long one person spent on a task. I put the counts on the overview and kept each person’s time alongside the mean and median in the task table."
+      ],
+      "rows": [
+        [
+          {
+            "art": "report",
+            "alt": "Report overview with four ring charts, a written summary and scores for satisfaction, usability and recommendation.",
+            "caption": "Sample report for the running watch study."
+          }
+        ],
+        [
+          {
+            "art": "timing",
+            "alt": "A timing table showing the mean and median for each task before five individual results.",
+            "caption": "On the first task the times range from 15 to 29 seconds. The median is 22."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "components",
+      "label": "Small changes of state",
+      "paragraphs": [
+        "I built a UI library for both the light workspace and the dark video controls. Alongside Google icons and IBM pictograms, I drew a set of symbols for the products ISAR tests."
+      ],
+      "rows": [
+        [
+          {
+            "art": "icons",
+            "alt": "Construction of the uxtester logo, product pictograms and controls on both light and dark backgrounds."
+          }
+        ],
+        [
+          {
+            "art": "voice",
+            "alt": "Voice note states from an empty field to a recording waveform and saved clips, with video controls below.",
+            "caption": "A voice note before, during and after recording."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "handoff",
+      "label": "Working with the team",
+      "paragraphs": [
+        "Our researcher and product manager ran the remote tests. I observed the sessions and revised the screens with them. As the engineers built the components, I checked the working interface and adjusted the designs when a behaviour was too costly to build in time."
+      ],
+      "rows": [
+        [
+          {
+            "art": "canvas",
+            "alt": "The full usability testing canvas in Figma, with groups for preparation, live sessions, review and reporting.",
+            "caption": "The full usability testing canvas in Figma, including the team’s later additions."
+          }
+        ]
+      ]
+    }
+  ]
+}

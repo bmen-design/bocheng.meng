@@ -1,12 +1,13 @@
-import {createCamera} from './camera.js?v=0274dc5f';
-import {CanvasRenderer, createRenderer} from './vendor/graph-renderer.js?v=744a0b31';
-import {flowerOffset,createPetalClearance} from './flower-layout.js?v=11fdf5d3';
+import {createCamera} from './camera.js?v=0521df9e';
+import {CanvasRenderer, createRenderer} from './vendor/graph-renderer.js?v=5a5cfb36';
+import {flowerOffset,skillTurn,createPetalClearance} from './flower-layout.js?v=fdb1922a';
 import {createStemBrush} from './stem-brush.js';
+import {stemFadeEnd, stemOpacity} from './stem-opacity.js?v=2aff7094';
 
 const NODE_STRIDE = 16;
 const EDGE_STRIDE = 20;
 const phoneDecorativeReach = 1.22;
-const decorativeRestOpacity = .40;
+const decorativeRestOpacity = .4;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const middleBand = [-.20,-.04], farBand = [.12,.32];
@@ -14,7 +15,6 @@ const middleBand = [-.20,-.04], farBand = [.12,.32];
 // in world space; a constant-opacity plateau needs only its two endpoints.
 const depthStops = [middleBand,farBand].flatMap(([lo,hi]) =>
   Array.from({length:7},(_,i) => lerp(lo,hi,i/6)));
-const reversedDepthStops = [...depthStops].reverse();
 
 function smoothStep(lo,hi,value) {
   const t=clamp((value-lo)/(hi-lo),0,1);
@@ -75,14 +75,16 @@ function stemControls(start, end, directions, variation, visibleSpan, bendScale,
   x -= dx*parallel; y -= dy*parallel; z -= dz*parallel;
   // A long stem seen nearly end-on has a short silhouette. Limit its bend
   // by the front-view chord too, otherwise it curls back across its hub.
-  const departure = Math.min(length * .48, visibleSpan * (.40 + .10 * variation)) * bendScale;
-  const arrival = departure * (variation < .27 ? -.46 : .56);
+  const departure = Math.min(length * .52, visibleSpan * (.44 + .10 * variation)) * bendScale;
+  const arrival = departure * (.55 - .86*Math.max(0,1-variation/.36));
   // Turn the second handle around the chord. Neighbours leave the hub in
   // a bundle, but their approach to the tip has a different plane of bend.
-  const twist = departure * (.40 + .35 * variation) * (directions[0].z < 0 ? -1 : 1);
+  const hand = directions[0].z < 0 ? -1 : 1;
+  const twist = departure * (.36 + .30 * variation) * hand;
+  const sweep = hand * departure * (.22 - .17*opening) / length;
   const base = {
-    x:start.x + dx*.19 + x*departure,
-    y:start.y + dy*.19 + y*departure,
+    x:start.x + dx*.19 + x*departure - dy*sweep,
+    y:start.y + dy*.19 + y*departure + dx*sweep,
     z:start.z + dz*.19 + z*departure
   }, tip = {
     x:start.x + dx*.73 + x*arrival + (dy*z - dz*y)/length*twist,
@@ -94,7 +96,7 @@ function stemControls(start, end, directions, variation, visibleSpan, bendScale,
     // stem turns more than its base; the tip and its label stay attached.
     const travel = Math.min(26*unit, length*.24, visibleSpan*.25) * opening;
     const flat = Math.max(1,Math.hypot(dx,dy));
-    const curl = .58*(directions[0].z < 0 ? -1 : 1);
+    const curl = .58*hand;
     const vx = -x*1.65 - curl*dy/flat, vy = -y*1.65 + curl*dx/flat, vz = .48-z;
     const amount = travel / Math.max(1,Math.hypot(vx,vy,vz));
     base.x += .24*vx*amount; base.y += .24*vy*amount; base.z += .24*vz*amount;
@@ -245,19 +247,13 @@ function createSurface(canvas, onBackend) {
   };
 }
 
-export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedMarkSize=false}={}) {
+export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedMarkSize=false,homeNavigation=false}={}) {
   const separatePetals=createPetalClearance();
   let viewportWidth=1,viewportHeight=1;
   const surface = createSurface(canvas, onBackend);
-  const swatch = document.createElement('canvas');
-  swatch.width = swatch.height = 1;
-  const colorContext = swatch.getContext('2d',{colorSpace:'display-p3'});
-  colorContext.fillStyle = getComputedStyle(canvas.parentElement).backgroundColor;
-  colorContext.fillRect(0,0,1,1);
-  const backgroundInk = Float32Array.from(colorContext.getImageData(0,0,1,1).data.subarray(0,3), c => c/255);
   const stemDirections = new Map(), incomingStems = new Map();
   const growthFrames = new Map();
-  const camera = createCamera();
+  const camera = createCamera(homeNavigation);
   const sectionDepth = new Map(), latitude = new Map();
   const parents = new Map(data.edges.filter(e => e.type === 'contains').map(e => [e.target, e.source]));
   const sections = data.nodes.filter(n => n.type === 'section');
@@ -334,10 +330,23 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
   let compactness = 0;
   let nodeBuffer = new Float32Array(), edgeBuffer = new Float32Array(32768);
 
+  // Keep the project hero's trunk faint at the root and fade it out before
+  // it leaves the frame, whichever way the branch rotates.
+  function heroTrunkOpacity(x, y, progress) {
+    const inset = Math.min(x, y, viewportWidth - x, viewportHeight - y);
+    return lerp(.08, .28, progress) * smoothStep(0, size * .42, inset);
+  }
+
   // The case-study hero uses the native CSS footprint for every mark and
   // its label attachment, including partially revealed photographs.
   function markScale(projection) {
     return fixedMarkSize ? 1 : projection.scale;
+  }
+
+  function markRadius(node, projection, radius = node.r) {
+    if (projection.nearDistance < 0) return 0;
+    if (fixedMarkSize || node.fixedSize) return radius;
+    return radius * projection.scale;
   }
 
   function paint(frame, dt, hoveredId = null, positionView) {
@@ -368,6 +377,8 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       if (e.kind === 'contains' && e.t0 === 0 && e.t1 === 1 && e.source !== '@root')
         poses[e.targetIndex].parent = e.sourceIndex;
     }
+    const root = frame.nodes.find(n => n.kind === 'person');
+    const skills = frame.nodes.filter(n => n.kind === 'tag');
     function place(index) {
       const pose = poses[index], n = frame.nodes[index];
       if (pose.placed) return pose;
@@ -375,6 +386,12 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       const parentIndex = n.branchChild ? n.branchParentIndex : pose.parent;
       if (parentIndex < 0) {
         if (n.introExtent!=null) pose.z=pose.homeZ*n.introExtent;
+        // Bring the two foreground flowers in from opposite corners. Their
+        // children inherit this translation without changing the mark scale.
+        if (root && n.overview && !frame.projectHero) {
+          pose.dx = (root.x-n.x)*n.overview*(frame.phoneFraming ? .16 : .12);
+          pose.dy = (root.y-n.y)*n.overview*(frame.phoneFraming ? .05 : .12);
+        }
         return pose;
       }
       const parent = frame.nodes[parentIndex], center = place(parentIndex);
@@ -394,10 +411,25 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
         if (n.introExtent!=null) pose.z=center.z+(pose.homeZ-center.homeZ)*n.introExtent;
         const delta = flowerOffset(parent.x,parent.y,center.z,n.x,n.y,pose.z,seed(parent.id),seed(n.id));
         pose.dx = center.dx+delta.x; pose.dy = center.dy+delta.y; pose.dz = center.dz+delta.z;
-        if (frame.phoneFraming && n.kind === 'decoration') {
-          // Extend the shaped spoke from its own hub at the original depth.
-          pose.dx += (phoneDecorativeReach-1)*(n.x-parent.x+delta.x);
-          pose.dy += (phoneDecorativeReach-1)*(n.y-parent.y+delta.y);
+        // Extend from the joint in the same wave that opens the rings.
+        // Keep the projected mark, its wire and its hit target together.
+        const rest = frame.phoneFraming && n.kind === 'decoration' ? phoneDecorativeReach : 1;
+        let extension = rest - 1 + (n.bloom ?? 0)*(frame.phoneFraming ? .09 : .15);
+        let turn = n.kind === 'tag' ? skillTurn(parent,n,skills) : 0;
+        // Each tip carries a little of its opening turn past the stem.
+        // Use its own birth time, so neighbouring tips settle in sequence.
+        const t = n.introTravel;
+        if (t>0 && t<1 && parent.overview) {
+          const variation = seed(n.id), crest = .59 + .14*variation;
+          const flex = parent.overview*smoothStep(.2,crest,t)*(1-smoothStep(crest,1,t));
+          extension += .035*flex;
+          turn += (.032 + .032*variation)*flex;
+        }
+        if (extension || turn) {
+          const x=n.x-parent.x+delta.x, y=n.y-parent.y+delta.y;
+          const c=(1+extension)*Math.cos(turn)-1, s=(1+extension)*Math.sin(turn);
+          pose.dx += c*x - s*y;
+          pose.dy += s*x + c*y;
         }
       }
       return pose;
@@ -405,6 +437,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
     let focusPoint=null;
     const framePoints=[];
     const visibleWorks = [];
+    const branch=homeNavigation && frame.previewId ? {anchor:null,context:[],works:visibleWorks} : null;
     let entryFrame=null;
     if (frame.focusedId || frame.phoneFraming) for (let i=0;i<frame.nodes.length;i++) {
       const n=frame.nodes[i];
@@ -412,7 +445,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
         const parent = frame.nodes[n.branchParentIndex], pose = place(n.branchParentIndex), tip = n.branchLayout;
         const end = camera.world(parent.x+pose.dx+tip.dx,parent.y+pose.dy+tip.dy,pose.z+pose.dz+tip.depth);
         end.radius = n.restRadius;
-        if (frame.phoneFraming) {
+        if (frame.phoneFraming || homeNavigation) {
           const {dx,dy,z,dz}=place(i);
           end.current={...camera.world(n.x+dx,n.y+dy,z+dz),radius:n.r};
           visibleWorks.push(end);
@@ -426,6 +459,10 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       if (n.entryRest && !entryFrame) entryFrame={worlds:new Map(),points:[]};
       const {dx,dy,z,dz}=place(i), point=camera.world(n.x+dx,n.y+dy,z+dz);
       if (frame.phoneFraming) point.radius=n.r;
+      if (branch && n.id!==frame.focusedId) {
+        if (n.id===frame.previewId) branch.anchor=point;
+        else branch.context.push(point);
+      }
       if (n.id===frame.focusedId) focusPoint=point;
       else framePoints.push(point);
     }
@@ -446,19 +483,20 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
         else entryFrame.points.push(world);
       }
     }
-    camera.advance(dt,focusPoint,framePoints,entryFrame,visibleWorks,frame.previewId);
+    camera.advance(dt,focusPoint,framePoints,entryFrame,visibleWorks,frame.previewId,
+      branch?.anchor && visibleWorks.length ? branch : null);
     const projected = frame.nodes.map((n,index) => {
       const {dx,dy,z,dz} = place(index);
       const worldZ = z+dz, world = camera.world(n.x+dx,n.y+dy,worldZ);
       const p = camera.project(world);
-      const node = {...n, ...p, index, worldZ, homeX:n.x, homeY:n.y, dx, dy, r:p.nearDistance < 0 ? 0 : n.r * markScale(p)};
+      const node = {...n, ...p, index, worldZ, homeX:n.x, homeY:n.y, dx, dy, r:markRadius(n,p)};
       node.depthOpacity=depthOpacity(n,p.viewDepth,compactness);
       if (frame.focusedId && (n.id===frame.focusedId || n.kind==='person' || n.parentId===frame.focusedId)) {
         const final = camera.projectDestination(entryFrame?.worlds.get(n.id)??world);
-        if (final) node.focusDestination = {...final,r:final.nearDistance<0 ? 0 : (n.restRadius??n.r)*markScale(final)};
+        if (final) node.focusDestination = {...final,r:markRadius(n,final,n.restRadius)};
       } else if (n.branchLayout && n.interactive) {
         const final=camera.projectDestination(poses[index].branchEnd);
-        if (final) node.focusDestination={...final,r:final.nearDistance<0 ? 0 : n.restRadius*markScale(final)};
+        if (final) node.focusDestination={...final,r:markRadius(n,final,n.restRadius)};
       }
       if (n.shape === 'image') {
         const aspect = surface.imageAspect(packed.nodes[index*NODE_STRIDE+12]) || 1;
@@ -468,17 +506,24 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       if (n.label && p.nearDistance >= 0) {
         const homeX = (n.label.x ?? n.x)+dx, homeY = (n.label.y ?? n.y)+dy;
         const anchor = project(homeX,homeY,worldZ);
-        node.label = {...n.label, homeX, homeY, x:anchor.x, y:anchor.y, radius:(n.label.radius ?? n.r)*markScale(anchor)};
+        node.label = {...n.label, homeX, homeY, x:anchor.x, y:anchor.y, radius:markRadius(n,anchor,n.label.radius)};
       } else if (n.label) delete node.label;
       return node;
     });
     separatePetals(projected,frame.focusedId ? labelBounds() : [],viewportWidth,viewportHeight,dt,reduced);
+    frame.branchMotion?.advance(projected,poses,dt,frame);
     // Translate only the final drawing for a cropped embed. All geometry, picking
     // and label placement continue to use the unscaled homepage coordinates.
     const viewOffset = positionView?.(projected);
     const dx = viewOffset?.x ?? 0, dy = viewOffset?.y ?? 0;
-    // Draw distant marks first. Keep the data's original order for edges and
-    // for marks sharing a depth, including each focus ring and its backing.
+    if (viewOffset?.pulls?.size) for (const node of projected) {
+      const pull = viewOffset.pulls.get(node.coverOf ?? node.id);
+      if (!pull) continue;
+      node.pull = pull;
+      node.x += pull.x;
+      node.y += pull.y;
+    }
+    // Draw distant marks first, preserving the order of marks at equal depth.
     targets = projected.slice().sort((a,b) => a.z - b.z);
     let nodeCount = 0;
     const photos=targets.filter(n=>n.shape==='image' && (n.kind==='tag' || n.kind==='project') && n.r>0)
@@ -491,7 +536,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       nodeBuffer[j+1] = n.y + dy;
       nodeBuffer[j+2] = n.r;
       const restingTip=n.kind==='project-hint' && !n.interactive;
-      if (n.shape==='square' && (restingTip || (n.kind==='decoration' && !n.coverOf))) {
+      if (restingTip || (n.shape==='square' && n.kind==='decoration' && !n.coverOf)) {
         // Give photographs a narrow clear margin as the eye turns. A faint
         // or still-unfolding photo yields the space gradually.
         let visibility=1;
@@ -504,26 +549,17 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       }
       nodeBuffer[j+7] *= n.depthOpacity;
       nodeBuffer[j+13] *= n.depthOpacity;
-      if (n.id === '@root' && n.shape === 'ring' && n.r > 0 && n.opacity > 0) {
-        // Back the overview ring at its projected depth, just as the focused
-        // hub has a backing. Both the wires and their glints pass behind it.
+      if (n.ringWeight > 0 && n.photoReveal < .32) {
+        // Keep the hollow tip visible until its photo starts moving, even
+        // for the last few works in the staggered click animation.
+        const photo = j+NODE_STRIDE, reveal = smoothStep(0,.32,n.photoReveal);
         nodeBuffer = reserve(nodeBuffer, ++nodeSlots * NODE_STRIDE);
-        nodeBuffer.copyWithin(j+NODE_STRIDE, j, j+NODE_STRIDE);
-        nodeBuffer[j+3] = 1; // filled square behind the outlined hub
-        nodeBuffer.fill(1, j+4, j+7);
-        nodeBuffer[j+7] = n.backingOpacity == null ? 1 : n.backingOpacity*n.depthOpacity;
-        // End a translucent fill at the inside edge of the one-pixel stroke.
-        if (n.backingOpacity != null) nodeBuffer[j+2] = Math.max(0,n.r-.5);
-        nodeCount++;
-      } else if (n.focusRing > 0 && n.r > 1) {
-        // Keep the filled mark's clickable footprint throughout the transition.
-        const inner = j+NODE_STRIDE;
-        nodeBuffer = reserve(nodeBuffer, ++nodeSlots * NODE_STRIDE);
-        nodeBuffer.copyWithin(inner,j,inner);
-        nodeBuffer[inner+2] = n.r-1;
-        if (n.kind === 'tag') nodeBuffer.fill(1,inner+4,inner+7);
-        else nodeBuffer.set(backgroundInk,inner+4);
-        nodeBuffer[inner+7] = n.opacity*n.focusRing*n.depthOpacity;
+        nodeBuffer.copyWithin(photo,j,photo);
+        nodeBuffer[j+3] = 2;
+        nodeBuffer[j+7] *= 1-reveal;
+        nodeBuffer[j+13] = 0;
+        nodeBuffer[photo+7] *= reveal;
+        nodeBuffer[photo+13] *= reveal;
         nodeCount++;
       }
     }
@@ -537,7 +573,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
     function openingFor(a,b) {
       let target = 0;
       if (touched) {
-        if (a === touched && a.id === focusedPetals) target = 1;
+        if (a === touched && a.id === focusedPetals) target = .25 + .75*(b.bloom ?? b.ringWeight ?? 1);
         else if (b === touched && (hoveredId || brushed?.source === a.id)) target = hoveredId ? 1 : .82;
         else if (a.index === poses[touched.index].parent) {
           // The closest siblings echo the touched stem; the far side stays still.
@@ -549,7 +585,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       if (!target && !openings.size) return 0;
       const key = a.id+'\0'+(b.workId ?? b.id);
       const before = openings.get(key) ?? 0;
-      const rate = target > before ? 7.5+2.5*seed(b.workId ?? b.id) : 5.8;
+      const rate = target > before ? 11+2*seed(b.workId ?? b.id) : 8;
       const value = lerp(before,target,1-Math.exp(-dt*rate));
       if (value < .001) return 0;
       nextOpenings.set(key,value);
@@ -559,6 +595,11 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       const point=camera.world(x,y,z);
       if (node.clearanceX!=null) camera.shiftOnViewPlane(point,node.clearanceX,node.clearanceY,node.scale);
       return point;
+    }
+    function pullEndpoint(node, point, handle) {
+      const {x,y} = node.pull;
+      camera.shiftOnViewPlane(point,x,y,node.scale);
+      if (handle !== point) camera.shiftOnViewPlane(handle,x*.8,y*.8,node.scale);
     }
     function wireFor(e) {
       const a = projected[e.sourceIndex], b = projected[e.targetIndex];
@@ -586,14 +627,16 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       const bendScale = (e.restWidth ?? e.width) < .9 ? .43 : a.id === '@root' || a.coverOf ? .72 : 1;
       const projectStem = b.branchChild && b.branchParent===a.id;
       const petal = !reduced && a.opacity >= .3 && b.opacity >= .12 && (!projectStem || b.interactive);
-      const opening = petal ? openingFor(a,b) : 0;
+      // Preview stems flex with the skill, but never become pointer targets.
+      const hint = !reduced && !frame.projectHero && b.kind==='project-hint';
+      const opening = petal || hint ? openingFor(a,b) : 0;
       const variation=seed(b.workId ?? b.id);
       let handles;
       if (projectStem) {
         const turn=seed(a.id)<.5 ? -1 : 1;
         const joint=incomingStems.get(a.id);
         handles=petalControls(start,end,turn,variation,joint?.growthFrame);
-        const weight=(b.photoReveal ?? 0)*.65;
+        const weight=lerp(frame.projectHero ? 0 : opening,.65,b.photoReveal ?? 0);
         if (weight>0) {
           const mature=stemControls(start,end,directions,variation,chord*unit,bendScale,opening,unit);
           for (let i=0;i<2;i++) for (const axis of ['x','y','z']) {
@@ -610,15 +653,18 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
           incomingStems.set(b.id,branchGeometry(b.id,x2,y2,b.worldZ,start,end,tangent));
         }
       }
+      // Stretch the visible curve only after recording the resting stem.
+      // Otherwise its tangent would move the whole branch on the next frame.
+      if (a.pull) pullEndpoint(a,start,handles[0]);
+      if (b.pull) pullEndpoint(b,end,handles[1]);
       const wire = sampleWire(start,...handles,end,camera.project);
+      frame.branchMotion?.bend(a,b,wire);
       if (frame.focusedId && a.opacity*b.opacity>.04) {
         layoutPaths.push({source:a.id,target:b.id,kind:projectStem ? 'hint' : e.kind,points:wire.points});
       }
       if (petal) brush.add(a.id,b.id,wire.points);
       if (e.returnTether || (e.kind==='primary' && b.interactive)) {
         navigationWires.add(b.branchParent ?? a.id,b.id,wire.points,e.returnTether ? 'return' : 'preview-stem');
-      } else if (e.kind==='secondary' && projectStem && b.interactive) {
-        skillWires.add(a.id,b.id,wire.points,'skill-wire');
       }
       wires.set(key, wire);
       return wire;
@@ -642,13 +688,19 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       const edge=frame.edges[j/EDGE_STRIDE];
       edgeBuffer[offset+11] *= depthOpacity(edge,startDepth,compactness);
       edgeBuffer[offset+15] *= depthOpacity(edge,endDepth,compactness);
+      edgeBuffer[offset+11] *= stemOpacity(edge,u);
+      edgeBuffer[offset+15] *= stemOpacity(edge,v);
+      if (frame.projectHero && edge.returnTether) {
+        edgeBuffer[offset+11] *= heroTrunkOpacity(ax + dx, ay + dy, lerp(edge.t0, edge.t1, u));
+        edgeBuffer[offset+15] *= heroTrunkOpacity(bx + dx, by + dy, lerp(edge.t0, edge.t1, v));
+      }
       for (let k = 16; k < 20; k++) edgeBuffer[offset+k] = source[j+k];
       offset += EDGE_STRIDE;
     }
 
     for (let i = 0; i < frame.edges.length; i++) {
       const e = frame.edges[i], j = i * EDGE_STRIDE;
-      const straight = e.crossLink || (e.kind === 'secondary' && !projected[e.targetIndex]?.branchChild);
+      const straight = e.crossLink;
       if (straight || e.sourceIndex == null || e.targetIndex == null) {
         const from = straight ? projected[e.sourceIndex] : null, to = straight ? projected[e.targetIndex] : null;
         let a = from ?? project(e.x1,e.y1,0), b = to ?? project(e.x2,e.y2,0), u = 0, v = 1;
@@ -662,20 +714,28 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
         }
         // Register the very same clipped segment, including links to skills
         // outside the current direction. A collapsing fan no longer takes input.
-        if (from?.kind==='tag' && to?.kind==='project' && to.interactive && to.opacity>=.12 &&
+        if (from && to?.kind==='project' && to.interactive && to.opacity>=.12 &&
             Math.max(source[j+11],source[j+15])>.005) {
-          skillWires.add(from.id,to.id,[a,b],'skill-wire');
+          skillWires.add(from.workId ?? from.id,to.id,[a,b],'skill-wire');
+        }
+        // Keep the last quarter at full strength on straight links too.
+        const cuts = [];
+        if (u < stemFadeEnd && stemFadeEnd < v)
+          cuts.push((stemFadeEnd-u)/(v-u));
+        if ((e.backgroundWeight || e.overviewWeight) && a.viewDepth !== b.viewDepth) {
+          for (const depth of depthStops) {
+            const t=(depth-a.viewDepth)/(b.viewDepth-a.viewDepth);
+            if (t>0 && t<1) cuts.push(t);
+          }
         }
         let previous=a, previousU=u, continues=u === 0 && e.continues;
-        if ((e.backgroundWeight || e.overviewWeight) && a.viewDepth !== b.viewDepth) {
-          const span=b.viewDepth-a.viewDepth, stops=span>0 ? depthStops : reversedDepthStops;
-          for (const depth of stops) {
-            const t=(depth-a.viewDepth)/span;
-            if (t<=0 || t>=1) continue;
-            const f=screenFraction(t,a,b), x=lerp(a.x,b.x,f), y=lerp(a.y,b.y,f), nextU=lerp(u,v,t);
-            segment(j,previous.x,previous.y,x,y,previousU,nextU,continues,previous.viewDepth,depth);
-            previous={x,y,viewDepth:depth}; previousU=nextU; continues=true;
-          }
+        for (const t of cuts.sort((x,y) => x-y)) {
+          const nextU=lerp(u,v,t);
+          if (nextU<=previousU) continue;
+          const f=screenFraction(t,a,b), x=lerp(a.x,b.x,f), y=lerp(a.y,b.y,f);
+          const depth=lerp(a.viewDepth,b.viewDepth,t);
+          segment(j,previous.x,previous.y,x,y,previousU,nextU,continues,previous.viewDepth,depth);
+          previous={x,y,viewDepth:depth}; previousU=nextU; continues=true;
         }
         segment(j,previous.x,previous.y,b.x,b.y,previousU,v,continues,previous.viewDepth,b.viewDepth);
         continue;
@@ -745,8 +805,9 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       if (x == null || reduced) { brush.clear(); brushed = null; }
       else brushed = brush.at(x,y);
     },
-    setPointer:camera.setPointer, lockHover:camera.lockHover, orbit:camera.orbit,
+    setPointer:camera.setPointer, lockHover:camera.lockHover, orbit:camera.orbit, resetOrbit:camera.resetOrbit,
     dolly:camera.dolly, resetDolly:camera.resetDolly,
+    captureView:camera.captureView, restoreView:camera.restoreView,
     beginInteraction:camera.beginInteraction, endInteraction:camera.endInteraction,
     projectRestAnchor:camera.projectRestAnchor,
     branchGeometry:id=>incomingStems.get(id),
@@ -806,19 +867,20 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
         const n = targets[i];
         const tagProxy = !previousFocus && n.kind === 'tag';
         const decoration = !previousFocus && n.kind === 'decoration';
-        if ((!n.interactive && !tagProxy && !decoration) || n.r <= 0 || n.opacity < 0.12) continue;
+        // A local project tip leads to its tag. Remote wires and decorative
+        // dots retain their own picking rules and never expand a local tag.
+        const hint = homeNavigation && previousFocus && n.kind === 'project-hint' && !n.connection && !n.yieldsToPhoto;
+        if ((!n.interactive && !tagProxy && !decoration && !hint) || n.r <= 0 || n.opacity < 0.12) continue;
         const dx = Math.abs(x-n.x), dy = Math.abs(y-n.y);
         const squareDistance = Math.max(dx,dy);
         let gap = squareDistance - n.r;
-        // The parent is backed by an opaque square. Its interior occludes
-        // marks at greater depth just like the outline does.
-        if (n.shape === 'ring' && n.id !== '@root') gap = Math.abs(gap) - .5;
+        if (n.shape === 'ring') gap = Math.abs(gap) - .5;
         if (n.shape === 'image') {
           const aspect = n.aspect || 1;
           const hw=n.r*Math.min(1,aspect), hh=n.r*Math.min(1,1/aspect);
           const phase=n.photoReveal ?? 1;
           gap=Math.max(dx-hw,dy-hh);
-          if (n.imageStrokeOpacity*phase>0) gap=Math.min(gap,Math.abs(gap-1.5*phase)-.5);
+          if (n.imageStrokeOpacity*phase>0) gap=Math.min(gap,Math.abs(gap-1.5*phase)-.25);
         }
         // A frontmost decorative dot is still painted. A neighbouring
         // thumbnail's enlarged hit area should stop at that dot.
@@ -826,10 +888,12 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
           if (gap <= 0 && !n.yieldsToPhoto) return null;
           continue;
         }
-        const target = tagProxy ? {...n, id:n.parentId, kind:'direction', proxyId:n.id} : n;
+        const target = tagProxy ? {...n, id:n.parentId, kind:'direction', proxyId:n.id}
+          : hint ? {...n, id:n.branchParent} : n;
         if (gap <= 0) return target;
         if (markOnly) continue;
-        if (gap < best && (gap <= Math.max(3,(touch ? 15 : 10)-n.r) || n.shape === 'ring' && squareDistance <= n.r)) {
+        const touchHit = homeNavigation && touch && squareDistance <= 20;
+        if (gap < best && (touchHit || gap <= Math.max(3,(touch ? 15 : 10)-n.r) || n.shape === 'ring' && squareDistance <= n.r)) {
           best = gap;
           closest = target;
         }

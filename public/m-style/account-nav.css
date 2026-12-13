@@ -231,7 +231,7 @@ body:has(> [data-ms-owner]) { height: auto; min-height: 100%; }
 @media (max-width: 520px) {
   [data-ms-owner] .owner-toolbar { --toolbar-button-height: 37px; }
 }
-[data-ms-owner] .c-hdNNAv-iibrqlV-css { background: center/cover url('/assets/bocheng-meng-avatar.jpg'); }
+[data-ms-owner] .c-hdNNAv-iibrqlV-css { background: center/cover url('./assets/bocheng-meng-avatar.jpg'); }
 [data-ms-owner] .c-kNfSEB-ihijusE-css { outline: none; }
 [data-ms-owner] .owner-portals { position: fixed; inset: 0; z-index: 102; pointer-events: none; }
 [data-ms-owner] .owner-shield { pointer-events: auto; position: absolute; inset: 0; }

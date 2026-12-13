@@ -1,0 +1,333 @@
+{
+ "avatar": {
+  "width": 1401,
+  "height": 1400,
+  "variants": [
+   [
+    "avatar-cb53597e-768.webp",
+    768,
+    767
+   ],
+   [
+    "avatar-cb53597e-1401.webp",
+    1401,
+    1400
+   ]
+  ]
+ },
+ "banner": {
+  "width": 8400,
+  "height": 1400,
+  "variants": [
+   [
+    "banner-654c880f-768.webp",
+    768,
+    128
+   ],
+   [
+    "banner-654c880f-1440.webp",
+    1440,
+    240
+   ],
+   [
+    "banner-654c880f-4200.webp",
+    4200,
+    700
+   ]
+  ]
+ },
+ "chapter": {
+  "width": 2400,
+  "height": 1350,
+  "variants": [
+   [
+    "chapter-42a65801-768.webp",
+    768,
+    432
+   ],
+   [
+    "chapter-42a65801-1440.webp",
+    1440,
+    810
+   ],
+   [
+    "chapter-42a65801-2400.webp",
+    2400,
+    1350
+   ]
+  ]
+ },
+ "clearance": {
+  "width": 1675,
+  "height": 625,
+  "variants": [
+   [
+    "clearance-4e79cd34-768.webp",
+    768,
+    287
+   ],
+   [
+    "clearance-4e79cd34-1440.webp",
+    1440,
+    537
+   ],
+   [
+    "clearance-4e79cd34-1675.webp",
+    1675,
+    625
+   ]
+  ]
+ },
+ "dark-cover": {
+  "width": 2400,
+  "height": 1350,
+  "variants": [
+   [
+    "dark-cover-80512def-768.webp",
+    768,
+    432
+   ],
+   [
+    "dark-cover-80512def-1440.webp",
+    1440,
+    810
+   ],
+   [
+    "dark-cover-80512def-2400.webp",
+    2400,
+    1350
+   ]
+  ]
+ },
+ "detail": {
+  "width": 700,
+  "height": 738,
+  "variants": [
+   [
+    "detail-2a5b15d4-700.webp",
+    700,
+    738
+   ]
+  ]
+ },
+ "family": {
+  "width": 2251,
+  "height": 857,
+  "variants": [
+   [
+    "family-edd3ae03-768.webp",
+    768,
+    292
+   ],
+   [
+    "family-edd3ae03-1440.webp",
+    1440,
+    548
+   ],
+   [
+    "family-edd3ae03-2251.webp",
+    2251,
+    857
+   ]
+  ]
+ },
+ "library": {
+  "width": 2400,
+  "height": 1350,
+  "variants": [
+   [
+    "library-b2d03d39-768.webp",
+    768,
+    432
+   ],
+   [
+    "library-b2d03d39-1440.webp",
+    1440,
+    810
+   ],
+   [
+    "library-b2d03d39-2400.webp",
+    2400,
+    1350
+   ]
+  ]
+ },
+ "pairs": {
+  "width": 3225,
+  "height": 876,
+  "variants": [
+   [
+    "pairs-9c2c1a8f-768.webp",
+    768,
+    209
+   ],
+   [
+    "pairs-9c2c1a8f-1440.webp",
+    1440,
+    391
+   ],
+   [
+    "pairs-9c2c1a8f-3225.webp",
+    3225,
+    876
+   ]
+  ]
+ },
+ "palette": {
+  "svg": "palette-0c97200b.svg",
+  "width": 900,
+  "height": 450
+ },
+ "palette-compact": {
+  "svg": "palette-compact-92e67d41.svg",
+  "width": 620,
+  "height": 355
+ },
+ "palette-phone": {
+  "svg": "palette-phone-21a79a59.svg",
+  "width": 324,
+  "height": 618
+ },
+ "ribbon": {
+  "width": 8000,
+  "height": 4500,
+  "variants": [
+   [
+    "ribbon-ed969636-768.webp",
+    768,
+    432
+   ],
+   [
+    "ribbon-ed969636-1440.webp",
+    1440,
+    810
+   ],
+   [
+    "ribbon-ed969636-4000.webp",
+    4000,
+    2250
+   ]
+  ]
+ },
+ "service": {
+  "width": 1675,
+  "height": 625,
+  "variants": [
+   [
+    "service-b5507f95-768.webp",
+    768,
+    287
+   ],
+   [
+    "service-b5507f95-1440.webp",
+    1440,
+    537
+   ],
+   [
+    "service-b5507f95-1675.webp",
+    1675,
+    625
+   ]
+  ]
+ },
+ "short": {
+  "width": 1531,
+  "height": 610,
+  "variants": [
+   [
+    "short-7f568792-768.webp",
+    768,
+    306
+   ],
+   [
+    "short-7f568792-1531.webp",
+    1531,
+    610
+   ]
+  ]
+ },
+ "spacing": {
+  "width": 1730,
+  "height": 822,
+  "variants": [
+   [
+    "spacing-74953651-768.webp",
+    768,
+    365
+   ],
+   [
+    "spacing-74953651-1440.webp",
+    1440,
+    684
+   ],
+   [
+    "spacing-74953651-1730.webp",
+    1730,
+    822
+   ]
+  ]
+ },
+ "specimen": {
+  "width": 1775,
+  "height": 817,
+  "variants": [
+   [
+    "specimen-ca035812-768.webp",
+    768,
+    353
+   ],
+   [
+    "specimen-ca035812-1440.webp",
+    1440,
+    663
+   ],
+   [
+    "specimen-ca035812-1775.webp",
+    1775,
+    817
+   ]
+  ]
+ },
+ "templates": {
+  "width": 6000,
+  "height": 3480,
+  "variants": [
+   [
+    "templates-a371a887-768.webp",
+    768,
+    445
+   ],
+   [
+    "templates-a371a887-1440.webp",
+    1440,
+    835
+   ],
+   [
+    "templates-a371a887-4200.webp",
+    4200,
+    2436
+   ]
+  ]
+ },
+ "wordmark": {
+  "width": 2400,
+  "height": 1350,
+  "variants": [
+   [
+    "wordmark-bd8dd156-768.webp",
+    768,
+    432
+   ],
+   [
+    "wordmark-bd8dd156-1440.webp",
+    1440,
+    810
+   ],
+   [
+    "wordmark-bd8dd156-2400.webp",
+    2400,
+    1350
+   ]
+  ]
+ }
+}

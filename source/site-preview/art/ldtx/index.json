@@ -1,0 +1,170 @@
+{
+ "at-the-corner": {
+  "width": 10200,
+  "height": 6600,
+  "variants": [
+   [
+    "at-the-corner-b393fec2-768.webp",
+    768,
+    497
+   ],
+   [
+    "at-the-corner-b393fec2-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "at-the-corner-b393fec2-3200.webp",
+    3200,
+    2071
+   ]
+  ]
+ },
+ "ensemble": {
+  "width": 10200,
+  "height": 6600,
+  "variants": [
+   [
+    "ensemble-0d90f94d-768.webp",
+    768,
+    497
+   ],
+   [
+    "ensemble-0d90f94d-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "ensemble-0d90f94d-2560.webp",
+    2560,
+    1656
+   ]
+  ]
+ },
+ "in-the-studio": {
+  "width": 10200,
+  "height": 6600,
+  "variants": [
+   [
+    "in-the-studio-69f30764-768.webp",
+    768,
+    497
+   ],
+   [
+    "in-the-studio-69f30764-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "in-the-studio-69f30764-3080.webp",
+    3080,
+    1993
+   ]
+  ]
+ },
+ "posters": {
+  "width": 10200,
+  "height": 6600,
+  "variants": [
+   [
+    "posters-108746d1-768.webp",
+    768,
+    497
+   ],
+   [
+    "posters-108746d1-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "posters-108746d1-3600.webp",
+    3600,
+    2329
+   ]
+  ]
+ },
+ "seat-b30": {
+  "width": 2412,
+  "height": 1560,
+  "variants": [
+   [
+    "seat-b30-fefb7355-768.webp",
+    768,
+    497
+   ],
+   [
+    "seat-b30-fefb7355-1440.webp",
+    1440,
+    931
+   ],
+   [
+    "seat-b30-fefb7355-2412.webp",
+    2412,
+    1560
+   ]
+  ]
+ },
+ "ticket-and-disc": {
+  "width": 10200,
+  "height": 6600,
+  "variants": [
+   [
+    "ticket-and-disc-90aaaab8-768.webp",
+    768,
+    497
+   ],
+   [
+    "ticket-and-disc-90aaaab8-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "ticket-and-disc-90aaaab8-3600.webp",
+    3600,
+    2329
+   ]
+  ]
+ },
+ "ticket-detail": {
+  "width": 2412,
+  "height": 1542,
+  "variants": [
+   [
+    "ticket-detail-4e14a8c6-768.webp",
+    768,
+    491
+   ],
+   [
+    "ticket-detail-4e14a8c6-1440.webp",
+    1440,
+    921
+   ],
+   [
+    "ticket-detail-4e14a8c6-2412.webp",
+    2412,
+    1542
+   ]
+  ]
+ },
+ "wordmark": {
+  "width": 3215,
+  "height": 2080,
+  "variants": [
+   [
+    "wordmark-53cba40d-768.webp",
+    768,
+    497
+   ],
+   [
+    "wordmark-53cba40d-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "wordmark-53cba40d-2560.webp",
+    2560,
+    1656
+   ]
+  ]
+ }
+}

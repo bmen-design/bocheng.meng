@@ -1,0 +1,338 @@
+{
+ "bag": {
+  "width": 3672,
+  "height": 2376,
+  "variants": [
+   [
+    "bag-d78f0ae2-768.webp",
+    768,
+    497
+   ],
+   [
+    "bag-d78f0ae2-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "bag-d78f0ae2-2560.webp",
+    2560,
+    1656
+   ]
+  ]
+ },
+ "cards": {
+  "width": 3672,
+  "height": 2376,
+  "variants": [
+   [
+    "cards-cb398763-768.webp",
+    768,
+    497
+   ],
+   [
+    "cards-cb398763-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "cards-cb398763-2560.webp",
+    2560,
+    1656
+   ]
+  ]
+ },
+ "circuit": {
+  "width": 2688,
+  "height": 1792,
+  "variants": [
+   [
+    "circuit-2e291799-768.webp",
+    768,
+    512
+   ],
+   [
+    "circuit-2e291799-1440.webp",
+    1440,
+    960
+   ],
+   [
+    "circuit-2e291799-2560.webp",
+    2560,
+    1707
+   ]
+  ]
+ },
+ "entrance": {
+  "width": 3600,
+  "height": 2397,
+  "variants": [
+   [
+    "entrance-9d928a3d-768.webp",
+    768,
+    511
+   ],
+   [
+    "entrance-9d928a3d-1440.webp",
+    1440,
+    959
+   ],
+   [
+    "entrance-9d928a3d-2560.webp",
+    2560,
+    1705
+   ]
+  ]
+ },
+ "facade": {
+  "width": 3600,
+  "height": 2401,
+  "variants": [
+   [
+    "facade-617ee47e-768.webp",
+    768,
+    512
+   ],
+   [
+    "facade-617ee47e-1440.webp",
+    1440,
+    960
+   ],
+   [
+    "facade-617ee47e-3000.webp",
+    3000,
+    2001
+   ]
+  ]
+ },
+ "gallery": {
+  "width": 5100,
+  "height": 3300,
+  "variants": [
+   [
+    "gallery-f8c5b3d5-768.webp",
+    768,
+    497
+   ],
+   [
+    "gallery-f8c5b3d5-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "gallery-f8c5b3d5-3200.webp",
+    3200,
+    2071
+   ]
+  ]
+ },
+ "handsets": {
+  "width": 3672,
+  "height": 2376,
+  "variants": [
+   [
+    "handsets-b043feeb-768.webp",
+    768,
+    497
+   ],
+   [
+    "handsets-b043feeb-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "handsets-b043feeb-3200.webp",
+    3200,
+    2071
+   ]
+  ]
+ },
+ "handsets-stack": {
+  "width": 1828,
+  "height": 3372,
+  "variants": [
+   [
+    "handsets-stack-8992b25d-768.webp",
+    768,
+    1417
+   ],
+   [
+    "handsets-stack-8992b25d-1440.webp",
+    1440,
+    2656
+   ],
+   [
+    "handsets-stack-8992b25d-1828.webp",
+    1828,
+    3372
+   ]
+  ]
+ },
+ "hubble": {
+  "width": 3672,
+  "height": 2376,
+  "variants": [
+   [
+    "hubble-fff8d825-768.webp",
+    768,
+    497
+   ],
+   [
+    "hubble-fff8d825-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "hubble-fff8d825-2560.webp",
+    2560,
+    1656
+   ]
+  ]
+ },
+ "listings": {
+  "width": 3672,
+  "height": 2376,
+  "variants": [
+   [
+    "listings-ecb6bd5d-768.webp",
+    768,
+    497
+   ],
+   [
+    "listings-ecb6bd5d-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "listings-ecb6bd5d-3100.webp",
+    3100,
+    2006
+   ]
+  ]
+ },
+ "measure": {
+  "width": 3672,
+  "height": 2376,
+  "variants": [
+   [
+    "measure-390613ec-768.webp",
+    768,
+    497
+   ],
+   [
+    "measure-390613ec-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "measure-390613ec-2560.webp",
+    2560,
+    1656
+   ]
+  ]
+ },
+ "reverse": {
+  "width": 3672,
+  "height": 2376,
+  "variants": [
+   [
+    "reverse-05631647-768.webp",
+    768,
+    497
+   ],
+   [
+    "reverse-05631647-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "reverse-05631647-2560.webp",
+    2560,
+    1656
+   ]
+  ]
+ },
+ "screening": {
+  "width": 5100,
+  "height": 3300,
+  "variants": [
+   [
+    "screening-8710eb13-768.webp",
+    768,
+    497
+   ],
+   [
+    "screening-8710eb13-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "screening-8710eb13-2830.webp",
+    2830,
+    1831
+   ]
+  ]
+ },
+ "signature": {
+  "width": 3672,
+  "height": 2376,
+  "variants": [
+   [
+    "signature-22a50f0d-768.webp",
+    768,
+    497
+   ],
+   [
+    "signature-22a50f0d-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "signature-22a50f0d-2560.webp",
+    2560,
+    1656
+   ]
+  ]
+ },
+ "symbols": {
+  "width": 5100,
+  "height": 3300,
+  "variants": [
+   [
+    "symbols-c478f146-768.webp",
+    768,
+    497
+   ],
+   [
+    "symbols-c478f146-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "symbols-c478f146-2560.webp",
+    2560,
+    1656
+   ]
+  ]
+ },
+ "type": {
+  "width": 3672,
+  "height": 2376,
+  "variants": [
+   [
+    "type-377e7b7b-768.webp",
+    768,
+    497
+   ],
+   [
+    "type-377e7b7b-1440.webp",
+    1440,
+    932
+   ],
+   [
+    "type-377e7b7b-3200.webp",
+    3200,
+    2071
+   ]
+  ]
+ }
+}

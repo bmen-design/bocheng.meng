@@ -1,0 +1,183 @@
+{
+  "facts": [
+    [
+      "Client",
+      "Novoprotein"
+    ],
+    [
+      "Studio",
+      "N/A Design"
+    ],
+    [
+      "Design",
+      "Bocheng Meng and Zack Luo"
+    ],
+    [
+      "Client contact",
+      "Zack Luo"
+    ]
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "paragraphs": [
+        "Novoprotein makes recombinant proteins. As the company expanded from China into North America, Zack and I worked on how its name would appear in English. We kept the orange and started with the space between two letters."
+      ],
+      "rows": [
+        [
+          {
+            "art": "wordmark",
+            "alt": "The revised lowercase Novoprotein wordmark in white on the company’s original orange."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "wordmark",
+      "label": "Between the r and o",
+      "paragraphs": [
+        "The tip of the r touched the next o. At a small size they looked like one letter. We opened a narrow gap there, then worked our way through the rest of the name in pairs."
+      ],
+      "rows": [
+        [
+          {
+            "art": "spacing",
+            "alt": "The original wordmark above the more widely spaced version, shown at the same letter height.",
+            "caption": "Original above, revision below."
+          },
+          {
+            "art": "detail",
+            "alt": "An enlarged view of the r and o touching in the original and separated in the revision."
+          }
+        ],
+        [
+          {
+            "art": "pairs",
+            "alt": "The revised wordmark with three different spacing measurements between the letters."
+          }
+        ]
+      ],
+      "layout": {
+        "0": "proportional"
+      }
+    },
+    {
+      "id": "lockups",
+      "label": "Long and short names",
+      "paragraphs": [
+        "The tail of the p gave us a place to line up a service name. At the other extreme, a round profile picture had just enough room for the first four letters."
+      ],
+      "rows": [
+        [
+          {
+            "art": "clearance",
+            "alt": "Copies of the o mark the clear space around the full name.",
+            "caption": "We used the o to measure the margin."
+          },
+          {
+            "art": "service",
+            "alt": "A service name sits to the right of the stem of the p, level with its lower edge."
+          }
+        ],
+        [
+          {
+            "art": "short",
+            "alt": "The four letters novo on their own and optically centred inside a circle."
+          },
+          {
+            "art": "avatar",
+            "alt": "White novo lettering on the orange square used for the LinkedIn profile."
+          }
+        ]
+      ],
+      "layout": {
+        "1": "proportional"
+      }
+    },
+    {
+      "id": "colour",
+      "label": "Colour and type",
+      "paragraphs": [
+        "We added a range of blues to sit beside the orange. For titles we chose Orbitron. Its square zero could almost be another o in Novoprotein."
+      ],
+      "rows": [
+        [
+          {
+            "art": "palette",
+            "alt": "The full 20-colour palette, with brand orange #FF6E1F, four lighter oranges, blues, neutrals and three accents.",
+            "mobile": "palette-phone",
+            "compact": "palette-compact"
+          }
+        ],
+        [
+          {
+            "art": "specimen",
+            "alt": "Uppercase, lowercase and number specimens for the three typefaces.",
+            "caption": "Orbitron for titles, IBM Plex Serif for subheadings and Noto Sans for body text."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "illustration",
+      "label": "Protein illustrations",
+      "paragraphs": [
+        "I tried to get the same quality of light in a tightly folded ribbon and a loose cluster of spheres. I wrote a set of prompts for generating the illustrations with AI, then picked and corrected the images by hand. Orange comes forward and the blue folds recede."
+      ],
+      "rows": [
+        [
+          {
+            "art": "ribbon",
+            "alt": "An orange and blue ribbon drawing of a folded protein, surrounded by small coral dots on cream."
+          }
+        ],
+        [
+          {
+            "art": "family",
+            "alt": "Six illustrations on cream, ranging from a single coiled strand to a cluster of translucent spheres."
+          }
+        ],
+        [
+          {
+            "art": "banner",
+            "alt": "A close crop of a ribbon at the left of a wide banner, with the headline in orange.",
+            "caption": "LinkedIn banner."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "slides",
+      "label": "Presentation templates",
+      "paragraphs": [
+        "We made room for a single photograph on a cover and up to eight on a comparison slide. The small line at the top stays in place through the whole deck."
+      ],
+      "rows": [
+        [
+          {
+            "art": "dark-cover",
+            "alt": "A dark cover template with a culture dish behind the white title."
+          },
+          {
+            "art": "chapter",
+            "alt": "An orange chapter opener with a large 04 and a photograph of laboratory tubes."
+          }
+        ],
+        [
+          {
+            "art": "library",
+            "alt": "A slide template with eight captioned photographs in two rows."
+          }
+        ],
+        [
+          {
+            "art": "templates",
+            "alt": "Sixteen slide layouts arranged in four rows, from the opening page to image grids.",
+            "caption": "Sixteen layouts from the 31-page template."
+          }
+        ]
+      ]
+    }
+  ]
+}

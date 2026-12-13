@@ -1,13 +1,20 @@
 // Add inline branches to the native frame before its shared 3D paint and pick pass.
-import {restingBranchGreen, activeBranchGreen, activeBranchBlue as portfolioInk} from './vendor/graph-runtime.js?v=8226f2fd';
-import {attachedLabelBox} from './labels.js?v=cd0b72d2';
+import {SectionBloom, restingBranchGreen, activeBranchGreen, activeBranchBlue as portfolioInk} from './vendor/graph-runtime.js?v=08f317d6';
+import {attachedLabelBox} from './labels.js?v=e9529ff9';
+import {blueTip as update} from './branch-colours.js?v=72d2189d';
 export {portfolioInk};
 const NODE = 16, EDGE = 20;
-const update = [.2578, .3231, .8094];
 const hintStroke=.55, hintOpacity=.46, hintRadius=1.6, hintAlpha=.82;
 const activeInk = green => green ? activeBranchGreen : portfolioInk;
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(x, hi));
 const mix = (a, b, t) => a + (b - a) * t;
+const budReach = ring => 1 + .14*ring;
+function tipInk(green, ring) {
+  const rest=green ? restingBranchGreen : update;
+  if (!ring) return rest;
+  const active=activeInk(green);
+  return rest.map((channel,i)=>mix(channel,active[i],ring));
+}
 
 // Start at rest, reach peak speed one quarter of the way through the
 // interval, then settle at the tip with zero velocity.
@@ -147,8 +154,7 @@ function coveredInOpenFan(view,id) {
   });
 }
 
-// A resting project tip belongs to this skill even when another skill shares
-// the same work. Its compact and open poses share one parent-local 3D stem.
+// A project's compact and open poses share one parent-local 3D stem.
 function compactFan(anchor,items,open,width,height,view,previous,orbitRoom=0) {
   const offsets=new Map(), tips=[];
   const boxes=view?.boxes?.filter(box=>box.kind!=='retiring-project') ?? [];
@@ -299,7 +305,7 @@ function compactFan(anchor,items,open,width,height,view,previous,orbitRoom=0) {
 // Keep each open fan in its chosen direction; new fans search the remaining space.
 function placeFan(anchor, items, obstacles, width, height, view, previousPoses, images, fitPhoneCaptions, planned, visibleHints) {
   const crowded = width < 600 && items.length >= 4;
-  const step = crowded ? clamp(Math.min(width,height)*.235, 77, 115) : clamp(Math.min(width,height)*.14, 44, 94);
+  const step = crowded ? clamp(Math.min(width,height)*.235, 77, 115) : clamp(Math.min(width,height)*.15, 44, 108);
   const projected = view.project;
   const center=projected(anchor.x,anchor.y,0);
   const visibleSectors=items.map(item=>forwardSector(anchor,center,item,view));
@@ -310,7 +316,7 @@ function placeFan(anchor, items, obstacles, width, height, view, previousPoses, 
   const sectors=visibleSectors.map(s=>s && s.maxAngle-s.minAngle>=minimumWidth ? s : fullSector);
   const neutral=forwardSector(anchor,center,{},view);
   const base=neutral && neutral.maxAngle-neutral.minAngle>=1 ? neutral : fullSector;
-  const spread=Math.min(.85*(base.maxAngle-base.minAngle),.64*Math.max(1,items.length-1));
+  const spread=Math.min(.9*(base.maxAngle-base.minAngle),.68*Math.max(1,items.length-1));
   let seed = 2166136261;
   for (let i=0; i<anchor.id.length; i++) seed = Math.imul(seed^anchor.id.charCodeAt(i),16777619);
   const phase = 2*Math.PI*(seed>>>0)/4294967296;
@@ -371,7 +377,7 @@ function placeFan(anchor, items, obstacles, width, height, view, previousPoses, 
       const aspect=owner.aspect || 1;
       const footprint=Math.min(owner.r*Math.min(1,aspect)/Math.max(.001,Math.abs(p.ux)),
         owner.r*Math.min(1,1/aspect)/Math.max(.001,Math.abs(p.uy)));
-      score+=85*Math.max(0,footprint+p.r+3-p.distance)**2;
+      score+=85*Math.max(0,footprint+p.r+14-p.distance)**2;
     }
     // Shared projects keep the label edge they had on the previous branch.
     // Choose an opening where that existing label will fit with the new fan.
@@ -395,7 +401,7 @@ function placeFan(anchor, items, obstacles, width, height, view, previousPoses, 
     }
     for (const q of otherTips) {
       const gap = Math.hypot(p.x-q.x,p.y-q.y);
-      const clearance = crowded ? 32 : 12;
+      const clearance = crowded ? 32 : 22;
       score += 12*Math.max(0,clearance+p.r+q.r-gap)**2;
       // Different lengths can put two clear photos on nearly the same ray.
       // Leave enough angle for their stems to be readable while unfolding.
@@ -546,16 +552,19 @@ function placeFan(anchor, items, obstacles, width, height, view, previousPoses, 
   return new Map(items.map((item,i)=>[item.id,points[i]]));
 }
 
-export function createInlineBranch(showsProjectLink = () => true) {
+export function createInlineBranch(entities) {
   const groups = new Map(), drags = new Map(), draggable = new Map(), hoverWeights = new Map();
   const compactLayouts = new Map();
+  const bloom = new SectionBloom();
+  let bloomingId = null;
   let activationOrder=0;
   let section, drag, poses = new Map(), nodeBuffer = new Float32Array(), edgeBuffer = new Float32Array();
   let hintWidth,hintHeight,plannedWidth,plannedHeight,displayedHints,levelReveal=0,hadProjects=false,recheckAfter=0,lastPreview;
   let hintPresence=motionAt(0), hintWeight=0;
   let manualView=false;
   let nodeGreen = new Uint8Array();
-  function apply(frame, branches, width, height, dt, reduced, {hoveredId,hoveredWire,highlights,linkedMarks,wireWeight,hintBranches,hintReveal=0,getHintView,getBranchGeometry}) {
+  function apply(frame, branches, width, height, dt, reduced, {hoveredId,hoveredWire,highlights,linkedMarks,wireWeight,
+    time,ringSettings,ringAlpha,hintBranches,hintReveal=0,getHintView,getBranchGeometry}) {
     if (hintBranches) {
       displayedHints=hintBranches;
       hintWeight=hintReveal;
@@ -598,7 +607,7 @@ export function createInlineBranch(showsProjectLink = () => true) {
       const group = groups.get(id) ?? {progress:0,motions:new Map()};
       if (!group.open) {
         group.order=++activationOrder;
-        group.fitDelay=frame.phoneFraming ? .58 : 0;
+        group.fitDelay=frame.phoneFraming && !frame.projectHero ? .58 : 0;
       }
       group.spec = spec;
       groups.set(id, group);
@@ -607,7 +616,7 @@ export function createInlineBranch(showsProjectLink = () => true) {
       group.open = !!branches?.has(id);
       group.progress=0;
       for (const m of group.motions.values()) {
-        advanceMotion(m,Number(group.open),group.open ? m.openTime : m.openTime*.76,dt,reduced);
+        advanceMotion(m,Number(group.open),group.open ? m.openTime : m.openTime*.62,dt,reduced);
         group.progress=Math.max(group.progress,m.value);
       }
       if (!group.open && !group.progress) {
@@ -633,7 +642,7 @@ export function createInlineBranch(showsProjectLink = () => true) {
     const slots = new Map(), obstacles = [], sources = new Map();
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
-      if (n.interactive || n.kind === 'tag') slots.set(n.id,i);
+      if (n.interactive || n.kind === 'tag' || n.kind === 'direction') slots.set(n.id,i);
       if (groups.size && n.opacity >= .4) obstacles.push(n);
     }
     if (groups.size) for (let i = 0; i < frame.edges.length; i++) {
@@ -693,12 +702,26 @@ export function createInlineBranch(showsProjectLink = () => true) {
       }
       hintCount+=spec.neighbors.length;
     }
+    // Only closed skills have preview dots.
+    const hoveredSkill = !frame.projectHero && hoveredId!==frame.previewId && hintBranches?.has(hoveredId)
+      ? hoveredId : null;
+    if (bloomingId!==hoveredSkill) {
+      const tips=compactLayouts.get(hoveredSkill)?.offsets;
+      bloom.set(tips ? [...tips.values()] : [],time,reduced ? 0 : ringSettings.sectionRingStagger);
+      bloomingId=hoveredSkill;
+    }
+    bloom.step(time,reduced ? 0 : ringSettings.hoverFadeDuration);
     const previousPoses = poses;
     poses = new Map();
     let budget = 0, extraRows = 0;
     for (const {spec} of groups.values()) {
       budget += spec.neighbors.length;
-      for (const work of spec.neighbors) extraRows += work.primary.length + work.secondary.length - 1;
+      for (const work of spec.neighbors) {
+        for (const other of work.connections?.keys() ?? []) {
+          extraRows++;
+          if (entities.get(other).kind === 'project') hintCount++;
+        }
+      }
     }
     nodeBuffer = reserve(nodeBuffer,(nodes.length+budget+hintCount)*NODE);
     nodeGreen = reserve(nodeGreen,nodes.length+budget+hintCount);
@@ -710,7 +733,7 @@ export function createInlineBranch(showsProjectLink = () => true) {
     const nodeIds = native.nodeIds.slice(0,nodes.length), edgeLinks = native.edgeLinks?.slice(0,edges.length) ?? [];
     const outline = native.outline ?? [0,0,0];
 
-    function addEdge(ai,bi,type,alpha,sourceRow,role) {
+    function addEdge(ai,bi,type,alpha,sourceRow,role,connection) {
       const a = nodes[ai], b = nodes[bi], j = edges.length*EDGE;
       const row = sourceRow != null ? frame.edges[sourceRow] : null;
       const t0 = row?.t0 ?? 0, t1 = row?.t1 ?? 1;
@@ -720,11 +743,11 @@ export function createInlineBranch(showsProjectLink = () => true) {
         edgeBuffer.set(native.edges.subarray(sourceRow*EDGE,(sourceRow+1)*EDGE),j);
         edgeBuffer.set(family,j+8); edgeBuffer.set(family,j+12);
       } else if (type === 'hint') {
-        const ink=a.green ? restingBranchGreen : update;
+        const ink=tipInk(a.green,b.ringWeight);
         edgeBuffer.set([0,0,0,0,hintStroke,hintStroke,0,0,...ink,hintOpacity,...ink,hintOpacity,0,0,width,height],j);
-      } else if (crossLink || type === 'secondary') {
-        // Both ends of a project's straight link take the destination skill's color.
-        const weight = Math.max(hoverWeights.get(b.id) ?? 0, highlights.get(a.id) ?? 0, wireWeight(a.id,b.id));
+      } else if (crossLink) {
+        // Both ends of a project's straight link take the destination branch's color.
+        const weight = Math.max(hoverWeights.get(b.id) ?? 0, highlights.get(a.id) ?? 0, wireWeight(connection));
         const restingInk = a.green ? restingBranchGreen : update;
         const ink = restingInk.map((channel,i) => mix(channel,family[i],weight));
         const stroke = mix(.54,.68,weight), opacity = mix(.38,.82,weight);
@@ -732,13 +755,18 @@ export function createInlineBranch(showsProjectLink = () => true) {
       } else {
         edgeBuffer.set([0,0,0,0,1,1,0,0,...family,.62,...family,.62,0,0,width,height],j);
       }
+      if (role === 'stem' && type === 'primary') {
+        const weight = hoverWeights.get(b.id) ?? 0;
+        edgeBuffer[j+11] = mix(edgeBuffer[j+11], .72, weight);
+        edgeBuffer[j+15] = mix(edgeBuffer[j+15], .84, weight);
+      }
       const x1 = mix(a.x,b.x,t0), y1 = mix(a.y,b.y,t0), x2 = mix(a.x,b.x,t1), y2 = mix(a.y,b.y,t1);
       edgeBuffer.set([x1,y1,x2,y2],j);
       const restWidth=edgeBuffer[j+4], unfold=b.branchUnfold;
       if (role==='stem' && unfold!=null && unfold<1) {
         // One full-length stroke leaves the tip and becomes the project stem.
         // The moving glints remain separate paint layers on the same path.
-        const ink=a.green ? restingBranchGreen : update;
+        const ink=tipInk(a.green,b.ringWeight);
         for (const [widthSlot,stop] of [[4,8],[5,12]]) {
           edgeBuffer[j+widthSlot]=mix(hintStroke,edgeBuffer[j+widthSlot],unfold);
           for (let c=0;c<3;c++) edgeBuffer[j+stop+c]=mix(ink[c],edgeBuffer[j+stop+c],unfold);
@@ -747,40 +775,35 @@ export function createInlineBranch(showsProjectLink = () => true) {
       } else {
         edgeBuffer[j+11] *= alpha; edgeBuffer[j+15] *= alpha;
       }
-      edges.push({source:a.id,target:b.id,kind:type,crossLink,green:a.green,sourceIndex:ai,targetIndex:bi,sourceX:a.x,sourceY:a.y,
+      edges.push({source:a.id,target:b.id,kind:type,crossLink,connection,green:a.green,sourceIndex:ai,targetIndex:bi,sourceX:a.x,sourceY:a.y,
         targetX:b.x,targetY:b.y,x1,y1,x2,y2,t0,t1,restWidth,width:edgeBuffer[j+4],endWidth:edgeBuffer[j+5],
         continues:edgeBuffer[j+6] === 1,opacity:1,fromColor:color(edgeBuffer,j+8,edgeBuffer[j+11]),
         toColor:color(edgeBuffer,j+12,edgeBuffer[j+15])});
       edgeLinks.push([a.id,b.id,t0,t1,ai,bi,a.x,a.y,b.x,b.y,type,a.green]);
     }
     function accent(slot, amount) {
-      const n = nodes[slot], j = slot*NODE, image = n.shape === 'image';
+      const n = nodes[slot], j = slot*NODE;
       const hover = activeInk(n.green);
       for (let c=0;c<3;c++) nodeBuffer[j+4+c] = mix(nodeBuffer[j+4+c],hover[c],amount);
-      if (image) {
-        nodeBuffer[j+13] = mix(nodeBuffer[j+13],1,amount);
-        nodeBuffer[j+14] = mix(nodeBuffer[j+14],1,amount);
-        const border = outline.map((v,c) => mix(v,nodeBuffer[j+4+c],nodeBuffer[j+14]));
-        n.imageStrokeColor = color(border,0);
-        n.imageStrokeOpacity = nodeBuffer[j+13];
-      } else if (n.shape === 'square') {
+      if (n.shape === 'square') {
         n.r = nodeBuffer[j+2] = Math.max(n.r, mix(2,3.5,amount)*n.opacity);
       }
       n.color = color(nodeBuffer,j+4);
     }
 
-    // Open owners get first claim on shared leaves. A closing owner can fade
-    // its unshared marks without blocking another still-open branch.
+    // Keep closing tips attached while the next branch opens.
     const morphingTips = new Set();
     const ordered = [...groups.values()].sort((a,b) => Number(b.open)-Number(a.open) || b.order-a.order);
     for (const group of ordered) {
       const ai = slots.get(group.spec.id);
       if (ai == null) continue;
       const anchor = nodes[ai] = {...nodes[ai],branchAnchor:group.open};
-      const items = [...new Map(group.spec.neighbors.filter(n=>n.id!==anchor.id).map(n=>[n.id,n])).values()];
-      const missing = items.filter(n=>!slots.has(n.id));
+      const items = group.spec.neighbors;
       if (group.width !== width || group.height !== height) {
-        group.resized = group.width != null;
+        // In a wide project header the camera spreads the same branch as
+        // the window widens. Replanning the fan would move the project twice.
+        const keepFan = frame.projectHero && width > 840 && group.width > 840 && group.height === height;
+        group.resized = group.width != null && !keepFan;
         group.reflowTime = group.resized || !frame.focusArrived ? 1.4 : 0;
         group.nextCheck = group.resized ? .55 : .35;
         group.width = width; group.height = height;
@@ -796,7 +819,7 @@ export function createInlineBranch(showsProjectLink = () => true) {
         if (group.nextCheck <= 0) {
           group.nextCheck = .35;
           view = group.spec.layoutView?.();
-          reflow = !!view?.fanOffset && (group.resized || missing.some(item => {
+          reflow = !!view?.fanOffset && (group.resized || items.some(item => {
             const offset = group.offsets.get(item.id);
             if (!offset || drags.has(item.id)) return false;
             const p = view.project(anchor.x+offset.dx,anchor.y+offset.dy,offset.depth);
@@ -822,10 +845,10 @@ export function createInlineBranch(showsProjectLink = () => true) {
         }
       }
       anchor.branchLayoutSettling = group.open && group.reflowTime > 0;
-      const acquired = missing.filter(item=>!group.offsets.has(item.id));
+      const acquired = items.filter(item=>!group.offsets.has(item.id));
       if (acquired.length) {
         const occupied = obstacles.slice();
-        for (const item of missing) {
+        for (const item of items) {
           const kept = group.offsets.get(item.id);
           if (kept) occupied.push({id:item.id,x:anchor.x+kept.dx,y:anchor.y+kept.dy,r:8,opacity:1});
         }
@@ -834,12 +857,18 @@ export function createInlineBranch(showsProjectLink = () => true) {
         // Wait for its projection before choosing and saving mobile positions.
         if (!view?.fanOffset) continue;
         const layout=compactLayouts.get(anchor.id);
+        // Reproject the previous fan on its new stem and keep the normal
+        // collision checks. A later resize or reflow uses the live plan.
+        const plan = group.spec.returnPlan;
+        const returning = plan && !group.resized && acquired.every(({id}) =>
+          Number.isFinite(plan.get(id)?.angle) && Number.isFinite(plan.get(id)?.radius));
+        group.spec.returnPlan = null;
         // After manual camera movement, reopening a previously visible flower
         // uses the same petals, even if their screen-space order has changed.
         const placed=manualView && acquired.every(item=>layout?.open?.has(item.id))
           ? layout.open
           : placeFan(anchor,acquired,occupied,width,height,view,previousPoses,frame.images,
-            frame.phoneFraming || width < 600,layout?.open,layout?.offsets);
+            frame.phoneFraming || width < 600,returning ? plan : layout?.open,layout?.offsets);
         for (const item of acquired) group.offsets.set(item.id,placed.get(item.id));
         if (layout) {
           layout.open ??= new Map();
@@ -853,28 +882,28 @@ export function createInlineBranch(showsProjectLink = () => true) {
         }
       }
       for (const [rank,item] of items.entries()) {
+        // Keep siblings as the small resting tips in the case opening.
+        // The full fan and every project remain available on the homepage.
+        if (frame.projectHero && frame.projectHero !== item.id) continue;
         const tip = compactLayouts.get(anchor.id)?.offsets.get(item.id);
         const offset = group.offsets.get(item.id);
-        const claimed = slots.has(item.id);
-        // Each skill retracts its own instance. Shared works have one live
-        // caption and hit target, even while the previous skill is closing.
-        if (!offset || claimed && (group.open || !tip)) continue;
+        if (!offset) continue;
         let motion=group.motions.get(item.id);
         if (!motion) {
           const start=tip ?? originOffset;
-          motion=motionAt(0,Math.min(rank,4)*.012);
-          motion.openTime=.19+.20*travelWeight(anchor,start,offset,view);
+          motion=motionAt(0,Math.min(rank,5)*.024);
+          motion.openTime=.25+.21*travelWeight(anchor,start,offset,view);
           group.motions.set(item.id,motion);
           advanceMotion(motion,Number(group.open),motion.openTime,dt,reduced);
           group.progress=Math.max(group.progress,motion.value);
         } else if (reflow) {
-          motion.openTime=.19+.20*travelWeight(anchor,tip ?? originOffset,offset,view);
+          motion.openTime=.25+.21*travelWeight(anchor,tip ?? originOffset,offset,view);
         }
         const fraction=motion.value;
-        const id = claimed ? tip.id : item.id;
+        const id = item.id;
         if (tip) morphingTips.add(tip.id);
         const previous = previousPoses.get(item.id);
-        if (!claimed && !reduced && reflow && previous?.parent === anchor.id) {
+        if (!reduced && reflow && previous?.parent === anchor.id) {
           group.transfers.set(item.id,{dx:previous.x-anchor.x,dy:previous.y-anchor.y,
             worldZ:previous.worldZ,layoutOffset:previous.layoutOffset,time:0});
         }
@@ -883,8 +912,10 @@ export function createInlineBranch(showsProjectLink = () => true) {
         const dy = offset.dy + (shift?.parent === anchor.id ? shift.dy : 0);
         const transfer = group.transfers.get(item.id);
         const handoff = transfer && !reduced ? 1-(1-transfer.time)**3 : 1;
-        const localX = mix((tip?.dx??0)*tipScale,dx,fraction);
-        const localY = mix((tip?.dy??0)*tipScale,dy,fraction);
+        const ringWeight = tip && fraction<1 ? bloom.weight(tip.id) : 0;
+        const reach = tipScale*budReach(ringWeight);
+        const localX = mix((tip?.dx??0)*reach,dx,fraction);
+        const localY = mix((tip?.dy??0)*reach,dy,fraction);
         const x = anchor.x + (transfer ? mix(transfer.dx,localX,handoff) : localX);
         const y = anchor.y + (transfer ? mix(transfer.dy,localY,handoff) : localY);
         const pose = {x,y,parent:anchor.id};
@@ -896,75 +927,90 @@ export function createInlineBranch(showsProjectLink = () => true) {
         const shape = item.shape==='image' && imageSlot>=0 ? 'image' : item.shape==='ring' ? 'ring' : 'square';
         const sv = shape==='image' ? 3 : shape==='ring' ? 2 : 1;
         const restRadius = shape==='image' ? 11 : item.shape==='square' || shape==='ring' ? 4 : 2;
-        const radius = mix(tip ? hintRadius : 0,restRadius,fraction);
-        const opacity = anchor.opacity*mix(tip ? hintAlpha*levelReveal : 0,1,fraction);
+        // A click can arrive mid-bloom. Start each photograph from its own
+        // current tip instead of resetting the whole fan to resting dots.
+        const radius = mix(tip ? mix(hintRadius,SectionBloom.radius,ringWeight) : 0,restRadius,fraction);
+        const opacity = anchor.opacity*mix(tip ? mix(hintAlpha,ringAlpha,ringWeight)*levelReveal : 0,1,fraction);
         const silhouette = tip && sv===3 && fraction<1 ? 5+fraction : sv;
-        const highlighted = group.open && hoveredId === item.id;
+        // The case header keeps the route active but the thumbnail at rest.
+        const activePath = group.open && hoveredId === item.id;
+        const highlighted = activePath && !frame.projectHero;
         const j = nodes.length*NODE, bi = nodes.length;
         const outlineOpacity = sv === 3 ? .4*opacity : 0;
         const green = !!anchor.green;
         nodeGreen[bi] = Number(green);
-        const fill = green ? restingBranchGreen : update;
+        const fill = tipInk(green,ringWeight);
         nodeBuffer.set([x,y,radius,silhouette,...fill,opacity,0,0,width,height,imageSlot,outlineOpacity,0,0],j);
         const node = {...item,id,x,y,r:radius,restRadius,shape,shapeValue:silhouette,green,homeReach:0,opacity,interactive:group.open,
           color:color(nodeBuffer,j+4),imageStrokeColor:sv===3 ? color(outline,0) : null,
           imageStrokeOpacity:outlineOpacity,branchChild:true,branchParent:anchor.id,
-          branchParentIndex:ai,branchDepthOffset:mix((tip?.depth??0)*tipScale,offset.depth,fraction),branchPose:pose,branchLayout:offset,
-          branchUnfold:tip ? fraction : undefined,photoReveal:fraction,
+          branchParentIndex:ai,branchDepthOffset:mix((tip?.depth??0)*reach,offset.depth,fraction),branchPose:pose,branchLayout:offset,
+          branchUnfold:tip ? fraction : undefined,photoReveal:fraction,ringWeight,
           branchFromZ:transfer?.worldZ,branchFromOffset:transfer?.layoutOffset,branchHandoff:handoff};
         nodes.push(node); nodeIds.push(id);
-        if (claimed) {
-          node.kind='retiring-project'; node.workId=item.id; node.title='';
-        } else {
-          const captionOpacity = clamp((fraction-.12)/.88,0,1)*anchor.opacity;
-          node.label={id,text:item.title,x,y,radius,alpha:captionOpacity,opacity:captionOpacity,full:true,interactive:group.open,
-            focusable:group.open,hovered:highlighted,style:highlighted?'hovered':'related'};
-          slots.set(id,bi); poses.set(id,pose);
-          const prev = hoverWeights.get(id) ?? 0, allLinks = Number(highlighted && !hoveredWire);
-          const h = reduced ? allLinks : mix(prev,allLinks,1-Math.exp(-dt*14));
-          hoverWeights.set(id,h);
-          const markHighlight = Math.max(h,linkedMarks.get(id) ?? 0);
-          if (markHighlight>.0001) accent(bi,markHighlight);
-          obstacles.push({...node,x:anchor.x+dx,y:anchor.y+dy});
-          if (group.open) draggable.set(id,{parent:anchor.id});
-        }
+        const captionOpacity = clamp((fraction-.12)/.88,0,1)*anchor.opacity;
+        node.label={id,text:item.title,x,y,radius,alpha:captionOpacity,opacity:captionOpacity,full:true,interactive:group.open,
+          focusable:group.open,hovered:highlighted && !hoveredWire,style:highlighted?'hovered':'related'};
+        slots.set(id,bi); poses.set(id,pose);
+        const prev = hoverWeights.get(id) ?? 0, allLinks = Number(activePath && !hoveredWire);
+        const h = reduced ? allLinks : mix(prev,allLinks,1-Math.exp(-dt*14));
+        hoverWeights.set(id,h);
+        const markHighlight = Math.max(h,linkedMarks.get(id) ?? 0);
+        if (!frame.projectHero && markHighlight>.0001) accent(bi,markHighlight);
+        obstacles.push({...node,x:anchor.x+dx,y:anchor.y+dy});
+        if (group.open) draggable.set(id,{parent:anchor.id});
         const template = sourceEdges[rank % sourceEdges.length];
-        const primary=item.relation==='primary';
-        addEdge(ai,bi,item.relation,fraction,primary ? template?.base : null,'stem');
-        if (primary && template) for (const row of template.layers) addEdge(ai,bi,'primary',fraction,row);
+        addEdge(ai,bi,'primary',fraction,template?.base,'stem');
+        if (template) for (const row of template.layers) addEdge(ai,bi,'primary',fraction,row);
       }
       accent(ai,group.progress);
     }
-    // The homepage spans both directions. The project hero shows its local skills.
-    for (const id of poses.keys()) {
-      const selected = slots.get(id), project = nodes[selected];
-      for (const relation of ['primary','secondary']) for (const tagId of project[relation]) {
-        if (!showsProjectLink(tagId,frame.focusedId)) continue;
-        const ai = slots.get(tagId);
-        if (ai != null && tagId !== project.branchParent) {
-          addEdge(ai,selected,relation,project.photoReveal*project.opacity,undefined,'cross');
-        }
-      }
+    function addHint(ai,item,tip,blend,ringWeight,connection) {
+      const anchor=nodes[ai];
+      const shapeValue=ringWeight>0 ? 2 : 1;
+      const reach=tipScale*budReach(ringWeight);
+      const x=anchor.x+tip.dx*reach, y=anchor.y+tip.dy*reach;
+      const fill=tipInk(anchor.green,ringWeight);
+      const r=mix(hintRadius,SectionBloom.radius,ringWeight), opacity=blend*mix(hintAlpha,ringAlpha,ringWeight);
+      const bi=nodes.length, j=bi*NODE;
+      nodeGreen[bi]=Number(anchor.green);
+      nodeBuffer.set([x,y,r,shapeValue,...fill,opacity,0,0,width,height,-1,0,0,0],j);
+      nodes.push({id:tip.id,kind:'project-hint',workId:item.id,fanRank:item.fanRank,connection,x,y,r,shape:shapeValue===2?'ring':'square',shapeValue,ringWeight,
+        green:anchor.green,homeReach:0,opacity,interactive:false,color:color(nodeBuffer,j+4),
+        branchChild:true,branchParent:anchor.id,branchParentIndex:ai,branchPose:{},
+        branchDepthOffset:tip.depth*reach});
+      nodeIds.push(tip.id);
+      addEdge(ai,bi,'hint',blend,undefined,'hint',connection);
+      slots.set(item.id,bi);
+      return bi;
     }
     if (levelReveal>0) for (const spec of displayedHints?.values() ?? []) {
       const ai=slots.get(spec.id);
       if (ai==null) continue;
-      const anchor=nodes[ai], fill=anchor.green ? restingBranchGreen : update;
+      const anchor=nodes[ai];
       const blend=levelReveal*anchor.opacity;
       const compact=compactLayouts.get(spec.id)?.offsets;
       for (const item of spec.neighbors) {
         const tip=compact?.get(item.id);
         if (!tip || morphingTips.has(tip.id)) continue;
-        const x=anchor.x+tip.dx*tipScale, y=anchor.y+tip.dy*tipScale;
-        const r=hintRadius, opacity=blend*hintAlpha, bi=nodes.length, j=bi*NODE;
-        nodeGreen[bi]=Number(anchor.green);
-        nodeBuffer.set([x,y,r,1,...fill,opacity,0,0,width,height,-1,0,0,0],j);
-        nodes.push({id:tip.id,kind:'project-hint',workId:item.id,fanRank:item.fanRank,x,y,r,shape:'square',shapeValue:1,
-          green:anchor.green,homeReach:0,opacity,interactive:false,color:color(nodeBuffer,j+4),
-          branchChild:true,branchParent:anchor.id,branchParentIndex:ai,branchPose:{},
-          branchDepthOffset:tip.depth*tipScale});
-        nodeIds.push(tip.id);
-        addEdge(ai,bi,'hint',blend);
+        addHint(ai,item,tip,blend,bloom.weight(tip.id));
+      }
+    }
+    for (const id of poses.keys()) {
+      const selected = slots.get(id), project = nodes[selected];
+      const reveal = project.photoReveal*project.opacity;
+      for (const [otherId,connection] of project.connections ?? []) {
+        let ai = slots.get(otherId);
+        if (ai == null) {
+          // The paired project lives on the closed flower. Keep it as a bud
+          // on its real parent, using the same moving stem as local hints.
+          const peer = entities.get(otherId), parent = slots.get(peer.parentId);
+          const geometry = getBranchGeometry?.(peer.parentId);
+          if (parent == null || !geometry) continue;
+          const tip = {id:'hint:'+peer.parentId+'|'+otherId,...geometry.fanOffset(0,42,otherId)};
+          ai = addHint(parent,peer,tip,reveal*nodes[parent].opacity,0,connection);
+        }
+        addEdge(ai,selected,connection.kind,reveal,undefined,'cross',connection);
       }
     }
     return {...frame,nodes,edges,packed:{...native,nodes:nodeBuffer,nodeGreen,edges:edgeBuffer,nodeCount:nodes.length,
@@ -972,6 +1018,7 @@ export function createInlineBranch(showsProjectLink = () => true) {
   }
   return {
     apply,
+    hasSkillLayout(id){return !!compactLayouts.get(id)?.fitted;},
     beginViewChange(){manualView=true;},
     beginDrag(id,x,y) {
       const n = draggable.get(id);

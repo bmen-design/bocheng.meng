@@ -1,16 +1,38 @@
+import {portfolio, projectEntrance, routeKey} from '../editions-map/data/portfolio.js?v=5b816da1';
+
 const frame = document.querySelector('iframe.home-network, iframe[data-home-project]');
 const onHome = frame?.classList.contains('home-network');
-const rootCrumb = document.querySelector('[data-home-root]');
+const rootCrumb = document.querySelector('.shell-trail .owner-name');
 const directionCrumb = document.querySelector('[data-home-direction]');
 const skillCrumb = document.querySelector('[data-home-skill]');
+const avatar = document.querySelector('.owner-account');
+const trail = document.querySelector('.shell-trail');
 let connection;
 
-function routeKey(node) {
-  return node.title.toLowerCase().replaceAll(' ', '-');
+// Straight links never contribute to a breadcrumb count.
+function childCount(id) {
+  return portfolio.edges.filter(edge => edge.source === id).length;
 }
 
-function hierarchyURL(direction, skill) {
-  const url = new URL(location.href);
+function appendCount(crumb, count) {
+  if (!count) return;
+  const sup = document.createElement('sup');
+  sup.setAttribute('aria-hidden', 'true');
+  sup.textContent = count;
+  crumb.append(sup);
+}
+
+function setNodeLabel(crumb, node) {
+  crumb.textContent = crumb.title = node.title;
+  appendCount(crumb, childCount(node.id));
+}
+
+appendCount(rootCrumb, childCount(portfolio.rootId));
+const projectCrumb = trail.querySelector('.shell-project-title');
+if (projectCrumb) appendCount(projectCrumb, document.querySelectorAll('[data-case-section]').length);
+
+function hierarchyURL(direction, skill, base = location.href) {
+  const url = new URL(base);
   for (const [key, node] of Object.entries({direction, skill})) {
     if (node) url.searchParams.set(key, routeKey(node));
     else url.searchParams.delete(key);
@@ -18,13 +40,37 @@ function hierarchyURL(direction, skill) {
   return url;
 }
 
-function revealCrumb(crumb) {
-  const path = crumb?.closest('.shell-path');
-  if (!path || path.scrollWidth <= path.clientWidth || matchMedia("(max-width: 840px)").matches) return;
-  const bounds = path.getBoundingClientRect();
-  const {left, right} = crumb.getBoundingClientRect();
-  if (right > bounds.right) path.scrollLeft += right - bounds.right;
-  else if (left < bounds.left) path.scrollLeft -= bounds.left - left;
+// Fade only the sides that still have content beyond the visible buttons.
+function updateEdges() {
+  const overflow = trail.scrollWidth - trail.clientWidth;
+  const left = trail.scrollLeft;
+  const fade = distance => (distance <= 1 ? 0 : Math.min(distance, 20)) + 'px';
+  trail.toggleAttribute('data-overflow', overflow > 1);
+  trail.style.setProperty('--fade-left', fade(left));
+  trail.style.setProperty('--fade-right', fade(overflow - left));
+}
+
+function showCurrent() {
+  trail.scrollLeft = trail.scrollWidth;
+  updateEdges();
+}
+
+function showEntrance() {
+  const project = portfolio.nodes.find(node => node.slug === frame.dataset.homeProject);
+  const {direction, skill, fromMap} = projectEntrance(project, window);
+  document.documentElement.dataset.branch = direction.branch;
+  const url = new URL(location.href);
+  if (url.searchParams.has('via')) {
+    url.searchParams.delete('via');
+    history.replaceState({...history.state, via:fromMap ? routeKey(skill) : null}, '', url);
+  }
+  document.documentElement.toggleAttribute('data-from-map', fromMap);
+  const home = new URL('../', import.meta.url);
+  for (const [crumb,node] of [[directionCrumb,direction],[skillCrumb,skill]]) {
+    setNodeLabel(crumb, node);
+    crumb.href = hierarchyURL(direction, node === skill ? skill : null, home);
+  }
+  showCurrent();
 }
 
 function connect() {
@@ -34,17 +80,16 @@ function connect() {
   const listeners = new AbortController();
   const {signal} = listeners;
   const byId = new Map(map.nodes.map(node => [node.id, node]));
-  const projects = new Set(map.nodes.filter(node => node.kind === 'project').map(node => node.slug));
+  const projects = new Map(map.nodes.filter(node => node.kind === 'project').map(node => [node.slug, node]));
+  const pages = new Map(Object.entries(JSON.parse(frame.dataset.projectPages || '{}')));
+  map.hasProjectPage = slug => pages.has(slug);
   let chosenDirection = null, chosenSkill = null;
   let displayedId;
 
   function updateCrumb(link, node, url, current) {
     if (!link) return;
     link.hidden = !node;
-    if (node && link !== rootCrumb) {
-      link.textContent = node.title;
-      link.title = node.title;
-    }
+    if (node && link !== rootCrumb) setNodeLabel(link, node);
     link.setAttribute('href', url);
     if (current && node) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -58,19 +103,15 @@ function connect() {
     const active = skill ?? direction ?? root;
     if (displayedId === active.id) return;
     displayedId = active.id;
-    revealCrumb(skill ? skillCrumb : direction ? directionCrumb : rootCrumb);
+    showCurrent();
   }
 
   function restore() {
-    if (!onHome) {
-      chosenDirection = byId.get(map.direction);
-      chosenSkill = byId.get(map.skill);
-      return;
-    }
     const params = new URLSearchParams(location.search);
-    const matches = (node, key) => routeKey(node) === params.get(key);
-    const direction = map.nodes.find(node => node.kind === 'direction' && matches(node, 'direction'));
-    const skill = direction && map.nodes.find(node => node.kind === 'tag' && node.parentId === direction.id && matches(node, 'skill'));
+    const direction = map.nodes.find(node => node.kind === 'direction' && routeKey(node) === params.get('direction'));
+    const oldKey = params.get('skill');
+    const key = ['ux-design','interface-design'].includes(oldKey) ? 'product-interfaces' : oldKey;
+    const skill = direction && map.nodes.find(node => node.kind === 'tag' && node.parentId === direction.id && routeKey(node) === key);
     chosenDirection = direction;
     chosenSkill = skill;
     map.restore(direction?.id ?? null, skill?.id ?? null);
@@ -86,61 +127,36 @@ function connect() {
     if (direction === chosenDirection && skill === chosenSkill) return;
     chosenDirection = direction;
     chosenSkill = skill;
-    if (onHome) {
-      history.pushState(history.state, '', hierarchyURL(direction, skill));
-      display(direction, skill);
-    }
+    history.pushState(history.state, '', hierarchyURL(direction, skill));
+    display(direction, skill);
   }
 
-  function select(direction, skill) {
-    map.restore(direction, skill);
-    sync();
-  }
-
-  for (const crumb of [rootCrumb, directionCrumb, skillCrumb]) {
-    crumb?.addEventListener('focus', () => revealCrumb(crumb), {signal});
+  for (const crumb of [avatar, rootCrumb, directionCrumb, skillCrumb]) {
     crumb?.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      select(crumb === rootCrumb ? null : chosenDirection?.id, crumb === skillCrumb ? chosenSkill?.id : null);
+      const home = crumb === avatar || crumb === rootCrumb;
+      const direction = home ? null : chosenDirection?.id ?? null;
+      const skill = crumb === skillCrumb ? chosenSkill?.id ?? null : null;
+      const reset = crumb === avatar || (direction === map.direction && skill === map.skill);
+      map.restore(direction, skill);
+      if (reset) map.resetView();
+      sync();
     }, {signal});
   }
 
-  // The canvas already handles a blank tap inside a skill. At the direction
-  // level, wait for native picking before handling an unclaimed background tap.
-  const surface = frame.contentDocument.querySelector('canvas');
+  // Only the map knows whether a gesture hit a node, a wire or empty space.
   const content = frame.contentWindow;
-  let tap = null;
-  content.addEventListener('pointerdown', event => {
-    tap = onHome && event.target === surface && event.button === 0 && event.isPrimary && chosenDirection && !chosenSkill
-      ? {id:event.pointerId, x:event.clientX, y:event.clientY, direction:map.direction} : null;
-  }, {capture:true, signal});
-  content.addEventListener('pointermove', event => {
-    if (tap?.id === event.pointerId && Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 4) tap = null;
-  }, {capture:true, signal});
-  content.addEventListener('pointercancel', () => { tap = null; }, {capture:true, signal});
-  content.addEventListener('pointerup', event => {
-    if (tap?.id !== event.pointerId || event.target !== surface) return;
-    // Blank selection sets the canvas cursor to default. A tap on the
-    // already-focused mark does nothing, so ignore its stale cursor value.
-    tap.cursor = surface.style.cursor;
-    surface.style.cursor = '';
-  }, {capture:true, signal});
-  content.addEventListener('pointerup', event => {
-    const previous = tap;
-    tap = null;
-    if (previous?.id !== event.pointerId || event.target !== surface) return;
-    const blank = surface.style.cursor === 'default';
-    if (!surface.style.cursor) surface.style.cursor = previous.cursor;
-    if (blank && previous.direction === map.direction && !map.skill) select(null, null);
-  }, {signal});
-
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== content) return;
     const {type, slug} = event.data ?? {};
-    if (type !== 'portfolio:open-project' || !projects.has(slug)) return;
-    const variant = slug === 'the-red-pack' ? '/layout/' : '';
-    location.assign(new URL('../work/' + slug + variant, import.meta.url));
+    const project = projects.get(slug);
+    if (type !== 'portfolio:open-project' || !project || project.parentId !== chosenSkill?.id) return;
+    const path = pages.get(slug);
+    if (!path) return;
+    const url = new URL('../' + path, import.meta.url);
+    url.searchParams.set('via', routeKey(chosenSkill));
+    location.assign(url);
   }, {signal});
 
   connection = {map, listeners, restore};
@@ -148,9 +164,16 @@ function connect() {
   restore();
 }
 
-frame?.addEventListener('portfolio:map-ready', connect);
-if (onHome) window.addEventListener('popstate', () => connection?.restore());
-window.addEventListener('pageshow', event => {
-  if (event.persisted) connection?.restore();
-});
-connect();
+trail.addEventListener('scroll', updateEdges, {passive:true});
+new ResizeObserver(showCurrent).observe(trail);
+document.fonts.ready.then(showCurrent);
+if (onHome) {
+  frame.addEventListener('portfolio:map-ready', connect);
+  window.addEventListener('popstate', () => connection?.restore());
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) connection?.restore();
+  });
+  connect();
+} else if (frame) {
+  showEntrance();
+}

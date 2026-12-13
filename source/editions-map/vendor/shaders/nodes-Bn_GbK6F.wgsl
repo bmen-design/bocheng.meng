@@ -65,7 +65,7 @@ fn vertexMain(input: NodeVertexInput, @builtin(vertex_index) vertexIndex: u32) -
   let cssSize = globals.viewport.xy;
   let scale = globals.viewport.zw;
   let pixel = 1.0 / max(0.0001, min(scale.x, scale.y));
-  // Thumbnails draw a 1px outline centred OUTLINE_GAP px outside their edge.
+  // Thumbnail outlines are centred OUTLINE_GAP px outside the image.
   let shape = input.geometry.w;
   let morph = shape >= 5.0;
   let phase = clamp(shape - 5.0, 0.0, 1.0);
@@ -116,10 +116,11 @@ fn boxCoverage(local: vec2f, halfSize: vec2f, pixel: vec2f) -> f32 {
     * intervalCoverage(local.y, halfSize.y, pixel.y);
 }
 
-// Match a one-CSS-pixel Canvas strokeRect, including its square corners.
-fn boxStroke(local: vec2f, halfSize: vec2f, pixel: vec2f) -> f32 {
-  return boxCoverage(local, halfSize + vec2f(0.5), pixel)
-    - boxCoverage(local, max(vec2f(0.0), halfSize - vec2f(0.5)), pixel);
+// Match Canvas strokeRect in CSS pixels, including its square corners.
+fn boxStroke(local: vec2f, halfSize: vec2f, pixel: vec2f, width: f32) -> f32 {
+  let inset = vec2f(width * 0.5);
+  return boxCoverage(local, halfSize + inset, pixel)
+    - boxCoverage(local, max(vec2f(0.0), halfSize - inset), pixel);
 }
 
 fn plainNodeColor(input: NodeVertexOutput, coverage: f32) -> vec4f {
@@ -147,10 +148,10 @@ fn fragmentMain(input: NodeVertexOutput) -> @location(0) vec4f {
   let pixel = 1.0 / globals.viewport.zw;
   var coverage = boxCoverage(input.local, input.halfSize, pixel);
   if (input.shape == 2.0) {
-    coverage = boxStroke(input.local, input.halfSize, pixel);
+    coverage = boxStroke(input.local, input.halfSize, pixel, 1.0);
   }
   let phase = select(1.0, clamp(input.shape - 5.0, 0.0, 1.0), input.shape >= 5.0);
-  let ring = boxStroke(input.local, input.halfSize + vec2f(OUTLINE_GAP * phase), pixel) * input.outline;
+  let ring = boxStroke(input.local, input.halfSize + vec2f(OUTLINE_GAP * phase), pixel, 0.5) * input.outline;
   let position = input.position;
   if (
     (coverage <= 0.0 && ring <= 0.0) ||

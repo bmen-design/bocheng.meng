@@ -1,0 +1,115 @@
+{
+  "facts": [
+    [
+      "Book design",
+      "Bocheng Meng"
+    ],
+    [
+      "Instructor",
+      "Olga Mezhibovskaya"
+    ],
+    [
+      "Year",
+      "2020"
+    ]
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "paragraphs": [
+        "I made this book in response to John Cage’s 4′33″. On the studio wall I pinned up variations on twelve words of his.",
+        "“The material of music is sound and silence. Integrating these is composing.”"
+      ],
+      "rows": [
+        [
+          {
+            "art": "cover",
+            "alt": "A small black title on a grey cover. A sheet with a torn upper edge sits just inside the black binding."
+          },
+          {
+            "art": "studies",
+            "alt": "Pinned sheets headed John Cage, Variations on 12 Words. Repeated lines form rings, crosses and solid blocks."
+          }
+        ]
+      ],
+      "layout": {
+        "0": "proportional"
+      }
+    },
+    {
+      "id": "spreads",
+      "label": "Twelve spreads",
+      "paragraphs": [
+        "At first I kept trying to make the words easy to read. In the note at the front of the book, I wrote about the mistakes I ended up keeping.",
+        "On the eighth spread I set the words so close together that they make a black wedge. On the facing page you can pick out one letter at a time."
+      ],
+      "rows": [
+        [
+          {
+            "art": "spread-01",
+            "alt": "My note on trial and error faces a quotation from John Cage about the sounds we choose to hear."
+          }
+        ],
+        [
+          {
+            "art": "spread-02",
+            "alt": "Design and teaching credits face the title, John Cage, Variations of 12 Words."
+          },
+          {
+            "art": "spread-03",
+            "alt": "An empty left page and the small black rectangle marked 4′33″ on the right."
+          }
+        ],
+        [
+          {
+            "art": "spread-04",
+            "alt": "The word silence sits in a small rectangle. Loose columns of white letters punctuate the black square opposite."
+          },
+          {
+            "art": "spread-05",
+            "alt": "Two outlined squares at the same height. A pale curve and rows of type run through the second."
+          }
+        ],
+        [
+          {
+            "art": "spread-06",
+            "alt": "Small slips of text circle a pale oval on the left. Text fills two dark shapes on the right."
+          },
+          {
+            "art": "spread-07",
+            "alt": "White type narrows to a point inside a black square. A few scattered letters occupy the facing square."
+          }
+        ],
+        [
+          {
+            "art": "spread-08",
+            "alt": "Rings of type spiral into a dark wedge opposite a white square with a handful of small letters."
+          }
+        ],
+        [
+          {
+            "art": "spread-09",
+            "alt": "Pale repeated letterforms fold into two long fans that meet at the bottom of the book."
+          },
+          {
+            "art": "spread-10",
+            "alt": "A tight block of words sits inside a large round letter. Black fragments show through pale curves on the facing page."
+          }
+        ],
+        [
+          {
+            "art": "spread-11",
+            "alt": "Individual words turn in different directions across the fold, over faint blocks of grey."
+          }
+        ],
+        [
+          {
+            "art": "spread-12",
+            "alt": "Two small blocks of type form a corner. Across the fold, separate words gather into a dense pattern inside a dark square."
+          }
+        ]
+      ]
+    }
+  ]
+}

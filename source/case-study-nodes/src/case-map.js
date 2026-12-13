@@ -13,6 +13,8 @@ const decorationOpacity = 0.20;
 const orbitScale = 0.8;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const embedded = window.parent !== window && location.origin !== 'null';
+const branchInk = window.frameElement?.caseMapRuntime?.ink;
+const activeInk = window.frameElement?.caseMapRuntime?.activeInk ?? branchInk;
 let width = map.clientWidth, height = map.clientHeight;
 // Keep the authored arrangement in its own coordinate space. The sample
 // projects that arrangement into a taller canvas while keeping ink in CSS px.
@@ -78,6 +80,7 @@ function chapterFrame(dt) {
       node.focusRing = 0;
       node.shape = 'square';
       node.shapeValue = packedNodes[offset + 3] = 1;
+      if (branchInk) packedNodes.set(branchInk, offset + 4);
     } else if (byId.has(node.id)) {
       // Use the same square for paint, picking, camera framing and captions.
       node.r = node.restRadius = 2;
@@ -86,7 +89,13 @@ function chapterFrame(dt) {
       if (node.label) node.label.radius = node.r;
       packedNodes[offset + 2] = node.r;
       packedNodes[offset + 3] = node.shapeValue;
-      if (node.green) packedNodes.set(restingBranchGreen, offset + 4);
+      if (branchInk) {
+        // Preserve the reading location while previewing a different link.
+        const lit = node.id === activeId || node.id === hoverId;
+        if (lit) node.backgroundWeight = 0;
+        packedNodes.set(lit ? activeInk : branchInk, offset + 4);
+        if (!lit) packedNodes[offset + 7] *= .64;
+      } else if (node.green) packedNodes.set(restingBranchGreen, offset + 4);
     } else if (node.id === '@root' || node.id === 'merch' || node.id.startsWith('@cover:')) {
       node.id = 'environment:' + node.id;
       node.r = node.opacity = 0;
@@ -108,6 +117,19 @@ function chapterFrame(dt) {
       edge.fadeNearCamera = true;
       frame.packed.edges[i * 20 + 11] *= decorationOpacity;
       frame.packed.edges[i * 20 + 15] *= decorationOpacity;
+    } else if (branchInk) {
+      const offset = i * 20;
+      const lit = edge.target === activeId || edge.target === hoverId;
+      if (lit) edge.backgroundWeight = 0;
+      const strokes = frame.packed.edges;
+      const ink = lit ? activeInk : branchInk;
+      strokes.set(ink, offset + 8);
+      strokes.set(ink, offset + 12);
+      // Only strengthen the underlying stem. Preserve travelling light ramps.
+      if (edge.t0 === 0 && edge.t1 === 1) {
+        strokes[offset + 11] = lit ? .65 : .22;
+        strokes[offset + 15] = lit ? .85 : .40;
+      }
     }
   }
   const fluid = frame.packed.fluid;
@@ -122,6 +144,7 @@ function draw(dt) {
     const section = byId.get(activeId).section;
     const runtime = window.frameElement?.caseMapRuntime;
     frame.revealProgress = runtime?.revealProgress(section, reducedMotion.matches) ?? 1;
+    frame.captionBounds = labels.visibleBounds();
     frame.fitOpeningCaptions = runtime?.openingAngle !== lastOpeningAngle;
     lastOpeningAngle = runtime?.openingAngle;
   }
@@ -142,7 +165,7 @@ function motion() {
 }
 
 function chapterAt(x, y, touch) {
-  const hit = scene.pick(x, y, touch, true);
+  const hit = scene.pick(x, y, touch);
   return byId.has(hit?.id) ? hit.id : null;
 }
 

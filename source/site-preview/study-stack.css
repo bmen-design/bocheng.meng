@@ -1,18 +1,19 @@
 /* Keep the same chapter and caption reading order at every width. */
 .study-chapter-copy { display: contents; }
 .study-chapter-copy + .case-body { margin-block-start: var(--case-text-media-gap); }
-main[data-layout-study] > section:last-child .study-chapter-copy > :first-child { grid-row: 2; }
-main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { grid-row: 3; }
+main[data-layout-study] > section:last-child:not(:has(> .case-body)) .study-chapter-copy > :first-child { grid-row: 2; }
+main[data-layout-study] > section:last-child:not(:has(> .case-body)) .study-chapter-copy > .case-body { grid-row: 3; }
 
 @media (width > 840px) {
   #__next main[data-study-stack] {
     --study-title-gap: 40px;
     --study-fade-depth: 32px;
+    --copy-bottom-gap: 12px;
     --study-end-space: calc((100dvh - var(--reveal-height)) / 2);
     display: grid;
     overflow: clip;
     padding-inline: var(--snap-left) var(--snap-right);
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(260px, 1fr) repeat(3, minmax(0, 1fr));
     column-gap: var(--layout-column-gap);
     grid-template-rows: auto var(--case-section-start) calc(var(--study-title-height) + var(--study-title-gap))
       auto repeat(var(--study-chapters), var(--reveal-height) auto);
@@ -68,12 +69,48 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     margin-block-start: var(--case-section-start);
   }
   #__next [data-study-stack] .study-chapter-copy [data-chapter-heading] {
+    position: relative;
     box-sizing: border-box;
     min-block-size: var(--study-row-height);
     padding-block: 0;
     align-items: center;
   }
-  [data-study-stack] > section:last-child .study-chapter-copy {
+  [data-study-stack] [data-chapter-heading] a {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  /* The whole ruled row, including the slash, is one target. */
+  [data-study-stack] [data-chapter-heading] a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  [data-study-stack] [data-chapter-heading] a[aria-current] {
+    color: var(--colors-foreground);
+  }
+  [data-study-stack] [data-chapter-heading] a:is([aria-current], :hover, :focus-visible)::before {
+    content: "";
+    position: absolute;
+    inset-inline-end: 4px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 5px;
+    box-sizing: border-box;
+    border: 1px solid var(--branch-accent, #00dd95);
+  }
+  [data-study-stack] [data-chapter-heading] a[aria-current]::before {
+    background: var(--branch-accent, #00dd95);
+  }
+  [data-study-stack] [data-chapter-heading] a:focus-visible {
+    outline: none;
+  }
+  [data-study-stack] [data-chapter-heading] a:focus-visible::after {
+    outline: 1px solid var(--branch-accent, #00dd95);
+    outline-offset: -1px;
+  }
+  [data-study-stack] > section:last-child:not(:has(> .case-body)) .study-chapter-copy {
     margin-block-start: min(0px, calc(var(--chapter-pin) - var(--study-end-space)));
   }
   /* Cover any longer text belonging to a previous card. */
@@ -87,7 +124,7 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
   }
   #__next [data-study-stack] .study-chapter-copy > .case-body { display: block; }
   [data-study-stack] .study-chapter-copy .case-body {
-    max-block-size: max(4em, calc(100dvh - var(--chapter-body-top) - var(--copy-bottom-gap, 12px)));
+    max-block-size: max(4em, calc(100dvh - var(--chapter-body-top) - var(--copy-bottom-gap)));
     overflow-y: auto;
   }
   [data-study-stack] > section:last-child { --copy-bottom-gap: 0px; }
@@ -123,11 +160,15 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     grid-row: var(--study-row);
   }
   [data-study-stack] > [data-case-backdrop] {
-    width: calc((100% - var(--snap-left) - var(--snap-right) + var(--layout-column-gap)) * .75 - var(--layout-column-gap));
+    width: calc(100% - var(--snap-left) - var(--snap-right) - var(--study-rail-width) - var(--layout-column-gap));
     inset-inline: auto var(--snap-right);
   }
+  /* Allow the last illustration to land beside its heading, even for a short plate. */
+  #__next [data-study-stack] > section:last-child > .case-body {
+    min-block-size: calc(100dvh - var(--chapter-pin) + var(--case-section-start));
+  }
   /* At the bottom the Reflection opening frames the graph at viewport centre. */
-  [data-study-stack]::after {
+  [data-study-stack]:not(:has(> section:last-child > .case-body))::after {
     content: "";
     grid-column: 2 / -1;
     grid-row: -2 / -1;
@@ -136,4 +177,13 @@ main[data-layout-study] > section:last-child .study-chapter-copy > .case-body { 
     z-index: 1;
     pointer-events: none;
   }
+}
+
+/* Use the existing compact reading size on short landscape screens. */
+@media (width > 840px) and (height <= 440px) {
+  #__next main[data-study-stack] .c-gBwTof > p {
+    font-size: calc(16px - var(--layout-type-step));
+    line-height: 20px;
+  }
+  #__next main[data-study-stack] { --copy-bottom-gap: 4px; }
 }

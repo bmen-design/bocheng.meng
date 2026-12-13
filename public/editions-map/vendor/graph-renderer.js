@@ -550,7 +550,7 @@ var F = class {
         i3.globalAlpha = 1;
         const S = this.#i[t3 + d2] ?? 0, b4 = (g) => this.#r[g] + (this.#i[t3 + 4 + g] - this.#r[g]) * S;
         i3.strokeStyle = this.#e(b4(0), b4(1), b4(2), T2 * phase);
-        i3.lineWidth = 1;
+        i3.lineWidth = 0.5;
         i3.strokeRect(f4 - I4, m2 - O3, I4 * 2, O3 * 2);
       }
       i3.restore();
@@ -1016,7 +1016,7 @@ var E3 = Float32Array.BYTES_PER_ELEMENT;
 var u2 = a2 * E3;
 var p4 = class _p {
   static async create(t3, e4, s3, i3) {
-    const a3 = await u(t3, new URL("./shaders/nodes-Bn_GbK6F.wgsl?v=b15fa0ee", import.meta.url), "graph nodes", i3);
+    const a3 = await u(t3, new URL("./shaders/nodes-Bn_GbK6F.wgsl?v=7928f95c", import.meta.url), "graph nodes", i3);
     i3.throwIfAborted();
     const r3 = await t3.createRenderPipelineAsync({
       label: "graph-nodes",

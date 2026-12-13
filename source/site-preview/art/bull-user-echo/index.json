@@ -1,0 +1,243 @@
+{
+ "alert": {
+  "width": 1952,
+  "height": 1050,
+  "variants": [
+   [
+    "alert-9b58d2c7-768.webp",
+    768,
+    413
+   ],
+   [
+    "alert-9b58d2c7-1440.webp",
+    1440,
+    775
+   ],
+   [
+    "alert-9b58d2c7-1952.webp",
+    1952,
+    1050
+   ]
+  ]
+ },
+ "bars": {
+  "width": 2400,
+  "height": 2397,
+  "variants": [
+   [
+    "bars-04735f12-768.webp",
+    768,
+    767
+   ],
+   [
+    "bars-04735f12-1440.webp",
+    1440,
+    1438
+   ],
+   [
+    "bars-04735f12-2400.webp",
+    2400,
+    2397
+   ]
+  ]
+ },
+ "baseline": {
+  "width": 1302,
+  "height": 822,
+  "variants": [
+   [
+    "baseline-d8ed9fe0-768.webp",
+    768,
+    485
+   ],
+   [
+    "baseline-d8ed9fe0-1302.webp",
+    1302,
+    822
+   ]
+  ]
+ },
+ "brands": {
+  "width": 2400,
+  "height": 1500,
+  "variants": [
+   [
+    "brands-bbc3692e-768.webp",
+    768,
+    480
+   ],
+   [
+    "brands-bbc3692e-1440.webp",
+    1440,
+    900
+   ],
+   [
+    "brands-bbc3692e-2400.webp",
+    2400,
+    1500
+   ]
+  ]
+ },
+ "comparison": {
+  "width": 2070,
+  "height": 1276,
+  "variants": [
+   [
+    "comparison-e676258b-768.webp",
+    768,
+    473
+   ],
+   [
+    "comparison-e676258b-1440.webp",
+    1440,
+    888
+   ],
+   [
+    "comparison-e676258b-2070.webp",
+    2070,
+    1276
+   ]
+  ]
+ },
+ "components": {
+  "width": 3000,
+  "height": 2022,
+  "variants": [
+   [
+    "components-c487da58-768.webp",
+    768,
+    518
+   ],
+   [
+    "components-c487da58-1440.webp",
+    1440,
+    971
+   ],
+   [
+    "components-c487da58-3000.webp",
+    3000,
+    2022
+   ]
+  ]
+ },
+ "filters": {
+  "width": 2400,
+  "height": 756,
+  "variants": [
+   [
+    "filters-a388b2c2-768.webp",
+    768,
+    242
+   ],
+   [
+    "filters-a388b2c2-1440.webp",
+    1440,
+    454
+   ],
+   [
+    "filters-a388b2c2-2400.webp",
+    2400,
+    756
+   ]
+  ]
+ },
+ "levels": {
+  "svg": "levels-d34402c1.svg",
+  "width": 960,
+  "height": 300
+ },
+ "levels-phone": {
+  "svg": "levels-phone-c83dcad6.svg",
+  "width": 344,
+  "height": 397
+ },
+ "mentions": {
+  "width": 1302,
+  "height": 822,
+  "variants": [
+   [
+    "mentions-d0fd30c9-768.webp",
+    768,
+    485
+   ],
+   [
+    "mentions-d0fd30c9-1302.webp",
+    1302,
+    822
+   ]
+  ]
+ },
+ "opinion": {
+  "svg": "opinion-4dc8efd4.svg",
+  "width": 960,
+  "height": 244
+ },
+ "opinion-phone": {
+  "svg": "opinion-phone-62912754.svg",
+  "width": 344,
+  "height": 230
+ },
+ "overview": {
+  "width": 2400,
+  "height": 1500,
+  "variants": [
+   [
+    "overview-0e34fb16-768.webp",
+    768,
+    480
+   ],
+   [
+    "overview-0e34fb16-1440.webp",
+    1440,
+    900
+   ],
+   [
+    "overview-0e34fb16-2400.webp",
+    2400,
+    1500
+   ]
+  ]
+ },
+ "rule": {
+  "width": 1946,
+  "height": 1012,
+  "variants": [
+   [
+    "rule-40d4243c-768.webp",
+    768,
+    399
+   ],
+   [
+    "rule-40d4243c-1440.webp",
+    1440,
+    749
+   ],
+   [
+    "rule-40d4243c-1946.webp",
+    1946,
+    1012
+   ]
+  ]
+ },
+ "states": {
+  "width": 1750,
+  "height": 967,
+  "variants": [
+   [
+    "states-dc588cd7-768.webp",
+    768,
+    424
+   ],
+   [
+    "states-dc588cd7-1440.webp",
+    1440,
+    796
+   ],
+   [
+    "states-dc588cd7-1750.webp",
+    1750,
+    967
+   ]
+  ]
+ }
+}

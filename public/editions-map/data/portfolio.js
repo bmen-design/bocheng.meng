@@ -2,67 +2,78 @@
 const rootId = '@root';
 const digital = 'section:345422856377';
 const graphic = 'section:345422987449';
-const ux = 'update:8674851356857';
-const ui = 'update:8674852962489';
-const systems = 'update:8674847621305';
-const ai = 'update:8674855420089';
+const product = 'update:8674852962489';
+const web = 'update:8674855420089';
 const speculative = 'update:15454871027897';
 const brand = 'update:8674855354553';
-const information = 'update:15423108317369';
+const generative = 'update:15423108317369';
 const editorial = 'update:8674856763577';
 
 function thumbnail(key) {
-  return './assets/portfolio/' + key + '.webp';
+  return './assets/portfolio/' + key + '.webp?v=7ca272e8';
 }
 
 const directions = [
-  {id:digital, kind:'direction', title:'digital experiences', parentId:rootId},
-  {id:graphic, kind:'direction', title:'graphic systems', parentId:rootId}
+  {id:digital, kind:'direction', title:'digital experiences', parentId:rootId, branch:'green'},
+  {id:graphic, kind:'direction', title:'graphic systems', parentId:rootId, branch:'blue'}
 ];
 const tags = [
-  {id:ux, kind:'tag', title:'UX design', parentId:digital, thumb:thumbnail('tag-ux')},
-  {id:ui, kind:'tag', title:'Interface design', parentId:digital, thumb:thumbnail('tag-interface')},
-  {id:systems, kind:'tag', title:'Design systems', parentId:digital, thumb:thumbnail('tag-systems')},
-  {id:ai, kind:'tag', title:'AI-assisted workflows', parentId:digital, thumb:thumbnail('novoprotein-identity')},
+  {id:product, kind:'tag', title:'Product interfaces', parentId:digital, thumb:thumbnail('tag-ux')},
+  {id:web, kind:'tag', title:'Web design', parentId:digital, thumb:thumbnail('tag-interface')},
   {id:speculative, kind:'tag', title:'Speculative design', parentId:digital, thumb:thumbnail('tag-speculative')},
   {id:brand, kind:'tag', title:'Brand identity', parentId:graphic, thumb:thumbnail('tag-brand')},
-  {id:information, kind:'tag', title:'Information design', parentId:graphic, thumb:thumbnail('tag-information')},
+  {id:generative, kind:'tag', title:'Generative graphics', parentId:graphic, thumb:thumbnail('tag-information')},
   {id:editorial, kind:'tag', title:'Editorial design', parentId:graphic, thumb:thumbnail('tag-editorial')}
 ];
 
-function project(key, title, primary, secondary, slug = key) {
-  return {
-    id:'project:' + key, kind:'project', title, slug,
-    thumb:thumbnail(key),
-    primary, secondary, defaultTagId:primary[0]
-  };
+function project(key, title, parentId, slug = key) {
+  return {id:'project:' + key, kind:'project', title, slug, parentId, thumb:thumbnail(key)};
 }
 
-// The first primary tag is the default entrance. Every listed tag is browsable.
 const projects = [
-  project('novoprotein-web', 'Novoprotein, Web', [ui], [brand, systems, ux]),
-  project('novoprotein-identity', 'Novoprotein, Visual Identity', [brand], [ai]),
-  project('uxtester', 'uxoffice®: uxtester', [ui, systems, ux], []),
-  project('bull-user-echo', 'Bull User Echo', [ui, information], [ux, systems]),
-  project('red-pack', 'The Red Pack', [speculative], [ui, brand, ux], 'the-red-pack'),
-  project('uabb', 'Urban Interactions, UABB', [information, brand], [ui, ux], 'urban-interactions'),
-  project('optech', 'Optech Museum', [brand], [ui, information], 'optech-museum'),
-  project('moon-zine', 'The Moon Zine', [editorial], [information], 'the-moon-zine'),
-  project('ldtx', 'LDTX', [brand], []),
-  project('john-cage', 'John Cage 4′33″', [editorial], [])
+  project('uxtester', 'uxoffice®: uxtester', product),
+  project('bull-user-echo', 'Bull User Echo', product),
+  project('novoprotein-web', 'Novoprotein, Web', web),
+  project('red-pack', 'The Red Pack', speculative, 'the-red-pack'),
+  project('novoprotein-identity', 'Novoprotein, Visual Identity', brand),
+  project('optech', 'Optech Museum', brand, 'optech-museum'),
+  project('ldtx', 'LDTX', brand),
+  project('uabb', 'Urban Interactions, UABB', generative, 'urban-interactions'),
+  project('moon-zine', 'The Moon Zine', editorial, 'the-moon-zine'),
+  project('john-cage', 'John Cage 4′33″', editorial)
 ];
 
-const edges = [...directions, ...tags].map(node => ({
-  source:node.parentId, target:node.id, kind:'contains'
+// Only the parent tree supplies children, counts, and navigation paths.
+const descendants = [...directions, ...tags, ...projects];
+const edges = descendants.map(node => ({
+  source:node.parentId, target:node.id, kind:node.kind === 'project' ? 'primary' : 'contains'
 }));
-for (const node of projects) {
-  for (const kind of ['primary', 'secondary']) {
-    for (const source of node[kind]) edges.push({source, target:node.id, kind});
-  }
-}
+
+// A straight connection is authored once. Either project can reveal a pair.
+const relations = [
+  ['project:red-pack', brand],
+  ['project:bull-user-echo', graphic],
+  ['project:uabb', product],
+  ['project:optech', web],
+  ['project:novoprotein-web', 'project:novoprotein-identity']
+];
 
 export const portfolio = {
   rootId,
-  nodes:[{id:rootId, kind:'person', title:'Bocheng Meng'}, ...directions, ...tags, ...projects],
-  edges
+  nodes:[{id:rootId, kind:'person', title:'Bocheng Meng'}, ...descendants],
+  edges,
+  relations:relations.map(([target,source]) => ({source, target, kind:'secondary'}))
 };
+
+export function routeKey(node) {
+  return node.title.toLowerCase().replaceAll(' ', '-');
+}
+
+export function projectEntrance(project, page) {
+  const skill = tags.find(item => item.id === project.parentId);
+  const direction = directions.find(item => item.id === skill.parentId);
+  // The shell may have cleaned the URL before the canvas loads. Only the
+  // canonical entrance affects framing, even for old cross-tag bookmarks.
+  const via = new URLSearchParams(page.location.search).get('via') ?? page.history.state?.via;
+  return {direction, skill, fromMap:via === routeKey(skill)};
+}

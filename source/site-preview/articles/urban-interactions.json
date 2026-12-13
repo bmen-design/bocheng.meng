@@ -1,0 +1,153 @@
+{
+  "facts": [
+    [
+      "Project",
+      "Independent exhibition concept"
+    ],
+    [
+      "Design and code",
+      "Bocheng Meng"
+    ],
+    [
+      "Instructors",
+      "Shawn Hasto and Anthony Scerri"
+    ],
+    [
+      "Date",
+      "February to May 2021"
+    ]
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "paragraphs": [
+        "Beijing and New York sound very different to me. I wondered what a city would look like if I drew it by ear.",
+        "I took Urban Interactions, the theme of the 2019 Bi-City Biennale of Urbanism\\Architecture in Shenzhen and Hong Kong, as a brief for a new identity."
+      ],
+      "rows": [
+        [
+          {
+            "art": "concourse",
+            "alt": "Passengers walking past a station wall covered with rows of black dots and the bilingual Urban Interactions title."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "drawing",
+      "label": "Drawing sound",
+      "paragraphs": [
+        "I played four recordings I’d made around the city and asked volunteers to draw what they heard. Some drew a cloud of dots. Others drew a single line that barely moved.",
+        "In p5.js I stacked thin black ellipses, each tied to a different range of frequencies. When the microphone picked up more sound in that range, a dot stretched into a line."
+      ],
+      "rows": [
+        [
+          {
+            "art": "listening",
+            "alt": "Two rows of hand drawings, including scribbles, waves and falling dots, above a grid of 28 graphic studies.",
+            "caption": "Listening sketches and 28 variations in black and white."
+          }
+        ],
+        [
+          {
+            "art": "posters",
+            "alt": "Seven posters with a fixed bilingual title at the top left. The same dots form a disc, a column and a descending diagonal."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "street",
+      "label": "At the bus stop",
+      "paragraphs": [
+        "At the bus stop, the two posters move together. I kept the title, dates and venues still so you can read them while the shapes change."
+      ],
+      "rows": [
+        [
+          {
+            "art": "shelter",
+            "alt": "Two animated posters side by side in a bus shelter, with the sound of passing traffic.",
+            "caption": "Bus shelter study, 15 seconds with sound."
+          }
+        ],
+        [
+          {
+            "art": "after-dark",
+            "alt": "A narrow column of dots on an illuminated poster beside a dark street."
+          },
+          {
+            "art": "pole",
+            "alt": "A long strip of the identity wrapped around a lamp post in front of a green hedge."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "passes",
+      "label": "Worn and carried",
+      "paragraphs": [
+        "On a wristband I had room for a single line of dots. On a shirt cuff the whole graphic came down to five strokes."
+      ],
+      "rows": [
+        [
+          {
+            "art": "passes",
+            "alt": "Bilingual passes for media, artists and volunteers hanging from grey straps."
+          },
+          {
+            "art": "wristbands",
+            "alt": "Two white wristbands with a thin dotted line on one and overlapping black ellipses on the other."
+          }
+        ],
+        [
+          {
+            "art": "totes",
+            "alt": "White tote bags printed with two versions of the circular graphic."
+          },
+          {
+            "art": "cuff",
+            "alt": "Five short black strokes on a square fabric label sewn to a white cuff."
+          }
+        ]
+      ],
+      "layout": {
+        "1": "proportional"
+      }
+    },
+    {
+      "id": "sound-map",
+      "label": "A sound map",
+      "paragraphs": [
+        "I designed a companion app so visitors could make a graphic from a recording of their own. The graphic doubles as a pin on the map. Tap it to hear what someone heard at that spot."
+      ],
+      "rows": [
+        [
+          {
+            "art": "recording",
+            "alt": "A hand holding a phone with the recorder open by the water."
+          }
+        ],
+        [
+          {
+            "art": "capture",
+            "alt": "The app menu, a recording in progress and the resulting stack of grey strokes ready to save."
+          }
+        ],
+        [
+          {
+            "art": "archive",
+            "alt": "Six saved graphics, a map of recordings around Central Park and a playback screen."
+          }
+        ],
+        [
+          {
+            "art": "pillow",
+            "alt": "A pillow selected from the shop with controls for scaling and rotating the print.",
+            "caption": "Trying a recording on a pillow."
+          }
+        ]
+      ]
+    }
+  ]
+}

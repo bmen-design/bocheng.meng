@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="Helvetica Neue, Arial, sans-serif">
+<title>Reading the three levels of the chart</title>
+<rect x="0" y="0" width="312" height="300" rx="10" fill="#f9fbfc"/>
+<text x="20" y="41" text-anchor="start" font-size="26" fill="#192b42" font-weight="500">Feature</text>
+<text x="156" y="261" text-anchor="middle" font-size="24" fill="#192b42" font-weight="400">Appearance</text>
+<rect x="73" y="111" width="24" height="87" rx="2" fill="#0b4ac7"/>
+<rect x="107" y="128" width="24" height="70" rx="2" fill="#75a5fa"/>
+<rect x="141" y="145" width="24" height="53" rx="2" fill="#75a5fa"/>
+<rect x="175" y="157" width="24" height="41" rx="2" fill="#75a5fa"/>
+<rect x="209" y="161" width="24" height="37" rx="2" fill="#75a5fa"/>
+<rect x="324" y="0" width="312" height="300" rx="10" fill="#f9fbfc"/>
+<text x="344" y="41" text-anchor="start" font-size="26" fill="#192b42" font-weight="500">Detail</text>
+<text x="480" y="261" text-anchor="middle" font-size="24" fill="#192b42" font-weight="400">The material used</text>
+<rect x="397" y="111" width="24" height="87" rx="2" fill="#007a7a"/>
+<rect x="431" y="125" width="24" height="73" rx="2" fill="#5bcac7"/>
+<rect x="465" y="140" width="24" height="58" rx="2" fill="#5bcac7"/>
+<rect x="499" y="156" width="24" height="42" rx="2" fill="#5bcac7"/>
+<rect x="533" y="160" width="24" height="38" rx="2" fill="#5bcac7"/>
+<rect x="648" y="0" width="312" height="300" rx="10" fill="#f9fbfc"/>
+<text x="668" y="41" text-anchor="start" font-size="26" fill="#192b42" font-weight="500">Model</text>
+<text x="804" y="261" text-anchor="middle" font-size="24" fill="#192b42" font-weight="400">Pink 20 W charger</text>
+<rect x="721" y="111" width="24" height="87" rx="2" fill="#7846b9"/>
+<rect x="755" y="124" width="24" height="74" rx="2" fill="#bd93fa"/>
+<rect x="789" y="139" width="24" height="59" rx="2" fill="#bd93fa"/>
+<rect x="823" y="145" width="24" height="53" rx="2" fill="#bd93fa"/>
+<rect x="857" y="147" width="24" height="51" rx="2" fill="#bd93fa"/>
+</svg>

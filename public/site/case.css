@@ -41,7 +41,7 @@ main[data-case-study] {
 }
 .case-hero { height: 35svh; }
 .case-hero iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
-[data-layout-study] .case-hero { height: 640px; overflow: clip; }
+[data-layout-study] .case-hero { height: 640px; max-height: 100svh; overflow: clip; }
 .case-hero iframe[data-home-project] {
   pointer-events: auto;
   visibility: hidden;
@@ -86,7 +86,7 @@ main[data-layout-study] > [data-case-section] {
 main[data-layout-study] > [data-chapter-id="overview"] { --case-fade-in: 0px; }
 /* At the end of the document, the last opening lands over the fixed map.
    The space above the closing copy can shrink on short landscape screens. */
-main[data-layout-study] > [data-case-section]:last-child {
+main[data-layout-study] > [data-case-section]:last-child:not(:has(> .case-body)) {
   display: grid;
   grid-template-rows: minmax(0, var(--case-section-start)) max-content max-content 1fr;
   block-size: calc((100dvh - var(--reveal-height)) / 2);
@@ -96,27 +96,28 @@ main[data-layout-study] > [data-case-section]:last-child {
 }
 /* End the fade at the heading. In a short viewport the fade can extend
    into the opening as the first grid row shrinks. */
-main[data-layout-study] > [data-case-section]:last-child::before,
-main[data-layout-study] > [data-case-section]:last-child::after {
+main[data-layout-study] > [data-case-section]:last-child:not(:has(> .case-body))::before,
+main[data-layout-study] > [data-case-section]:last-child:not(:has(> .case-body))::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-main[data-layout-study] > [data-case-section]:last-child::before {
+main[data-layout-study] > [data-case-section]:last-child:not(:has(> .case-body))::before {
   grid-row: 1 / 2;
   inset-block-start: auto;
   block-size: var(--case-section-start);
   background: linear-gradient(to bottom, transparent, var(--colors-background));
 }
-main[data-layout-study] > [data-case-section]:last-child::after {
+main[data-layout-study] > [data-case-section]:last-child:not(:has(> .case-body))::after {
   grid-row: 2 / -1;
   background: var(--colors-background);
 }
-main[data-layout-study] > [data-case-section]:last-child > :first-child { grid-row: 2; }
-main[data-layout-study] > [data-case-section]:last-child > .case-body { grid-row: 3; }
+main[data-layout-study] > [data-case-section]:last-child:not(:has(> .case-body)) > :first-child { grid-row: 2; }
+main[data-layout-study] > [data-case-section]:last-child:not(:has(> .case-body)) > .case-body { grid-row: 3; }
 main[data-layout-study] {
+  --colors-gray5: #706866;
   --reveal-height: 48svh;
   --case-section-end: 48px;
   --case-caption-gap: 4px;

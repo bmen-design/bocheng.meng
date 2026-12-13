@@ -5,12 +5,11 @@ from pathlib import Path
 import subprocess
 import sys
 from threading import Thread
-from http.server import ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "source"
 sys.path.insert(0, str(SOURCE / "site-preview"))
-from preview import SiteRequest, catalogue
+from preview import PortfolioServer, SiteRequest, catalogue, artwork
 
 
 class BuildRequest(SiteRequest):
@@ -26,14 +25,15 @@ def main():
     args = parser.parse_args()
     if not args.base_path.startswith("/"):
         parser.error("The base path must start with a slash.")
-    with ThreadingHTTPServer(("127.0.0.1", 0), BuildRequest) as server:
+    with PortfolioServer(("127.0.0.1", 0), BuildRequest) as server:
         server.projects = catalogue()
+        server.artwork = {name for slug in server.projects for name in artwork(slug)}
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()
         base = f"http://127.0.0.1:{server.server_port}"
         try:
             subprocess.run([sys.executable, "-B", SOURCE / "site-preview/check_cases.py", "--base", base], check=True)
-            subprocess.run([sys.executable, "-B", ROOT / "scripts/export.py", "--base", base, "--out", args.out], check=True)
+            subprocess.run([sys.executable, "-B", ROOT / "scripts/export.py", "--out", args.out], check=True)
         finally:
             server.shutdown()
             worker.join()

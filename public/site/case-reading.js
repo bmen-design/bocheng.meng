@@ -5,7 +5,9 @@ export function connectCaseReading(study, sendActive, sendOpening) {
     return [id, document.getElementById(id)];
   }));
   const bar = document.querySelector('[data-case-topbar]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const last = sections.at(-1).dataset.chapterId;
+  const textEnding = !sections.at(-1).querySelector(':scope > .case-body > .case-gallery');
   const useOpenings = study.hasAttribute('data-layout-study');
   const fadeBeforeOpening = useOpenings ? parseFloat(getComputedStyle(study).getPropertyValue('--case-section-end')) : 0;
   // Each opening introduces the section immediately after it.
@@ -18,6 +20,18 @@ export function connectCaseReading(study, sendActive, sendOpening) {
   });
   let active = 'overview', revealedOpening = null;
   let line, height, observer, raf = 0;
+
+  function chapterTarget(id) {
+    if (study.hasAttribute('data-study-stack')) return starts.find(start => start.id === id)?.landing;
+    return headings.get(id);
+  }
+
+  function atChapterLink() {
+    const target = location.hash && chapterTarget(location.hash.slice(1));
+    if (!target) return false;
+    const inset = parseFloat(getComputedStyle(target).scrollMarginBlockStart);
+    return Math.abs(target.getBoundingClientRect().top - inset) <= 1;
+  }
 
   function read() {
     raf = 0;
@@ -50,7 +64,9 @@ export function connectCaseReading(study, sendActive, sendOpening) {
       // Start as the opening uncovers the hub. Keep the same reveal alive
       // until even the last painted part of that opening has passed the map.
       const center = height / 2;
-      const reach = revealedOpening === chapter && openingBounds
+      // A link can land with part of the map exposed without crossing its hub.
+      // Static maps also need the current chapter's pose at the edges.
+      const reach = openingBounds && (revealedOpening === chapter || reducedMotion.matches || atChapterLink())
         ? openingBounds.height / 2 + fadeBeforeOpening : 16;
       const next = openingBounds && openingBounds.top < center + reach && openingBounds.bottom > center - reach
         ? chapter : null;
@@ -88,11 +104,11 @@ export function connectCaseReading(study, sendActive, sendOpening) {
   function scrollToChapter(id, behavior) {
     const heading = headings.get(id);
     if (!heading) return;
-    heading.focus({preventScroll:true});
+    (heading.querySelector(':scope > a[href]') ?? heading).focus({preventScroll:true});
     if (id === 'overview') window.scrollTo({top:0, behavior});
     else {
-      const landing = study.hasAttribute('data-study-stack') ? starts.find(start => start.id === id)?.landing : null;
-      (landing ?? heading).scrollIntoView({block:'start', behavior});
+      if (study.hasAttribute('data-study-stack') && id === last && textEnding) window.scrollTo({top:document.scrollingElement.scrollHeight, behavior});
+      else (chapterTarget(id) ?? heading).scrollIntoView({block:'start', behavior});
     }
     schedule();
   }
@@ -101,7 +117,7 @@ export function connectCaseReading(study, sendActive, sendOpening) {
     if (!headings.has(id)) return;
     const hash = '#' + encodeURIComponent(id);
     if (location.hash !== hash) history.pushState(history.state, '', hash);
-    scrollToChapter(id, matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+    scrollToChapter(id, reducedMotion.matches ? 'instant' : 'smooth');
   }
 
   // A native fragment targets the sticky heading. After the browser restores
@@ -112,12 +128,20 @@ export function connectCaseReading(study, sendActive, sendOpening) {
     });
   }
   if (useOpenings) {
+    study.addEventListener('click', event => {
+      const link = event.target.closest('[data-chapter-heading] > a[href]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      jump(link.hash.slice(1));
+    });
     window.addEventListener('pageshow', restoreChapterLink);
     window.addEventListener('hashchange', restoreChapterLink);
   }
 
   // Also sample scrollbar jumps that land between two observer targets.
   window.addEventListener('scroll', schedule, {passive:true});
+  reducedMotion.addEventListener('change', schedule);
   window.addEventListener('pageshow', fit);
   window.addEventListener('resize', fit);
   const sizes = new ResizeObserver(fit);

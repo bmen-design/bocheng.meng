@@ -151,12 +151,17 @@ function attachNewLabels(rows,width,height,refit,repair,unlabeledMarks=[],caseMa
 // A settled camera can drift away from the destination used to plan a fan.
 // Preserve every clear attachment and choose a new edge only for collisions
 // in the actual projection. A stationary pointer keeps its label in place.
-function clearObstructions(rows,width,height,unlabeledMarks) {
+function clearObstructions(rows,width,height,unlabeledMarks,caseMap) {
   const shown=rows.filter(({node,label})=>node.x>=0 && node.x<=width && node.y>=0 && node.y<=height &&
     (label.opacity??1)*(node.depthOpacity??1)>.16 && (node.kind!=='project'||node.interactive));
   const affected=new Set();
   function measure(collect) {
-    const boxes=shown.map(row=>fittedBox(row,row.entry.side,width,height));
+    const boxes=shown.map(row=>{
+      const box=fittedBox(row,row.entry.side,width,height);
+      // Measure the invisible hit area as well as the chip during an orbit.
+      if (!caseMap || !row.node.interactive) return box;
+      return {x:box.x-4,y:box.y-4,w:box.w+8,h:box.h+8};
+    });
     let cost=0;
     for (let i=0;i<shown.length;i++) {
       const row=shown[i], box=boxes[i];
@@ -330,7 +335,8 @@ export function createLabels(container, {onHover,onSelect,inputMethod,linkFor,im
         }
         entry.focused=isCurrent;
       }
-      const emphasized = !!(isCurrent || node.id === previewId || node.kind === 'project' && (label.hovered || label.current));
+      const emphasized = !!(isCurrent || node.id === previewId || node.kind === 'project' && (label.current || !caseMap && label.hovered));
+      if (caseMap) entry.wrap.toggleAttribute('data-hovered', !!label.hovered);
       const mode = direction ? (isCurrent?'focused':(label.hovered?'title':'section'))
         : root ? 'section' : 'related';
       entry.wrap.dataset.fullsize = mode;
@@ -370,9 +376,10 @@ export function createLabels(container, {onHover,onSelect,inputMethod,linkFor,im
       nextObstructionCheck=now+360;
     }
     const attach=rows.some(({entry})=>!entry.side);
-    // Case chapters are all present from the outset. Once fitted, the edge of
-    // each caption belongs to its stem, even when another stem crosses it.
-    const inspect=!caseMap && now>=nextObstructionCheck && resizeSettlesAt===Infinity;
+    // Keep the planned attachments until every tip has finished unfolding.
+    // Later, an orbit can bring two formerly distant chapters together.
+    const inspect=now>=nextObstructionCheck && resizeSettlesAt===Infinity &&
+      (!caseMap || rows.every(row=>row.node.captionReveal==null));
     if (attach || inspect) {
       // At the overview level the skill thumbnails have no captions of
       // their own. Their footprint still has to be reserved for hit testing.
@@ -385,7 +392,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,linkFor,im
       }
       if (attach) attachNewLabels(rows,width,height,refit,undefined,unlabeledMarks,caseMap);
       if (inspect) {
-        clearObstructions(rows,width,height,unlabeledMarks);
+        clearObstructions(rows,width,height,unlabeledMarks,caseMap);
         nextObstructionCheck=now+160;
       }
     }

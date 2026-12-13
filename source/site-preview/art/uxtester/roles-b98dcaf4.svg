@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 328" width="960" height="328" font-family="Helvetica Neue, Arial, sans-serif">
+<title>Three roles in a live session</title>
+<rect x="0" y="0" width="312" height="328" rx="0" fill="#e4edf6"/>
+<text x="20" y="44" text-anchor="start" font-size="28" fill="#164773" font-weight="500">Moderator</text>
+<g transform="translate(125 119) scale(1.9375)" fill="#255e9e"><path d="M23,14v3A7,7,0,0,1,9,17V14H7v3a9,9,0,0,0,8,8.94V28H11v2H21V28H17V25.94A9,9,0,0,0,25,17V14Z" /><path d="M16,22a5,5,0,0,0,5-5V7A5,5,0,0,0,11,7V17A5,5,0,0,0,16,22ZM13,7a3,3,0,0,1,6,0V17a3,3,0,0,1-6,0Z" /></g>
+
+<text x="20" y="266" text-anchor="start" font-size="23" fill="#164773" font-weight="400">Introduces each task</text>
+<text x="20" y="295" text-anchor="start" font-size="23" fill="#164773" font-weight="400">and asks questions.</text>
+<rect x="324" y="0" width="312" height="328" rx="0" fill="#e4edf6"/>
+<text x="344" y="44" text-anchor="start" font-size="28" fill="#164773" font-weight="500">Note-taker</text>
+<g transform="translate(449 119) scale(1.9375)" fill="#255e9e"><rect x="2" y="26" width="28" height="2" /><path d="M25.4,9c0.8-0.8,0.8-2,0-2.8c0,0,0,0,0,0l-3.6-3.6c-0.8-0.8-2-0.8-2.8,0c0,0,0,0,0,0l-15,15V24h6.4L25.4,9z M20.4,4L24,7.6  l-3,3L17.4,7L20.4,4z M6,22v-3.6l10-10l3.6,3.6l-10,10H6z" /></g>
+
+<text x="344" y="266" text-anchor="start" font-size="23" fill="#164773" font-weight="400">Marks a moment and</text>
+<text x="344" y="295" text-anchor="start" font-size="23" fill="#164773" font-weight="400">adds a note to the log.</text>
+<rect x="648" y="0" width="312" height="328" rx="0" fill="#e4edf6"/>
+<text x="668" y="44" text-anchor="start" font-size="28" fill="#164773" font-weight="500">Observer</text>
+<g transform="translate(773 119) scale(1.9375)" fill="#255e9e"><path d="M30.94,15.66A16.69,16.69,0,0,0,16,5,16.69,16.69,0,0,0,1.06,15.66a1,1,0,0,0,0,.68A16.69,16.69,0,0,0,16,27,16.69,16.69,0,0,0,30.94,16.34,1,1,0,0,0,30.94,15.66ZM16,25c-5.3,0-10.9-3.93-12.93-9C5.1,10.93,10.7,7,16,7s10.9,3.93,12.93,9C26.9,21.07,21.3,25,16,25Z" transform="translate(0 0)" /><path d="M16,10a6,6,0,1,0,6,6A6,6,0,0,0,16,10Zm0,10a4,4,0,1,1,4-4A4,4,0,0,1,16,20Z" transform="translate(0 0)" /></g>
+
+<text x="668" y="266" text-anchor="start" font-size="23" fill="#164773" font-weight="400">Watches the session</text>
+<text x="668" y="295" text-anchor="start" font-size="23" fill="#164773" font-weight="400">from another room.</text>
+</svg>

@@ -1,3 +1,16 @@
-/* Each native label already carries its own type scale and line height. */
-.map-label:not([data-fullsize="section"]) .map-label-button { font-size: calc(1em - 2px); }
-.map-label:not([data-fullsize="section"]) .map-count { font-size: 8px; }
+/* Chapter links use the homepage's type and animation. Keep the extra
+   four pixels of touch clearance within the space reserved by the fitter. */
+.case-map-labels .section-link {
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+.case-map-labels .section-link::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.case-map-labels .section-link:focus-visible {
+  outline-color: var(--branch-accent);
+}
+nav.map:focus-visible { outline-color: var(--branch-accent); }

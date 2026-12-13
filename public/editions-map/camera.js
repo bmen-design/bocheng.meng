@@ -16,9 +16,9 @@ function unrotate(x,y,z,basis) {
   const away=z*basis.cp-y*basis.sp;
   return {x:x*basis.cy-away*basis.sy,y:y*basis.cp+z*basis.sp,z:x*basis.sy+away*basis.cy};
 }
-export function createCamera() {
+export function createCamera(homeNavigation=false) {
   let cx=1,cy=1,focal=1,distance=1,shortSide=1,manualZoom=0;
-  let dollyOffset=0,structureScale=1;
+  let dollyOffset=0,structureX=1,structureY=1;
   let yaw=0,pitch=0,targetYaw=0,targetPitch=0,lookYaw=0,lookPitch=0,pointerYaw=0,pointerPitch=0;
   let quiet=0,idlePhase=0,focusedIdleSpeed=0,hovered=false,grabbed=false,reduced=false;
   let focus=0,initialized=false,view=rotation(0,0),rest=view;
@@ -42,7 +42,7 @@ export function createCamera() {
   function fitOverview(points,basis) {
     // Only mapped marks constrain the phone overview.
     // Keep the origin centred unless a core mark needs the camera to move.
-    const roomX=Math.max(1,cx-12)/focal, roomY=Math.max(1,cy-12)/focal;
+    const roomX=Math.max(1,cx-20)/focal, roomY=Math.max(1,cy-16)/focal;
     let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity,nearest=-Infinity;
     for (const point of points) {
       const p=rotate(point.x,point.y,point.z,basis);
@@ -58,13 +58,48 @@ export function createCamera() {
     const y=clamp(0,bottom-fit*roomY,top+fit*roomY);
     return {target:unrotate(x,y,0,basis),distance:fit*Math.exp(-manualZoom)};
   }
-  function fitView(focusPoint,framePoints,basis) {
+  // Measure the second step at the selected tag's depth. A fixed world-space
+  // dolly would barely move distant tags and overshoot the nearest ones.
+  function fitBranch(hub, branch, basis, directionDistance) {
+    const anchor=rotate(branch.anchor.x,branch.anchor.y,branch.anchor.z,basis);
+    const rx=Math.max(1,cx-clamp(cx*.065,10,32))/focal;
+    // On narrow portraits a two-line sibling label can sit above its mark.
+    const headerRoom=cx<300 && cx<cy ? 96 : clamp(cy*.32,64,72);
+    const top=Math.max(1,cy-Math.min(cy*.42,headerRoom))/focal;
+    const bottom=Math.max(1,cy-clamp(cy*.055,10,32))/focal;
+    const base=directionDistance+hub.z-anchor.z;
+    let range=base/1.2;
+    let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+    let left=-Infinity,right=Infinity,low=-Infinity,high=Infinity;
+    // Keep both ancestors and sibling tags reachable. Only the tag and its
+    // own projects pull the centre of the composition. Ignore remote links.
+    function include(point,radius,local) {
+      const {x,y,z}=point, depth=z-anchor.z;
+      if (local) {
+        minX=Math.min(minX,x); maxX=Math.max(maxX,x);
+        minY=Math.min(minY,y); maxY=Math.max(maxY,y);
+      }
+      range=Math.max(range,depth+nearFraction*focal+1);
+      left=Math.max(left,x+radius+depth*rx); right=Math.min(right,x-radius-depth*rx);
+      low=Math.max(low,y+radius+depth*bottom); high=Math.min(high,y-radius-depth*top);
+    }
+    include(hub,5,false);
+    for (const p of branch.context) include(rotate(p.x,p.y,p.z,basis),3,false);
+    include(anchor,5,true);
+    for (const p of branch.works) include(rotate(p.x,p.y,p.z,basis),p.radius,true);
+    // Spend spare room on centring before giving up magnification.
+    range=Math.max(range,(left-right)/(2*rx),(low-high)/(top+bottom));
+    const x=clamp(mix(anchor.x,(minX+maxX)/2,.32),left-range*rx,right+range*rx);
+    const y=clamp(mix(anchor.y,(minY+maxY)/2,.32),low-range*bottom,high+range*top);
+    return {target:unrotate(x,y,anchor.z,basis),distance:range*Math.exp(-manualZoom)};
+  }
+  function fitView(focusPoint,framePoints,basis,branch) {
     if (!focusPoint && framePoints.length) return fitOverview(framePoints,basis);
     // Include the parent and the selected flower's real tags in the fit.
     // This keeps the retreat line within reach even on a narrow screen.
-    const zoom=focusPoint?1.82:1;
+    const zoom=homeNavigation && cx>cy ? clamp(cy/120,1,1.82) : 1.82;
     let target={x:0,y:0,z:0};
-    let fit=focal/zoom;
+    let fit=focusPoint ? focal/zoom : focal;
     if (focusPoint && framePoints.length) {
       const all=[focusPoint,...framePoints];
       const inView=all.map(p=>rotate(p.x,p.y,p.z,basis));
@@ -76,13 +111,26 @@ export function createCamera() {
       }
       const middleX=mix((xMin+xMax)/2,hub.x,.16);
       const middleY=mix((yMin+yMax)/2,hub.y,.16);
-      // Invert the camera basis to locate the framing point in the world.
-      target=unrotate(middleX,middleY,hub.z,basis);
-      const roomX=Math.max(1,cx-Math.min(68,cx*.23)),roomY=Math.max(1,cy-Math.min(66,cy*.18));
+      // On the shortest phone axes reserve some travel for the second step.
+      // Otherwise fitting the new thumbnails would reverse the first flight.
+      const phone=homeNavigation && focusPoint.radius!=null;
+      const reserveX=phone ? clamp(192-cx,0,24) : 0;
+      const reserveY=homeNavigation && cx>cy ? clamp(300-cy,0,cy*(phone ? .34 : .18)) : 0;
+      const roomX=Math.max(1,cx-Math.min(68,cx*.23)-reserveX);
+      const roomY=Math.max(1,cy-Math.min(66,cy*.18)-reserveY);
       for (const p of inView) {
         const clearance=p.z-hub.z;
         fit=Math.max(fit,clearance+Math.max(Math.abs(p.x-middleX)*focal/roomX,Math.abs(p.y-middleY)*focal/roomY));
       }
+      if (branch) return fitBranch(hub,branch,basis,fit);
+      // Spend spare horizontal room on the selected flower, leaving the
+      // return node reachable without changing magnification.
+      let centerX=mix(middleX,hub.x,.62);
+      for (const p of inView) {
+        const room=roomX*(fit+hub.z-p.z)/focal;
+        centerX=clamp(centerX,p.x-room,p.x+room);
+      }
+      target=unrotate(centerX,middleY,hub.z,basis);
     } else if (focusPoint) Object.assign(target,focusPoint);
     return {target,distance:fit*Math.exp(-manualZoom)};
   }
@@ -99,11 +147,11 @@ export function createCamera() {
     }
     return distance;
   }
-  function advance(dt,focusPoint=null,framePoints=[],entryFrame=null,visibleWorks=[],fanId=null) {
+  function advance(dt,focusPoint=null,framePoints=[],entryFrame=null,visibleWorks=[],fanId=null,branch=null) {
     if (displayedFan!==fanId) orbitFan=null;
     displayedFan=fanId;
     if (grabbed) return;
-    const t=reduced?1:1-Math.exp(-dt*6);
+    const t=reduced?1:1-Math.exp(-dt*7.5);
     quiet=Math.max(0,quiet-dt);
     focus=mix(focus,focusPoint?1:0,t);
     // A project embed keeps its label selected while the camera drifts around it.
@@ -118,18 +166,18 @@ export function createCamera() {
     lookPitch=reduced?0:mix(lookPitch,pointerPitch,t);
     rest=rotation(yaw,pitch); view=rotation(yaw+lookYaw,pitch+lookPitch);
 
-    // On phones an outward-facing skill needs room beyond its original edge.
-    // Centre the fit on the whole open flower, including its new petals.
-    const pointsWithWorks=visibleWorks.length ? framePoints.concat(visibleWorks) : framePoints;
-    const framing = fitView(focusPoint,pointsWithWorks,focusPoint ? rest : view);
+    // Use the same fully extended fan for the flight and the label planner.
+    // The case hero has its own framing and never enters this second step.
+    const pointsWithWorks=!branch && visibleWorks.length ? framePoints.concat(visibleWorks) : framePoints;
+    const framing = fitView(focusPoint,pointsWithWorks,focusPoint ? rest : view,branch);
     if (visibleWorks.length) framing.distance=markDistance(visibleWorks,view,framing.target,framing.distance);
     if (focusPoint) {
       // Fit the same flower at the incoming flight's fully settled orientation.
       // This gives new labels their final local attachment before the eye arrives.
       const finalYaw=targetYaw+.15+(focusedIdle ? drift : 0), finalPitch=targetPitch-.10;
       const finalRest=rotation(finalYaw,finalPitch);
-      const settledPoints=entryFrame ? entryFrame.points.concat(visibleWorks) : pointsWithWorks;
-      destination = reduced ? framing : fitView(entryFrame?.focus??focusPoint,settledPoints,finalRest);
+      const settledPoints=entryFrame && !branch ? entryFrame.points.concat(visibleWorks) : pointsWithWorks;
+      destination = reduced ? framing : fitView(entryFrame?.focus??focusPoint,settledPoints,finalRest,branch);
       destination.basis = reduced ? finalRest : rotation(finalYaw+pointerYaw,finalPitch+pointerPitch);
       if (!reduced && visibleWorks.length) destination.distance=markDistance(visibleWorks,destination.basis,destination.target,destination.distance);
     } else destination = null;
@@ -138,7 +186,8 @@ export function createCamera() {
     // Rotation is already eased above. A second spring on the phone's
     // safety frame would let a direction slide offscreen during a swipe.
     const followOverview=!focusPoint && framePoints.length && focus<.002 && manualZoom===0;
-    function travel(key,from,to,rate=8) {
+    const settleRate=10;
+    function travel(key,from,to,rate=settleRate) {
       if (reduced || followOverview) { velocity[key]=0;return to; }
       const decay=Math.exp(-rate*dt), delta=from-to, term=velocity[key]+rate*delta;
       velocity[key]=(velocity[key]-rate*term*dt)*decay;
@@ -148,7 +197,7 @@ export function createCamera() {
     let desiredDistance=framing.distance,entryFloor=0;
     if (!reduced && focusPoint?.radius!=null && manualZoom===0) {
       if (entryFrame || focus<.9999) {
-        const drawn=[focusPoint,...framePoints,...visibleWorks.map(w=>w.current)];
+        const drawn=[focusPoint,...(branch ? [branch.anchor] : framePoints),...visibleWorks.map(w=>w.current)];
         desiredDistance=markDistance(drawn,view,eyeTarget,desiredDistance,24);
         // A fast entry can expose marks that were outside the previous
         // frame. Allow an outstanding manual zoom to return smoothly first.
@@ -161,7 +210,7 @@ export function createCamera() {
       }
     }
     const openingRoom=desiredDistance>distance && desiredDistance>framing.distance;
-    distance=travel('distance',distance,desiredDistance,openingRoom ? 16 : 8);
+    distance=travel('distance',distance,desiredDistance,openingRoom ? 16 : settleRate);
     if (distance<entryFloor) {
       distance=entryFloor;
       velocity.distance=Math.max(0,velocity.distance);
@@ -173,16 +222,17 @@ export function createCamera() {
   function project(point,basis=view,target=eyeTarget,range=distance) {
     const p=rotate(point.x-target.x,point.y-target.y,point.z-target.z,basis);
     const near=nearFraction*focal, eyeDepth=range-p.z, scale=focal/Math.max(near,eyeDepth);
-    const positionScale=scale*structureScale;
-    return {x:cx+p.x*positionScale,y:cy+p.y*positionScale,z:p.z,scale,positionScale,nearDistance:eyeDepth-near,
+    // Spread the projected structure independently of the marks. Sample
+    // curved stems at the resolution of the more extended axis.
+    const positionScale=scale*Math.max(structureX,structureY);
+    return {x:cx+p.x*scale*structureX,y:cy+p.y*scale*structureY,z:p.z,scale,positionScale,nearDistance:eyeDepth-near,
       viewDepth:(dollyOffset-p.z)/shortSide};
   }
   // Differentiate the perspective projection at the branch joint. The common
   // perspective scale cancels when comparing the two incoming directions.
   function projectDirection(point,vector) {
     const p=project(point), d=rotate(vector.x,vector.y,vector.z,view);
-    const screenFocal=focal*structureScale;
-    return {x:d.x+(p.x-cx)*d.z/screenFocal,y:d.y+(p.y-cy)*d.z/screenFocal};
+    return {x:d.x*structureX+(p.x-cx)*d.z/focal,y:d.y*structureY+(p.y-cy)*d.z/focal};
   }
   // Turn a displacement along world axes, measured in local layout pixels,
   // back into the coordinates consumed by world(). Depth changes XY scale.
@@ -193,13 +243,11 @@ export function createCamera() {
       dy:(t*dy+(y-cy)*depthRatio)/(1-depthRatio),depth:t*dz*(1-z/focal)};
   }
   function shiftOnViewPlane(point,x,y,scale) {
-    const positionScale=scale*structureScale;
-    const delta=unrotate(x/positionScale,y/positionScale,0,view);
+    const delta=unrotate(x/(scale*structureX),y/(scale*structureY),0,view);
     point.x+=delta.x; point.y+=delta.y; point.z+=delta.z;
   }
   function dragPoint(node,x,y) {
-    const screenFocal=focal*structureScale;
-    const rx=(x-cx)/screenFocal,ry=(y-cy)/screenFocal;
+    const rx=(x-cx)/(focal*structureX),ry=(y-cy)/(focal*structureY);
     const {cy:c,sy:s,cp:p,sp:q}=view;
     const ex=eyeTarget.x-s*p*distance,ey=eyeTarget.y+q*distance,ez=eyeTarget.z+c*p*distance;
     const dx=c*rx+s*q*ry+s*p,dy=p*ry-q,dz=s*rx-c*q*ry-c*p;
@@ -216,9 +264,30 @@ export function createCamera() {
     setPointer(x,y){pointerYaw=x==null?0:-clamp(1-x/cx,-1,1)*.105;pointerPitch=y==null?0:clamp(1-y/cy,-1,1)*.07;},
     setReducedMotion(value){reduced=value;},
     setFocusedIdleSpeed(value){focusedIdleSpeed=value;},
-    setStructureScale(value){if (Number.isFinite(value) && value>0) structureScale=value;},
+    setStructureScale(x,y=x){
+      if (Number.isFinite(x) && x>0 && Number.isFinite(y) && y>0) {
+        structureX=x; structureY=y;
+      }
+    },
     lockHover(value){hovered=value;},
     orbit(dx,dy){quiet=2;orbitFan=displayedFan;const sensitivity=Math.PI/Math.max(340,shortSide*.85);targetYaw+=dx*sensitivity;targetPitch=clamp(targetPitch-dy*sensitivity,-1.2,1.2);},
+    captureView(){
+      return {yaw:Math.atan2(Math.sin(targetYaw),Math.cos(targetYaw)),pitch:targetPitch,zoom:manualZoom};
+    },
+    restoreView(view){
+      if (!view || ![view.yaw,view.pitch,view.zoom].every(Number.isFinite)) return;
+      targetYaw=clamp(view.yaw,-Math.PI,Math.PI);
+      targetPitch=clamp(view.pitch,-1.2,1.2);
+      manualZoom=clamp(view.zoom,-.78,.42);
+    },
+    resetOrbit(){
+      // Unwind by the shortest arc, even after several full turns.
+      const restYaw=.15*focus+Math.sin(idlePhase)*.135;
+      yaw-=Math.round((yaw-restYaw)/(2*Math.PI))*2*Math.PI;
+      targetYaw=targetPitch=0;
+      orbitFan=null;
+      quiet=.65;
+    },
     dolly(v){if(Number.isFinite(v))manualZoom=clamp(manualZoom+v,-.78,.42);},
     resetDolly(){manualZoom=0;},beginInteraction(){grabbed=true;},endInteraction(){grabbed=false;quiet=1;}
   };

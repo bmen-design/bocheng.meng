@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Serve the integrated English portfolio from the existing workspace modules."""
 import argparse
+import hashlib
 import json
 import sys
 import webbrowser
@@ -12,11 +13,10 @@ from urllib.parse import unquote, urlsplit
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parent
 MEDIA_ARCHIVE = WORKSPACE / "bocheng.meng"
-LIBRARY = WORKSPACE / "作品集素材总库"
 
 sys.path.insert(0, str(MEDIA_ARCHIVE))
 from serve import PortfolioRequest
-from case_page import layout_sample, render_case
+from case_page import article, artwork, render_case
 from shell import SHELL_STYLES, render_topbar
 
 
@@ -31,40 +31,82 @@ GRID = WORKSPACE / "m-style-grid/dist"
 GRID_ASSETS = {"grid.css", "channel-typography.css", "fonts.css", "account-nav.css",
                "assets/bocheng-meng-avatar.jpg", "favicon.ico"}
 NODES = WORKSPACE / "case-study-nodes"
+# Only registered pages can be opened from the map. Paths are site-relative
+# so an exported copy also works under a repository prefix.
+PROJECT_PAGES = {p.stem: f"work/{p.stem}/" for p in sorted((HERE / "articles").glob("*.json"))}
+CASE_MAPS = {f"site/{slug}-map.html": slug for slug in PROJECT_PAGES}
+ROUTES = {path.rstrip("/"): slug for slug, path in PROJECT_PAGES.items()}
+LEGACY = "work/the-red-pack/layout"
 
 
-def backdrop_document(export, *, sample=None):
-    """Attach reader controls to the native entry point for this embed only."""
+def legacy_page():
+    return """<!doctype html><html lang="en"><meta charset="utf-8">
+<title>The Red Pack · Bocheng Meng</title>
+<link rel="canonical" href="../">
+<script>
+const old = {context:'modular-case', process:'modular-case', design:'plant-care', reflection:'mars-community'};
+const id = location.hash.slice(1);
+location.replace('../' + location.search + (id ? '#' + (old[id] || id) : ''));
+</script>
+<a href="../">The Red Pack</a></html>"""
+
+
+def chapter_slots(slug, count):
+    # Keep the approved hub and use native slots in reading order. For longer
+    # stories take spare siblings from the same branch only.
+    pool = json.loads((NODES / "src/chapter-slots.json").read_text())
+    hub, ids = pool[slug]['hub'], pool[slug]['chapterSlots'][:]
+    if count < len(ids):
+        ids = [ids[round(i * (len(ids)-1) / (count-1))] for i in range(count)]
+    for other in pool.values():
+        if other['hub'] == hub and len(ids) < count:
+            ids.extend(slot for slot in other['chapterSlots'] if slot not in ids)
+    if len(ids) < count:
+        raise ValueError(f"Insufficient chapter slots for {slug}")
+    return hub, ids[:count]
+
+
+def backdrop_document(project):
+    """Bind the finished article to the approved chapter renderer."""
     marker = '<script type="module">'
-    document = export.read_text()
-    if sample is not None:
-        # The sample occupies the same frozen node slots with its own reading order.
-        before, config = document.split('<script type="application/json" id="case-content">', 1)
-        raw, after = config.split("</script>", 1)
-        original = json.loads(raw)
-        slots, sections = original["chapters"], sample["sections"]
-        if len(slots) != len(sections):
-            raise ValueError("The layout sample needs one section for each chapter slot")
-        before = before.replace(escape(original["title"]) + " · Contents", escape(sample["title"]) + " · Contents")
-        before = before.replace("</head>", '<link rel="stylesheet" href="/site/layout-map-type.css">\n</head>')
-        original["title"] = sample["title"]
-        original["plainHub"] = True
-        original["screenSpaceMarks"] = True
-        # Grow the composition in the same proportion as the chapter opening.
-        original["structureScale"] = {"breakpoint": 700, "narrow": 48 / 30, "wide": 48 / 38}
-        original["chapters"] = [
-            {"id": slot["id"], "en": section["label"], "section": section["id"]}
-            for slot, section in zip(slots, sections)
-        ]
-        content = json.dumps(original, ensure_ascii=True).replace("<", r"\u003c")
-        document = before + '<script type="application/json" id="case-content">' + content + "</script>" + after
-        before, payload = document.split('<script type="importmap">', 1)
-        config, after = payload.split("</script>", 1)
-        import_map = json.loads(config)
-        imports = import_map["imports"]
-        imports["archive/camera.js"] = imports["locked/camera.js"]
-        imports["locked/camera.js"] = "/site/reading-camera.js"
-        document = before + '<script type="importmap">' + json.dumps(import_map, separators=(",", ":")) + "</script>" + after
+    slug, title = project["slug"], project["title"]
+    sections = article(slug)[0]["sections"]
+    hub, slots = chapter_slots(slug, len(sections))
+    document = (NODES / "maps/the-red-pack.html").read_text()
+    content_tag = '<script type="application/json" id="case-content">'
+    before, config = document.split(content_tag, 1)
+    raw, after = config.split("</script>", 1)
+    template_title = json.loads(raw)["title"]
+    original = {"slug": slug, "title": title, "hubId": hub}
+    before = before.replace(escape(template_title) + " · Contents", escape(title) + " · Contents")
+    # Keep the exported chapter camera and links, but use the live map's
+    # label typography, hit testing and placement on both pages.
+    def label_asset(name):
+        digest = hashlib.sha256((MOUNTS["editions-map"] / name).read_bytes()).hexdigest()[:8]
+        return f"/editions-map/{name}?v={digest}"
+
+    base, styles = before.split("@font-face", 1)
+    before = base + "</style>" + styles.split("</style>", 1)[1]
+    before = before.replace("</head>", f'<link rel="stylesheet" href="{label_asset("labels.css")}">\n'
+                                      '<link rel="stylesheet" href="/site/layout-map-type.css">\n</head>')
+    original["plainHub"] = True
+    original["screenSpaceMarks"] = True
+    # Grow the composition in the same proportion as the chapter opening.
+    original["structureScale"] = {"breakpoint": 700, "narrow": 48 / 30, "wide": 48 / 38}
+    original["chapters"] = [
+        {"id": slot, "en": section["label"], "section": section["id"]}
+        for slot, section in zip(slots, sections)
+    ]
+    content = json.dumps(original, ensure_ascii=True).replace("<", r"\u003c")
+    document = before + content_tag + content + "</script>" + after
+    before, payload = document.split('<script type="importmap">', 1)
+    config, after = payload.split("</script>", 1)
+    import_map = json.loads(config)
+    imports = import_map["imports"]
+    imports["locked/labels.js"] = label_asset("labels.js")
+    imports["archive/camera.js"] = imports["locked/camera.js"]
+    imports["locked/camera.js"] = "/site/reading-camera.js"
+    document = before + '<script type="importmap">' + json.dumps(import_map, separators=(",", ":")) + "</script>" + after
     head, entry = document.split(marker, 1)
     script, foot = entry.split("</script>", 1)
     setup = """
@@ -74,8 +116,17 @@ if (window.frameElement?.caseMapRuntime) {
   window.frameElement.caseMapRuntime.orbitBy = (dx, dy) => orbit(dx * orbitScale, dy * orbitScale, true);
 }
 """
-    if sample is not None:
-        setup += """
+    # A click requests a scroll. Keep the chapter, camera and opening on
+    # the same scroll sample, even before the context message arrives.
+    draw = "  const frame = chapterFrame(dt);"
+    if script.count(draw) != 1:
+        raise ValueError("Missing or ambiguous chapter frame hook")
+    script = script.replace(draw, "  activeId = bySection.get(window.frameElement?.dataset.readingChapter)?.id ?? activeId;\n" + draw, 1)
+    reveal = "    frame.revealProgress = runtime?.revealProgress(section, reducedMotion.matches) ?? 1;"
+    if script.count(reveal) != 1:
+        raise ValueError("Missing or ambiguous chapter reveal hook")
+    script = script.replace(reveal, reveal + "\n    runtime?.shapeChapters?.(frame, hubId, chapters, activeId);", 1)
+    setup += """
 import {enableReadingOrbit} from '/site/case-map-runtime.js';
 import {pinReadingLabel, releaseReadingPivot} from '/site/reading-camera.js';
 enableReadingOrbit(yaw => {
@@ -90,15 +141,17 @@ enableReadingOrbit(yaw => {
   return true;
 }, releaseReadingPivot);
 """
+    version = hashlib.sha256((HERE / "case-map-runtime.js").read_bytes()).hexdigest()[:8]
+    setup = setup.replace("/site/case-map-runtime.js", f"/site/case-map-runtime.js?v={version}")
     return head + marker + setup + script + "</script>" + foot
 
 
-def primary_paths():
+def project_index():
     """Read the two authored tables of directions, skills and default project entrances."""
     rows = [line.strip("|").split("|") for line in
             (WORKSPACE / "Portfolio_2026_Node_Mapping.md").read_text().splitlines() if line.startswith("|")]
     directions = {}
-    paths = {}
+    projects = {}
     for cells in rows:
         first, second = (value.strip() for value in cells[:2])
         if len(cells) == 4 and cells[-1].strip().isdigit():
@@ -106,35 +159,36 @@ def primary_paths():
         elif len(cells) == 5 and first.endswith("`"):
             slug = first.split("`")[-2]
             direction = directions[second]
-            paths[slug] = {key: {"title": title, "key": title.lower().replace(" ", "-")}
+            navigation = {key: {"title": title, "key": title.lower().replace(" ", "-")}
                            for key, title in (("direction", direction), ("skill", second))}
-    return paths
+            projects[slug] = {"slug": slug, "title": first.split(" · `")[0], "navigation": navigation}
+    return projects
 
 
 def catalogue():
-    # Only the sample needs editorial metadata. All ten home entries live in the map.
-    slug = "the-red-pack"
-    entries = json.loads((LIBRARY / "index.json").read_text())["projects"]
-    project = next(entry for entry in entries if entry["slug"] == slug)
-    return {slug: {**project, "navigation": primary_paths()[slug]}}
+    projects = project_index()
+    return {slug: projects[slug] for slug in PROJECT_PAGES}
 
 
 def render_home():
     return f"""<!doctype html>
 <html lang="en" class="t-jffJHW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bocheng Meng — Portfolio</title>
+<title>Bocheng Meng · Portfolio</title>
 <link rel="icon" href="/m-style/favicon.ico">
 {SHELL_STYLES}
 <script type="module" src="/site/home-route.js"></script></head>
 <body class="home-page"><div id="__next">{render_topbar()}
 <main><iframe class="home-network" src="/editions-map/index.html"
+              data-project-pages="{escape(json.dumps(PROJECT_PAGES))}"
               title="Bocheng Meng’s interactive portfolio map"></iframe>
 </main></div></body></html>"""
 
 
 class SiteRequest(PortfolioRequest):
     def static_root(self, prefix, name):
+        if prefix == "art" and name in self.server.artwork:
+            return HERE / "art"
         if prefix in MOUNTS:
             return MOUNTS[prefix]
         if prefix == "site" and name in SITE_ASSETS:
@@ -170,10 +224,13 @@ class SiteRequest(PortfolioRequest):
                 self.send_error(404)
                 return
             static = self.static_root(prefix, name)
-            if path == "/site/layout-map.html":
-                html = backdrop_document(NODES / "maps/the-red-pack.html", sample=layout_sample())
-            elif path in {"/work/the-red-pack/layout", "/work/the-red-pack/layout/", "/work/the-red-pack/layout/index.html"}:
-                html = render_case(self.server.projects["the-red-pack"], LIBRARY, layout_study=True)
+            page = path[1:].removesuffix("/index.html").rstrip("/")
+            if page in CASE_MAPS:
+                html = backdrop_document(self.server.projects[CASE_MAPS[page]])
+            elif page in ROUTES:
+                html = render_case(self.server.projects[ROUTES[page]])
+            elif page == LEGACY:
+                html = legacy_page()
             elif static is not None:
                 self.serve_file(static, name, include_body)
                 return
@@ -199,6 +256,10 @@ class SiteRequest(PortfolioRequest):
             self.send_error(400)
 
 
+class PortfolioServer(ThreadingHTTPServer):
+    request_queue_size = 128
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=4198)
@@ -208,11 +269,12 @@ def main():
         parser.error("port must be between 0 and 65535")
     projects = catalogue()
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", options.port), SiteRequest)
+        server = PortfolioServer(("127.0.0.1", options.port), SiteRequest)
     except OSError as error:
         parser.exit(1, f"{error}. Choose a different port with --port.\n")
     with server:
         server.projects = projects
+        server.artwork = {name for slug in projects for name in artwork(slug)}
         url = f"http://127.0.0.1:{server.server_port}/"
         print(f"Portfolio preview  {url}", flush=True)
         if options.open:
