@@ -27,12 +27,12 @@ def main():
         parser.error("The base path must start with a slash.")
     with PortfolioServer(("127.0.0.1", 0), BuildRequest) as server:
         server.projects = catalogue()
-        server.artwork = {name for slug in server.projects for name in artwork(slug)}
+        server.artwork = {name: source for slug in server.projects for name, source in artwork(slug).items()}
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()
         base = f"http://127.0.0.1:{server.server_port}"
         try:
-            subprocess.run([sys.executable, "-B", SOURCE / "site-preview/check_cases.py", "--base", base], check=True)
+            subprocess.run([sys.executable, "-B", SOURCE / "site-preview/check_cases.py", "--preflight", "--base", base], check=True)
             subprocess.run([sys.executable, "-B", ROOT / "scripts/export.py", "--out", args.out], check=True)
         finally:
             server.shutdown()

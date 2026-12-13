@@ -1,13 +1,15 @@
 """Check portfolio navigation, typography, artwork and chapter maps in Chrome."""
 import argparse
-import json
+import sys
 from pathlib import Path
 from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
-ARTICLES = Path(__file__).resolve().parents[1] / "source/site-preview/articles"
-PROJECTS = {p.stem: json.loads(p.read_text()) for p in ARTICLES.glob("*.json")}
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "source/site-preview"))
+from case_page import FOLDERS, article
+
+PROJECTS = {slug: article(slug)[0] for slug in FOLDERS}
 
 
 def check(browser, base, width, font_size, line_height):
@@ -48,23 +50,32 @@ def check(browser, base, width, font_size, line_height):
         page.evaluate("document.fonts.ready")
         case = PROJECTS[slug]
         sections = case["sections"]
-        assert page.locator("h1").inner_text() == projects[slug], slug
+        assert page.locator("h1").inner_text() == case["title"], slug
         assert page.locator("[data-case-section]").count() == len(sections)
         assert page.locator(".shell-project-title sup").inner_text() == str(len(sections))
         assert page.locator(".shell-action button").is_disabled()
-        metrics = page.locator(".PJLV-ijVENBK-css p").first.evaluate(
+        metrics = page.locator(".study-info p").first.evaluate(
             "(p) => { const s = getComputedStyle(p); return [s.fontSize, s.lineHeight, s.fontWeight] }")
         assert metrics == [font_size, line_height, "300"], (slug, metrics)
-        labels = page.locator(".c-cUoLFD > .c-gpJXAo, .project-facts dt > .c-PJLV")
+        labels = page.locator(".c-cUoLFD > .c-gpJXAo")
         prefixes = labels.evaluate_all("els => els.map(el => getComputedStyle(el, '::before').content)")
-        assert labels.all_text_contents() == ["Info", *(k for k, _ in case["facts"]), *(s["label"] for s in sections[1:])], slug
+        assert labels.all_text_contents() == ["Info", *(s["label"] for s in sections)], slug
         assert all(prefix.startswith('"/"') for prefix in prefixes), prefixes
         assert page.evaluate("document.body.scrollWidth <= innerWidth && "
                              "document.querySelector('.shell-path').getBoundingClientRect().right <= "
                              "document.querySelector('.shell-action').getBoundingClientRect().left + 1"), slug
-        expected = [f["art"] for s in sections for row in s["rows"] for f in row]
-        assert page.locator("main [data-art]").evaluate_all("els => els.map(el => el.dataset.art)") == expected
-        page.locator("main img").first.evaluate("img => {img.loading='eager'; return img.decode()}")
+        roots = [*case["intro"], *(block for section in sections for block in section["body"])]
+        expected = [urljoin(base, e.get("src").lstrip("/")) for block in roots
+                    for e in block.iter() if e.tag in ("img", "video")]
+        actual = page.locator("main img, main video").evaluate_all("els => els.map(el => el.src)")
+        assert actual == expected, (slug, actual, expected)
+        page.locator("main img").evaluate_all('''async images => {
+            for (const img of images) {
+                img.loading = 'eager';
+                await img.decode();
+                if (!img.alt || !img.naturalWidth) throw Error(img.src);
+            }
+        }''')
         page.locator("[data-reveal-window]").first.evaluate("el => el.scrollIntoView({block:'center'})")
         page.wait_for_function("!!document.querySelector('[data-case-backdrop]')?.caseMapRuntime?.orbitBy")
         frame = page.frame_locator("#chapter-map")
@@ -73,7 +84,7 @@ def check(browser, base, width, font_size, line_height):
             s["id"] for s in sections), slug
         assert not errors, (slug, errors)
     page.goto(urljoin(base, "work/the-red-pack/layout/#design"))
-    page.wait_for_url(urljoin(base, "work/the-red-pack/#plant-care"))
+    page.wait_for_url(urljoin(base, "work/the-red-pack/#3-transparent-smart-panel"))
     page.wait_for_function("scrollY > 0")
     assert not errors, errors
     page.close()

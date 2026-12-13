@@ -1,201 +1,81 @@
-/* Each gallery is one authored row. Each figure owns its caption. */
-.case-pair {
-  display: grid;
-  grid-template-columns: repeat(var(--plate-columns), minmax(0, 1fr));
-  align-items: start;
-  gap: var(--snap-gap);
-}
-.case-pair > figure { min-width: 0; margin: 0; }
-.case-pair.span-4 { --plate-columns: 1; }
-.case-pair.span-2 { --plate-columns: 2; }
-.case-pair.span-3up { --plate-columns: 3; }
-.case-pair.span-4up { --plate-columns: 4; }
-
-[data-layout-study] .case-plate {
+/* Always display the complete original. The same URL supplies the detail view. */
+[data-layout-study] :is(.case-gallery, .case-plate, .case-plate img, .case-body video) {
   display: block;
   width: 100%;
   min-width: 0;
-  color: inherit;
-  text-decoration: none;
-}
-.case-plate picture { display: block; }
-a.case-plate { cursor: zoom-in; }
-a.case-plate:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-[data-layout-study] .case-plate :is(img, video) {
-  display: block;
-  width: 100%;
-  height: auto;
   max-width: none;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
 }
-@media (width > 840px) {
-  .case-pair.wide-first { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-  .case-pair.wide-last { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-}
-@media (min-width:680px) {
-  .case-pair.proportional { grid-template-columns: minmax(0, var(--ratio-0)) minmax(0, var(--ratio-1)); }
-}
-.case-gallery figcaption a { font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-[data-layout-study] .case-plate[data-art="humidity"] {
-  box-sizing: border-box;
-  padding: 5% 7.5%;
-  background: #f8f7f2;
-}
-.case-gallery figcaption, .case-body .case-caption {
-  font-family: var(--fonts-sans);
-  font-weight: 300;
-  font-size: calc(12px - var(--layout-type-step, 0px));
-  line-height: 1.45;
+[data-layout-study] .case-plate { cursor: zoom-in; }
+.case-plate:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+[data-layout-study] .case-gallery figcaption {
+  font: 300 11px / 16px var(--fonts-sans);
   color: var(--colors-gray5);
   margin-block: var(--case-caption-gap) 0;
 }
-[data-layout-study] .case-gallery figcaption {
-  font-size: 11px;
-  line-height: 16px;
+html:has(.case-zoom[open]) { overflow: hidden; }
+.case-zoom {
+  color: var(--colors-foreground);
+  background: var(--colors-background);
+  padding: 0;
+  border: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overscroll-behavior: contain;
+}
+.case-zoom:not([open]) { display: none; }
+.case-zoom[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.case-zoom nav {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+  padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px;
+}
+.case-zoom button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--colors-gray2);
+  font: 300 20px / 1 var(--fonts-sans);
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.case-zoom button:disabled { opacity: .4; }
+.case-zoom button:focus-visible { outline: 1px solid var(--branch-accent); }
+.case-zoom div { display: flex; overflow: auto; overscroll-behavior: contain; }
+.case-zoom img {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin: auto;
+  flex: none;
+  align-self: flex-start;
+  cursor: zoom-out;
 }
 
-@media (max-width: 840px) {
-  .case-pair.span-3up, .case-pair.span-4up { --plate-columns: 2; }
+/* The Soundwalk chart has only 14px and 6px of white at its left and right
+   edges on a 3600px canvas. Match the white space above its title. */
+:is(.case-plate, .case-zoom figure):has(> img[src$="/14-soundwalk-app-user-flow.png"]) {
+  --plate-inset: .05;
+  background: #fff;
 }
-@media (max-width: 679px) {
-  .case-pair.span-2, .case-pair.span-3up { --plate-columns: 1; }
+[data-layout-study] .case-plate > img,
+.case-zoom figure > img {
+  width: calc(100% - 200% * var(--plate-inset, 0));
+  margin-inline: auto;
 }
-@media (max-width: 399px) {
-  .case-pair.span-4up { --plate-columns: 1; }
-}
-
-[data-layout-study] figcaption > span { font: inherit; }
-[data-layout-study] .case-pair { row-gap: var(--case-block-gap); }
-
-@media (max-width: 840px) {
-  [data-layout-study] .case-pair.span-3up { --plate-columns: 1; }
-  [data-layout-study] .case-pair.case-detail-gallery {
-    --plate-columns: 2;
-    row-gap: var(--case-caption-gap);
-  }
-  [data-layout-study] .case-detail-gallery > figure:nth-child(-n + 2) { display: contents; }
-  [data-layout-study] .case-detail-gallery > figure:nth-child(-n + 2) > .case-plate { grid-row: 1; }
-  [data-layout-study] .case-detail-gallery > figure:nth-child(-n + 2) > figcaption {
-    grid-column: 1 / -1;
-    margin-block: 0;
-  }
-  [data-layout-study] .case-detail-gallery > figure:nth-child(2) > figcaption {
-    border-block-start: 0.5px solid var(--colors-gray2);
-    padding-block-start: var(--case-caption-gap);
-  }
-  [data-layout-study] .case-detail-gallery > figure:nth-child(3) {
-    grid-column: 1 / -1;
-    margin-block-start: calc(var(--case-block-gap) - var(--case-caption-gap));
-  }
-}
-@media (width > 840px) {
-  [data-layout-study] .case-gallery .case-caption-side { display: none; }
-}
-
-/* The open book and its entire shadow sit within the same transparent
-   margin on all twelve plates. Trim only that margin on a narrow screen.
-   The full composition remains the link destination. */
-@media (max-width: 679px) {
-  [data-project="john-cage"] .case-plate[data-art^="spread-"] {
-    position: relative;
-    aspect-ratio: 2760 / 1910;
-    overflow: clip;
-  }
-  [data-project="john-cage"] .case-plate[data-art^="spread-"] img {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
-    width: calc(100% * 3500 / 2760);
-  }
-}
-
-/* The source links are part of the prose. */
-#__next [data-layout-study] .c-gBwTof p a {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
-}
-
-/* Set a consistent paper margin around each open binder. Keep the
-   black back cover, registration marks and cast shadow in the frame. */
-[data-project="the-moon-zine"] .case-plate[data-art^="spread-"] {
-  position: relative;
-  overflow: clip;
-  aspect-ratio: 16667 / 8540;
-}
-[data-project="the-moon-zine"] .case-plate[data-art^="spread-"] img {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-}
-@media (max-width: 679px) {
-  [data-project="the-moon-zine"] .case-plate[data-art^="spread-"] {
-    aspect-ratio: 14700 / 7220;
-  }
-  [data-project="the-moon-zine"] .case-plate[data-art^="spread-"] img {
-    width: calc(100% * 16667 / 14700);
-  }
-  [data-project="the-moon-zine"] .case-plate[data-art="cover"] {
-    position: relative;
-    overflow: clip;
-    aspect-ratio: 1640 / 1230;
-  }
-  [data-project="the-moon-zine"] .case-plate[data-art="cover"] img {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
-    width: calc(100% * 2500 / 1640);
-  }
-}
-
-/* The desktop software needs a quieter surround than the printed work.
-   Keep the source frames intact, including the sidebar and controls. */
-[data-project="uxtester"] .case-plate:is([data-art="room"], [data-art="script"], [data-art="calendar"], [data-art="playback"], [data-art="report"]),
-[data-project="bull-user-echo"] .case-plate:is([data-art="overview"], [data-art="filters"], [data-art="comparison"], [data-art="bars"], [data-art="brands"], [data-art="rule"], [data-art="alert"]) {
-  box-sizing: border-box;
-  padding: 6.5% 11.5%;
-  background: #e3e4e7;
-}
-[data-project="uxtester"] .case-plate:is([data-art="room"], [data-art="script"], [data-art="calendar"], [data-art="playback"], [data-art="report"]) img,
-[data-project="bull-user-echo"] .case-plate:is([data-art="overview"], [data-art="filters"], [data-art="comparison"], [data-art="bars"], [data-art="brands"], [data-art="rule"], [data-art="alert"]) img {
-  border-radius: 0.55%;
-  box-shadow: 0 2px 10px #28344814;
-}
-[data-project="uxtester"] .case-plate[data-art="mark"] {
-  box-sizing: border-box;
-  background: #f2f6f9;
-  padding: 4% 12% 5%;
-}
-[data-project="uxtester"] .case-plate[data-art="timing"] {
-  box-sizing: border-box;
-  background: white;
-  padding: 3%;
-}
-[data-project="uxtester"] .case-plate[data-art="canvas"] {
-  background: #e5e5e5;
-  box-sizing: border-box;
-  padding: 3%;
-}
-@media (max-width: 679px) {
-  [data-project="uxtester"] .case-gallery .case-plate:is([data-art="room"], [data-art="script"], [data-art="calendar"], [data-art="playback"], [data-art="report"]),
-  [data-project="bull-user-echo"] .case-gallery .case-plate:is([data-art="overview"], [data-art="filters"], [data-art="comparison"], [data-art="bars"], [data-art="brands"], [data-art="rule"], [data-art="alert"]) {
-    padding: 5%;
-  }
-  [data-project="uxtester"] .case-gallery .case-plate[data-art="mark"] { padding: 2%; }
-}
-/* Present each desktop section with the corresponding 390px reference. */
-[data-project="novoprotein-web"] .case-pair.proportional {
-  padding: 4%;
-  gap: 4%;
-  align-content: start;
-  box-sizing: border-box;
-  background: #e5e5e5;
-}
-@media (max-width: 679px) {
-  [data-project="novoprotein-web"] .case-pair.proportional {
-    gap: var(--case-block-gap);
-  }
-  [data-project="novoprotein-web"] .case-pair.proportional figure:last-child {
-    width: min(100%, 390px);
-    margin-inline: auto;
-  }
+.case-zoom figure {
+  flex: none;
+  margin: auto;
+  align-self: flex-start;
 }

@@ -1,0 +1,53 @@
+-**Novoprotein** is a mature China-based B2B biotechnology supplier specializing in recombinant proteins, mRNA raw materials, cytokines, and laboratory reagents. Having built strong recognition in China’s domestic life-sciences market, the company began expanding into **North America**—only to find that its existing visual materials did not translate cleanly to international scientific buyers.
++**Novoprotein** is a mature China-based B2B biotechnology supplier specializing in recombinant proteins, mRNA raw materials, cytokines, and laboratory reagents. The company was expanding into **North America**.
+
+-Working as part of a commercial branding partnership (where my partner managed client account communications and I worked hands-on across every visual track—competitive research, wordmark refinement, color and typographic direction, AIGC illustration engineering, presentation templates, and the Digital VI Guide), our job was not to erase a well-known company’s equity. It was to turn a domestic, product-dense visual habit into a coherent North American B2B identity system.
++My partner managed client communications. We shared the design work, from competitive research and wordmark refinement to color and typographic direction, presentation templates, and the Digital VI Guide. I developed the AIGC illustration workflow.
+
+-In our early brand audit, comparing domestic Chinese B2B and consumer-tech communications against North American equivalents surfaced two clear structural tensions:
++Our early brand audit compared domestic Chinese B2B and consumer-tech communications against North American equivalents. Two things stood out:
+
+-1. **Information density versus entry-point hierarchy** — Domestic collateral tended to pack technical specifications, flowcharts, and multiple graphic styles onto a single surface so buyers could see everything at once. North American biotech audiences—whether walking past a conference booth or scanning a technical deck—expect a concise primary statement first, supported by disciplined secondary data.
++1. **Information density** — Some of the materials packed technical specifications, flowcharts, and multiple graphic styles onto a single page. The booth references led with a single statement and put supporting data second.
+
+-2. **A crowded sea of clinical blue—and an underused asset** — Surveying global biotech and life-sciences brands (*Alloy Therapeutics*, *Kuhner*, *Eurogentec*, *BioLegend*, *Merck Life Science*) confirmed that the sector overwhelmingly defaults to cool blues and teals to signal laboratory precision. Novoprotein already owned a vivid **`#FF6E1F` (Pantone 1585 C)** orange, yet its existing guidelines paired that orange only with bright yellow, neutral grey, and alarm red across inconsistent collateral diagrams.
++2. **Color** — Blues and teals were common in the biotech identities we reviewed, including *Alloy Therapeutics*, *Kuhner*, *Eurogentec*, *BioLegend*, and *Merck Life Science*. Novoprotein already had a distinctive **`#FF6E1F` (Pantone 1585 C)** orange.
+
+-Rather than proposing a disruptive rebrand that discarded existing recognition, we aligned the project around **Selective System Refinement**: keep `#FF6E1F` Novo Orange and the geometric skeleton of the wordmark, refine the logotype’s optical spacing for English-only environments, introduce cool structural blues and warm neutrals to give the orange room to breathe, and replace ad-hoc scientific clip art with a unified molecular illustration language.
++We aligned the project around **Selective System Refinement**: keep `#FF6E1F` Novo Orange and the geometric skeleton of the wordmark, refine the logotype’s optical spacing for English-only environments, introduce cool structural blues and warm neutrals to give the orange room to breathe, and develop a unified molecular illustration language.
+
+-In China, the `novoprotein` wordmark almost always appeared stacked above its four-character Chinese brand name, which visually anchored its tight horizontal rhythm. When stripped of the Chinese sub-mark for North American booths, slide headers, and favicons, two optical problems emerged: tightly packed letterforms (`n-o-v-o-p-r-o-t-e-i-n`) clogged together at small digital sizes, and the `r-o-t-e-i` sequence felt compressed relative to the wider squared bowls of `n`, `o`, and `p`.
++In the original lockup, the `novoprotein` wordmark sat above the four-character Chinese brand name. On its own at small sizes, the `r-o-t-e-i` sequence felt compressed relative to the wider bowls of `o` and `p`.
+
+-We preserved the original squared-terminal letterforms so existing customers would recognize the mark immediately, while re-spacing every character pair optically (`2.8` units across straight-to-round stems, `1` unit around the open diagonals of `v` and `r-o`, and `3.1` units around the `p` stem and `i-n` terminal).
++We preserved the original squared-terminal letterforms while re-spacing the character pairs optically.
+
+-Most corporate guidelines draw a rigid rectangular safe-space box around a logo—which wastes vertical margin whenever a lowercase descender (`p`) drops below the baseline. Instead, we derived a **stepped safe-space boundary** using the wordmark’s own letter **`"o"`** as the measuring module, following the baseline tightly and stepping down only beneath the `p`.
++We derived a **stepped safe-space boundary** using the wordmark’s own letter **`"o"`** as the measuring module, following the baseline and stepping down only beneath the `p`.
+
+-That geometry solved a practical B2B problem: Novoprotein markets dozens of specialized technical lines (*E.coli Expression Service*, *GMP Cytokines*, *mRNA Raw Materials*). By aligning `Noto Sans Medium` service descriptors directly to the bottom edge of the `p` descender inside the lower right channel, sub-brands lock cleanly into the wordmark’s architecture instead of floating below it. For favicons and social avatars—where an 11-letter horizontal wordmark becomes illegible—we isolated **`novo`** as the official short-form mark, specifying a subtle leftward optical offset inside circular containers to counter the visual weight of the `v-o` right side.
++By aligning `Noto Sans Medium` service descriptors (*E.coli Expression Service*) directly to the bottom edge of the `p` descender, sub-brands lock into the wordmark’s architecture. For favicons and social avatars, we isolated **`novo`** as the short-form mark, specifying a subtle optical offset inside circular containers.
+
+-- **Editorial Surfaces & Ink** — Warm off-white (`#F0F0EB`), stepped cool-warm greys (`#CFCFC9` to `#666666`), crisp white, and deep charcoal/slate (`#2A2A2A` / `#222B38`) replacing harsh black-on-orange floods.
++- **Editorial Surfaces & Ink** — Warm off-white (`#F0F0EB`), stepped cool-warm greys (`#CFCFC9` to `#666666`), crisp white, and deep charcoal/slate (`#2A2A2A` / `#222B38`).
+
+-- **Scientific Depth Blues & Functional Accents** — Four structural blues (`#002E6E`, `#3363D6`, `#598CF5`, `#78A8EB`) paired with muted sand, coral-rose, and botanical green accents (`#BFB58F`, `#F59994`, `#85C440`) for UI environments, scientific diagrams, and product-line categorization.
++- **Scientific Depth Blues & Functional Accents** — Four structural blues (`#002E6E`, `#3363D6`, `#598CF5`, `#78A8EB`) paired with muted sand, coral-rose, and botanical green accents (`#BFB58F`, `#F59994`, `#85C440`).
+
+-For English typography, we avoided relying on a single neo-grotesque for everything and instead assigned distinct communicative roles to three commercial-free typefaces:
++For English typography, we assigned distinct roles to three typefaces:
+
+-- **`IBM Plex Serif Medium`** — Used for editorial sub-headings, thesis statements, and structured slide openers, bringing academic credibility and warmth to counterbalance `Orbitron`’s technical edge.
++- **`IBM Plex Serif Medium`** — Used for editorial sub-headings, labels, and supporting information.
+
+-Recombinant-protein companies constantly need visuals for newly expressed molecules, cytokines, and enzyme families, yet stock 3D renders look like generic glossy sci-fi CGI while raw molecular models look overly dense for commercial collateral.
++The illustrations needed to cover different proteins, cytokines, and enzyme families while keeping a consistent visual style.
+
+-To give Novoprotein an extendable visual asset pipeline rather than a fixed set of static drawings, I developed a **reusable AIGC illustration workflow** governed by a strict prompt specification (`Novoprotein illu prompt.pdf`). Instead of letting generative models invent arbitrary palettes or metallic shading, the workflow enforces three structural rules on any biological reference input:
++To give Novoprotein a way to extend the illustration set, I developed a **reusable AIGC illustration workflow** with three rules for working from a reference image:
+
+-1. **Spatial color encoding** — Warm oranges (`#FF6E1F`, `#FF8A38`, and `30–50%` translucent `#FFBF6B` membranes) are restricted exclusively to **foreground / active binding structures**, while cool blues (`#598CF5` → `#3363D6` → `#002E6E`) encode **receding background folds**, with `#F59994` reserved solely for micro-particle accents.
++1. **Spatial color encoding** — Warm oranges (`#FF6E1F`, `#FF8A38`, and `30–50%` translucent `#FFBF6B` membranes) mark **foreground structures**, while cool blues (`#598CF5` → `#3363D6` → `#002E6E`) encode **receding background folds**, with `#F59994` for particle accents.
+
+-In B2B biotech sales and scientific partnerships, slide decks do far more daily heavy lifting than stationery. To prove how the refined wordmark, three-voice typography, warm cream surfaces, and laboratory photography work together under real content pressure, we built a modular **16-slide North American presentation template system** covering light, dark-microscopy, deep-blue, and Novo Orange chapter dividers, asymmetric laboratory photo grids, and verb-led executive summary layouts.
++We built a modular **presentation template system** covering light, dark-microscopy, deep-blue, and Novo Orange chapter dividers, asymmetric laboratory photo grids, and executive summary layouts. The overview shows 16 selected layouts.

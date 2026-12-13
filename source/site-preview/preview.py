@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Serve the integrated English portfolio from the existing workspace modules."""
 import argparse
+import base64
 import hashlib
 import json
 import sys
@@ -16,7 +17,7 @@ MEDIA_ARCHIVE = WORKSPACE / "bocheng.meng"
 
 sys.path.insert(0, str(MEDIA_ARCHIVE))
 from serve import PortfolioRequest
-from case_page import article, artwork, render_case
+from case_page import FOLDERS, article, artwork, render_case
 from shell import SHELL_STYLES, render_topbar
 
 
@@ -24,7 +25,7 @@ MOUNTS = {
     "editions-map": WORKSPACE / "editions-map",
 }
 SITE_ASSETS = {"home-route.js", "case.css", "shell.css", "case-hero.js",
-               "case-gallery.css", "layout-map-type.css", "study-stack.css", "study-stack.js",
+               "case-zoom.js", "case-gallery.css", "layout-map-type.css", "study-stack.css", "study-stack.js",
                "case-layers.js", "case-map-input.js", "case-map-runtime.js",
                "case-reading.js", "reading-camera.js"}
 GRID = WORKSPACE / "m-style-grid/dist"
@@ -33,7 +34,7 @@ GRID_ASSETS = {"grid.css", "channel-typography.css", "fonts.css", "account-nav.c
 NODES = WORKSPACE / "case-study-nodes"
 # Only registered pages can be opened from the map. Paths are site-relative
 # so an exported copy also works under a repository prefix.
-PROJECT_PAGES = {p.stem: f"work/{p.stem}/" for p in sorted((HERE / "articles").glob("*.json"))}
+PROJECT_PAGES = {slug: f"work/{slug}/" for slug in sorted(FOLDERS)}
 CASE_MAPS = {f"site/{slug}-map.html": slug for slug in PROJECT_PAGES}
 ROUTES = {path.rstrip("/"): slug for slug, path in PROJECT_PAGES.items()}
 LEGACY = "work/the-red-pack/layout"
@@ -56,6 +57,8 @@ def chapter_slots(slug, count):
     # stories take spare siblings from the same branch only.
     pool = json.loads((NODES / "src/chapter-slots.json").read_text())
     hub, ids = pool[slug]['hub'], pool[slug]['chapterSlots'][:]
+    if count == 1:
+        return hub, ids[:1]
     if count < len(ids):
         ids = [ids[round(i * (len(ids)-1) / (count-1))] for i in range(count)]
     for other in pool.values():
@@ -69,8 +72,9 @@ def chapter_slots(slug, count):
 def backdrop_document(project):
     """Bind the finished article to the approved chapter renderer."""
     marker = '<script type="module">'
-    slug, title = project["slug"], project["title"]
-    sections = article(slug)[0]["sections"]
+    slug = project["slug"]
+    story, _ = article(slug)
+    title, sections = story["title"], story["sections"]
     hub, slots = chapter_slots(slug, len(sections))
     document = (NODES / "maps/the-red-pack.html").read_text()
     content_tag = '<script type="application/json" id="case-content">'
@@ -104,6 +108,16 @@ def backdrop_document(project):
     import_map = json.loads(config)
     imports = import_map["imports"]
     imports["locked/labels.js"] = label_asset("labels.js")
+    # The manuscripts supply their own numbering. Adapt the embedded label
+    # adapter at export time, leaving both the home map and master untouched.
+    module = "locked/case-labels.js"
+    prefix, source = imports[module].split(",", 1)
+    adapter = base64.b64decode(source).decode()
+    numbering = "const ordered = chapters.map((chapter,index)=>({...chapter,\n    en:`${index+1}. ${chapter.en}`}));"
+    if adapter.count(numbering) != 1:
+        raise ValueError("Expected a single label-numbering hook")
+    adapter = adapter.replace(numbering, "const ordered = chapters;")
+    imports[module] = prefix + "," + base64.b64encode(adapter.encode()).decode()
     imports["archive/camera.js"] = imports["locked/camera.js"]
     imports["locked/camera.js"] = "/site/reading-camera.js"
     document = before + '<script type="importmap">' + json.dumps(import_map, separators=(",", ":")) + "</script>" + after
@@ -187,8 +201,6 @@ def render_home():
 
 class SiteRequest(PortfolioRequest):
     def static_root(self, prefix, name):
-        if prefix == "art" and name in self.server.artwork:
-            return HERE / "art"
         if prefix in MOUNTS:
             return MOUNTS[prefix]
         if prefix == "site" and name in SITE_ASSETS:
@@ -222,6 +234,10 @@ class SiteRequest(PortfolioRequest):
             prefix, _, name = path[1:].partition("/")
             if any(part.startswith(".") for part in path.split("/")):
                 self.send_error(404)
+                return
+            if prefix == "art" and name in self.server.artwork:
+                source = self.server.artwork[name]
+                self.serve_file(source.parent.resolve(), source.name, include_body)
                 return
             static = self.static_root(prefix, name)
             page = path[1:].removesuffix("/index.html").rstrip("/")
@@ -274,7 +290,7 @@ def main():
         parser.exit(1, f"{error}. Choose a different port with --port.\n")
     with server:
         server.projects = projects
-        server.artwork = {name for slug in projects for name in artwork(slug)}
+        server.artwork = {key: src for slug in projects for key, src in artwork(slug).items()}
         url = f"http://127.0.0.1:{server.server_port}/"
         print(f"Portfolio preview  {url}", flush=True)
         if options.open:

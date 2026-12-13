@@ -95,10 +95,9 @@ export function createCamera() {
         releaseReadingPivot();
       }
       const distance = camera.advance(dt, focus, points, ...args);
-      // The approved five-spoke framing has its own fit. Other chapter
-      // counts can overrun narrow screens after the native height scaling.
-      // Measure the fully extended tips so opening a branch never pumps the zoom.
-      if (focus && points?.length && points.length !== 5 && baseScale > 1) {
+      // Tall, narrow openings can push a tip off screen after height scaling.
+      // Fit the fully extended tips so the camera stays steady as they unfold.
+      if (focus && points?.length && baseScale > 1) {
         const room = Math.max(1, middleX - 12);
         scale = baseScale;
         for (const point of points) {

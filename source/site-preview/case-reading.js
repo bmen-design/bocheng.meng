@@ -1,5 +1,20 @@
+// Retain older bookmarks. A pair points to the chapter and then its
+// subheading in reading order. The current map always uses the new headings.
+const bookmarks = {
+  'the-red-pack': {'modular-case': 2, 'plant-care': 3, 'mars-community': 1, 'context': 2, 'process': 2, 'design': 3, 'reflection': 1},
+  'ldtx': {'wordmark': 1, 'tickets': 3},
+  'john-cage': {'spreads': 2},
+  'the-moon-zine': {'crew': 1, 'liftoff': 2, 'earth': 3, 'landing': 4},
+  'optech-museum': {'mark': 1, 'scale': 3, 'exhibitions': 4, 'wayfinding': 4},
+  'urban-interactions': {'drawing': 1, 'street': 2, 'passes': 2, 'sound-map': 3},
+  'novoprotein-identity': {'wordmark': 2, 'lockups': [2, 1], 'colour': 3, 'illustration': 4, 'slides': 5},
+  'uxtester': {'study': [3, 1], 'live': [3, 2], 'playback': [3, 5], 'reports': [3, 6], 'components': 4, 'handoff': 5},
+  'bull-user-echo': {'counting': [3, 1], 'compare': [3, 2], 'charts': [3, 5], 'alerts': [3, 6], 'details': [4, 2]},
+  'novoprotein-web': {'visitors': 3, 'browse': [4, 1], 'services': [4, 2], 'details': 5, 'enquiry': [4, 3]},
+};
+
 export function connectCaseReading(study, sendActive, sendOpening) {
-  const sections = [...study.querySelectorAll(':scope > [data-case-section]')];
+  const sections = [...study.querySelectorAll(':scope > [data-chapter-id]')];
   const headings = new Map(sections.map(section => {
     const id = section.dataset.chapterId;
     return [id, document.getElementById(id)];
@@ -7,7 +22,6 @@ export function connectCaseReading(study, sendActive, sendOpening) {
   const bar = document.querySelector('[data-case-topbar]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const last = sections.at(-1).dataset.chapterId;
-  const textEnding = !sections.at(-1).querySelector(':scope > .case-body > .case-gallery');
   const useOpenings = study.hasAttribute('data-layout-study');
   const fadeBeforeOpening = useOpenings ? parseFloat(getComputedStyle(study).getPropertyValue('--case-section-end')) : 0;
   // Each opening introduces the section immediately after it.
@@ -15,8 +29,8 @@ export function connectCaseReading(study, sendActive, sendOpening) {
     const id = section.dataset.chapterId;
     const opening = section.previousElementSibling;
     const marker = useOpenings && opening?.matches('[data-reveal-window]') ? opening : headings.get(id);
-    const gallery = useOpenings && section.querySelector(':scope > .case-body > .case-gallery');
-    return {id, marker, landing: gallery || marker};
+    const firstBlock = section.querySelector(':scope > .case-body > :first-child');
+    return {id, marker, landing: firstBlock || marker};
   });
   let active = 'overview', revealedOpening = null;
   let line, height, observer, raf = 0;
@@ -106,10 +120,7 @@ export function connectCaseReading(study, sendActive, sendOpening) {
     if (!heading) return;
     (heading.querySelector(':scope > a[href]') ?? heading).focus({preventScroll:true});
     if (id === 'overview') window.scrollTo({top:0, behavior});
-    else {
-      if (study.hasAttribute('data-study-stack') && id === last && textEnding) window.scrollTo({top:document.scrollingElement.scrollHeight, behavior});
-      else (chapterTarget(id) ?? heading).scrollIntoView({block:'start', behavior});
-    }
+    else (chapterTarget(id) ?? heading).scrollIntoView({block:'start', behavior});
     schedule();
   }
 
@@ -121,10 +132,28 @@ export function connectCaseReading(study, sendActive, sendOpening) {
   }
 
   // A native fragment targets the sticky heading. After the browser restores
-  // its scroll position, align desktop links with the chapter's artwork or map.
+  // its scroll position, align desktop links with the chapter's first block.
   function restoreChapterLink() {
-    if (location.hash) requestAnimationFrame(() => {
-      if (study.hasAttribute('data-study-stack')) scrollToChapter(location.hash.slice(1), 'instant');
+    if (!location.hash) return;
+    requestAnimationFrame(() => {
+      const id = location.hash.slice(1);
+      if (headings.has(id)) return scrollToChapter(id, 'instant');
+      const old = bookmarks[study.dataset.project]?.[id];
+      if (!old) return;
+      const [chapter, sub] = Array.isArray(old) ? old : [old];
+      const section = sections[chapter];
+      if (!section) return;
+      const target = sub && section.querySelectorAll('h3, h4')[sub - 1];
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start', behavior:'instant'});
+        schedule();
+      } else {
+        const anchor = section.dataset.chapterId;
+        history.replaceState(history.state, '', '#' + anchor);
+        scrollToChapter(anchor, 'instant');
+      }
     });
   }
   if (useOpenings) {

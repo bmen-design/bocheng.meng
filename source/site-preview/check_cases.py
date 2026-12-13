@@ -8,6 +8,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -15,9 +16,10 @@ import sys
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, unquote, urldefrag, urljoin, urlsplit
 from urllib.request import Request, urlopen
-from xml.etree.ElementTree import TreeBuilder, fromstring
+from xml.etree.ElementTree import TreeBuilder
 
-from case_page import article, artwork, paragraph_html
+from case_page import article, artwork
+from check_sources import check_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_SLUGS = ("uxtester", "bull-user-echo", "novoprotein-web", "novoprotein-identity",
@@ -29,7 +31,7 @@ VOID = set("area base br col embed hr img input link meta param source track wbr
 
 
 class HTML(HTMLParser):
-    """Build a small inspectable DOM, including SVG crops and embedded map JSON."""
+    """Build a small inspectable DOM, including embedded map JSON."""
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
         self.tree = TreeBuilder()
@@ -68,6 +70,7 @@ class Audit:
     def __init__(self, base):
         self.base = base.rstrip("/") + "/"
         self.assets = set()
+        self.originals = {}
         self.chapters = self.figures = 0
         self.pages = {}
         self.failures = []
@@ -117,7 +120,9 @@ class Audit:
             cv = root.find(".//div[@class='shell-action']/*")
             self.check(cv is not None and content(cv) == "CV" and cv.tag == "button"
                        and "disabled" in cv.attrib, f"{path}: CV must remain reserved")
-            self.check(all(button is cv for button in root.iter("button")),
+            self.check(all(button is cv or (button.get('class') == 'case-plate' and
+                           button.get('type') == 'button' and button.get('aria-haspopup') == 'dialog'
+                           and len(button) == 1 and button[0].tag == 'img') for button in root.iter("button")),
                        f"{path}: unexpected button outside the canvases")
             styles = [link.get("href") for link in root.iter("link") if link.get("rel") == "stylesheet"]
             self.check(len(self.reference_styles) == 4 and styles[:4] == self.reference_styles,
@@ -148,9 +153,17 @@ class Audit:
     def check_assets(self):
         def check_url(url):
             try:
-                with urlopen(Request(url, method="HEAD"), timeout=20) as res:
+                original = self.originals.get(url)
+                method = "GET" if original else "HEAD"
+                with urlopen(Request(url, method=method), timeout=30) as res:
                     if res.status != 200 or int(res.headers.get("Content-Length", 0)) <= 0:
                         return f"{url}: empty or unsuccessful resource"
+                    if original:
+                        mime = {".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".mp4": "video/mp4"}
+                        if res.headers.get_content_type() != mime[original.suffix]:
+                            return f"{url}: incorrect content type"
+                        if sha256(res.read()).digest() != sha256(original.read_bytes()).digest():
+                            return f"{url}: media bytes differ from the source"
                     path = unquote(urlsplit(url).path)
                     if "/editions-map/assets/portfolio/" in path:
                         if res.headers.get_content_type() != "image/webp":
@@ -176,8 +189,6 @@ class Audit:
                    f"{slug}: unrequested page controls")
         forbidden = {n.tag for n in main.iter()} & {"object", "embed", "svg", "image"}
         self.check(not forbidden, f"{slug}: unexpected document embed or cropped graphic {sorted(forbidden)}")
-        self.check(all(not list(p.iter("strong")) and not list(p.iter("b")) for p in main.iter("p")),
-                   f"{slug}: bold markup within a paragraph")
         path = next((n for n in page.iter() if "shell-path" in n.get("class", "").split()), None)
         self.check(path is not None, f"{slug}: missing project breadcrumbs")
         if path is not None:
@@ -188,7 +199,7 @@ class Audit:
                        {"direction":[direction], "skill":[skill]} in params, f"{slug}: wrong primary breadcrumb links")
 
     def case(self, slug):
-        story, _ = article(slug)
+        story, files = article(slug)
         path = f"/work/{slug}/"
         page = self.document(path)
         self.add_assets(page, path)
@@ -197,16 +208,32 @@ class Audit:
         self.check(main is not None and main.get("data-project") == slug, f"{slug}: case not found")
         sections = selected(main, "data-case-section")
         self.chapters += len(sections)
-        title = self.titles[slug]
+        title = story["title"]
         self.check(content(page.find(".//h1")) == title, f"{slug}: project title")
-        self.check(len(selected(main, "data-reveal-window")) == len(sections) - 1,
+        self.check(len(selected(main, "data-reveal-window")) == len(sections),
                    f"{slug}: incorrect number of chapter openings")
-        self.check(not re.search(r"[;—]|case-placeholder|lorem ipsum|project title|\b(tbd|todo)\b",
-                                 content(main), flags=re.I), f"{slug}: punctuation or placeholder")
-        self.check(not any("case-placeholder" in n.get("class", "") for n in main.iter()),
-                   f"{slug}: empty image slot")
-        facts = [content(el) for el in main.iter() if el.tag in {"dt", "dd"}]
-        self.check(facts == [s for pair in story["facts"] for s in pair], f"{slug}: facts")
+        self.check(not re.search(r"case-placeholder|lorem ipsum|project title|\b(tbd|todo)\b",
+                                 content(main), re.I), f"{slug}: placeholder")
+        intro = selected(main, "data-case-intro")
+        self.check(len(intro) == 1 and list(main.iter('section')) == intro + sections,
+                   f"{slug}: missing or misplaced introduction")
+        self.check([content(n) for n in selected(main, "data-info-label")] == ["Info"], f"{slug}: Info")
+        self.check([n.tag for n in main] ==
+                   ['iframe', 'div', 'section'] + ['div', 'section'] * len(sections), f"{slug}: chapter order")
+
+        def signature(node):
+            attributes = tuple(sorted(node.attrib.items()))
+            return (node.tag, attributes, node.text or "",
+                    [(signature(child), child.tail or "") for child in node])
+
+        def check_body(section, blocks, label):
+            body = section.find("./div[@class='case-body c-gBwTof']")
+            self.check(body is not None and [signature(e) for e in body] == [signature(e) for e in blocks],
+                       f"{label}: manuscript order, markup or media attributes differ")
+
+        lead = intro[0].find("./div[@class='study-info c-cUoLFD']/div[@class='c-gBwTof']/p")
+        self.check(lead is not None and signature(lead) == signature(story["lead"]), f"{slug}: introduction")
+        check_body(intro[0], story["intro"], slug)
         hero = main.find(".//iframe[@data-project-hero]")
         self.check(hero is not None and hero.get("src") == "/editions-map/index.html" and
                    hero.get("data-home-project") == slug and "inert" not in hero.attrib and
@@ -226,39 +253,26 @@ class Audit:
                    f"{slug}: chapter labels or project map differ from the article")
         for section, spec in zip(sections, story["sections"]):
             key = f"{slug}/{spec['id']}"
-            self.check(page.find(f".//*[@id='{spec['id']}']") is not None, f"{key}: missing anchor")
-            self.check([content(n) for n in section.iter("p")] ==
-                       [content(paragraph_html(t)) for t in spec["paragraphs"]], f"{key}: paragraph order")
-            figures = list(section.iter("figure"))
-            self.figures += len(figures)
-            expected = [item for row in spec["rows"] for item in row]
-            self.check(len(figures) == len(expected), f"{key}: wrong number of plates")
-            for figure, item in zip(figures, expected):
-                plate = figure.find(".//*[@data-art]")
-                media = [el for el in figure.iter() if el.tag in {"img", "video"}]
-                self.check(len(media) == 1 and plate is not None and plate.get("data-art") == item["art"],
-                           f"{key}: missing or misplaced artwork")
-                for el in media:
-                    alt = el.get("alt", el.get("aria-label", ""))
-                    self.check(alt and alt == item["alt"] and el.get("src", "").startswith(f"/art/{slug}/"),
-                               f"{key}: wrong description or asset")
-                    if el.tag == "video":
-                        self.check(el.get("poster") and "playsinline" in el.attrib and "controls" in el.attrib,
-                                   f"{key}: missing film poster or controls")
-                    else:
-                        self.check(plate.get("href", "").startswith(f"/art/{slug}/"), f"{key}: full size link")
-                caption = " ".join(filter(None, [item.get("caption"), item.get("link", [""])[0]]))
-                self.check("".join(content(n) for n in figure.iter("figcaption")) == caption, f"{key}: caption")
-        for name in artwork(slug):
-            ref = "/art/" + name
-            if self.url(ref) not in self.assets:
-                # Lower resolution poster sizes are optional.
-                self.assets.add(self.url(ref))
-            if name.endswith(".svg"):
-                doc = fromstring(self.get(ref))
-                labels = [content(el) for el in doc.iter() if el.tag.split("}")[-1] in {"text", "desc", "title"}]
-                self.check(doc.get("viewBox") and labels and all(not re.search(r"[;—]", t) for t in labels),
-                           f"{name}: SVG viewBox, lettering or punctuation")
+            heading = section.find(".//h2")
+            self.check(heading is not None and heading.get("id") == spec["id"]
+                       and content(heading) == spec["label"], f"{key}: chapter heading or anchor")
+            check_body(section, spec["body"], key)
+        media = [node for node in main.iter() if node.tag in {"img", "video"}]
+        self.figures += len(media)
+        expected = ["/art/" + key for key in files]
+        self.check(list(dict.fromkeys(n.get('src') for n in media)) == expected, f"{slug}: source file order")
+        for node in media:
+            self.check(node.get('src') in expected and node.get('width') and node.get('height')
+                       and not node.get('srcset') and not node.get('poster'), f"{slug}: artwork URL or dimensions")
+            if node.tag == "video":
+                self.check(node.get("aria-label") and "playsinline" in node.attrib and "controls" in node.attrib,
+                           f"{slug}: film label or controls")
+            else:
+                self.check(node.get('alt'), f"{slug}: missing image description")
+        for name, source in files.items():
+            url = self.url('/art/' + name)
+            self.check(url in self.assets, f"{slug}: unserved source {name}")
+            self.originals[url] = source
 
     def home(self):
         home = self.document("/")
@@ -351,11 +365,9 @@ class Audit:
         for slug, project in projects.items():
             page = HTML(render_case(project)).root
             self.navigation(page, slug)
-            self.check(content(page.find(".//h1")) == self.titles[slug], f"{slug}: incorrect title")
+            self.check(content(page.find(".//h1")) == article(slug)[0]["title"], f"{slug}: incorrect title")
             list(artwork(slug))
-        if (ROOT / "site-preview/check_sources.py").is_file():
-            import check_sources
-            self.check(not check_sources.main(), "manuscripts or media failed the source audit")
+        check_sources()
 
     def retired_pages(self):
         blank = self.document("/404.html").find(".//body")
@@ -369,7 +381,7 @@ class Audit:
         legacy = self.get("/work/the-red-pack/layout/")
         self.check("location.replace" in legacy and 'href="../"' in legacy, "missing layout redirect")
         for path in ("/site/hero-frame.html", "/site/layout-map.html", "/site/preview.py",
-                     "/art/ldtx/index.json", "/site/articles/ldtx.json", "/work/project-cubes", "/work/not-a-published-project"):
+                     "/art/ldtx/index.json", "/site/articles/ldtx.json", "/site/copy/ldtx.patch", "/work/project-cubes", "/work/not-a-published-project"):
             self.excluded(path)
 
 
@@ -383,13 +395,14 @@ def main():
     for slug in PROJECT_SLUGS:
         audit.case(slug)
     audit.retired_pages()
+    audit.check(len(audit.originals) == 165, "missing or additional case media")
     audit.check_assets()
     if args.preflight:
         audit.preflight()
     for message in audit.failures:
         print("FAIL", message, file=sys.stderr)
     print(f"Home, {len(audit.pages)} cases, {audit.chapters} chapters, {audit.figures} plates, "
-          f"{len(audit.assets)} HTTP resources, {len(audit.failures)} failures")
+          f"{len(audit.originals)} media hashes, {len(audit.assets)} HTTP resources, {len(audit.failures)} failures")
     return bool(audit.failures)
 
 

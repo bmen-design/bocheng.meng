@@ -39,13 +39,15 @@ def public_sources():
         ("site", HERE, SITE_ASSETS),
         ("editions-map", MAP, MAP_FILES | thumbnails),
         ("m-style", GRID, GRID_ASSETS | GRID_FONTS),
-        ("art", HERE / "art", {f for slug in PROJECT_PAGES for f in artwork(slug)}),
     ]:
         for name in sorted(files):
             src = folder / name
             if not src.is_file() or src.is_symlink() or folder.resolve() not in src.resolve().parents:
                 raise ValueError(f"Missing or invalid asset {name}")
             yield prefix + "/" + name, src
+    for slug in PROJECT_PAGES:
+        for name, path in artwork(slug).items():
+            yield "art/" + name, path
     yield "404.html", HERE / "404.html"
 
 
@@ -66,6 +68,10 @@ def rebase(text, target, revision):
 def build(folder):
     sources = dict(public_sources())
     revision = hashlib.sha256(b"".join(sources["site/" + n].read_bytes() for n in sorted(SITE_ASSETS))).hexdigest()[:10]
+    # Keep the published home URLs until one of its two assets changes.
+    shell = hashlib.sha256(b"".join(sources["site/" + n].read_bytes()
+                                    for n in ("home-route.js", "shell.css"))).hexdigest()[:10]
+    home_revision = "10a627b1ac" if shell == "2f6d3e0d7e" else shell
     docs = {"index.html": render_home(), LEGACY + "/index.html": legacy_page()}
     projects = catalogue()
     for slug, project in projects.items():
@@ -82,7 +88,7 @@ def build(folder):
     for path, html in docs.items():
         dst = folder / path
         dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_text(rebase(html, path, revision))
+        dst.write_text(rebase(html, path, home_revision if path == "index.html" else revision))
     (folder / ".nojekyll").touch()
     return len(sources) + len(docs) + 1
 
