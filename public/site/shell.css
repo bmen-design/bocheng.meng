@@ -47,14 +47,13 @@
 }
 .shell-trail::-webkit-scrollbar { display: none; }
 .shell-trail > * { flex: none; }
-.shell-trail[data-overflow] {
+/* Fade each button at the scroll edges so the gaps stay clear of backdrop blur. */
+.shell-trail[data-overflow] > .c-bUIkFP {
   --edge-mask: linear-gradient(to right, transparent, black var(--fade-left),
-    black calc(100% - var(--fade-right)), transparent);
-  -webkit-mask-image: var(--edge-mask);
-  mask-image: var(--edge-mask);
-  /* Keep the glass visible across the masked strip's backdrop boundary. */
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+    black calc(100% - var(--fade-right)), transparent)
+    calc(var(--trail-scroll) - var(--button-x)) 0 / var(--trail-width) 100% no-repeat;
+  -webkit-mask: var(--edge-mask);
+  mask: var(--edge-mask);
 }
 .shell-action { justify-self: end; }
 .site-shell .shell-action .c-bUIkFP { pointer-events: auto; }
