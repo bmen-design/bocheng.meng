@@ -44,10 +44,13 @@ def article(slug):
             if short:
                 node = inline(ET.Element(node.tag), short)
         if node.tag == 'h2':
-            label = plain(node)
-            anchor = re.sub('[^a-z0-9]+', '-', label.lower()).strip('-')
+            # Keep published fragment links stable when omitting a "01 · " prefix.
+            anchor = re.sub('[^a-z0-9]+', '-', plain(node).lower()).strip('-')
             if not anchor or anchor == 'overview' or any(s['id'] == anchor for s in sections):
                 anchor = f'chapter-{len(sections)+1}-{anchor}'
+            if node.text:
+                node.text = re.sub(r'^[0-9]{2}\s*·\s+', '', node.text)
+            label = plain(node)
             body = []
             sections.append({'id': anchor, 'label': label, 'heading': node, 'body': body})
         else:
