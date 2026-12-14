@@ -37,7 +37,7 @@ function schedule() {
 
 function measure() {
   if (!desktop.matches) return;
-  const pin = avatar.getBoundingClientRect().bottom + 48;
+  const pin = avatar.getBoundingClientRect().bottom + 80;
   const titleHeight = title.getBoundingClientRect().height;
   study.style.setProperty('--study-pin', pin + 'px');
   study.style.setProperty('--study-title-height', titleHeight + 'px');
