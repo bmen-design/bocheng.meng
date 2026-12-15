@@ -1,6 +1,6 @@
 import {portfolio, projectEntrance} from './data/portfolio.js?v=5b816da1';
-import {createGraph} from './graph-engine.js?v=6edf83ee';
-import {createLabels} from './labels.js?v=2e1c71bd';
+import {createGraph} from './graph-engine.js?v=ab9910f6';
+import {createLabels} from './labels.js?v=dfa7d430';
 import {createScene} from './scene.js?v=1903abb3';
 import {createBranchMotion} from './branch-motion.js?v=5aea89ea';
 
@@ -434,7 +434,8 @@ async function start() {
       cropOffset = {x:Math.max(left, Math.min(right,x)), y:(height + headerHeight)/2 - center(ys)};
     }
     labels.render(points, width, height, graph.focusedId, graph.previewId, cropOffset,
-      projectOpen ? heroProject.id : null, projectOpen ? headerHeight : 0);
+      projectOpen ? heroProject.id : null, projectOpen ? headerHeight : 0,
+      projectOpen && structureFitted && !projectAnchor);
     if (framingProject) {
       const boxes = labels.visibleBounds();
       const title = boxes.find(box => box.id === heroProject.id);
@@ -473,8 +474,12 @@ async function start() {
         const dx = project.x-titleX, dy = project.y-titleY;
         const rx = project.r*Math.min(1,project.aspect || 1) + 3;
         const ry = project.r*Math.min(1,1/(project.aspect || 1)) + 3;
-        const left = Math.max(title.w/2,rx-dx), right = Math.max(title.w/2,rx+dx);
-        const top = Math.max(title.h/2,ry-dy), bottom = Math.max(title.h/2,ry+dy);
+        // Match the label layer's edge inset when the whole camera
+        // carries a long title up to the side of a narrow view.
+        const halfWidth = Math.min(width/2, title.w/2 + 8);
+        const halfHeight = Math.min((height-headerHeight)/2, title.h/2 + 8);
+        const left = Math.max(halfWidth,rx-dx), right = Math.max(halfWidth,rx+dx);
+        const top = Math.max(halfHeight,ry-dy), bottom = Math.max(halfHeight,ry+dy);
         projectAnchor.x = Math.max(left,Math.min(width-right,projectAnchor.x));
         projectAnchor.y = Math.max(headerHeight+top,Math.min(height-bottom,projectAnchor.y));
       }

@@ -157,9 +157,16 @@ function attachNewLabels(rows,width,height,refit,repair,unlabeledMarks=[]) {
       const choices = attachments.map(({side,alignment,penalty,gap=0}) => {
         const box = attachedBox(row,side,alignment,gap);
         const outside = Math.max(0,box.w*box.h-intersection(box,view));
-        box.x = fitAtEdge(box.x,box.w,row.node.x,width);
-        box.y = fitAtEdge(box.y,box.h,row.node.y,height);
-        const coveredMarks = marks.reduce((sum,m) => sum+intersection(box,m),0);
+        // The project camera pans the entire branch to fit the pivot.
+        // Its caption is never clamped independently during that final fit.
+        if (!row.pivot || !repair) {
+          box.x = fitAtEdge(box.x,box.w,row.node.x,width);
+          box.y = fitAtEdge(box.y,box.h,row.node.y,height);
+        }
+        // Leave room for the last part of the incoming stem as it turns.
+        const stemSide=stem && (stem.node.y>=row.node.y ? 'below':'above');
+        const stemClearance=row.pivot && repair && side===stemSide ? 8 : 0;
+        const coveredMarks = marks.reduce((sum,m) => sum+intersection(box,m),stemClearance);
         const coveredLabels = reserved.reduce((sum,r) => sum+labelClearance(box,r),0);
         // If the outer side is out of view, try above or below before
         // laying a transparent caption directly across its own stem.
@@ -268,11 +275,11 @@ function clearObstructions(rows,width,height,unlabeledMarks) {
   if (affected.size>count) tryFit();
 }
 
-// The final attachment can be clear while two chapter names cross in flight.
+// The final attachment can be clear while two names cross in flight.
 // Leave the hub, reading pivot and pointer targets alone. Only a passing label
 // can give way, then it eases back onto the same branch as the text clears.
-function separateChapters(rows,height,dt) {
-  const fixed = row => row.node.kind !== 'project' || row.label.current ||
+function separateCaptions(rows,height,dt,pivot=null,immediate=false) {
+  const fixed = row => (pivot ? row===pivot : row.node.kind !== 'project' || row.label.current) ||
     row.pointed || row.entry.pointerBox || row.entry.button === document.activeElement;
   const padding=8; // Four pixels on each button, outside its visible text.
   const placed=rows.filter(fixed).map(row=>row.rect);
@@ -292,7 +299,7 @@ function separateChapters(rows,height,dt) {
       shift=Math.abs(above-old) < Math.abs(below-old) ? above : below;
     }
     const target=clamp(shift, -18, 18);
-    const dy=entry.alpha<.12 ? target : old+clamp(target-old,-dt*240,dt*240);
+    const dy=immediate || entry.alpha<.12 ? target : old+clamp(target-old,-dt*240,dt*240);
     const y=dy ? fitAtEdge(rect.y+dy,rect.h,row.node.y,height) : rect.y;
     entry.clearanceY=y-rect.y;
     rect.y=y;
@@ -480,7 +487,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     // The requested direction can still be fading in on the return flight.
     restoreFocus = id;
   }
-  function render(nodes,width,height,current,previewId,viewOffset,pivotId,toolbar=0) {
+  function render(nodes,width,height,current,previewId,viewOffset,pivotId,toolbar=0,fitPivot=false) {
     setCaptionLimit(width);
     const dx=toolbar ? viewOffset.x : 0, dy=toolbar ? viewOffset.y-toolbar : 0;
     const viewLeft=toolbar ? 0 : -(viewOffset?.x ?? 0), viewTop=toolbar ? 0 : -(viewOffset?.y ?? 0);
@@ -629,6 +636,27 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
         nextObstructionCheck=now+160;
       }
     }
+    // The opening camera has now scaled the branch. Fit the title once in
+    // that projection, before the camera locks its orbit to the title.
+    const title=toolbar && pivotId && rows.find(row=>row.pivot);
+    const parent=title && rows.find(row=>row.node.id===parentOf(title.node));
+    let fittedParent;
+    if (fitPivot && parent) {
+      const box=attachedBox(title,title.entry.side);
+      // Leave room for the parent's lateral orbit. In a still view the
+      // background marks stay put too, so protect their footprints as well.
+      const nearby=reduce.matches ? rows.filter(row=>row!==title && (row===parent ||
+        row.node.opacity*(row.node.depthOpacity??1)>.16)) : [parent];
+      const marks=nearby.map(row=>{
+        const {node,rx,ry}=row;
+        const w=rx+(row===parent ? 15 : 4), h=ry+(row===parent ? 10 : 4);
+        return {x:node.x-w,y:node.y-h,w:2*w,h:2*h};
+      });
+      if (marks.some(m=>intersection(box,m)) || intersection(box,fittedBox(parent,parent.entry.side,width,height))) {
+        attachNewLabels(rows,width,height,true,new Set([title,parent]),marks);
+        fittedParent=parent;
+      }
+    }
     // When tabbing through an open tag, visit its works before the next tag.
     let previous = entries.get(previewId)?.wrap;
     if (previous) {
@@ -650,7 +678,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
       }
       // Every visible label can change sides, including a stationary skill
       // when its neighbours open. New chapters start at their own attachment.
-      if (!row.pivot && !opening && !reduce.matches && entry.position && entry.alpha>.05) {
+      if (!row.pivot && row!==fittedParent && !opening && !reduce.matches && entry.position && entry.alpha>.05) {
         easeAttachment(entry,node,rect,dt);
         rect.x=fitAtEdge(rect.x,rect.w,node.x,width);
         rect.y=fitAtEdge(rect.y,rect.h,node.y,height);
@@ -660,7 +688,8 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     }
     if (previewId || rows.some(row=>row.pointed || row.entry.photoShift))
       clearCaptions(rows,width,height,dt,previewId,reduce.matches);
-    if (caseMap && !reduce.matches) separateChapters(rows,height,dt);
+    if (caseMap && !reduce.matches) separateCaptions(rows,height,dt);
+    else if (parent) separateCaptions([title,parent],height,dt,title,reduce.matches);
     for (const row of rows) {
       const {node,label,entry,priority,rect}=row;
       // A cropped case-study embed draws in translated screen coordinates.

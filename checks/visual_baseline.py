@@ -12,9 +12,9 @@ from case_page import FOLDERS, article
 PROJECTS = {slug: article(slug)[0] for slug in FOLDERS}
 
 
-def check_layout(page, slug):
+def check_layout(page, slug, project_id):
     """Check actual type, rail alignment and the mobile path after web fonts settle."""
-    issues = page.evaluate("""async () => {
+    issues = page.evaluate("""async projectId => {
         await document.fonts.ready;
         const settle = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
         await settle();
@@ -25,6 +25,22 @@ def check_layout(page, slug):
         const gap = (first, next) => rect(next).top - rect(first).bottom;
         const check = (ok, label) => { if (!ok) issues.push(label); };
         const small = innerWidth <= 520, rail = innerWidth > 840;
+        const hero = document.querySelector('iframe[data-project-hero]');
+        const title = hero.contentDocument.querySelector('[data-node-id="' + projectId + '"]');
+        check(title && rect(title).width > 0, 'missing opening label');
+        if (title) {
+            const box = rect(title);
+            check(box.left >= -0.5 && box.right <= hero.clientWidth + 0.5 &&
+                  box.top >= -0.5 && box.bottom <= hero.clientHeight + 0.5, 'opening label clipped');
+            for (const other of hero.contentDocument.querySelectorAll('.map-label:not([hidden])')) {
+                if (other.contains(title) || +getComputedStyle(other).opacity < .2) continue;
+                const r = rect(other);
+                const x = Math.min(box.right, r.right) - Math.max(box.left, r.left);
+                const y = Math.min(box.bottom, r.bottom) - Math.max(box.top, r.top);
+                // Both buttons have a four pixel transparent inset on each side.
+                check(x <= 8 || y <= 8, 'opening label covered by ' + other.textContent);
+            }
+        }
         const type = [
             ['h1', small ? 19.2 : 28, small ? 27.84 : 35, 700],
             ['.study-info p, .study-facts dd, .study-chapter-copy p, figcaption, .plate-note', 12.5, 16.875, 400],
@@ -100,7 +116,7 @@ def check_layout(page, slug):
             toolbar.scrollLeft = overflow;
         }
         return issues;
-    }""")
+    }""", project_id)
     assert not issues, (slug, issues)
 
 
@@ -150,7 +166,7 @@ def check(browser, base, width):
             image.src = new URL(src, frame.contentDocument.baseURI);
             return image.decode();
         }));
-        return Object.fromEntries(nodes.filter(n => n.kind === 'project' && n.thumb).map(n => [n.slug, n.title]));
+        return Object.fromEntries(nodes.filter(n => n.kind === 'project' && n.thumb).map(n => [n.slug, n.id]));
     }""")
     assert len(projects) == 10 and projects.keys() == PROJECTS.keys(), projects
     assert page.request.get(urljoin(base, "work/bull-user-echo/")).status == 200
@@ -171,7 +187,7 @@ def check(browser, base, width):
         assert page.locator("[data-case-section]").count() == len(sections)
         assert page.locator(".shell-project-title sup").inner_text() == str(len(sections))
         assert page.locator(".shell-action button").is_disabled()
-        check_layout(page, slug)
+        check_layout(page, slug, projects[slug])
         labels = page.locator(".c-cUoLFD > .c-gpJXAo")
         prefixes = labels.evaluate_all("els => els.map(el => getComputedStyle(el, '::before').content)")
         assert labels.all_text_contents() == ["Info", *(s["label"] for s in sections)], slug
