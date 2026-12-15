@@ -71,7 +71,7 @@ html:root {
 .site-shell .shell-action .c-bUIkFP { pointer-events: auto; }
 .site-shell .owner-toolbar [hidden] { display: none; }
 .site-shell .shell-project-title { cursor: default; }
-.site-shell .shell-path a:focus-visible {
+.site-shell .owner-toolbar a:focus-visible {
   outline: 1px solid var(--branch-accent, #448cff);
   outline-offset: -1px;
 }
@@ -111,7 +111,8 @@ body:is(.home-page, .case-page) > #__next .owner-toolbar .c-bUIkFP {
   padding: 0 var(--toolbar-pad, var(--space-2));
   column-gap: var(--space-1);
   border: var(--toolbar-border, 1px) solid transparent;
-  border-radius: 0;
+  /* Match the slide artwork's 4% height ratio without stretching long labels' corners. */
+  border-radius: calc(var(--toolbar-button-height) * .04);
 }
 .shell-trail sup {
   font: inherit;

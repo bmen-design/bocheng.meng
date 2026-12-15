@@ -24,12 +24,10 @@ SHELL_STYLES = "\n".join([
 ])
 
 BUTTON = "c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm"
-CV_URL = ""  # Google Drive share link once the CV is available.
+CV_URL = "https://drive.google.com/file/d/1FtdlKCZ91JhXjOknmGWjZbNk4QxxTy0V/view?usp=sharing"
 
 
 def render_topbar(title=None, navigation=None):
-    action = (f'<a class="{BUTTON}" href="{escape(CV_URL)}" target="_blank" rel="noopener noreferrer">CV</a>'
-              if CV_URL else f'<button class="{BUTTON}" type="button" disabled>CV</button>')
     if title is None:
         context = (f'<a class="{BUTTON}" data-home-direction href="/" hidden></a>'
                    f'<a class="{BUTTON}" data-home-skill href="/" hidden></a>')
@@ -58,6 +56,9 @@ def render_topbar(title=None, navigation=None):
         {context}
       </div>
     </div>
-    <div class="shell-action">{action}</div>
+    <div class="shell-action">
+      <a class="{BUTTON}" href="{escape(CV_URL)}" target="_blank" rel="noopener noreferrer"
+         aria-description="PDF, opens in a new tab">CV</a>
+    </div>
   </nav>
 </header>"""

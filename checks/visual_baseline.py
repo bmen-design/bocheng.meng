@@ -8,8 +8,22 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "source/site-preview"))
 from case_page import FOLDERS, article
+from shell import CV_URL
 
 PROJECTS = {slug: article(slug)[0] for slug in FOLDERS}
+
+
+def check_toolbar(page):
+    cv = page.get_by_role("link", name="CV", exact=True)
+    assert cv.get_attribute("href") == CV_URL and cv.get_attribute("target") == "_blank"
+    assert cv.evaluate("""el => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    }"""), "CV link covered"
+    assert page.locator(".owner-toolbar .c-bUIkFP:visible").evaluate_all("""buttons =>
+        buttons.length >= 2 && buttons.every(el =>
+            getComputedStyle(el).borderRadius === el.getBoundingClientRect().height * .04 + 'px')
+    """), "toolbar corner radius"
 
 
 def check_layout(page, slug, project_id):
@@ -102,7 +116,7 @@ def check_layout(page, slug, project_id):
         for (const el of all('.owner-toolbar .c-bUIkFP')) {
             const s = getComputedStyle(el);
             check(s.fontFamily.startsWith('sohne-mono') && s.fontWeight === '300' && s.whiteSpace === 'nowrap'
-                && s.borderRadius === '0px' && s.backdropFilter === 'blur(6px)' && s.textTransform === 'none'
+                && s.backdropFilter === 'blur(6px)' && s.textTransform === 'none'
                 && el.scrollWidth <= el.clientWidth + 1, 'toolbar ' + el.textContent);
         }
         if (overflow > 2) {
@@ -156,6 +170,7 @@ def check(browser, base, width):
     skill = page.locator("[data-home-skill]")
     assert skill.get_attribute("title") == "Product interfaces"
     assert skill.locator("sup").inner_text() == "2"
+    check_toolbar(page)
     home = page.locator(".home-network")
     projects = home.evaluate("""async frame => {
         const nodes = frame.portfolioMapNavigation.nodes;
@@ -186,7 +201,7 @@ def check(browser, base, width):
         assert page.locator("h1").inner_text() == case["title"], slug
         assert page.locator("[data-case-section]").count() == len(sections)
         assert page.locator(".shell-project-title sup").inner_text() == str(len(sections))
-        assert page.locator(".shell-action button").is_disabled()
+        check_toolbar(page)
         check_layout(page, slug, projects[slug])
         labels = page.locator(".c-cUoLFD > .c-gpJXAo")
         prefixes = labels.evaluate_all("els => els.map(el => getComputedStyle(el, '::before').content)")

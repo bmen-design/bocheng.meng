@@ -21,6 +21,7 @@ from xml.etree.ElementTree import TreeBuilder
 from case_layout import dimensions, manuscript
 from case_page import CHAPTER_INTROS, FACTS, FACT_FIELDS, FOLDERS, ROOT as MANUSCRIPTS, article, artwork
 from check_sources import POSTERS, check_sources, plate_plan
+from shell import CV_URL
 from static_site import asset_revisions
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,10 +135,13 @@ class Audit:
             expected_crumbs = ["a", "a", "a"] + (["span"] if path != "/" else [])
             self.check(trail is not None and [n.tag for n in trail] == expected_crumbs,
                        f"{path}: keep the individual controls on one scrolling trail")
-            cv = root.find(".//div[@class='shell-action']/*")
-            self.check(cv is not None and content(cv) == "CV" and cv.tag == "button"
-                       and "disabled" in cv.attrib, f"{path}: CV must remain reserved")
-            self.check(all(button is cv for button in root.iter("button")),
+            actions = root.findall(".//div[@class='shell-action']/*")
+            self.check(len(actions) == 1 and actions[0].tag == "a" and content(actions[0]) == "CV"
+                       and actions[0].get("href") == CV_URL and CV_URL.startswith("https://drive.google.com/file/d/")
+                       and actions[0].get("target") == "_blank"
+                       and {"noopener", "noreferrer"} <= set(actions[0].get("rel", "").split()),
+                       f"{path}: CV must open the shared Drive file in a new tab")
+            self.check(root.find(".//button") is None,
                        f"{path}: unexpected button outside the canvases")
             styles = [link.get("href") for link in root.iter("link") if link.get("rel") == "stylesheet"]
             expected = self.reference_styles + ["/editions-map/areal.css", "/site/shell.css"]
