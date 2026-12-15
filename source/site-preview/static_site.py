@@ -12,15 +12,13 @@ from preview import (CASE_MAPS, GRID, GRID_ASSETS, HERE, LEGACY, MOUNTS, PROJECT
                      render_case, render_home)
 
 MAP = MOUNTS["editions-map"]
-GRID_FONTS = {"assets/fonts/" + name + ".woff2" for name in
-              ("Sohne", "Sohne-BuchKursiv", "SohneMono-Buch")}
 MAP_FILES = {
     "app.js", "branch-colours.js", "branch-motion.js", "camera.js", "flower-layout.js",
     "graph-engine.js", "index.html", "inline-branch.js", "labels.css", "labels.js",
     "scene.js", "stem-brush.js", "stem-opacity.js",
     "data/portfolio.js", "data/graph.json", "data/config.json",
     "vendor/graph-renderer.js", "vendor/graph-runtime.js",
-    "assets/neue-montreal.woff2", "assets/sohne-mono.woff2",
+    "assets/neue-montreal.woff2", "areal.css", "assets/areal.woff2",
 }
 MAP_FILES.update("vendor/shaders/" + name for name in (
     "edges-D3622bAh.wgsl", "fade-B68uA3tH.wgsl", "fluid-C2hBBz1h.wgsl",
@@ -38,7 +36,7 @@ def public_sources():
     for prefix, folder, files in [
         ("site", HERE, SITE_ASSETS),
         ("editions-map", MAP, MAP_FILES | thumbnails),
-        ("m-style", GRID, GRID_ASSETS | GRID_FONTS),
+        ("m-style", GRID, GRID_ASSETS),
     ]:
         for name in sorted(files):
             src = folder / name
@@ -65,13 +63,20 @@ def rebase(text, target, revision):
     return PREFIX.sub(lambda m: m[1] + root, text)
 
 
+def asset_revisions():
+    """Return the cache keys for the shared toolbar and the case reader."""
+    def digest(names):
+        return hashlib.sha256(b"".join((HERE / n).read_bytes() for n in names)).hexdigest()[:10]
+
+    # Keep the published home URLs until one of its two assets changes.
+    shell = digest(("home-route.js", "shell.css"))
+    home_revision = "10a627b1ac" if shell == "2f6d3e0d7e" else shell
+    return home_revision, digest(sorted(SITE_ASSETS))
+
+
 def build(folder):
     sources = dict(public_sources())
-    revision = hashlib.sha256(b"".join(sources["site/" + n].read_bytes() for n in sorted(SITE_ASSETS))).hexdigest()[:10]
-    # Keep the published home URLs until one of its two assets changes.
-    shell = hashlib.sha256(b"".join(sources["site/" + n].read_bytes()
-                                    for n in ("home-route.js", "shell.css"))).hexdigest()[:10]
-    home_revision = "10a627b1ac" if shell == "2f6d3e0d7e" else shell
+    home_revision, revision = asset_revisions()
     docs = {"index.html": render_home(), LEGACY + "/index.html": legacy_page()}
     projects = catalogue()
     for slug, project in projects.items():

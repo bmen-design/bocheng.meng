@@ -1,21 +1,19 @@
-@font-face {
-  font-family: "Sohne Mono";
-  src: url("./assets/sohne-mono.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-}
+@import url("./areal.css");
 
 .map-label-layer {
-  --label-ink: color(display-p3 .0063 .0167 .0937);
-  --label-muted: color(display-p3 .0063 .0167 .0937 / .6);
+  --label-ink: #4a4240;
+  --label-muted: #7f7977;
   --label-accent: #2284FF;
   --label-ease: cubic-bezier(.22, .65, .32, 1);
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  font: 300 12px/16px "Sohne Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font: 400 .78125rem/1.35 areal, "areal Fallback", ui-monospace, monospace;
+  font-variation-settings: "MONO" 100, "DRKM" 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   letter-spacing: 0;
   color: var(--label-ink);
 }
@@ -45,9 +43,9 @@
   background: transparent;
 }
 .map-label[hidden] { display: none }
-.map-label[data-fullsize="title"], .map-label-sizer {
-  font-size: 16px;
-  line-height: 20px;
+.map-label[data-fullsize="title"] {
+  font-size: 1rem;
+  line-height: 1.45;
 }
 .map-label {
   transition-property: font-size, line-height, color;
@@ -56,7 +54,7 @@
 }
 .map-label[data-fullsize="title"] { transition-duration: 210ms }
 .map-label[data-green] { --label-accent: #49F190 }
-.map-label[data-pointed] { color: #000 }
+.map-label[data-pointed] { color: #342c2a }
 .map-label[data-pointed] .map-label-button::before {
   content: "";
   position: absolute;
@@ -69,6 +67,7 @@
   box-sizing: border-box;
   display: block;
   font: inherit;
+  font-variation-settings: inherit;
   color: inherit;
   letter-spacing: inherit;
   background: transparent;
@@ -85,7 +84,8 @@
 .map-label-sizer {
   visibility: hidden;
   pointer-events: none;
-  font: 300 16px/20px "Sohne Mono", ui-monospace, Menlo, monospace;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 .map-label-button { width: 100%; cursor: pointer }
 .map-label-button:disabled { opacity: 1; cursor: default }

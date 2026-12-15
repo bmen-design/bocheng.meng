@@ -1,0 +1,61 @@
+{
+  "uxtester": {
+    "01-overview": "A participant can hesitate for just a second. How can a researcher flag that moment and still see what happens next?",
+    "02-study-stages": "A task in the script gives the team a common reference, from the moderator’s first question to the final report.",
+    "03-core-workflows": "The team marks a moment at 00:43:06. That timestamp gives them a way back to the footage when they review the session.",
+    "04-visual-system": "A recording control has to be easy to spot against live footage. The same icon also has to work on a white panel.",
+    "05-testing-handoff": "I followed v2 from remote tests through implementation. The team also used the component library for expert reviews."
+  },
+  "bull-user-echo": {
+    "01-overview": "How can a product team compare complaints about a bestseller with those about a charger that just went on sale?",
+    "02-platform-structure": "An alert can tell the team that something has changed. The next question is which chargers have the problem.",
+    "03-review-analysis": "A spike in complaints raises two questions. Which models account for the change, and what did their buyers say?",
+    "04-chart-system": "The charts had to fit both a few short labels and a crowded row of bars with long model names.",
+    "05-figma-canvas": "Seen together, the screens show how a team can move from a change on the dashboard to the reviews behind it."
+  },
+  "novoprotein-web": {
+    "01-overview": "Some researchers arrive with a product name. How do you help someone who only knows what experiment they want to run?",
+    "02-structure": "The first few sections help visitors find a reagent. Farther down, they can decide whether to contact the lab.",
+    "03-buyer-paths": "A scientist needs to check a reagent. A buyer may want to check the lab that makes it. Both start on the homepage.",
+    "04-layouts": "I worked through the page at two widths, looking at where a long product name or a set of figures needed more room.",
+    "05-components": "The identity guide set the colors and type. I needed to show how they would work in a search field, a tab or a form."
+  },
+  "novoprotein-identity": {
+    "1-brand-audit": "We compared how brands present themselves in different markets to decide which parts of Novoprotein’s identity to keep.",
+    "2-wordmark": "Two letters gave us a way to measure the space around the name. The o sets the margin and the p anchors service names.",
+    "3-color-type": "We kept the square shapes of the logo in the headings and used a small touch of orange to draw attention to key figures.",
+    "4-illustration": "I used warm and cool colors to show which folds of a protein come forward and which ones sit farther back.",
+    "5-slides": "The slide deck had to leave room for a very short title on one page and a detailed scientific diagram on the next."
+  },
+  "urban-interactions": {
+    "1-sound-sketches-p5-js": "Different people drew similar shapes when they heard the same sounds. I used those patterns to write two sketches in p5.js.",
+    "2-street-graphics": "At the bus stop, animation gives the poster its rhythm. On a wristband, a row of dots does the same job.",
+    "3-urban-soundwalk": "The posters began with my recordings. I imagined a visitor scanning one on the street and adding a sound of their own."
+  },
+  "the-red-pack": {
+    "1-closed-loop-identity": "A loop appears twice in the project, first in the diagram of the water cycle and again in the travel program’s logo.",
+    "2-modular-suitcase": "A suitcase packed at home would spend most of the flight on a wall. I designed the parts around that change in use.",
+    "3-transparent-smart-panel": "The lid is both a screen and a window. I explored which controls could stay visible while the passenger checks a leaf."
+  },
+  "optech-museum": {
+    "aperture-pictograms": "What else could I draw with the four corners of a viewfinder? I tried the same grid on arrows and human figures.",
+    "optotypes-cobalt": "I borrowed the lettering of an eye chart for the museum’s name and used cobalt to show visitors where to look.",
+    "print-hardware": "How much of the frame could I crop away and still leave enough for someone to recognize the museum’s mark?",
+    "website-wayfinding": "A visit can start on a phone. I carried the blue of the exhibition menu through to the sign at the museum entrance."
+  },
+  "the-moon-zine": {
+    "i-crew-callsigns": "Before the first words of the flight, the reader needs a way to tell who is speaking. The radio codes are the key.",
+    "ii-liftoff-ascent": "I used the space between radio calls to set the pace of the launch. The closer the words get, the faster it feels.",
+    "iii-receding-earth": "I wanted the reader to feel the distance traveled with each turn of the page. The size of Earth became the measure.",
+    "iv-landing-solo-orbit": "Two astronauts land while Michael Collins stays in orbit. I used the split down the middle of the book to tell both stories."
+  },
+  "ldtx": {
+    "l-d-t-x": "I kept seeing one dancer take the weight of another. Could a single stroke give two letters the same connection?",
+    "studio-stage": "I wanted the initials to follow the dancers in rehearsal and suggest their movement even on an empty stage.",
+    "posters-tickets": "A poster has to catch your eye from across the street. A ticket lets you hold the same lettering in your hand."
+  },
+  "john-cage": {
+    "studio-variations": "With all twelve words fixed, changing the space between two letters could change the pace of the whole sentence.",
+    "paper-grain-room-tone": "In a quiet room you start to hear the small sounds around you. I tried to give the grain of the paper a similar role."
+  }
+}

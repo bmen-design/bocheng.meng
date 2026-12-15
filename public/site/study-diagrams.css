@@ -1,0 +1,211 @@
+/* Reuse the original SVG drawings and let the labels reflow in their own
+   column. The cards have the same outside corner as the image plates. */
+[data-layout-study] figure[data-diagram] { container: drawing / inline-size; }
+[data-layout-study] figure[data-diagram] > img { display: none; }
+#__next [data-diagram] .diagram-grid {
+  display: grid;
+  gap: var(--gutter);
+}
+.diagram-grid {
+  --ink: var(--colors-link);
+  --symbol: #235eb9;
+  --detail: var(--fontSizes-1);
+  --title: var(--fontSizes-4);
+  --icon: clamp(30px,5cqw,48px);
+  /* Leave about an eighth of each card either side of the artwork. */
+  --pad: clamp(22px,4.4cqw,48px);
+  --pad-y: clamp(28px,5cqw,55px);
+  --cols: 3;
+  --gutter: var(--plate-gap);
+  grid-template-columns: repeat(var(--cols),minmax(0,1fr));
+  color: var(--colors-gray5);
+  font: 400 var(--detail)/1.35 var(--fonts-sans);
+  letter-spacing: normal;
+  text-align: start;
+}
+#__next [data-diagram] .diagram-item {
+  display: grid;
+  gap: var(--space-1);
+  border-radius: var(--case-radius);
+  background: var(--mat);
+}
+.diagram-item {
+  position: relative;
+  padding: var(--pad-y) var(--pad);
+  /* Let adjacent cards share heading height when only one title wraps. */
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  grid-template-areas: 'icon' 'title' 'detail';
+  align-items: start;
+  justify-items: start;
+  min-width: 0;
+}
+#__next [data-diagram] :is(.diagram-item,.diagram-detail) { font-weight: inherit; }
+#__next [data-diagram] .diagram-heading {
+  grid-area: title;
+  align-self: end;
+  color: var(--ink);
+  font: 400 var(--title)/1.2 var(--fonts-sans);
+  text-wrap: balance;
+}
+.diagram-detail {
+  color: inherit;
+  grid-area: detail;
+  max-width: 30ch;
+  text-wrap: pretty;
+}
+.diagram-item > svg {
+  color: var(--symbol);
+  grid-area: icon;
+  display: block;
+  width: var(--icon);
+  height: auto;
+  margin-bottom: var(--space-5);
+}
+.diagram-item[data-ink="green"] { --symbol: #22775b; }
+.diagram-item[data-ink="gray"] { --symbol: #47494e; }
+.diagram-item[data-ink="red"] { --symbol: #ba415c; }
+:is([data-diagram="comparison"],[data-diagram="alerts"]) .diagram-grid {
+  --cols: 2;
+  --pad: clamp(28px,5.6cqw,66px);
+  --pad-y: var(--pad);
+}
+:is([data-diagram="areas"],[data-diagram="funnel"]) .diagram-grid {
+  --cols: 4;
+  --icon: clamp(28px,4.1cqw,40px);
+  --pad: clamp(19px,2.95cqw,36px);
+  --pad-y: clamp(24px,3.8cqw,48px);
+}
+[data-diagram="tiers"] .diagram-item > svg {
+  width: 82%;
+  --colors-gray3: rgb(36 40 47 / 14%);
+}
+[data-diagram="tiers"] .diagram-item:nth-child(2) { --symbol: #0e817f; }
+[data-diagram="tiers"] .diagram-item:nth-child(3) { --symbol: #8563b7; }
+[data-diagram="stages"] .diagram-grid {
+  --icon: clamp(27px,3.8cqw,38px);
+  --pad: clamp(19px,4cqw,44px);
+  --pad-y: clamp(24px,4.55cqw,48px);
+  counter-reset: step;
+}
+[data-diagram="stages"] .diagram-item::before {
+  content: counter(step,decimal-leading-zero);
+  counter-increment: step;
+  position: absolute;
+  right: var(--pad);
+  top: var(--pad-y);
+  color: var(--colors-gray5);
+  font: 400 var(--fontSizes-1)/1.35 var(--fonts-mono);
+  font-variation-settings: "MONO" 100;
+}
+/* Keep both axes next to the same four quadrants on every device. */
+[data-diagram="quadrants"] .diagram-grid {
+  grid-template-columns: calc(2.5cqw + 1.35em) repeat(2,minmax(0,1fr));
+  grid-template-rows: 1fr 1fr auto;
+  padding: 10cqw 13cqw 8.5cqw 10cqw;
+  --gutter: clamp(4px,1cqw,8px);
+  background: var(--mat);
+  border-radius: var(--case-radius);
+}
+#__next [data-diagram="quadrants"] .diagram-item {
+  background: var(--paper);
+  grid-row: auto;
+  grid-template-areas: 'title' 'detail';
+  grid-template-rows: auto auto;
+  padding: 5cqw 1.5cqw;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  border-radius: min(1.2cqw,12px);
+}
+[data-diagram="quadrants"] [data-ink="green"] { --paper: #e7f6eb; }
+[data-diagram="quadrants"] [data-ink="amber"] { --paper: #fcf6df; }
+[data-diagram="quadrants"] [data-ink="blue"] { --paper: #eaf0fe; }
+[data-diagram="quadrants"] [data-ink="red"] { --paper: #fbe5e9; }
+#__next [data-diagram] :is(.diagram-x,.diagram-y) {
+  font: 400 var(--fontSizes-1)/1.35 var(--fonts-sans);
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+}
+.diagram-y { grid-area: 1 / 1 / 3 / 2; writing-mode: vertical-rl; transform: rotate(180deg); padding-left: 2.5cqw; }
+.diagram-x { grid-area: 3 / 2 / 4 / 4; padding-top: 2cqw; }
+.diagram-x::after { content: '→'; }
+.diagram-y::after { content: '↓'; writing-mode: horizontal-tb; }
+[data-brand="novo"] .diagram-grid {
+  /* Novoprotein drawings keep their neutral ink independently of Dawn. */
+  --symbol: #666666;
+  --ink: var(--symbol);
+  color: var(--symbol);
+}
+[data-diagram="decisions"] .diagram-grid {
+  --cols: 1;
+  --pad: clamp(7%,16% - 36px,12%);
+  --pad-y: clamp(23px,4.5cqw,48px);
+}
+[data-diagram="decisions"] .diagram-item {
+  align-items: center;
+  grid-row: auto;
+  grid-template-areas: 'title arrow detail';
+  grid-template-columns: 34fr 10fr 56fr;
+  grid-template-rows: auto;
+}
+[data-diagram="decisions"] .diagram-item::after {
+  grid-area: arrow;
+  justify-self: center;
+  color: var(--symbol);
+  content: '→';
+}
+#__next [data-diagram="decisions"] .diagram-item .diagram-heading {
+  align-self: center;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+[data-diagram="decisions"] .diagram-detail {
+  color: var(--ink);
+  font: 400 var(--fontSizes-3)/1.45 var(--fonts-sans);
+  max-width: none;
+}
+/* Keep the existing column count. Use the next type size down for narrow cards. */
+@container drawing (width < 900px) {
+  :is([data-diagram="areas"], [data-diagram="funnel"], [data-diagram="stages"]) .diagram-grid {
+    --title: var(--fontSizes-3);
+  }
+}
+@container drawing (width < 720px) {
+  :is([data-diagram="areas"], [data-diagram="funnel"]) .diagram-grid {
+    --cols: 2;
+    --pad: 5.5cqw;
+    --pad-y: 7cqw;
+  }
+}
+@container drawing (width < 560px) {
+  .diagram-grid { --title: var(--fontSizes-3); }
+  [data-diagram="stages"] .diagram-grid { --cols: 2; --pad: 5.5cqw; --pad-y: 7cqw; }
+  [data-diagram="decisions"] .diagram-grid { --pad: 7cqw; --pad-y: var(--pad); }
+  :is([data-diagram="suite"],[data-diagram="roles"],[data-diagram="session"],
+    [data-diagram="metrics"],[data-diagram="comparison"],[data-diagram="buyers"],
+    [data-diagram="tiers"],[data-diagram="alerts"]) .diagram-grid { --cols: 1; }
+  :is([data-diagram="suite"],[data-diagram="roles"],[data-diagram="session"],
+    [data-diagram="metrics"],[data-diagram="comparison"],[data-diagram="buyers"],
+    [data-diagram="tiers"],[data-diagram="alerts"]) .diagram-item {
+    grid-row: auto;
+    grid-template-columns: var(--icon) 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: 'icon title' 'icon detail';
+    --pad: 8.5cqw;
+    --pad-y: 7.5cqw;
+  }
+  #__next .case-gallery .diagram-item:has(svg) { column-gap: 6cqw; }
+  .diagram-item > svg { align-self: center; margin-bottom: 0; }
+  :is([data-diagram="areas"], [data-diagram="funnel"], [data-diagram="stages"]) .diagram-item > svg {
+    margin-bottom: var(--space-3);
+  }
+  [data-diagram="tiers"] .diagram-item { --icon: 21cqw; }
+  .diagram-grid .diagram-detail { max-width: none; }
+  [data-diagram="quadrants"] .diagram-grid { padding: 9cqw 8cqw 8cqw 6cqw; }
+  #__next [data-diagram="quadrants"] .diagram-item { padding: 6cqw 1.6cqw; }
+}

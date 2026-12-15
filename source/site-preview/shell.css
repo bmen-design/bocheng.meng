@@ -1,3 +1,15 @@
+/* Restore the portfolio's navigation face without changing the Dawn type scale. */
+@font-face {
+  font-family: sohne-mono;
+  src: url("../m-style/assets/fonts/SohneMono-Buch.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+html:root {
+  --portfolio-mono: sohne-mono, monospace;
+  --portfolio-mono-size: 12px;
+  font-family: var(--fonts-sans);
+}
 /* Layout for the floating breadcrumb path. The replica owns each control. */
 .site-shell[data-ms-owner] {
   position: fixed;
@@ -46,7 +58,7 @@
   pointer-events: auto;
 }
 .shell-trail::-webkit-scrollbar { display: none; }
-.shell-trail > * { flex: none; }
+.shell-trail > * { flex: none; white-space: nowrap; }
 /* Fade each button at the scroll edges so the gaps stay clear of backdrop blur. */
 .shell-trail[data-overflow] > .c-bUIkFP {
   --edge-mask: linear-gradient(to right, transparent, black var(--fade-left),
@@ -75,45 +87,67 @@ html[data-from-map] .case-hero iframe {
   mask-image: linear-gradient(black calc(100% - 16px), transparent);
 }
 
-:is(.home-page > #__next, #__next:has(> main[data-layout-study])) {
+/* Set the grid as soon as the toolbar is parsed, before the article arrives. */
+body:is(.home-page, .case-page) > #__next {
   --layout-page-inset: 20px;
-  --layout-toolbar-top: 16px;
+  --layout-toolbar-top: var(--space-3);
   --snap-left: max(var(--layout-page-inset), env(safe-area-inset-left, 0px));
   --snap-right: max(var(--layout-page-inset), env(safe-area-inset-right, 0px));
   --layout-column-gap: 16px;
-  --layout-type-step: 2px;
-  --layout-label-size: calc(12px - var(--layout-type-step));
+  --layout-label-size: var(--fontSizes-1);
 }
-:is(.home-page > #__next, #__next:has(> main[data-layout-study]))
+body:is(.home-page, .case-page) > #__next
   :is(.owner-toolbar, .shell-trail, .shell-action) {
   column-gap: 4px;
 }
-:is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-toolbar {
+body:is(.home-page, .case-page) > #__next .owner-toolbar {
+  --toolbar-button-height: 24px;
   align-content: start;
   padding-block-start: max(var(--layout-toolbar-top), env(safe-area-inset-top, 0px));
 }
-:is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-toolbar .c-bUIkFP {
-  font-size: var(--layout-label-size);
-  padding-inline: 12px;
-  column-gap: 4px;
+body:is(.home-page, .case-page) > #__next .owner-toolbar .c-bUIkFP {
+  font: 300 var(--portfolio-mono-size)/1 var(--portfolio-mono);
+  letter-spacing: -.3px;
+  padding: 0 var(--toolbar-pad, var(--space-2));
+  column-gap: var(--space-1);
+  border: var(--toolbar-border, 1px) solid transparent;
+  border-radius: 0;
 }
 .shell-trail sup {
   font: inherit;
   font-size: .83em;
-  line-height: 1;
+  vertical-align: baseline;
   letter-spacing: 0;
   color: inherit;
   position: relative;
-  top: -.4em;
+  top: -.3em;
 }
 @media (max-width: 520px) {
-  :is(.home-page > #__next, #__next:has(> main[data-layout-study])) {
+  body:is(.home-page, .case-page) > #__next {
     --layout-page-inset: 16px;
-    --layout-toolbar-top: 12px;
+    --layout-toolbar-top: var(--space-2);
   }
-  :is(.home-page > #__next, #__next:has(> main[data-layout-study])) .owner-toolbar {
+  body:is(.home-page, .case-page) > #__next .owner-toolbar {
     /* Buttons and avatar use the same height. */
-    --toolbar-button-height: calc(3 * var(--layout-label-size));
+    --toolbar-button-height: 37px;
+    --toolbar-border: 0px;
+  }
+}
+@media (400px < width <= 520px) {
+  .site-shell { --toolbar-pad: var(--space-3); }
+}
+@media (max-width: 379px) {
+  .site-shell .shell-trail { --toolbar-pad: var(--space-1); }
+}
+/* Reserve the fade for the preceding crumb, even for a long project name. */
+@media (max-width: 359px) {
+  .site-shell[data-case-topbar] .shell-path { gap: var(--space-1); }
+  .site-shell[data-case-topbar] .shell-action { --toolbar-pad: var(--space-1); }
+}
+@media (max-width: 340px) {
+  .site-shell {
+    --portfolio-mono-size: 11px;
+    --toolbar-pad: var(--space-1);
   }
 }
 
@@ -128,13 +162,13 @@ html[data-from-map] .case-hero iframe {
   border: 0;
 }
 
-@media (max-width: 840px) {
-  .site-shell[data-case-topbar]:not(:has(+ [data-layout-study])) { background-color: var(--colors-background); }
-}
-
 /* Keep the original colours over the page and enough contrast when
    a dark photograph passes behind a floating breadcrumb. */
 .site-shell[data-case-topbar] .owner-toolbar {
-  --toolbar-glass: rgb(232 228 227 / 86%);
-  --toolbar-highlight: rgb(221 216 215 / 87%);
+  --toolbar-glass: rgb(231 227 226 / 78%);
+  --toolbar-highlight: rgb(218 213 212 / 78%);
+}
+.site-shell[data-case-topbar] .owner-toolbar .c-bUIkFP {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }

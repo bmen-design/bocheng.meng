@@ -115,10 +115,12 @@ export function connectCaseReading(study, sendActive, sendOpening) {
     schedule();
   }
 
-  function scrollToChapter(id, behavior) {
+  function scrollToChapter(id, behavior, focusLink = false) {
     const heading = headings.get(id);
     if (!heading) return;
-    (heading.querySelector(':scope > a[href]') ?? heading).focus({preventScroll:true});
+    // Restore a URL at its heading. Reserve link focus for interactive jumps.
+    const link = focusLink && heading.querySelector(':scope > a[href]');
+    (link || heading).focus({preventScroll:true});
     if (id === 'overview') window.scrollTo({top:0, behavior});
     else (chapterTarget(id) ?? heading).scrollIntoView({block:'start', behavior});
     schedule();
@@ -128,7 +130,7 @@ export function connectCaseReading(study, sendActive, sendOpening) {
     if (!headings.has(id)) return;
     const hash = '#' + encodeURIComponent(id);
     if (location.hash !== hash) history.pushState(history.state, '', hash);
-    scrollToChapter(id, reducedMotion.matches ? 'instant' : 'smooth');
+    scrollToChapter(id, reducedMotion.matches ? 'instant' : 'smooth', true);
   }
 
   // A native fragment targets the sticky heading. After the browser restores
@@ -147,7 +149,11 @@ export function connectCaseReading(study, sendActive, sendOpening) {
       if (target) {
         target.tabIndex = -1;
         target.focus({preventScroll:true});
-        target.scrollIntoView({block:'start', behavior:'instant'});
+        // In a single column the chapter label sits above its opening
+        // subheading. Keep both clear of the toolbar on old deep links.
+        const landing = target === starts[chapter - 1]?.landing
+          ? chapterTarget(section.dataset.chapterId) : target;
+        landing.scrollIntoView({block:'start', behavior:'instant'});
         schedule();
       } else {
         const anchor = section.dataset.chapterId;

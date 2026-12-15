@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="244" viewBox="0 0 1080 244">
+  <title>Three parts of the identity brief</title>
+  <desc>Refine the existing wordmark and palette. Develop a family of illustrations. Plan layouts for the client’s presentations.</desc>
+  <defs>
+    <linearGradient id="turn" x1="0" y1="0" x2="1" y2=".3">
+      <stop stop-color="#3265c8"/><stop offset=".42" stop-color="#86acdf"/>
+      <stop offset=".63" stop-color="#f5b579"/><stop offset="1" stop-color="#ff6e1f"/>
+    </linearGradient>
+    <path id="letter" fill-rule="evenodd" d="M-37 -39h74q16 0 16 16v46q0 16 -16 16h-74q-16 0 -16 -16v-46q0 -16 16 -16ZM-27 -17v34h54v-34Z" />
+  </defs>
+  <g transform="translate(180 122)">
+    <g stroke="#666666" stroke-width="1.6" stroke-dasharray="5 6" fill="none">
+      <path d="M-115 -39H115 M-115 39H115 M-53 -75V75 M53 -75V75"/>
+    </g>
+    <use href="#letter" fill="#ff6e1f"/>
+  </g>
+  <g transform="translate(540 122)">
+    <g fill="none" stroke="#416cc2" stroke-width="2">
+      <path d="M-90 29C-144 -82 31 -65 84 15S-32 71 -21 -1 88 -91 109 -20" opacity=".65"/>
+      <path d="M-72 80C-83 47 42 9 66 -42S-67 -98 -63 4" stroke="#ff975a"/>
+    </g>
+    <g fill="#fbab72"><circle cx="93" cy="-53" r="6"/><circle cx="6" cy="71" r="10"/><circle cx="-106" cy="-12" r="5"/></g>
+    <circle fill="#3e76d6" cx="94" cy="39" r="5"/>
+    <path d="M-59 -59C-28 -43 -8 58 21 58L38 50C8 42 -7 -66 -41 -66Z" fill="#325db5"/>
+    <path d="M-78 47C-43 47 4 -62 43 -62L60 -50C23 -50 -33 61 -69 61Z" fill="url(#turn)"/>
+    <path d="M-36 54C-5 55 38 -46 75 -46L85 -33C56 -36 14 64 -28 66Z" fill="url(#turn)"/>
+    <path d="M-59 -59C-44 -50 -32 -20 -21 6L-4 -4C-17 -39 -28 -63 -41 -66Z" fill="#436fc9"/>
+  </g>
+  <g transform="translate(900 122)">
+    <rect x="-106" y="-60" width="212" height="120" fill="#fff" stroke="#dedede" stroke-width="1.6"/>
+    <rect x="-94" y="-48" width="128" height="21" rx="1.4" fill="#ff6e1f"/>
+    <path stroke="#202c3a" stroke-width="4" d="M-94 -15H-8"/>
+    <path fill="#e2e4e8" d="M-94 1h56v47h-56zM-28 1h56v47h-56zM38 1h56v47H38z"/>
+  </g>
+</svg>

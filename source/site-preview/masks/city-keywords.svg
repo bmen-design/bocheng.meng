@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 735">
+  <title>Urban Interactions · nine words from the research board</title>
+  <path d="M196.5 0V735M397.5 0V735M0 244.5H592M0 492H592"
+        fill="none" stroke="#333333" stroke-opacity=".38" stroke-width="1.25"/>
+  <g fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="19">
+    <text x="14" y="31">URBANIZED</text>
+    <text x="211" y="31">PLANNED</text>
+    <text x="412" y="31">SOUND</text>
+    <text x="14" y="276">DESIGN</text>
+    <text x="211" y="276">ARCHITECTURAL</text>
+    <text x="412" y="276">ART</text>
+    <text x="14" y="523">DIVERSE</text>
+    <text x="211" y="523">CONSTRUCTIVE</text>
+    <text x="412" y="523">INTERACTIVE</text>
+  </g>
+</svg>

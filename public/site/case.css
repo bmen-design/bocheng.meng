@@ -1,12 +1,8 @@
 /* Structural spacing for the two existing canvases and the reading surface. */
 main[data-case-study] {
   --case-anchor-space: var(--space-3);
-  --case-caption-gap: 8px;
-  --case-heading-gap: 16px;
-  --case-text-media-gap: 28px;
-  --case-block-gap: 32px;
-  --case-section-start: 48px;
-  --case-section-end: 56px;
+  --case-section-start: var(--space-7);
+  --case-section-end: var(--space-7);
   --reveal-height: 38svh;
   --case-frame-height: 56svh;
   flex: none;
@@ -50,8 +46,8 @@ main[data-case-study] {
 [data-reveal-window] { height: var(--reveal-height); pointer-events: none; }
 @media (max-width: 700px) {
   main[data-case-study] {
-    --case-section-start: 32px;
-    --case-section-end: 40px;
+    --case-section-start: var(--space-6);
+    --case-section-end: var(--space-6);
     --reveal-height: 30svh;
     --case-frame-height: var(--reveal-height);
   }
@@ -67,50 +63,96 @@ main[data-case-study] {
 [data-chapter-heading], .case-body :is(h3, h4) { scroll-margin-block-start: calc(var(--case-topbar-height) + var(--case-anchor-space)); }
 
 main[data-layout-study] {
-  --colors-gray5: #706866;
+  --portfolio-mono-size: 11px;
   --reveal-height: 48svh;
-  --case-section-end: 48px;
-  --case-caption-gap: 4px;
-  --case-text-media-gap: 48px;
-  --case-block-gap: 16px;
-  --channel-columns: 4;
-  --study-title-gap: 40px;
+  --case-caption-gap: var(--space-1);
+  --case-prose-gap: var(--space-2);
+  --case-text-media-gap: var(--space-6);
+  --case-topic-gap: calc(var(--space-7) + var(--space-2));
+  /* Keep consecutive plates on the existing gallery grid. */
+  --case-block-gap: var(--layout-column-gap);
+  --channel-columns: 12;
+  --case-radius: 16px;
+  --study-title-gap: var(--space-7);
+  --study-info-gap: var(--space-4);
   --study-row-height: 22px;
-  --study-row-gap: 4px;
+  --study-row-gap: var(--space-nudge);
 }
 main[data-layout-study] > [data-chapter-id] {
   margin: 0;
   padding-block: var(--case-section-start) var(--case-section-end);
-  background: linear-gradient(to bottom, transparent,
+  /* Fade over the section padding. The first and last lines stay on opaque paper. */
+  --case-paper: linear-gradient(to bottom, transparent,
     var(--colors-background) var(--case-fade-in, var(--case-section-start)),
     var(--colors-background) calc(100% - var(--case-section-end)), transparent);
+  background: var(--case-paper);
 }
 [data-case-intro] { --case-fade-in: 0px; }
-#__next [data-layout-study] .c-dUFvmU > header {
-  font-size: calc(var(--stripe-dev-feature-size) - var(--layout-type-step));
-}
+/* The channel header provides responsive heading sizes and line heights. */
 #__next [data-layout-study] .c-dUFvmU h1 {
-  color: var(--colors-foreground);
+  display: block;
+  font: inherit;
+  font-weight: 700;
+  color: var(--colors-link);
   white-space: normal;
+  text-wrap: balance;
   overflow-wrap: anywhere;
   max-width: 100%;
   height: auto;
-  line-height: 1;
   margin: 0;
 }
+/* Keep the channel's underline, 2px inset and 10px space below the label. */
+#__next [data-layout-study] .c-cUoLFD > .c-gpJXAo,
+#__next .study-facts dt {
+  font: 300 var(--portfolio-mono-size)/1 var(--portfolio-mono);
+  letter-spacing: -.012em;
+}
 #__next [data-layout-study] .c-cUoLFD > .c-gpJXAo {
-  padding-block-end: 4px;
-  margin-block: 0 var(--study-row-gap);
-  font-size: var(--layout-label-size);
-}
-#__next [data-layout-study] [data-chapter-heading] {
-  text-transform: none;
+  display: flex;
+  align-items: baseline;
+  column-gap: 4px;
   overflow-wrap: anywhere;
-  line-height: 1.4;
+  margin-block: 0 var(--space-2);
 }
+.c-cUoLFD > .c-gpJXAo::before { content: "/" / ""; }
+.study-facts {
+  display: grid;
+  gap: var(--study-row-gap);
+  margin-block: var(--space-2) 0;
+}
+.study-facts > div {
+  gap: var(--snap-gap);
+}
+#__next .study-facts dt {
+  flex: none;
+  line-height: calc(var(--fontSizes-1) * 1.35);
+}
+.study-facts dt::before { content: "/" / ""; margin-inline-end: 4px; }
+#__next .study-facts dd {
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--fontSizes-1);
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--colors-gray5);
+  text-align: end;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* Prefer a break between names. Longer phrases can still wrap within the rail. */
+#__next :is(.study-facts, h1) .study-phrase {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: top;
+  font: inherit;
+  color: inherit;
+}
+/* The chapter link uses the small marker at the end of its row for focus. */
+[data-layout-study] :is(h2, h3, h4)[tabindex="-1"]:focus { outline: none; }
 #__next [data-layout-study] [data-chapter-heading] :is(span, a) {
   color: inherit;
   font: inherit;
+  font-variation-settings: inherit;
   letter-spacing: inherit;
   text-decoration: none;
   min-width: 0;
@@ -119,92 +161,115 @@ main[data-layout-study] > [data-chapter-id] {
   display: block;
   min-inline-size: 0;
   overflow-wrap: anywhere;
-  color: var(--colors-foreground);
-  font-size: calc(16px - var(--layout-type-step));
-  line-height: 20px;
+  color: var(--colors-link);
+  font-weight: 400;
+  font-size: var(--fontSizes-3);
+  line-height: 1.45;
+  letter-spacing: normal;
 }
-@media (min-width: 960px) and (height > 440px) {
-  #__next [data-layout-study] .c-gBwTof {
-    font-size: calc(18px - var(--layout-type-step));
-    line-height: 24px;
-  }
+/* Chapter introductions and Info share the channel's small text style. */
+#__next [data-layout-study] .c-cUoLFD > .c-gBwTof {
+  font-size: var(--fontSizes-1);
+  line-height: 1.35;
+  color: var(--colors-foreground);
 }
 #__next [data-layout-study] .c-gBwTof :is(p, li, ol, ul, blockquote) {
   margin: 0;
   font: inherit;
+  text-wrap: pretty;
+  /* Prose inside a grouped illustration can sit below a reset div. */
+  font-weight: 400;
   color: inherit;
   letter-spacing: inherit;
+}
+#__next [data-layout-study] .study-chapter-copy p {
+  max-inline-size: 36em;
+  text-wrap: balance;
 }
 #__next [data-layout-study] .c-gBwTof ol { list-style: decimal outside; padding-inline-start: 1.5em; }
 #__next [data-layout-study] .c-gBwTof ul { list-style: disc outside; padding-inline-start: 1.25em; }
 #__next [data-layout-study] .c-gBwTof li { display: list-item; padding-inline-start: 0.2em; }
-#__next [data-layout-study] .c-gBwTof li + li { margin-block-start: var(--snap-gap); }
+#__next [data-layout-study] .c-gBwTof li + li { margin-block-start: var(--space-1); }
 #__next [data-layout-study] .c-gBwTof blockquote { padding-inline-start: var(--layout-column-gap); }
-#__next [data-layout-study] .c-gBwTof strong { font-weight: 500; }
-#__next [data-layout-study] .c-gBwTof :is(strong code, em strong, strong em) { font-weight: 700; }
-#__next [data-layout-study] :is(.c-gBwTof, h2) em { font-style: italic; }
+/* Keep the lead and section labels in their assigned styles. In the article
+   let the channel's native bold, italic and variable mono styles apply. */
+#__next [data-layout-study] :is(.study-info, h2) :is(strong, em, b, i, code) {
+  font: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
 #__next [data-layout-study] :is(.c-gBwTof, h2) code {
-  font-family: var(--fonts-mono);
-  font-weight: inherit;
-  font-size: .91em;
-  line-height: inherit;
+  /* A product name may be marked up as code within a sentence. */
   padding: 0;
   background: transparent;
+  line-height: inherit;
 }
 #__next [data-layout-study] .c-gBwTof a {
   color: inherit;
   font: inherit;
+  font-weight: inherit !important; /* Override the base theme's bold links. */
+  letter-spacing: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .16em;
 }
+/* Preserve the plate-to-plate gutter independently from the prose rhythm. */
+#__next [data-layout-study] .case-body { row-gap: 0; }
 #__next [data-layout-study] .case-body > * { margin: 0; min-inline-size: 0; }
-#__next [data-layout-study] .case-body.c-gBwTof > * + * { margin-block-start: var(--case-block-gap); }
-/* Separate prose from plates in both directions. Captions stay with the work. */
-#__next [data-layout-study] .case-body.c-gBwTof > :is(p, h3, h4, blockquote, ol, ul, table) + :is(figure, video),
-#__next [data-layout-study] .case-body.c-gBwTof > :is(figure, video) + :is(p, h3, h4, blockquote, ol, ul, table) {
+#__next [data-layout-study] .case-body.c-gBwTof > * + * { margin-block-start: var(--case-prose-gap); }
+#__next [data-layout-study] .case-body.c-gBwTof > * + :is(h3, h4) { margin-block-start: var(--space-4); }
+/* The first subheading belongs to its parent when there is no lead paragraph. */
+#__next [data-layout-study] .case-body.c-gBwTof > h3 + h4 { margin-block-start: var(--case-prose-gap); }
+#__next [data-layout-study] .case-body.c-gBwTof > :is(figure, .study-pair, .soundwalk-feature) + :is(figure, .study-pair, .soundwalk-feature) {
+  margin-block-start: var(--case-block-gap);
+}
+#__next [data-layout-study] .case-body.c-gBwTof > :is(p, h3, h4, blockquote, ol, ul, table) + :is(figure, .study-pair, .soundwalk-feature),
+#__next [data-layout-study] .case-body.c-gBwTof > :is(figure, .study-pair, .soundwalk-feature) + :is(p, h3, h4, blockquote, ol, ul, table) {
   margin-block-start: var(--case-text-media-gap);
 }
-@media (max-width: 1023px) {
-  main[data-layout-study] { --case-text-media-gap: 40px; }
+/* Keep each introduction closer to its own example than to the preceding plate. */
+#__next [data-layout-study] .case-body.c-gBwTof > :is(figure, .study-pair, .soundwalk-feature)
+  + :is(p, h3, h4, blockquote, ol, ul, table):has(~ :is(figure, .study-pair, .soundwalk-feature)) {
+  margin-block-start: var(--case-topic-gap);
 }
-@media (max-width: 599px) {
-  main[data-layout-study] { --case-text-media-gap: 32px; }
+@media (max-width: 1023px) {
+  main[data-layout-study] {
+    --case-text-media-gap: var(--space-5);
+    --case-topic-gap: calc(var(--space-6) + var(--space-1));
+  }
+}
+@media (max-width: 520px) {
+  main[data-layout-study] { --study-title-gap: var(--space-4); }
 }
 #__next [data-layout-study] .case-body :is(h3, h4) {
-  font: 500 1em / 1.25 var(--fonts-sans);
-  letter-spacing: -.018em;
+  font: 700 var(--fontSizes-3)/1.45 var(--fonts-sans);
+  letter-spacing: normal;
+  text-wrap: balance;
+  color: var(--colors-link);
 }
-#__next [data-layout-study] .case-body h3 { font-size: 1.2em; }
-#__next [data-layout-study] .case-body hr {
-  display: block;
-  width: 100%;
-  height: 0;
-  border: 0;
-  border-bottom: .5px solid var(--colors-gray2);
-}
+#__next [data-layout-study] .case-body h3 { font-size: var(--fontSizes-4); }
 /* The three fields occupy the same three tracks as the plates. Keep the
    table semantics and pair each header with its own value on narrow screens. */
-#__next [data-layout-study] :is(.study-info, .case-body, [data-chapter-heading]),
+#__next [data-layout-study] :is(.c-cUoLFD, .case-body),
 #__next [data-layout-study] :is(p, li) { hyphens: none; }
 #__next [data-layout-study] .case-body :is(table, th, td) { border: 0; }
-#__next [data-layout-study] .case-body td { font-weight: 300; }
+#__next [data-layout-study] .case-body td { font-weight: 400; }
 .case-body table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  letter-spacing: -.012em;
-  font: 300 calc(14px - var(--layout-type-step)) / 1.45 var(--fonts-sans);
+  font: 400 var(--fontSizes-2)/1.45 var(--fonts-sans);
 }
 .case-body table :is(th, td) { text-align: start; vertical-align: top; padding: 0; }
 .case-body table th {
-  font: 300 var(--layout-label-size) / 1.4 var(--fonts-mono);
+  font: 400 var(--layout-label-size)/1.35 var(--fonts-sans);
+  color: var(--colors-gray5);
   padding-block-end: var(--study-row-gap);
 }
 .case-body table td { padding-block-start: var(--study-row-gap); }
 @media (min-width: 600px) {
-  #__next [data-layout-study] .case-body th { border-block-end: .5px solid var(--colors-gray2); }
-  .case-body table { display: grid; row-gap: 4px; }
+  .case-body table { display: grid; row-gap: var(--space-1); }
   .case-body table :is(thead, tbody) { display: contents; }
   .case-body table tr {
     display: grid;
@@ -227,17 +292,14 @@ main[data-layout-study] > [data-chapter-id] {
   .case-body table :is(td, th):nth-child(3) { grid-row: 3; }
 }
 @media (max-width: 840px) {
-  .study-info { margin-block: var(--study-title-gap); }
-  .study-chapter-copy + .case-body { margin-block-start: var(--case-heading-gap); }
-  .study-chapter-copy + .case-body:has(> :is(figure, video):first-child) {
-    margin-block-start: var(--case-text-media-gap);
-  }
-}
-@media (width > 840px) {
-  [data-layout-study] .case-body > :is(p, h3, h4, ol, ul, blockquote) {
-    max-inline-size: min(76ch, calc((100% * 2 - var(--layout-column-gap)) / 3));
-  }
+  .study-info { margin-block: var(--study-title-gap) var(--space-7); }
+  .study-chapter-copy + .case-body { margin-block-start: var(--space-7); }
 }
 @media (680px <= width <= 840px) {
-  [data-layout-study] .case-body > :is(p, h3, h4, ol, ul, blockquote) { max-inline-size: 76ch; }
+  /* Six of the twelve tracks, aligned with the chapter label. */
+  #__next [data-layout-study] .study-chapter-copy > .c-gBwTof,
+  #__next [data-layout-study] .case-body > :is(p, h3, h4, ol, ul, blockquote) {
+    box-sizing: border-box;
+    inline-size: calc((100% - var(--layout-column-gap)) / 2);
+  }
 }

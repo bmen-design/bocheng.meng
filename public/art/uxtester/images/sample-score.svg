@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2180" viewBox="0 0 2400 2180">
+  <title>Weighted score from the five sample responses</title>
+  <desc>The third row has a mean of 6.2. Its weight of 0.15 gives 0.93. The three contributions add up to 4.20.</desc>
+  <!-- Register with the original v2 design. Leave every answer and weight untouched. -->
+  <g fill="#fcfdfe">
+    <rect x="1870" y="1456" width="92" height="54"/>
+    <rect x="1870" y="1543" width="92" height="54"/>
+    <rect x="1394" y="1630" width="92" height="54"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#616161">
+    <text x="1888" y="1492">6.2</text>
+    <text x="1888" y="1579">0.93</text>
+    <text x="1440" y="1665" font-weight="bold" fill="#0f62fe" text-anchor="middle">4.20</text>
+  </g>
+</svg>

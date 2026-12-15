@@ -1,0 +1,14 @@
+/* The site, hero and chapter maps share the same variable face and metrics. */
+@font-face {
+  font-family: areal;
+  src: url("./assets/areal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "areal Fallback";
+  src: local("Arial");
+  ascent-override: 87.13%;
+  descent-override: 20.84%;
+  line-gap-override: 0%;
+  size-adjust: 100.76%;
+}

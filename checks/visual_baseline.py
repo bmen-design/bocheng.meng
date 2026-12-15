@@ -12,7 +12,124 @@ from case_page import FOLDERS, article
 PROJECTS = {slug: article(slug)[0] for slug in FOLDERS}
 
 
-def check(browser, base, width, font_size, line_height):
+def check_layout(page, slug):
+    """Check actual type, rail alignment and the mobile path after web fonts settle."""
+    issues = page.evaluate("""async () => {
+        await document.fonts.ready;
+        const settle = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+        await settle();
+        const issues = [];
+        const all = selector => [...document.querySelectorAll(selector)];
+        const rect = node => node.getBoundingClientRect();
+        const near = (value, target) => Math.abs(parseFloat(value) - target) < 0.25;
+        const gap = (first, next) => rect(next).top - rect(first).bottom;
+        const check = (ok, label) => { if (!ok) issues.push(label); };
+        const small = innerWidth <= 520, rail = innerWidth > 840;
+        const type = [
+            ['h1', small ? 19.2 : 28, small ? 27.84 : 35, 700],
+            ['.study-info p, .study-facts dd, .study-chapter-copy p, figcaption, .plate-note', 12.5, 16.875, 400],
+            ['.case-body > p', 16, 23.2, 400],
+            ['.case-body h3', 19.2, 27.84, 700],
+            ['.case-body h4', 16, 23.2, 700],
+            ['[data-info-label], [data-chapter-heading]', 11, 11, 300],
+            ['.study-facts dt', 11, 16.875, 300],
+        ];
+        for (const [selector, size, leading, weight] of type) {
+            const face = weight === 300 ? 'sohne-mono' : 'areal';
+            for (const el of all(selector)) {
+                const s = getComputedStyle(el);
+                check(s.fontFamily.toLowerCase().startsWith(face) && near(s.fontSize, size)
+                    && near(s.lineHeight, leading) && +s.fontWeight === weight
+                    && s.textTransform === 'none', 'type ' + selector);
+                check(el.scrollWidth <= el.clientWidth + 1, 'overflow ' + selector);
+            }
+        }
+        for (const family of ['areal', 'sohne-mono'])
+            check([...document.fonts].some(f => f.family === family && f.status === 'loaded'), family);
+        const plate = 'figure, .study-pair, .soundwalk-feature';
+        for (const side of all('.study-info, .study-chapter-copy')) {
+            const label = side.querySelector('.c-gpJXAo');
+            const intro = side.querySelector('p');
+            const copy = side.nextElementSibling;
+            check(getComputedStyle(label).borderBottomWidth === '1px' && near(gap(label, intro), 10),
+                'rule ' + label.textContent);
+            if (label.id) {
+                check(rect(intro).height >= 33, 'short intro ' + label.id);
+                if (rail) {
+                    const link = label.querySelector('a');
+                    check(link && getComputedStyle(link).textDecorationLine === 'none', 'link ' + label.id);
+                }
+            }
+            if (rail) {
+                check(near(rect(copy.firstElementChild).top, rect(intro).top), 'rail ' + label.textContent);
+                const texts = [...copy.children].filter(el => el.matches('p, h3, h4, ul, ol, blockquote'));
+                for (const el of texts) check(near(rect(el).left, rect(texts[0]).left), 'text edge ' + label.id);
+            } else {
+                check(near(gap(side, copy.firstElementChild), 45), 'intro gap ' + label.textContent);
+            }
+            for (const el of [...copy.children].slice(1)) {
+                const prev = el.previousElementSibling;
+                if (el.matches(plate) && prev.matches(plate))
+                    check(near(gap(prev, el), 16), 'plate spacing ' + label.id);
+                if (el.matches('p,h4') && prev.matches('h3,h4'))
+                    check(near(gap(prev, el), 10), 'heading spacing ' + label.id);
+            }
+        }
+        const toolbar = document.querySelector('.shell-trail');
+        const overflow = toolbar.scrollWidth - toolbar.clientWidth;
+        const current = toolbar.querySelector('.shell-project-title');
+        const style = getComputedStyle(toolbar);
+        check(style.overflowX === 'auto' && style.scrollSnapType === 'none' && style.columnGap === '4px',
+            'continuous breadcrumb scrolling');
+        check(rect(current).left >= rect(toolbar).left - 1 && rect(current).right <= rect(toolbar).right + 1,
+            'current project clipped');
+        for (const el of all('.owner-toolbar .c-bUIkFP')) {
+            const s = getComputedStyle(el);
+            check(s.fontFamily.startsWith('sohne-mono') && s.fontWeight === '300' && s.whiteSpace === 'nowrap'
+                && s.borderRadius === '0px' && s.backdropFilter === 'blur(6px)' && s.textTransform === 'none'
+                && el.scrollWidth <= el.clientWidth + 1, 'toolbar ' + el.textContent);
+        }
+        if (overflow > 2) {
+            toolbar.scrollLeft = overflow / 2;
+            await settle();
+            const s = getComputedStyle(toolbar);
+            check(Math.abs(toolbar.scrollLeft - overflow / 2) <= 1 && parseFloat(s.getPropertyValue('--fade-left')) > 0
+                && parseFloat(s.getPropertyValue('--fade-right')) > 0, 'path fades');
+            check([...toolbar.children].every(el => getComputedStyle(el).maskImage.includes('linear-gradient')),
+                'individual button masks');
+            toolbar.scrollLeft = overflow;
+        }
+        return issues;
+    }""")
+    assert not issues, (slug, issues)
+
+
+def check_short_rail(page):
+    """A short landscape viewport must leave room to read the whole chapter intro."""
+    start = page.viewport_size
+    try:
+        for width, height in ((844, 390), (896, 320)):
+            page.set_viewport_size({"width": width, "height": height})
+            result = page.evaluate("""async () => {
+                const settle = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+                await settle();
+                const rail = [...document.querySelectorAll('.study-chapter-copy')].at(-1);
+                const first = rail.nextElementSibling.firstElementChild;
+                first.scrollIntoView({behavior: 'instant', block: 'start'});
+                await settle();
+                const intro = rail.querySelector('p').getBoundingClientRect();
+                const title = document.querySelector('h1').getBoundingClientRect();
+                const toolbar = document.querySelector('.owner-account img').getBoundingClientRect();
+                return [title.top >= toolbar.bottom, intro.bottom <= innerHeight,
+                    Math.abs(intro.top - first.getBoundingClientRect().top) <= 1,
+                    !!rail.querySelector('a[aria-current="location"]')];
+            }""")
+            assert all(result), ("short rail", width, height, result)
+    finally:
+        page.set_viewport_size(start)
+
+
+def check(browser, base, width):
     page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce",
                             has_touch=width <= 840, is_mobile=width <= 840)
     errors = []
@@ -54,9 +171,7 @@ def check(browser, base, width, font_size, line_height):
         assert page.locator("[data-case-section]").count() == len(sections)
         assert page.locator(".shell-project-title sup").inner_text() == str(len(sections))
         assert page.locator(".shell-action button").is_disabled()
-        metrics = page.locator(".study-info p").first.evaluate(
-            "(p) => { const s = getComputedStyle(p); return [s.fontSize, s.lineHeight, s.fontWeight] }")
-        assert metrics == [font_size, line_height, "300"], (slug, metrics)
+        check_layout(page, slug)
         labels = page.locator(".c-cUoLFD > .c-gpJXAo")
         prefixes = labels.evaluate_all("els => els.map(el => getComputedStyle(el, '::before').content)")
         assert labels.all_text_contents() == ["Info", *(s["label"] for s in sections)], slug
@@ -69,19 +184,35 @@ def check(browser, base, width, font_size, line_height):
                     for e in block.iter() if e.tag in ("img", "video")]
         actual = page.locator("main img, main video").evaluate_all("els => els.map(el => el.src)")
         assert actual == expected, (slug, actual, expected)
-        page.locator("main img").evaluate_all('''async images => {
-            for (const img of images) {
-                img.loading = 'eager';
-                await img.decode();
-                if (!img.alt || !img.naturalWidth) throw Error(img.src);
+        page.locator("main figure").evaluate_all("""async figures => {
+            const artwork = [];
+            for (const figure of figures) {
+                const seen = new Set();
+                for (const img of figure.querySelectorAll('img')) {
+                    const repeat = seen.has(img.src);
+                    if (repeat ? img.alt !== '' || img.getAttribute('aria-hidden') !== 'true'
+                               : !img.alt.trim() || img.hasAttribute('aria-hidden')) throw Error(img.src);
+                    seen.add(img.src);
+                    img.loading = 'eager';
+                    artwork.push(img);
+                }
             }
-        }''')
+            await Promise.all(artwork.map(async img => {
+                await img.decode();
+                if (!img.naturalWidth) throw Error(img.src);
+            }));
+        }""")
         page.locator("[data-reveal-window]").first.evaluate("el => el.scrollIntoView({block:'center'})")
         page.wait_for_function("!!document.querySelector('[data-case-backdrop]')?.caseMapRuntime?.orbitBy")
         frame = page.frame_locator("#chapter-map")
         frame.locator("a.map-label-button").last.wait_for(state="attached")
-        assert sorted(frame.locator("a.map-label-button").evaluate_all("els => els.map(el => el.hash.slice(1))")) == sorted(
-            s["id"] for s in sections), slug
+        links = frame.locator("a.map-label-button")
+        assert links.evaluate_all("els => els.map(el => el.hash.slice(1))") == [s["id"] for s in sections], slug
+        assert links.all_text_contents() == [
+            f"{i}. {s['label']}" for i, s in enumerate(sections, 1)
+        ], slug
+        if width == 1440 and slug in {"bull-user-echo", "novoprotein-web"}:
+            check_short_rail(page)
         assert not errors, (slug, errors)
     page.goto(urljoin(base, "work/the-red-pack/layout/#design"))
     page.wait_for_url(urljoin(base, "work/the-red-pack/#3-transparent-smart-panel"))
@@ -99,9 +230,8 @@ def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome", args=["--enable-unsafe-swiftshader"])
         try:
-            check(browser, base, 1440, "16px", "24px")
-            check(browser, base, 820, "14px", "20px")
-            check(browser, base, 320, "14px", "20px")
+            for width in (1440, 1920, 820, 390, 320):
+                check(browser, base, width)
         finally:
             browser.close()
 

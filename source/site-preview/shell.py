@@ -9,12 +9,19 @@ from urllib.parse import urlencode
 template = (Path(__file__).resolve().parents[1] / "m-style-grid/dist/index.html").read_text()
 style_start = template.index('<style id="stitches">')
 style_end = template.index("</style>", style_start) + len("</style>")
-# Preserve the source's stylesheet order and content-versioned URLs.
-style_paths = {"/grid.css", "/account-nav.css", "/fonts.css", "/channel-typography.css"}
+# Keep the replica layout. Use the original Are.na type scale in Stitches.
+style_paths = {"/grid.css", "/account-nav.css"}
 links = [f'<link rel="stylesheet" href="/m-style{escape(href)}">'
          for href in re.findall(r'<link rel="stylesheet" href="([^"]+)"', template)
          if href.partition("?")[0] in style_paths]
-SHELL_STYLES = "\n".join([template[style_start:style_end], *links, '<link rel="stylesheet" href="/site/shell.css">'])
+SHELL_STYLES = "\n".join([
+    '<meta name="theme-color" content="#F5F1F0">',
+    '<link rel="preload" href="/editions-map/assets/areal.woff2" as="font" type="font/woff2" crossorigin>',
+    '<link rel="preload" href="/m-style/assets/fonts/SohneMono-Buch.woff2" as="font" type="font/woff2" crossorigin>',
+    template[style_start:style_end], *links,
+    '<link rel="stylesheet" href="/editions-map/areal.css">',
+    '<link rel="stylesheet" href="/site/shell.css">',
+])
 
 BUTTON = "c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm"
 CV_URL = ""  # Google Drive share link once the CV is available.

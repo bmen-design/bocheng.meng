@@ -1,32 +1,41 @@
+-**Reimagining NASA’s Apollo-era Personal Preference Kit for seven-month civilian voyages to Mars—a modular composite suitcase, botanical growth chamber, and electro-transparent Smart Panel built around a living plant companion.**
++**I designed a suitcase for an imagined seven-month trip to Mars. Its lid doubles as a flight display and a window onto a plant from home.**
+
 -Since the Apollo program of the 1960s, NASA astronauts have carried a tiny pouch called the **Personal Preference Kit (PPK)**—strictly rationed personal keepsakes chosen to steady morale far from Earth. Decades of extreme-isolation research, from **McMurdo Station’s winter greenhouse in Antarctica** to the **ISS *Veggie* plant experiment**, revealed something deeper than souvenirs: in sterile, sunless habitats, tending a living green plant helps reduce psychological stress.
-+Since the Apollo program of the 1960s, NASA astronauts have carried a tiny pouch called the **Personal Preference Kit (PPK)** for personal keepsakes. I looked at **McMurdo Station’s winter greenhouse in Antarctica** and the **ISS *Veggie* plant experiment** while thinking about what else we might take with us.
++My starting point was the Personal Preference Kit, a small pouch astronauts use for keepsakes. I also looked at the greenhouse at McMurdo Station and the Veggie project on the International Space Station.
 
 -In 2022—as the James Webb Space Telescope deployed and reusable heavy-lift vehicles like SpaceX’s Starship pointed toward higher-capacity interplanetary flight—I asked what happens when a **seven-month transit to Mars** opens to civilian settlers who have *not* undergone years of military astronaut conditioning. What belongs inside a future Martian PPK? **A living, communicative companion plant you cultivate from Earth to Mars.**
-+In 2022 I asked what happens when a **seven-month transit to Mars** opens to civilian settlers. What belongs inside a future Martian PPK? **A living, communicative companion plant you cultivate from Earth to Mars.**
++What would you take on a seven-month trip away from Earth? I imagined a passenger tending a plant along the way and transplanting it when they reached Mars.
 
 -For a botanical suitcase to make sense aboard a spacecraft rather than acting as dead weight, it has to participate in cabin life-support and human-factors loops. Mapping five planetary-survival domains (`Energetic-Systems`, `Industrial-Systems`, `Ecosystem`, `Building`, and `Human-Factors`) shaped a closed resource architecture connecting **`Traveler ↔ Planting ↔ Water-Cycle ↔ Power-Supply ↔ Suitcase`**—where cabin power drives spectrum lighting and transpiration recovery while the plant returns oxygen and emotional grounding to its owner.
-+Mapping five planetary-survival domains (`Energetic-Systems`, `Industrial-Systems`, `Ecosystem`, `Building`, and `Human-Factors`) shaped a closed resource architecture connecting **`Traveler ↔ Planting ↔ Water-Cycle ↔ Power-Supply ↔ Suitcase`**.
++I sketched how the case could draw power from the cabin and collect moisture released by the plant to water it again. For the passenger, tending the plant would become a daily routine.
 
 -Around this program, I designed the **`Mars Community 2050`** visual system: a continuous orbital-loop emblem paired with **`Rigid Square SemiBold`** for technical display headers, **`Neue Haas Grotesk Display Roman`** for cabin documentation, and a custom circular-arc iconography family carried directly onto the hardware touch interface.
-+Around this program, I designed the **`Mars Community 2050`** visual system: a continuous orbital-loop emblem paired with **`Rigid Square SemiBold`**, **`Neue Haas Grotesk Display Roman`**, and a custom circular-arc iconography family carried directly onto the hardware touch interface.
++I called the fictional travel program **Mars Community 2050**. The loop in its logo reappears in the round icons on the front of the case.
 
 -Unlike stationary hydroponic racks (`ISS Veggie`), *The Red Pack* accompanies a passenger across three distinct environments—packing at home on Earth, autonomous rolling transit to the launchpad, and zero- or micro-gravity cabin stowage during the seven-month cruise. Splitting the composite hardware into three interlocking assemblies addresses each phase:
-+*The Red Pack* accompanies a passenger across three environments—packing at home on Earth, transit to the launchpad, and cabin stowage during the seven-month cruise. I split the hardware into three interlocking assemblies:
++The passenger could pack the case at home, let it follow them to the launchpad and dock it on the cabin wall for the flight.
 
 -1. **Composite Shell & Conductive Magnetic Backplate** — Molded from lightweight composite in three separable compartments for home packing, the rear shell integrates a **conductive carbon-fiber magnetic panel** that snaps directly onto a Starship cabin bulkhead—securing the case in microgravity while drawing spacecraft power and telemetry without dangling cables.
-+1. **Composite Shell & Conductive Magnetic Backplate** — The case separates into three compartments for home packing. A **conductive carbon-fiber magnetic panel** would hold it against the cabin wall and supply power.
++1. **The shell** has three compartments. A magnetic backplate would hold the case in place and connect it to power.
 
 -2. **Slide-In Botanical Planting Module** — An optional sealed cultivation drawer that slides smoothly into the main cavity, regulating root moisture, humidity, light intensity, and spectral warmth (`pink/amber` grow wavelengths) tailored to whichever plant species the passenger selected before launch.
-+2. **Slide-In Botanical Planting Module** — An optional cultivation drawer slides into the main cavity, with humidity, light intensity, and color settings tailored to the plant selected before launch.
++2. **The planting tray** slides out for transplanting on arrival. Its controls would let the passenger adjust humidity, light intensity and color.
 
 -3. **Electro-Transparent Capacitive Smart Panel** — The entire front shell functions as a variable-opacity smart screen (`UTC` edge ticker + capacitive glass surface) that switches from opaque travel protection to a translucent window looking directly into the living plant chamber.
-+3. **Electro-Transparent Capacitive Smart Panel** — The front shell functions as a variable-opacity smart screen that switches from an opaque display to a translucent window looking directly into the living plant chamber.
++3. **The front panel** doubles as a window. It would turn transparent when the traveler checks on the plant.
+
+-Designing UI for an electro-transparent hardware lid required deciding **when the screen should stay opaque and calm** versus **when the digital glass should clear away to reveal the physical plant beneath**.
++The lid has to show flight information and let the passenger see the plant through the same surface.
+
+-Across the 13-screen interaction flow below, the Smart Panel transitions across three operational modes:
++Across thirteen screens, I explored when to clear the display. I kept navigation along the bottom and one side to leave the middle open for a view into the tray.
 
 -- **Ambient Flight & Space-Weather Mode (Opaque Glass)** — While latched to the cabin wall, the muted matte display shows clean orbital telemetry (`Weather R1 · Minor`, `Solar Wind Speed: 540 km/sec`, `Radio Flux: 140 sfu`) and voice assistant access without harsh cabin glare.
-+- **Ambient Flight & Space-Weather Mode (Opaque Glass)** — The display shows space weather (`Weather R1 · Minor`, `Solar Wind Speed: 540 km/sec`, `Radio Flux: 140 sfu`) and voice assistant access.
++- The home screen connects to a voice assistant and space weather information.
 
 -- **`Growing` Mode (Variable Transparency & Radial Climate Control)** — Tapping into the `Growing` tab switches the panel into **Transparent Mode (`Trans mode`)**, turning the physical sprout beneath the glass into the centerpiece of the screen. Vital scores (`87/100`), temperature (`32°`), and radial arc sliders for humidity (`50% → 40%`) frame the window perimeter so controls never obscure the leaves.
-+- **`Growing` Mode (Variable Transparency & Radial Climate Control)** — Tapping into the `Growing` tab switches the panel into **Transparent Mode (`Trans mode`)**, turning the physical sprout beneath the glass into the centerpiece of the screen. The sequence shows a score (`87/100`), temperature (`32°`), and a radial slider for humidity (`50% → 40%`).
++- Opening Growing reveals the plant behind the controls. In the example, the traveler turns the humidity setting from 50% to 40%.
 
 -- **`Healing & Talking` (AI Leaf Diagnostics & Bio-Signal Translation)** — Expanding a live macro view lets onboard computer vision flag early stress or pathogens (e.g., *Fusarium Head Blight*) and apply one-tap micro-climate adjustments, while bio-electrical sensor leads translate subtle plant voltage shifts into synthesized voice prompts (*“Communicate with Botanic Friends”*)—turning daily plant care into an active companion ritual across deep space.
-+- **`Healing & Talking`** — Expanding a close-up of the plant brings up a possible diagnosis (*Fusarium Head Blight*) and a suggested humidity adjustment. The last screen imagines a conversation with the plant.
++- A close-up of a leaf pairs a possible problem with a suggested adjustment. In the last screen, I imagined giving the plant a voice by turning its electrical signals into sound.

@@ -1,41 +1,44 @@
+-**Turning everyday city noise into a participatory visual identity, `p5.js` audio-reactive posters, street motion displays, and a civic Sound-Map app for the Bi-City Biennale of Urbanism\Architecture (UABB).**
++**What would a city sound like on a poster? I used street recordings, drawings and code to make a family of seven posters and give visitors a way to create their own graphics.**
+
 -Launched in 2005 and co-hosted across Shenzhen and Hong Kong, the **Bi-City Biennale of Urbanism\Architecture (UABB)** is the world’s only biennial exhibition dedicated exclusively to urbanism and rapid urbanization. For the **`Urban Interactions`** edition, I asked how an exhibition identity could embody civic interaction directly rather than merely announcing dates on a wall.
-+For **`Urban Interactions`**, I asked how people could take part in shaping the exhibition identity for the **Bi-City Biennale of Urbanism\Architecture (UABB)**.
++At the School of Visual Arts, I reimagined the identity of the Bi-City Biennale of Urbanism and Architecture (UABB) around its theme, Urban Interactions.
 
 -Living between Beijing and New York made one invisible medium of urban interaction unmistakable: **sound**. Modern commuters wear noise-canceling headphones to wall themselves off from transit rumble, construction, street vendors, and wind through trees—isolating individuals from the cities around them. Inspired by MIT Media Lab researcher Noah Vawter’s *Ambient Addition (“How to Turn Urban Noise into Music”)*, this project reframes ambient urban sound from a nuisance to block into **a shared graphic language that citizens co-create**.
-+Living between Beijing and New York made one invisible medium of urban interaction unmistakable: **sound**. Inspired by Noah Vawter’s *Ambient Addition (“How to Turn Urban Noise into Music”)*, I began to think of urban noise as **a shared graphic language**.
++Living in Beijing and New York made me aware of how different a street can sound. Noah Vawter’s *Ambient Addition* gave me a starting point for working with the sounds people usually tune out.
 
 -Before writing a line of generative code, I wanted to know how ordinary listeners—not audio engineers—mentally picture the sounds of a city. I recorded four distinct urban field clips, played them to volunteers, and asked each person to draw the visual impression and texture of what they heard.
-+I recorded four distinct urban field clips, played them to volunteers, and asked each person to draw the visual impression and texture of what they heard.
++I played four city recordings to volunteers and asked them to draw what they heard.
 
 -Synthesizing 24 hand-drawn responses revealed recurring perceptual mappings—sharp vertical spikes for sudden mechanical impacts, porous dot clouds for crowd murmur, and layered horizontal pulses for passing rail and traffic—which I translated into a 24-tile black-and-white graphic vocabulary.
-+I translated the hand-drawn responses—sharp vertical spikes, clouds of dots, and layered horizontal pulses—into a black-and-white graphic vocabulary.
++I collected the drawings side by side. A few shapes kept coming back, including spikes, clusters of dots and horizontal bands. I tried 28 black-and-white variations on those shapes.
 
 -To make the identity genuinely reactive to live sound rather than manually illustrated, I built custom browser sketches in **`p5.js`** using `p5.AudioIn()`, `p5.Amplitude()`, and Fast Fourier Transform spectrum analysis (`p5.FFT()`):
-+I built custom browser sketches in **`p5.js`** using `p5.AudioIn()` and Fast Fourier Transform spectrum analysis (`p5.FFT()`):
++I wrote two p5.js sketches that take sound from a microphone and split it into frequencies.
 
 -- **Circular acoustic matrices** map real-time frequency bins (`fft.analyze()`) onto a radial coordinate lattice (`100 - sqrt(75*75 - sq(y - 375))`), expanding and thickening dots across a spherical boundary as ambient volume and pitch shift.
-+- **Circular acoustic matrices** plot frequency data from `fft.analyze()` in rows of dots inside a circle.
++- In the first, the dots sit in rows inside a circle. Each row responds to a different part of the sound.
 
 -- **Linear & Perlin-modulated bar fields** map frequency intervals across vertical or horizontal bands modulated by `noise(a)`, turning sustained street drones and staccato footsteps into distinct typographic textures.
-+- **Linear bar fields** map the spectrum across horizontal bands, adding `noise(a)` to the length of each bar.
++- In the second, the changing lengths of the horizontal lines draw the shape of the sound.
 
 -Locked into a modular grey-and-white typographic grid anchored by bilingual **`Urban Interactions`** headers, the pixel-block `UABB` emblem, curator credits, and venue coordinates, every recorded city sound generates a one-of-a-kind poster composition within a unified visual family.
-+Bilingual **`Urban Interactions`** headers, the pixel-block `UABB` emblem, curator credits, and venue details anchor the grey-and-white grid as the sound graphics change.
++I kept the bilingual title in the upper left of all seven posters. The venue details and credits move around each sound graphic on a shared grid.
 
 -Placed back into transit infrastructure—bus shelters, subway concourses, night sidewalks, utility poles, exhibition halls, Tyvek admission wristbands, and bilingual staff badges—the graphics act as visual echoes of the spaces around them. At bus stops, dual digital lightboxes animate live frequency ripples beside commuters waiting at the curb.
-+The graphics move between bus shelters, subway concourses, exhibition halls, wristbands, and staff badges. For the bus shelter, I animated two posters side by side.
++I animated a pair of posters for a bus shelter mockup and tried the graphics at the scale of a station wall, a street sign, a wristband and a staff pass.
 
 -Posters invite passive curiosity, but the Biennale’s companion **Urban Soundwalk & Sound-Map app** turns visitors into active contributors. Mapping out the full user flow early ensured that someone scanning a street poster QR code could move directly from **recording a neighborhood sound** to **exploring other citizens’ recordings on a city map** and **redeeming a custom-printed exhibition souvenir** at the venue.
-+In the **Urban Soundwalk** app concept, visitors can turn a recording of their neighborhood into a graphic for a souvenir.
++I designed Urban Soundwalk to connect the street posters to a shared map. A visitor could scan the QR code on a poster, record a sound and add it to the map.
 
 -On the street, the mobile interface stays intentionally stripped of color clutter so the emerging black-and-white sound graphic owns the screen:
-+I kept the interface monochrome so the sound graphic stands out.
++The gallery pairs each recording with a graphic you can print on a souvenir.
 
 -1. **Capture & Crystallize** — Tapping the circular recorder captures a short environmental clip (e.g., `00:23` by the waterfront) and immediately renders its unique `p5.js` acoustic signature for saving or browsing inside the numbered `Gallery`.
-+1. **Record** a sound and save its graphic to the `Gallery`.
++1. **Record** a sound and save it in the gallery.
 
 -2. **Explore the Civic Sound-Map** — Every uploaded clip pins its miniaturized sound shape onto a live city map, letting visitors walk to nearby listening points or replay overlooked textures—birdsong, rustling leaves, station announcements—recorded by strangers hours earlier.
-+2. **Explore** other recordings on the city map.
++2. **Listen** to other recordings on the city map.
 
 -3. **Frame onto Physical Objects** — Before leaving the exhibition, visitors crop, scale, and rotate their own recorded sound graphic inside a bounding frame to generate a QR code for on-site screen-printing or custom Biennale merchandise.
-+3. **Scale and rotate** the graphic on a souvenir, then get a QR code to redeem it.
++3. **Frame** the graphic on a pillow and get a QR code for pickup.

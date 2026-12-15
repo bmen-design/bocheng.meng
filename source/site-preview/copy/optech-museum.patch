@@ -1,32 +1,35 @@
+-**Framing centuries of optical instruments and interactive light installations through a four-corner aperture mark—one geometric rule that generates wayfinding pictograms, print crops, responsive exhibition UI, and exhibit hardware.**
++**I designed an identity for an imagined museum of optics. The four corners of a viewfinder became a mark, a set of signs and a way to frame exhibition images.**
+
 -**Optech Museum** bridges two worlds that rarely feel visually related: antique brass telescopes, lenses, and optical instruments from early centuries alongside dark-room interactive installations exploring contemporary photonics and light technology.
-+**Optech Museum** is a museum concept that pairs antique brass telescopes, lenses, and optical instruments with contemporary light installations.
++I pictured early telescopes and lenses sharing a museum with contemporary light installations. A viewfinder gave me a way to connect the instruments to the act of looking.
 
 -An ornate historical crest would clash with laser and sensor exhibits, while a trendy sci-fi gradient would feel dated next to scientific heritage. The identity resolves that span by returning to the simplest shared mechanism of every optical device—**the viewfinder aperture**: a rectangular frame interrupted by four offset optical slits that let light pass through.
-+The identity takes its shape from **the viewfinder aperture**: a rectangular frame interrupted by four offset optical slits.
++I started with the rectangular frame of a viewfinder. A gap near each corner lets a little of the image through.
 
 -Built on a strict square unit grid where each corner break equals the stroke thickness **`x`**, the emblem establishes four asymmetrical L-brackets—never static or hermetically sealed, always opening onto the surrounding surface.
-+Built on a strict square unit grid where each corner break equals the stroke thickness **`x`**, the emblem establishes four asymmetrical L-brackets.
++I made each gap as wide as the stroke. Moving the gaps around the frame gave me four different corners to work with.
 
 -The decisive test of that grid came when extending the mark into museum architecture. Rather than pairing a minimal geometric logo with generic rounded restroom and elevator icons, we unfolded the **exact pixel-stepped corner geometry of the `[ ]` mark** into a custom **16-pictogram wayfinding family**—covering visitor figures, directional vectors, stairs, camera/flash restrictions, wheelchair access, ticketing, café, and elevator signage. Visitors navigating dark exhibition corridors read the directional arrows and facility icons as direct physical extensions of the museum’s emblem.
-+We unfolded the **pixel-stepped corner geometry of the `[ ]` mark** into a **16-pictogram wayfinding family**—from directional arrows and figures on stairs to signs for photography restrictions and wheelchair access.
++I used the same square grid to draw 16 pictograms. You can see the steps in the diagonal arrows and the outlines of the figures.
 
 -To reinforce the optical premise without literal eye illustrations, we paired two typefaces with complementary scientific histories:
-+To reinforce the optical premise, we paired two typefaces:
++The wordmark had to work on the facade and in the much smaller space of a phone screen.
 
 -- **`Optician Sans` (Headlines & Wordmark)** — A geometric uppercase display grotesque modeled directly on the historical **Snellen and LogMAR eye-chart optotypes** used since 1862 to measure human visual acuity. Every display headline subtly recalls an optical calibration chart.
-+- **`Optician Sans` (Headlines & Wordmark)** — A geometric uppercase typeface that recalls the **letterforms on an eye chart**.
++- **Optician Sans** gives the name and exhibition titles the capital letters of an eye chart.
 
 -- **`IBM Plex Sans Text` (Body & Technical Copy)** — Crisp, open-counter editorial typography engineered for long-form curatorial labels and digital reading.
-+- **`IBM Plex Sans Text` (Body & Technical Copy)** — Crisp, open-counter editorial typography for long-form curatorial labels and digital reading.
++- **IBM Plex Sans Text** carries the longer descriptions and visitor information.
 
 -Similarly, the color palette stays deliberately clinical—pure optical white (`#FFFFFF`), neutral stone grey (`#E9E9E7`), and deep black—punctuated by a single high-chroma **optical cobalt blue (`#035CE0`)** that cuts cleanly across both sunlit paper and darkened projection halls.
-+The color palette stays deliberately clinical—pure optical white (`#FFFFFF`), neutral stone grey (`#E9E9E7`), and deep black—punctuated by a single high-chroma **optical cobalt blue (`#035CE0`)**.
++I kept most of the palette to black, white and warm gray. Cobalt blue picks out the frame, exhibition titles and directions.
 
 -Because the emblem is an open framing device rather than a fragile illustration, scaling it up until its four slits bleed off the edges of business cards, A4 backs, canvas totes, and exhibition posters (*The Hubble Traveling Exhibit*) turns the mark into an active **layout grid**. Even at the opposite extreme of scale—silkscreened in white solder-mask ink directly onto a **Raspberry Pi Zero PCB** driving an interactive gallery sensor—the four broken corners remain crisp at a few millimeters tall.
-+Scaling the emblem up until its four slits bleed off the edges of business cards, A4 backs, canvas totes, and exhibition posters (*The Hubble Traveling Exhibit*) turns the mark into a **layout grid**. At the opposite extreme, a **Raspberry Pi Zero PCB** shows the mark in miniature.
++I enlarged the blue corners until they ran off the stationery. On the tote they frame the bare fabric. On the Hubble poster they frame a photograph. I also tried the mark at the scale of a circuit board.
 
 -On desktop and mobile (`optechmuseum.org`), the same alternating blocks of cobalt blue, stone grey, and high-contrast photography organize current exhibitions (*The Hubble Traveling Exhibit*, *I.M. Pei: Learning From The Light*, *Sonoluminescence*, and *Time-Folded Optics*) into an asymmetric modular grid. Tapping the mobile menu floods the viewport in `#035CE0` cobalt, keeping `Optician Sans` navigation quick to scan while walking between galleries.
-+On desktop and mobile, the same alternating blocks of cobalt blue, stone grey, and high-contrast photography organize the exhibitions (*The Hubble Traveling Exhibit*, *I.M. Pei: Learning From The Light*, *Sonoluminescence*, and *Time-Folded Optics*) into an asymmetric modular grid. The mobile menu floods the viewport in `#035CE0` cobalt, with navigation in white `Optician Sans`.
++I kept each exhibition image beside its title on both desktop and mobile. On a phone, opening the menu fills the screen with white lettering on blue.
 
 -Inside the physical building, the identity adapts from daylit architectural minimalism—cobalt stepped staircase arrows over brushed stainless steel at the main entrance—to illuminated white-on-black wayfinding totems guiding visitors toward *The Hubble Traveling Exhibit* and the *I.M. Pei* projection theater.
-+The wayfinding shifts from cobalt stepped arrows at the main entrance to illuminated white-on-black signs for *The Hubble Traveling Exhibit*.
++A blue stair symbol marks the entrance. Inside the darker galleries, white lettering and arrows stand out against black.

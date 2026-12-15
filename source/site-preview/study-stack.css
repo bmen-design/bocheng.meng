@@ -1,11 +1,11 @@
-/* Keep the title, Info and successive chapter links in the first track.
+/* Keep the title, Info and successive chapter links in tracks 1–3.
    Interleaved paragraphs and plates share an uninterrupted reading column. */
 @media (width > 840px) {
   #__next main[data-study-stack] {
     display: grid;
     overflow: clip;
     padding-inline: var(--snap-left) var(--snap-right);
-    grid-template-columns: minmax(260px, 1fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--layout-column-gap);
     grid-template-rows: auto var(--case-section-start) calc(var(--study-title-height) + var(--study-title-gap))
       auto repeat(var(--study-chapters), var(--reveal-height) auto);
@@ -18,7 +18,7 @@
   [data-study-stack] .c-dUFvmU,
   [data-study-stack] .study-info,
   [data-study-stack] .study-chapter-copy {
-    grid-column: 1;
+    grid-column: 1 / 4;
     grid-row-end: -1;
     align-self: start;
     position: sticky;
@@ -43,13 +43,17 @@
     inset-block-start: var(--chapter-pin);
     margin-block-start: var(--case-section-start);
   }
-  #__next [data-study-stack] [data-chapter-heading] {
+  #__next [data-study-stack] .study-chapter-copy [data-chapter-heading] {
     position: relative;
     box-sizing: border-box;
     min-block-size: var(--study-row-height);
-    padding-block: 4px;
+    padding-block: 0;
     padding-inline-end: 13px;
-    align-items: baseline;
+    align-items: center;
+  }
+  /* The next heading slides over the introduction, leaving the link in place. */
+  [data-study-stack] .study-chapter-copy > .c-gBwTof {
+    mask-image: linear-gradient(black calc(var(--intro-edge) - var(--space-4)), transparent var(--intro-edge));
   }
   /* The whole ruled row, including the slash, is one target. */
   [data-study-stack] [data-chapter-heading] a::after {
@@ -77,32 +81,52 @@
   [data-study-stack] [data-chapter-heading] a:focus-visible {
     outline: none;
   }
-  [data-study-stack] [data-chapter-heading] a:focus-visible::after {
-    outline: 1px solid var(--branch-accent, #00dd95);
-    outline-offset: -1px;
-  }
   #__next [data-study-stack] > section > .case-body {
-    grid-column: 2 / -1;
-    display: block;
+    /* Columns 5–11 carry art. Text sits one track inside both edges. */
+    grid-column: 5 / 12;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    column-gap: var(--layout-column-gap);
+    align-content: start;
     margin: 0;
-    padding-block: var(--case-section-start) var(--case-section-end);
-    background: linear-gradient(to bottom, transparent, var(--colors-background) var(--case-section-start),
-      var(--colors-background) calc(100% - var(--case-section-end)), transparent);
+    padding-block: calc(var(--case-section-start) + var(--copy-offset)) var(--case-section-end);
     position: relative;
     z-index: 1;
     pointer-events: auto;
   }
+  #__next [data-study-stack] .case-body > * { grid-column: 1 / -1; }
+  #__next [data-study-stack] .case-body > :is(p, h3, h4, ol, ul, blockquote) {
+    grid-column: 2 / -2;
+    /* Measure every text block in body units, even when a heading is larger. */
+    max-inline-size: calc(44.94 * var(--fontSizes-3));
+    width: 100%;
+    justify-self: center;
+  }
+  /* Mask the entire nine-track map between chapter windows, including
+     the unprinted track at either edge of a plate. */
+  #__next [data-study-stack] .case-body::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline: calc((100% + var(--layout-column-gap)) / -7);
+    background: var(--case-paper);
+  }
   #__next [data-study-stack] [data-chapter-id="overview"] > .case-body {
     grid-row: 4;
-    padding-block-start: 0;
-    background: linear-gradient(to bottom, var(--colors-background) calc(100% - var(--case-section-end)), transparent);
+    padding-block-start: var(--copy-offset);
   }
-  [data-study-stack] [data-reveal-window],
-  [data-study-stack] .study-chapter-copy + .case-body > :first-child {
+  /* A native fragment may be restored after the reader has positioned the
+     first block. The sticky label and its content need the same landing. */
+  [data-study-stack] [data-chapter-heading],
+  [data-study-stack] [data-reveal-window] {
     scroll-margin-block-start: var(--chapter-pin);
   }
+  [data-study-stack] .study-chapter-copy + .case-body > :first-child {
+    scroll-margin-block-start: calc(var(--chapter-pin) + var(--copy-offset));
+  }
   [data-study-stack] [data-reveal-window] {
-    grid-column: 2 / -1;
+    grid-column: 4 / -1;
     grid-row: var(--study-row);
   }
   [data-study-stack] > [data-case-backdrop] {
@@ -112,5 +136,14 @@
   /* Allow the last illustration to land beside its heading, even for a short plate. */
   #__next [data-study-stack] > section:last-child > .case-body {
     min-block-size: calc(100dvh - var(--chapter-pin) + var(--case-section-start));
+  }
+}
+
+/* Keep a long pinned title and the last chapter intro in view on a short
+   landscape screen. Reuse the narrow title scale within the same rail. */
+@media (840px < width <= 1100px) and (height < 370px) {
+  #__next [data-study-stack] .c-dUFvmU h1 {
+    font-size: var(--fontSizes-4);
+    line-height: 1.45;
   }
 }

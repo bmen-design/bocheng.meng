@@ -1,6 +1,7 @@
 import {GraphController, getExponentialGraphPayload, activeBranchGreen} from './vendor/graph-runtime.js?v=08f317d6';
-import {createInlineBranch, portfolioInk} from './inline-branch.js?v=75559d34';
+import {createInlineBranch, portfolioInk} from './inline-branch.js?v=2562a49c';
 import {portfolio} from './data/portfolio.js?v=5b816da1';
+import {liftStemOpacity} from './stem-opacity.js?v=895cae70';
 
 const NODE = 16, EDGE = 20;
 const tagImageScale = 4;
@@ -428,6 +429,7 @@ export function createGraph(data, config, width, height, getHintView, getBranchG
     }
     applyHoverContext(result,detailTarget,focusedId ?? detailTarget?.parentId,dt,
       reduced ? 0 : controller.relations.settings.hoverFadeDuration,amount>.999 ? 0 : 1-amount,highlights);
+    liftStemOpacity(result);
     return result;
   }
 

@@ -1,81 +1,709 @@
-/* Always display the complete original. The same URL supplies the detail view. */
-[data-layout-study] :is(.case-gallery, .case-plate, .case-plate img, .case-body video) {
+/* Keep each mat one neutral step below the paper. */
+[data-layout-study] .case-body {
+  container: article / inline-size;
+  --mat: var(--colors-gray1);
+  --plate-gap: var(--case-block-gap);
+  --mount-x: clamp(8%, 19% - 40px, 13%);
+  --mount-y: calc(var(--mount-x) * .73);
+  --screen-x: calc(var(--mount-x) + 1.5%);
+}
+[data-layout-study] :is(.case-gallery, .study-pair, .case-gallery img, .case-body video) {
   display: block;
   width: 100%;
   min-width: 0;
   max-width: none;
   height: auto;
   border: 0;
-  border-radius: 0;
   padding: 0;
   margin: 0;
-  background: transparent;
 }
-[data-layout-study] .case-plate { cursor: zoom-in; }
-.case-plate:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-[data-layout-study] .case-gallery figcaption {
-  font: 300 11px / 16px var(--fonts-sans);
-  color: var(--colors-gray5);
-  margin-block: var(--case-caption-gap) 0;
+[data-layout-study] :is(.plate-stage, .soundwalk-feature) {
+  border-radius: var(--case-radius);
+  background: var(--mat);
+  overflow: hidden;
 }
-html:has(.case-zoom[open]) { overflow: hidden; }
-.case-zoom {
-  color: var(--colors-foreground);
-  background: var(--colors-background);
-  padding: 0;
-  border: 0;
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  overscroll-behavior: contain;
-}
-.case-zoom:not([open]) { display: none; }
-.case-zoom[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
-.case-zoom nav {
-  display: flex;
-  gap: 4px;
-  justify-content: flex-end;
-  padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px;
-}
-.case-zoom button {
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--colors-gray2);
-  font: 300 20px / 1 var(--fonts-sans);
-  color: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.case-zoom button:disabled { opacity: .4; }
-.case-zoom button:focus-visible { outline: 1px solid var(--branch-accent); }
-.case-zoom div { display: flex; overflow: auto; overscroll-behavior: contain; }
-.case-zoom img {
+#__next [data-layout-study] .case-body .case-gallery :is(figcaption, .plate-note) {
   display: block;
-  max-width: none;
-  height: auto;
-  margin: auto;
-  flex: none;
-  align-self: flex-start;
-  cursor: zoom-out;
+  margin-block: var(--case-caption-gap) 0;
+  color: var(--colors-gray5);
+  font: 400 var(--fontSizes-1)/1.35 var(--fonts-sans);
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+#__next [data-layout-study] .case-body .case-gallery figcaption :is(a, em, strong, code) {
+  font: inherit;
+  /* The base theme gives links a bold !important rule. */
+  font-weight: inherit !important;
+  letter-spacing: inherit;
+  text-transform: none;
+  color: inherit;
+}
+#__next .case-body .study-pair {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: start;
+  gap: var(--plate-gap);
+}
+@container article (width >= 730px) {
+  #__next .case-body .study-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container article (width >= 490px) {
+  #__next :is([data-project="ldtx"],[data-project="optech-museum"],[data-project="urban-interactions"]) .study-pair {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
 }
 
-/* The Soundwalk chart has only 14px and 6px of white at its left and right
-   edges on a 3600px canvas. Match the white space above its title. */
-:is(.case-plate, .case-zoom figure):has(> img[src$="/14-soundwalk-app-user-flow.png"]) {
-  --plate-inset: .05;
-  background: #fff;
+/* Keep image pixels inside the paper edge. A second transparent layer
+   below the cut carries only the density of the photograph's own shadow.
+   These plates have no captions, so both layers use the exact image bounds. */
+.case-gallery .paper-detail { display: none; }
+.case-gallery .paper-sheet > img { border-radius: var(--case-radius); }
+@supports (mask-image: none) or (-webkit-mask-image: none) {
+  .case-gallery[data-plate="binder"]      { --cut: url("./masks/binder-cut.png"); --shade: url("./masks/binder-shade.png"); }
+  .case-gallery[data-plate="lunar-cover"] { --cut: url("./masks/moon-cover-cut.png"); --shade: url("./masks/moon-cover-shade.png"); }
+  .case-gallery[data-plate="paper"]       { --cut: url("./masks/spreads-cut.png"); --shade: url("./masks/spreads-shade.png"); }
+  .case-gallery[data-plate="cover"]       { --cut: url("./masks/cage-cover-cut.png"); --shade: url("./masks/cage-cover-shade.png"); }
+  [data-layout-study] .case-gallery:is([data-plate="binder"],[data-plate="lunar-cover"],
+                                       [data-plate="paper"],[data-plate="cover"]) {
+    overflow: hidden;
+    border-radius: var(--case-radius);
+    background: var(--shade) center / 100% 100% no-repeat var(--mat);
+  }
+  .case-gallery[data-plate="banner"]     { --cut: url("./masks/banner-cut.png"); }
+  .case-gallery[data-plate="posters"]    { --cut: url("./masks/posters-cut.png"); --shade: url("./masks/posters-shade.png"); }
+  .case-gallery[data-plate="ticket"]     { --cut: url("./masks/ticket-cut.png"); --shade: url("./masks/ticket-shade.png"); }
+  [data-layout-study] .case-gallery:is([data-plate="banner"],[data-plate="posters"],[data-plate="ticket"]) {
+    overflow: hidden;
+    border-radius: var(--case-radius);
+    --print-scale: .88;
+    background: var(--shade, none) center / calc(100% * var(--print-scale)) auto no-repeat var(--mat);
+  }
+  /* Shrink the print and its contact shadow about the same point. */
+  [data-layout-study] .case-gallery:is([data-plate="banner"],[data-plate="posters"],[data-plate="ticket"]) > img {
+    transform: scale(var(--print-scale));
+  }
+  /* The 3672 × 2376 boards share a gutter at x=1690. Align the envelope
+     and visiting cards with the center of the letterhead in each spread. */
+  .case-gallery[data-plate="stationery"] {
+    --cut: url("./masks/stationery-cut.png");
+    --shade: url("./masks/stationery-shade.png");
+    --print-x: 3.73%;
+    --detail-y: 23.43%;
+  }
+  .case-gallery[data-plate="cards"] {
+    --cut: url("./masks/cards-cut.png");
+    --shade: url("./masks/cards-shade.png");
+    --print-x: 10.83%;
+    --detail-y: 24.55%;
+  }
+  #__next .case-gallery:is([data-plate="stationery"], [data-plate="cards"]) {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--case-radius);
+    background: var(--mat);
+  }
+  .case-gallery :is(.paper-sheet, .paper-detail) {
+    display: block;
+    min-width: 0;
+    grid-area: 1 / 1;
+    clip-path: inset(0 54% 0 0);
+    background: var(--shade) center / 100% 100% no-repeat;
+    transform: translate(var(--print-x), 1.87%) scale(.84);
+  }
+  .case-gallery .paper-detail {
+    clip-path: inset(0 0 0 46%);
+    transform: translate(var(--print-x), var(--detail-y)) scale(.84);
+  }
+  /* Follow the outside of each artboard without tinting its controls,
+     construction marks or connectors. The masks use source coordinates. */
+  [data-project="uxtester"] [data-plate="canvas"] { --cut: url("./masks/workspace.svg"); }
+  .plate-window img[src*="/uxtester/images/19-"] { --cut: url("./masks/uxtester-19.png"); }
+  .plate-window img[src*="/uxtester/images/20-"] { --cut: url("./masks/uxtester-20.png"); }
+  .plate-window img[src*="/uxtester/images/21-"] { --cut: url("./masks/uxtester-21.png"); }
+  .plate-window img[src*="/bull-user-echo/images/11-"] { --cut: url("./masks/bull-user-echo-11.png"); }
+  .plate-window img[src*="/bull-user-echo/images/12-"] { --cut: url("./masks/bull-user-echo-12.png"); }
+  .plate-window img[src*="/novoprotein-web/images/05-"] { --cut: url("./masks/novoprotein-web-05.png"); }
+  .plate-window img[src*="/novoprotein-web/images/06-"] { --cut: url("./masks/novoprotein-web-06.png"); }
+  .plate-window img[src*="/novoprotein-web/images/07-"] { --cut: url("./masks/novoprotein-web-07.png"); }
+  [data-project="optech-museum"] [data-plate="ink"] { --cut: url("./masks/signs.png"); }
+  .case-gallery[data-plate] > img,
+  .case-gallery :is(.paper-sheet, .paper-detail) > img,
+  .case-gallery[data-plate] .plate-window > img {
+    -webkit-mask: var(--cut, none) center / 100% 100% no-repeat;
+    mask: var(--cut, none) center / 100% 100% no-repeat;
+  }
 }
-[data-layout-study] .case-plate > img,
-.case-zoom figure > img {
-  width: calc(100% - 200% * var(--plate-inset, 0));
+/* The optical symbols share one ground. */
+[data-layout-study] .case-gallery[data-plate] > img {
+  background: transparent;
+}
+[data-layout-study] .case-gallery[data-plate="ink"] {
+  background: var(--mat);
+  border-radius: var(--case-radius);
+  overflow: hidden;
+}
+#__next .case-gallery[data-plate="ink"] > img { width: 78%; margin: 0 auto; }
+/* Windows crop the exported artboard at its recorded coordinates. The UI
+   inside a window always scales uniformly, even if the board changes shape. */
+#__next .case-gallery .plate-stage {
+  --ui-corner: clamp(4px, .9cqw, 10px);
+  --depth: 0 1.12cqw 2.25cqw -.48cqw rgb(0 0 0 / 9%),
+           0 .18cqw .5cqw -.18cqw rgb(0 0 0 / 6%);
+  display: grid;
+  box-sizing: border-box;
+  align-items: center;
+  justify-items: center;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: var(--plate-gap);
+  padding: var(--mount-y) var(--mount-x);
+}
+/* Consecutive mounts share the source credit and use the reader gutter. */
+#__next .case-gallery > .plate-stage + .plate-stage { margin-block-start: var(--plate-gap); }
+/* In-situ work, renders and solid logo boards supply the entire surface.
+   Clip the frame once, including any original edge trim and video controls. */
+#__next :is([data-plate="full"],[data-plate="pinup"],[data-plate="document"],
+            [data-plate="blueprint"],[data-plate="drawing"],[data-plate="soundwalk"]) .plate-stage {
+  grid-template-columns: minmax(0,1fr);
+}
+#__next :is([data-plate="full"],[data-plate="pinup"]) .plate-stage,
+#__next [data-plate="deck"] .plate-stage:has(> :only-child) {
+  padding: 0;
+  background: transparent;
+}
+#__next [data-layout-study] .case-body > [data-plate="pinup"] {
+  width: min(100%, 470px, 64svh);
   margin-inline: auto;
 }
-.case-zoom figure {
-  flex: none;
-  margin: auto;
-  align-self: flex-start;
+#__next :is([data-plate="drawing"],[data-plate="soundwalk"]) .plate-stage {
+  /* Allow for the space already inside the SVG viewBox. */
+  padding: 6% 8%;
+}
+/* White is the unprinted area on the monochrome construction sheets. */
+#__next [data-plate="blueprint"] .plate-stage {
+  isolation: isolate;
+  padding: 3% 5%;
+}
+[data-plate="blueprint"] .plate-stage > img { mix-blend-mode: multiply; }
+#__next .case-gallery :is(.plate-unit, .plate-window) {
+  display: block;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+/* Paper belongs to the artwork. Its outer edge is the baseline for
+   the gap to a caption and for the space between two sheets. */
+#__next .case-gallery .plate-sheet {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--sheet-inset, 6%);
+  border-radius: var(--ui-corner);
+  background: var(--stock, white);
+  overflow: hidden;
+}
+.case-gallery .plate-window { overflow: hidden; }
+.case-gallery .plate-window > img.report-score {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.case-gallery .plate-window[style] > img {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+}
+#__next :is([data-plate="console"], [data-plate="spec"],
+  [data-plate="metrics"], [data-plate="mark"], [data-plate="script"], [data-plate="controls"],
+  [data-plate="canvas"]) .plate-stage {
+  grid-template-columns: minmax(0,1fr);
+  padding: calc(var(--mount-y) + 1.5%) var(--screen-x);
+}
+:is([data-plate="console"], [data-plate="metrics"], [data-plate="mark"],
+  [data-plate="launcher"], [data-plate="controls"], [data-plate="recruit"], [data-plate="clips"],
+  [data-plate="export"], [data-plate="expert"], [data-plate="catalog"], [data-plate="compare"],
+  [data-plate="topics"], [data-plate="topics-modal"], [data-plate="alert"], [data-plate="rule"],
+  [data-plate="drilldown"], [data-plate="masthead"], [data-plate="discovery"], [data-plate="inquiry"],
+  [data-plate="script"]) .plate-unit > :is(.plate-window,.plate-sheet) {
+  border-radius: var(--ui-corner);
+  box-shadow: var(--depth);
+}
+[data-plate="script"] .plate-unit:last-child > .plate-window {
+  box-shadow: none;
+  border-radius: 0;
+}
+/* The content edge of a component sits inside its own sheet. The page
+   outside that sheet still uses the same mount as a complete screen. */
+[data-plate="controls"] { --sheet-inset: 6%; }
+[data-plate="rule"] { --sheet-inset: 6.5%; }
+[data-plate="compare"] { --sheet-inset: 5%; --stock: #fcfdfe; }
+[data-plate="kit"] { --sheet-inset: 6%; --stock: #f2f6f9; }
+[data-project="bull-user-echo"] [data-plate="spec"] { --sheet-inset: 4%; }
+[data-plate="mark"] { --sheet-inset: 4%; --stock: #f2f6f9; }
+/* Finish the single recorded row at the edge of its own card. */
+[data-plate="mark"] .plate-window {
+  clip-path: inset(0 .8% 0 .56% round 0 0 1.1% 1.1%);
+}
+[data-plate="mark"] .plate-window::after {
+  content: "";
+  position: absolute;
+  inset: 96.7% .8% 0 97.7%;
+  background: white;
+}
+/* Finish both columns of the script where the next scenario would start. */
+[data-plate="script"] .plate-sheet {
+  --sheet-inset: 0 0 1.4%;
+  --stock: #f2f6f9;
+}
+[data-plate="script"] .plate-sheet .plate-window::before,
+[data-plate="script"] .plate-sheet .plate-window::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: .8%;
+  width: 15.06%;
+  height: 1.6%;
+  background: #fcfdfe;
+  border-radius: 0 0 .4cqw .4cqw;
+  box-shadow: 0 .6cqw #f2f6f9, 0 0 0 .4cqw #f2f6f9;
+  clip-path: inset(0 -1% 0);
+}
+[data-plate="script"] .plate-sheet .plate-window::after {
+  left: 16.9%;
+  width: 82.04%;
+  background: white;
+}
+#__next [data-plate="controls"] .plate-stage { padding-inline: 21%; }
+#__next [data-plate="launcher"] .plate-stage {
+  padding-inline: 17%;
+  grid-template-columns: repeat(2,minmax(0,330px));
+  justify-content: center;
+}
+#__next [data-plate="script"] .plate-unit:last-child { width: 94%; }
+#__next [data-plate="mark"] .plate-stage { padding-inline: 19%; }
+#__next :is([data-plate="canvas"],[data-plate="spec"]) .plate-stage {
+  padding: var(--mount-y) var(--mount-x);
+}
+#__next [data-plate="recruit"] .plate-stage { grid-template-columns: 1fr 1.24fr; }
+#__next [data-plate="clips"] .plate-stage { grid-template-columns: 1.4fr 1fr; }
+#__next [data-plate="expert"] .plate-stage { grid-template-columns: 1.738fr 1fr; }
+#__next [data-plate="compare"] .plate-stage { grid-template-columns: 1.55fr 1fr; }
+#__next [data-plate="rule"] .plate-stage { grid-template-columns: 1.32fr 1fr; }
+#__next [data-plate="topics"] .plate-stage { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#__next [data-plate="topics"] [data-set="overview"],
+#__next [data-plate="drilldown"] [data-set="result"] {
+  grid-template-columns: minmax(0,1fr);
+  padding-inline: var(--screen-x);
+}
+#__next [data-plate="drilldown"] [data-set="result"] .plate-unit { width: 83%; }
+#__next :is([data-plate="tokens"],[data-plate="kit"],[data-plate="catalog"]) .plate-stage {
+  align-items: start;
+}
+@container article (width >= 615px) {
+  #__next [data-plate="kit"] .plate-stage { grid-template-columns: 1fr 1.15fr; }
+  #__next [data-plate="kit"] .plate-unit:last-child {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: stretch;
+  }
+  #__next [data-plate="kit"] .plate-unit:last-child .plate-sheet {
+    display: grid;
+    align-content: center;
+    height: 100%;
+  }
+}
+
+/* In the original two-page icon sheet, many symbols would render at just
+   a few pixels. Let the real light and dark controls share a common scale. */
+#__next [data-plate="icons"] .plate-stage {
+  gap: 0;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+#__next [data-plate="icons"] .plate-unit:first-child {
+  grid-column: 1 / -1;
+  width: min(48cqw,500px);
+  margin-bottom: var(--plate-gap);
+  border-radius: var(--ui-corner);
+  overflow: hidden;
+}
+#__next [data-plate="icons"] .plate-unit:not(:first-child) {
+  box-sizing: border-box;
+  padding-block: 5cqw;
+}
+#__next [data-plate="icons"] .plate-unit:nth-child(even) { padding-left: 5cqw; }
+#__next [data-plate="icons"] .plate-unit:nth-child(odd):not(:first-child) { padding-right: 5cqw; }
+#__next [data-plate="icons"] .plate-unit:is(:nth-child(2),:nth-child(3)) { background: #fcfdfe; }
+#__next [data-plate="icons"] .plate-unit:nth-child(2) { border-radius: var(--ui-corner) 0 0 var(--ui-corner); }
+#__next [data-plate="icons"] .plate-unit:nth-child(3) { border-radius: 0 var(--ui-corner) var(--ui-corner) 0; }
+#__next [data-plate="icons"] .plate-unit:nth-child(n+4) { margin-top: var(--plate-gap); }
+#__next [data-plate="icons"] .plate-unit:nth-child(n+4) { background: #252b35; }
+#__next [data-plate="icons"] .plate-unit:nth-child(4) { border-radius: var(--ui-corner) 0 0 var(--ui-corner); }
+#__next [data-plate="icons"] .plate-unit:last-child { border-radius: 0 var(--ui-corner) var(--ui-corner) 0; }
+#__next [data-plate="icons"] .plate-window { border-radius: 0; }
+#__next .case-gallery .narrow-diagram { display: none; }
+@container article (width < 605px) {
+  /* Keep the labels at reading size on either side of the tablet breakpoint. */
+  #__next .case-gallery .narrow-diagram {
+    display: block;
+    width: min(100%, 360px);
+    height: auto;
+    margin-inline: auto;
+  }
+  #__next [data-plate="script"] .narrow-diagram { max-width: 322px; }
+  #__next :is([data-plate="drawing"], [data-plate="soundwalk"]) .plate-stage {
+    padding-block: 9cqw;
+  }
+  /* An inner caption needs room below its last line, even on a phone. */
+  .case-gallery :is(.plate-stage:has(.plate-note), .plate-stage:has(.narrow-diagram)),
+  [data-plate="icons"] .plate-stage {
+    --mount-x: clamp(9%, 19% - 36px, 13%);
+    --mount-y: clamp(8.5%, 19% - 36px, 11%);
+  }
+  #__next .case-gallery img:has(+ .narrow-diagram) { display: none; }
+  #__next [data-plate="icons"] .plate-stage { grid-template-columns: 1fr; }
+  #__next [data-plate="icons"] .plate-unit:first-child { width: 60cqw; }
+  #__next [data-plate="icons"] .plate-stage .plate-unit:not(:first-child) { padding: 6cqw 9cqw; }
+  #__next [data-plate="icons"] .plate-stage .plate-unit:nth-child(even) { padding-bottom: 0; }
+  #__next [data-plate="icons"] .plate-unit:nth-child(2) { border-radius: var(--ui-corner) var(--ui-corner) 0 0; }
+  #__next [data-plate="icons"] .plate-unit:nth-child(3) { border-radius: 0 0 var(--ui-corner) var(--ui-corner); }
+  #__next [data-plate="icons"] .plate-unit:last-child { margin-top: 0; }
+  #__next [data-plate="icons"] .plate-unit:nth-child(4) { border-radius: var(--ui-corner) var(--ui-corner) 0 0; }
+  #__next [data-plate="icons"] .plate-unit:last-child { border-radius: 0 0 var(--ui-corner) var(--ui-corner); }
+}
+
+/* The alert list and the selected report belong to one continuous view.
+   Leave the status column and the word cloud legible on either side of the fold. */
+#__next [data-plate="alert"] .plate-stage {
+  grid-template-columns: 1fr;
+  padding: calc(var(--mount-y) + 2%) var(--screen-x);
+}
+#__next [data-plate="alert"] .plate-unit {
+  grid-area: 1 / 1;
+  transform: rotate(2deg);
+  width: 45%;
+  justify-self: end;
+}
+#__next [data-plate="alert"] .plate-unit:first-child {
+  width: 59%;
+  z-index: 1;
+  justify-self: start;
+  transform: translateY(-7%) rotate(-2deg);
+}
+[data-plate="alert"] .plate-window {
+  box-shadow: 0 2cqw 3cqw rgb(20 32 53 / 8%), 0 .25cqw .7cqw rgb(20 32 53 / 4%);
+}
+
+/* Online editions. Let the desktop and phone layouts share a baseline. */
+#__next :is([data-plate="masthead"],[data-plate="discovery"],[data-plate="inquiry"]) .plate-stage {
+  grid-template-columns: 2160fr 468fr;
+}
+#__next [data-plate="discovery"] .plate-stage {
+  grid-template-columns: 1660fr 303.8fr;
+  padding-inline: 16%;
+}
+#__next [data-plate="inquiry"] .plate-stage {
+  grid-template-columns: 1640fr 338.2fr;
+  padding-inline: 16%;
+}
+#__next :is([data-plate="start"],[data-plate="devices"]) .plate-stage {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  padding: 10% 15%;
+}
+#__next [data-plate="phones"] .plate-stage {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  padding-inline: 25%;
+}
+:is([data-plate="phones"],[data-plate="devices"],[data-plate="start"]) .plate-window {
+  border-radius: 17% / 8.5%;
+  box-shadow: var(--depth);
+}
+
+/* Keep the three selected museum screens on the original black ground. */
+[data-plate="devices"] .plate-stage { background: #000; }
+[data-plate="devices"] .plate-window { box-shadow: none; }
+
+#__next [data-plate="type"] .plate-stage { padding-block: 11cqw; isolation: isolate; }
+[data-plate="type"] .plate-window { mix-blend-mode: multiply; }
+
+/* The two sketches each have three prints. Pair the first print with
+   the corresponding code, then compare the other two at the same scale. */
+[data-plate="sketch"], [data-plate="edition"] { --mat: #000; }
+#__next [data-plate="sketch"] .plate-stage {
+  --print: min(26cqw, 306px);
+  grid-template-columns: repeat(2, var(--print));
+  justify-content: center;
+}
+#__next [data-plate="sketch"] [data-set="process"] {
+  grid-template-columns: calc(var(--print) * 1.44) var(--print);
+  --stock: #1c1c1c;
+  --sheet-inset: 6%;
+}
+#__next [data-plate="edition"] .plate-stage {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+#__next [data-plate="edition"] [data-set="lead"] {
+  grid-template-columns: min(36cqw, 428px);
+  justify-content: center;
+}
+:is([data-plate="sketch"] .plate-unit:not(:has(.plate-sheet)),
+    [data-plate="edition"]) .plate-window {
+  border-radius: clamp(2px, .36cqw, 5px);
+}
+@container article (width < 605px) {
+  #__next [data-plate="sketch"] .plate-stage { --print: 30cqw; }
+  #__next [data-plate="edition"] [data-set="lead"] { grid-template-columns: 49cqw; }
+}
+
+/* Pair the recording with the three ways of entering the sound walk. */
+#__next [data-layout-study] .case-body .soundwalk-feature {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2fr 3fr;
+  gap: 7cqw;
+  padding: var(--mount-y) var(--mount-x);
+}
+#__next .soundwalk-feature .soundwalk-detail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 594 / 1197;
+  background: url("../art/urban-interactions/images/16-app-recording-and-navigation-screens.png") 37.159% 50% / 606.060606% auto no-repeat;
+  -webkit-mask: url("./masks/soundwalk.png") center / 100% 100% no-repeat;
+  mask: url("./masks/soundwalk.png") center / 100% 100% no-repeat;
+}
+#__next .soundwalk-feature .soundwalk-copy { display: block; }
+#__next [data-layout-study] .soundwalk-feature .soundwalk-copy ol { margin-top: 1.1em; }
+
+/* Research and identity guide pages include their own type margins.
+   Keep each original sheet legible at the full column measure. */
+#__next [data-plate="document"] .plate-stage {
+  --page-inset: clamp(5%, 10% - 18px, 9%);
+  padding: calc(var(--page-inset) * .73) var(--page-inset);
+}
+[data-plate="document"] .plate-stage > img {
+  border-radius: var(--ui-corner);
+  box-shadow: var(--depth);
+}
+#__next [data-plate="family"] .plate-stage {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+#__next [data-plate="family"] .plate-unit {
+  box-sizing: border-box;
+  padding: 9% 5%;
+  background: #f2f2ed;
+  border-radius: var(--ui-corner);
+}
+/* Cover, divider, text and image layouts retain the sequence in the
+   original sixteen-slide overview. Paired rows stack on narrow readers. */
+#__next .case-body [data-plate="deck"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: var(--plate-gap);
+}
+#__next .case-body [data-plate="deck"] .plate-stage {
+  grid-column: 1 / -1;
+  margin-block: 0;
+}
+#__next [data-plate="deck"] .plate-stage:has(> :nth-child(3)) {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+/* Keep the tiny corner folios on the 16:9 slide masters intact when
+   the slide occupies half of a desktop column or a narrow phone. */
+[data-project="novoprotein-identity"] :is([data-plate="full"],[data-plate="deck"]) .plate-stage:has(> :only-child) {
+  border-radius: min(var(--case-radius), 2.25%) / min(var(--case-radius), 4%);
+}
+#__next [data-plate="deck"] .plate-stage:has(> :only-child) {
+  grid-template-columns: minmax(0,1fr);
+}
+[data-plate="deck"] .plate-stage:has(> :nth-child(2)) .plate-window {
+  border-radius: clamp(2px, .36cqw, 5px);
+  box-shadow: var(--depth);
+}
+@container article (width >= 730px) {
+  #__next .case-body [data-plate="deck"] :is(.plate-stage:has(> :only-child),
+                                              [data-set="editorial"], [data-set="photography"]) {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Show the research at the scale of its source material. The plate of
+   drawings is kept in the same order as the recordings and variations. */
+#__next [data-plate="keywords"] .plate-stage {
+  grid-template-columns: repeat(2,min(31cqw,320px));
+  justify-content: center;
+  align-items: start;
+}
+[data-plate="keywords"] .plate-unit:last-child .plate-window > img { opacity: .095; }
+[data-plate="keywords"] .plate-unit:last-child .plate-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./masks/city-keywords.svg") center / contain no-repeat;
+}
+#__next [data-plate="listening"] .plate-stage {
+  grid-template-columns: 1fr;
+  --sheet-inset: 4.6%;
+}
+#__next [data-plate="listening"] [data-set="recordings"] .plate-sheet {
+  border-radius: var(--case-radius);
+  --stock: #000;
+  --sheet-inset: 6.5% 8%;
+}
+
+/* In a group of separate pictures the image owns the rounded edge.
+   Keep the gutter and leave the copy on the page. */
+#__next :is([data-plate="hardware"],[data-plate="references"]) .plate-stage,
+#__next [data-plate="listening"] [data-set="recordings"],
+#__next [data-plate="panel"] [data-set="material"],
+#__next [data-plate="mars"] [data-set="identity"] {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+:is([data-plate="hardware"],[data-plate="panel"] [data-set="material"]) .plate-window {
+  border-radius: min(var(--case-radius), 3cqw);
+}
+#__next [data-plate="references"] .plate-stage {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: start;
+}
+[data-plate="references"] .plate-window { border-radius: var(--ui-corner); }
+[data-plate="references"] .plate-sheet { --stock: #d6d2d3; }
+[data-plate="references"] .plate-sheet .plate-window {
+  clip-path: inset(.75%);
+  border-radius: 0;
+}
+#__next [data-plate="mars"] .plate-stage {
+  grid-template-columns: 906fr 1190fr;
+  align-items: stretch;
+}
+/* Keep the original paper around each sketch and the icon study. */
+#__next [data-plate="mars"] .plate-stage[data-set="identity"] {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+}
+#__next [data-plate="mars"] .plate-unit {
+  display: grid;
+  align-content: center;
+  box-sizing: border-box;
+  padding: 2.5cqw;
+  background: white;
+  border-radius: var(--ui-corner);
+}
+#__next [data-plate="mars"] [data-set="identity"] .plate-unit {
+  padding: 4.25cqw 3cqw;
+  background: #f8f7f2;
+}
+/* Each row is a sequence on the same lid. Match the glass size between
+   rows, including the two paired adjustments, and isolate the two renders. */
+#__next .case-body [data-plate="panel"] {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--plate-gap);
+}
+#__next .case-body [data-plate="panel"] .plate-stage {
+  grid-column: 1 / -1;
+  margin-block: 0;
+}
+#__next [data-plate="panel"] .plate-stage:not([data-set="material"]) {
+  --panel-width: min(19cqw, 212px);
+  grid-template-columns: repeat(3, var(--panel-width));
+  justify-content: center;
+}
+#__next .case-body [data-plate="panel"] :is([data-set="growing"], [data-set="humidity"]) {
+  grid-template-columns: repeat(2, var(--panel-width));
+  padding-inline: 6%;
+}
+[data-plate="panel"] .plate-stage:not([data-set="material"]) .plate-window {
+  -webkit-mask: url("./masks/panel.svg") center / 100% 100% no-repeat;
+  mask: url("./masks/panel.svg") center / 100% 100% no-repeat;
+}
+[data-plate="panel"] .panel-ink {
+  display: block;
+  position: absolute;
+  aspect-ratio: 4380 / 2160;
+  background: url("./masks/panel-joins.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+@container article (width >= 630px) {
+  #__next .case-body [data-plate="panel"] :is([data-set="growing"], [data-set="humidity"]) {
+    grid-column: auto;
+    --panel-width: min(18cqw, 208px);
+    padding-block: 8cqw;
+  }
+}
+@container article (width < 630px) {
+  #__next [data-plate="panel"] .plate-stage:not([data-set="material"]) {
+    --panel-width: 23cqw;
+    padding-inline: 8%;
+  }
+  #__next .case-body [data-plate="panel"] :is([data-set="growing"], [data-set="humidity"]) {
+    --panel-width: 27cqw;
+  }
+}
+
+/* Keep the main view and its description together as the details reflow. */
+#__next [data-plate="hardware"],
+#__next :is(.hardware-study,.plate-journey) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: var(--plate-gap);
+}
+#__next .hardware-study {
+  /* Balance the main image and copy against two stacked landscape details. */
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+}
+#__next [data-plate="hardware"] .hardware-study .plate-stage {
+  grid-template-columns: minmax(0,1fr);
+  align-content: start;
+}
+#__next [data-plate="hardware"] .plate-journey {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+@container article (width < 700px) {
+  #__next [data-plate="hardware"] .plate-journey { grid-template-columns: 1fr; }
+}
+@container article (width < 560px) {
+  #__next .hardware-study { grid-template-columns: 1fr; }
+  #__next [data-plate="hardware"] .hardware-study [data-set="details"]:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@container article (width < 550px) {
+  #__next [data-plate="mars"] .plate-stage[data-set] { grid-template-columns: minmax(0,1fr); }
+  #__next [data-plate="mars"] .plate-unit { padding: 5cqw; }
+  #__next [data-plate="mars"] [data-set="identity"] .plate-unit { padding: 8cqw; }
+  #__next [data-plate="keywords"] .plate-stage { grid-template-columns: min(72cqw, 310px); }
+  #__next [data-plate="panel"] [data-set="material"] { grid-template-columns: 1fr; }
+
+}
+
+/* Reflow comparisons before their details become illegible. The alert
+   retains the slight rake of the two sheets without hiding the report. */
+@container article (width < 615px) {
+  #__next .case-gallery:is([data-plate="console"], [data-plate="spec"],
+    [data-plate="metrics"], [data-plate="mark"], [data-plate="script"], [data-plate="controls"],
+    [data-plate="masthead"], [data-plate="discovery"], [data-plate="inquiry"]) .plate-stage {
+    padding: var(--mount-y) var(--mount-x);
+  }
+  #__next :is([data-plate="recruit"],[data-plate="clips"],[data-plate="tokens"],[data-plate="kit"],
+    [data-plate="catalog"], [data-plate="rule"], [data-plate="compare"], [data-plate="export"],
+    [data-plate="expert"], [data-plate="topics-modal"], [data-plate="type"], [data-plate="drilldown"]) .plate-stage {
+    grid-template-columns: minmax(0,1fr);
+  }
+  #__next [data-plate="kit"] .plate-unit:last-child { grid-area: auto; }
+  #__next :is([data-plate="expert"],[data-plate="clips"],[data-plate="compare"]) .plate-unit:last-child { width: 79%; }
+  #__next [data-plate="drilldown"] [data-set="result"] .plate-unit { width: 100%; }
+  #__next [data-plate="launcher"] .plate-stage { padding-inline: var(--mount-x); }
+  #__next [data-plate="type"] .plate-unit { width: 78%; }
+  #__next [data-layout-study] .case-body .soundwalk-feature { grid-template-columns: 1fr; gap: 6cqw; padding: 10cqw; }
+  #__next .soundwalk-feature .soundwalk-detail { width: 48%; justify-self: center; }
+  #__next :is([data-plate="start"],[data-plate="devices"]) .plate-stage { padding-inline: var(--mount-x); }
+  #__next [data-plate="phones"] .plate-stage { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 10cqw 15cqw; }
+}
+@container article (width < 470px) {
+  #__next [data-plate="alert"] .plate-stage { gap: 0; padding: 11cqw 10cqw; }
+  #__next [data-plate="alert"] .plate-stage .plate-unit { grid-area: auto; width: 92%; }
+  #__next [data-plate="alert"] .plate-unit:first-child { transform: translateY(2%) rotate(-2deg); z-index: 0; }
 }

@@ -1,53 +1,59 @@
 -**Extending ISAR’s `uxoffice®` visual system into a dedicated voice-of-customer SaaS platform for Bull—turning 1.71 million JD.com and Tmall hardware reviews into structured SKU diagnostics, competitive TGI quadrants, and volume-guarded quality alerts.**
-+**Extending ISAR’s `uxoffice®` visual system into a dedicated voice-of-customer SaaS platform for Bull, with product comparisons, competitive TGI quadrants, and quality alerts.**
++**I designed the interface and charts for Bull User Echo. Product teams can compare chargers, trace a complaint back to the original review and set alerts for changes in customer feedback.**
 
 -**Bull User Echo (`BULL user echo`)** began as an e-commerce voice-of-customer module planned for ISAR’s `uxoffice®` suite before being built as a dedicated enterprise SaaS platform for **Bull**, China’s leading household electrical hardware and charging brand. Because the `uxoffice®` visual foundation was established during `uxtester®` v2, I worked on Bull User Echo in parallel—handling its visual design and data-visualization interfaces across the product.
-+**Bull User Echo (`BULL user echo`)** began as an e-commerce voice-of-customer module planned for ISAR’s `uxoffice®` suite before becoming a dedicated SaaS platform for **Bull**. I worked on Bull User Echo in parallel with `uxtester®` v2, handling its visual design and data-visualization interfaces.
++User Echo began as a proposed addition to ISAR’s uxoffice® suite. Bull commissioned it as a separate product. I designed it alongside my work on uxtester® v2.
 
 -Across **JD.com** and **Tmall**, chargers and power strips from Bull and major rivals (**Anker**, **Baseus**, and **Ugreen**) accumulate more than **1.71 million buyer reviews** across **798 SKUs**. Unlike `uxtester®`, this project focused squarely on commercial BI and data visualization and did not include external usability testing rounds.
-+The sample screens show **1.71 million buyer reviews** from **JD.com** and **Tmall** and a catalog of **798 SKUs** across **Bull**, **Anker**, **Baseus**, and **Ugreen**. The project focused on data visualization and did not include external usability testing rounds.
++I worked with developers through implementation. The screens use sample data to show how Bull could compare reviews from JD.com and Tmall.
 
 -High-volume hardware teams cannot read raw review feeds manually, yet standard sentiment dashboards often distort operational signals in three ways: counting one mixed review as a single sentiment point hides thermal or build defects inside overall praise; raw complaint counts penalize market leaders simply for selling more units; and unguarded percentage alerts trigger false alarms whenever a newly listed SKU receives a handful of early reviews.
-+A single review can include both praise and a complaint. Raw complaint counts leave out how many reviews each product received, while a handful of complaints can push up the percentage for a newly listed SKU.
++A popular charger can draw the most complaints simply because it sells more units. On a new model, one bad review can make the complaint rate look unusually high. The team needed to see the rate alongside the number of reviews behind it.
 
 -Bull User Echo organizes the voice-of-customer workflow around **four analytical pillars**—moving from category-level sentiment triage and 798-SKU hardware comparison to normalized competitive quadrants, three-tier root-cause drill-downs, and volume-guarded alerts.
-+Bull User Echo organizes the workflow around **four analytical areas**—an overview, a product catalog, competitive analysis, and alerts.
++A team member can start with an overview, compare models in the catalog or investigate a complaint. Alerts flag changes that meet rules the team sets.
 
 -A common flaw in review analytics is treating one customer comment as one sentiment data point—even when a single buyer writes *"Charges fast, runs hot."* At the top of **Overview → Experience Overview**, we separated clause-level attitude mentions (**Attitude Volume**) from raw review counts (**Review Volume**) and paired them with an industry-benchmarked **Negative Experience Rate** (Bull `1.82%` vs. category average `1.92%`) so category leads can distinguish brand-specific defects from market-wide shifts at a glance.
-+*“Charges fast, runs hot.”* At the top of **Experience Overview**, that counts as two mentions (**Attitude Volume**) and one review (**Review Volume**). The **Negative Experience Rate** compares Bull (`1.82%`) with the category average (`1.92%`) in this example.
++A buyer might praise a charger’s speed and complain about heat. I separated reviews from mentions so both opinions stay visible. Even if the buyer lists several problems, that review counts only once toward the negative rate.
 
 -Switching to **Dimension Overview** maps those 1.71 million attitude mentions across five hardware engineering categories (**Appearance & Material**, **Size & Weight**, **Power & Supply**, **Function**, and **Interaction**) beside an interactive 52-tag **Sentiment Word Cloud**. Because analysts use the word cloud as a live filter across Data Analysis and the Alert Center, we defined explicit hover-preview, active-selection, sibling-inspection, and click-to-deselect states so users can check tag counts without losing their active filter context.
-+**Dimension Overview** maps attitude mentions across five categories (**Appearance & Material**, **Size & Weight**, **Power & Supply**, **Function**, and **Interaction**) beside an interactive 52-tag **Sentiment Word Cloud**. We defined hover, selection, inspection, and deselection states so analysts can check another tag’s count without losing their active filter.
++Selecting a topic filters the view. Hovering over another word shows its count and keeps the current selection in place.
 
 -In fast-charging hardware, small specification shifts—`10W` versus `20W`, single USB-A versus dual-port, or silicon versus Gallium Nitride (**GaN**)—change thermal behavior and buyer expectations completely.
-+The comparison covers wattage (`10W` versus `20W`), port count, and whether a charger uses gallium nitride (**GaN**).
++Two chargers with the same power rating can have different combinations of ports.
 
 -In **Data Board**, teams narrow 798 competing models by brand cards (`Bull`, `Anker`, `Ugreen`, `Baseus`), price tiers (`≤20` to `300+ RMB`), wattage steps (`5W` to `200W`), port counts, and physical specs (colorway, foldable prongs, cable type, GaN material). Opening any row reveals a dedicated SKU dossier—such as Bull’s `[GN-U212T] 12W` strip—pairing hardware parameters with side-by-side positive and negative buyer clusters and direct competitor SKU lookups.
-+In **Data Board**, teams narrow 798 competing models by brand cards (`Bull`, `Anker`, `Ugreen`, `Baseus`), price tiers (`≤20` to `300+ RMB`), wattage steps (`5W` to `200W`), port counts, and physical specs (colorway, foldable prongs, cable type, GaN material). Opening any row reveals a dedicated SKU dossier—such as Bull’s `[GN-U212T] 12W` strip—with hardware parameters and side-by-side positive and negative feedback.
++The catalog filters products by price, power and port count. Opening a model puts its specifications beside positive and negative reviews.
 
 -When comparing models head-to-head in **Product Comparison** (`GNV-Y16` vs. `GNV-Y17`), long parameter tables make spec deltas easy to miss. Pinning **Highlight Differences** and **Hide Identical Rows** inside the sticky top-left header cell lets analysts collapse shared rows and isolate the exact hardware differences (`10W` vs. `20W`, `1` vs. `2` ports, `Single USB-A` vs. `Dual USB-A`, `GaN: Yes` vs. `No`).
-+In **Product Comparison** (`GNV-Y16` vs. `GNV-Y17`), pinning **Highlight Differences** and **Hide Identical Rows** inside the sticky top-left header cell lets analysts collapse shared rows and isolate the exact hardware differences (`10W` vs. `20W`, `1` vs. `2` ports, `Single USB-A` vs. `Dual USB-A`, `GaN: Yes` vs. `No`).
++I kept two controls at the top left of the comparison table. One highlights differences. The other hides rows where every model has the same specification.
 
 -Raw complaint counts penalize market leaders simply for shipping more units. Inside **Data Analysis**, we paired a normalized cross-brand strategic map with an in-place progressive drill-down.
-+Inside **Data Analysis**, we paired a normalized cross-brand strategic map with an in-place progressive drill-down.
++A brand can come up often in reviews even when few of the comments are negative.
 
 -In **Brand Evaluation Comparison**, we plotted **Mention Index (`TGI / Target Group Index`, centered at baseline `100`)** vertically against **Negative Review Rate** horizontally for any selected dimension (shown here for **Appearance & Design**). Four color-coded zones clarify competitive posture while inline `?` formula callouts keep the axis math transparent:
-+In **Brand Evaluation Comparison**, we plotted **Mention Index (`TGI / Target Group Index`, centered at baseline `100`)** vertically against **Negative Review Rate** horizontally for any selected dimension (shown here for **Appearance & Design**).
++The vertical axis shows how often buyers mention a topic for each brand, with 100 as the market average. The horizontal axis shows the share of negative reviews. Brands in the upper left get frequent mentions but a low share of complaints.
 
 -Jumping across separate pages when investigating a negative spike breaks analytical flow. In **User Attitude Analysis**, we stacked linked bar charts vertically so each click unfolds the next tier in place, encoded across three distinct chromatic families:
-+In **User Attitude Analysis**, we stacked linked bar charts vertically so each click unfolds the next tier in place. Each of the three levels has its own color.
++I stacked the charts to keep the selected bar in view as the next chart opens below it. In this example, the team starts with design, narrows in on materials and compares the models buyers mention.
 
 -Once a team spots an outlier attribute or brand, **Review Analysis** bridges quantitative counts back to customer language—comparing Bull against competitors across positive and negative sub-tags and launching a scoped word-cloud modal (**Bull · Product Safety Word Cloud**) tied directly to verbatim buyer quotes.
-+**Review Analysis** compares Bull against competitors across positive and negative tags. A filtered word cloud (**Bull · Product Safety Word Cloud**) links the counts to buyer quotes.
++To read the original comments, an analyst can select a word such as “safety” in the topic view.
 
 -Automated sentiment alerts break down in daily operations when managers must guess percentage thresholds without baseline context—or when a newly listed charger with 12 reviews receives 3 complaints and triggers an alert. In **Alert Center → Alert Rule Setup**, we built both safeguards directly into the form:
-+In **Alert Center → Alert Rule Setup**, the form shows past volume and the negative rate next to the date range. The example rule combines a percentage threshold with a minimum volume of `2,000`.
++I put review counts and negative rates for two consecutive periods just below the date selector. Teams can set a minimum review count for an alert or flag a rise in the negative rate.
 
 -Active rules across negative-rate percentages and severe keywords (such as *"worthless"* or *"poor quality"*) sit in the **Alert List**. Opening a triggered alert (**Bull Charger Category Negative-Share Alert**) leads with a plain-language breach summary naming every offending SKU (`[GN-U212T]`, `[BS-U212T]`, `[CCGAN140CC]`) and the exact threshold it crossed—followed directly by SKU tabs, dimension share pills (`Appearance 30% → Material 30%`), a filtered word cloud, and **1,111 highlighted verbatim customer quotes** so quality teams can review evidence without running a separate query.
-+Rules for negative rates and keywords sit in the **Alert List**. Opening the **Bull Charger Category Negative-Share Alert** shows which SKUs crossed the threshold (`[GN-U212T]`, `[BS-U212T]`, `[CCGAN140CC]`). The sample pairs SKU tabs, dimension filters, and a word cloud with **1,111 matching comments**.
++Opening an alert shows which models triggered it. An analyst can then select a model and a topic to read the relevant comments.
 
 -Because Bull User Echo grew out of `uxoffice®`, it inherited `uxtester®` v2’s surface hierarchy, form controls, navigation shell, and `#0F62FE` functional blue, then extended them with a dedicated BI visualization layer—referencing IBM Carbon’s chart palettes where multi-series contrast mattered.
-+Bull User Echo inherited `uxtester®` v2’s surface hierarchy, form controls, navigation shell, and `#0F62FE` functional blue, then extended them with a dedicated set of charts.
++I carried over the navigation, form controls and blue selection states from uxtester® v2. Bull also needed a way to compare products across tables and charts.
+
+-Shared buttons, checkboxes, modals, multi-brand filter bars, sticky SKU comparison drawers, toast status badges (*Added to comparison* / *Comparison drawer full*), area trend charts, TGI quadrants, and alert builders were unified into one modular component sheet.
++The comparison tray keeps selected chargers in view as the team filters the list. I designed messages for adding a model and reaching the tray’s limit, alongside the filters and charts.
+
+-For engineering handoff, we specified dropdown interaction states and max scroll heights, adaptive normal versus long-title floating tooltips (for strings like `[GN-U212T] - 12W - White - w/ Cable`), and the maximum 16-dimension bar-chart density layout (`Dimensions 1–16`).
++For handoff, I showed how a tooltip fits a long model name and how the spacing between bars changes as the chart fills up.
 
 -Designing Bull User Echo alongside `uxtester®` extended the `uxoffice®` visual system from moderated lab software into high-density e-commerce BI—organizing overview dashboards, 798-SKU comparison flows, multi-tier sentiment drill-downs, and alert diagnostics across one Figma canvas.
-+The Figma canvas brings together overview dashboards, SKU comparisons, multi-tier sentiment drill-downs, and alert diagnostics.
++In Figma, I grouped the shared components separately from the dashboard, product comparisons, analysis and alert screens.

@@ -16,6 +16,20 @@ INLINE = re.compile(r'`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|(\*\*?)')
 IMAGE = re.compile(r'!\[([^\]]*)\]\(([^)]+)\)(?:\n(.+))?')
 MEDIA = re.compile(r'images/[\w-]+\.(?:png|jpg|svg)|[\w-]+\.mp4', re.ASCII)
 
+# Describe what the reader can do instead of repeating mock session and product data.
+DISPLAY_ALT = {
+    'uxtester/images/module-03-live-session-decisions.svg':
+        'Mark a moment during a session, pause the feed for observers, or remove a highlight without deleting the recording.',
+    'uxtester/images/06-live-marking-focus-in-context.png':
+        'The Mark button sits below the camera views. A new row in the log lets the note-taker classify the issue later.',
+    'bull-user-echo/images/04-sku-catalog-and-dossier.png':
+        'Selecting a charger in the catalog opens its specifications alongside customer reviews.',
+    'bull-user-echo/images/module-05-alert-guardrails.svg':
+        'Past review counts and complaint rates help the team set a minimum sample size for alerts.',
+    'bull-user-echo/images/09-alert-rule-builder.png':
+        'The alert form shows the review history for the selected period above the threshold settings.',
+}
+
 
 def inline(element, text):
     """Preserve nested emphasis, literal code and links. Escape text on output."""
@@ -56,9 +70,7 @@ def block(raw):
     if raw.startswith('!['):
         alt, src, caption = IMAGE.fullmatch(raw).groups()
         figure = ET.Element('figure', {'class': 'case-gallery'})
-        button = ET.SubElement(figure, 'button', {'class': 'case-plate', 'type': 'button',
-                                                'aria-haspopup': 'dialog'})
-        ET.SubElement(button, 'img', alt=alt, src=src)
+        ET.SubElement(figure, 'img', alt=alt, src=src)
         if caption:
             inline(ET.SubElement(figure, 'figcaption'), caption)
         return figure
@@ -98,28 +110,19 @@ def block(raw):
 
 
 @lru_cache(None)
-def diagram(path):
-    return ET.parse(path).getroot()
-
-
-def diagram_columns(path):
-    # Estimate the original grid from the large repeated panel rectangles.
-    # This hint only positions the viewport when opening a magnified diagram.
-    svg = diagram(path)
-    width = int(svg.get('width'))
-    panels = [int(r.get('width')) for r in svg.iter('{http://www.w3.org/2000/svg}rect')
-              if r.get('width', '').isdigit() and width / 8 < int(r.get('width')) < width * .55]
-    if len(panels) >= 2:
-        return round(width / max(panels))
-
-
-@lru_cache(None)
 def dimensions(path):
     """Reserve each original's aspect ratio before the browser loads it."""
     if path.suffix == '.svg':
-        svg = diagram(path)
+        svg = ET.parse(path).getroot()
         return int(svg.get('width')), int(svg.get('height'))
     with path.open('rb') as file:
+        if path.suffix == '.webp':
+            # The two supplied poster groups are lossless VP8L boards.
+            header = file.read(25)
+            if header[8:16] == b'WEBPVP8L' and header[20] == 0x2f:
+                packed = int.from_bytes(header[21:25], 'little')
+                return (packed & 16383) + 1, ((packed >> 14) & 16383) + 1
+            raise ValueError('Expected a lossless poster group: ' + path.name)
         if path.suffix == '.png':
             file.seek(16)
             return unpack('>II', file.read(8))
@@ -158,10 +161,6 @@ def manuscript(folder, slug):
             raise ValueError('Missing or invalid file ' + name)
         files[f'{slug}/{name}'] = path
         element.set(attr, f'/art/{slug}/{name}')
-        if path.suffix == '.svg':
-            columns = diagram_columns(path)
-            if columns:
-                element.set('data-zoom-columns', str(columns))
         width, height = dimensions(path)
         return {'width': str(width), 'height': str(height)}
 
@@ -170,6 +169,9 @@ def manuscript(folder, slug):
         node = block(raw)
         output.append(node)
         for image in node.iter('img'):
+            description = DISPLAY_ALT.get(f"{slug}/{image.get('src')}")
+            if description:
+                image.set('alt', description)
             image.attrib.update(media(image, 'src'))
             image.set('decoding', 'async')
             image.set('loading', 'eager' if first else 'lazy')

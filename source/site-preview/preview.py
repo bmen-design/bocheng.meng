@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Serve the integrated English portfolio from the existing workspace modules."""
 import argparse
-import base64
 import hashlib
 import json
 import sys
@@ -25,11 +24,23 @@ MOUNTS = {
     "editions-map": WORKSPACE / "editions-map",
 }
 SITE_ASSETS = {"home-route.js", "case.css", "shell.css", "case-hero.js",
-               "case-zoom.js", "case-gallery.css", "layout-map-type.css", "study-stack.css", "study-stack.js",
+               "case-gallery.css", "layout-map-type.css", "study-stack.css", "study-stack.js", "study-diagrams.css",
                "case-layers.js", "case-map-input.js", "case-map-runtime.js",
                "case-reading.js", "reading-camera.js"}
+# Only publish the artwork layers referenced by the case reader.
+SITE_ASSETS.add("masks/banner-cut.png")
+SITE_ASSETS.update(f"masks/{name}.svg" for name in
+                   ("workspace", "panel", "panel-joins", "city-keywords"))
+SITE_ASSETS.update(f"masks/{name}-{layer}.png"
+                   for name in ("posters", "ticket", "stationery", "cards",
+                                "moon-cover", "binder", "cage-cover", "spreads")
+                   for layer in ("cut", "shade"))
+SITE_ASSETS.update(f"masks/{name}.png" for name in
+                   ("signs", "soundwalk", "uxtester-19",
+                    "uxtester-20", "uxtester-21", "bull-user-echo-11", "bull-user-echo-12",
+                    "novoprotein-web-05", "novoprotein-web-06", "novoprotein-web-07"))
 GRID = WORKSPACE / "m-style-grid/dist"
-GRID_ASSETS = {"grid.css", "channel-typography.css", "fonts.css", "account-nav.css",
+GRID_ASSETS = {"grid.css", "account-nav.css", "assets/fonts/SohneMono-Buch.woff2",
                "assets/bocheng-meng-avatar.jpg", "favicon.ico"}
 NODES = WORKSPACE / "case-study-nodes"
 # Only registered pages can be opened from the map. Paths are site-relative
@@ -108,16 +119,7 @@ def backdrop_document(project):
     import_map = json.loads(config)
     imports = import_map["imports"]
     imports["locked/labels.js"] = label_asset("labels.js")
-    # The manuscripts supply their own numbering. Adapt the embedded label
-    # adapter at export time, leaving both the home map and master untouched.
-    module = "locked/case-labels.js"
-    prefix, source = imports[module].split(",", 1)
-    adapter = base64.b64decode(source).decode()
-    numbering = "const ordered = chapters.map((chapter,index)=>({...chapter,\n    en:`${index+1}. ${chapter.en}`}));"
-    if adapter.count(numbering) != 1:
-        raise ValueError("Expected a single label-numbering hook")
-    adapter = adapter.replace(numbering, "const ordered = chapters;")
-    imports[module] = prefix + "," + base64.b64encode(adapter.encode()).decode()
+    # The embedded case-labels module numbers links in reading order.
     imports["archive/camera.js"] = imports["locked/camera.js"]
     imports["locked/camera.js"] = "/site/reading-camera.js"
     document = before + '<script type="importmap">' + json.dumps(import_map, separators=(",", ":")) + "</script>" + after
@@ -206,7 +208,7 @@ class SiteRequest(PortfolioRequest):
         if prefix == "site" and name in SITE_ASSETS:
             return HERE
         if prefix == "m-style":
-            if name in GRID_ASSETS or name.startswith("assets/fonts/"):
+            if name in GRID_ASSETS:
                 return GRID
         if prefix == "case-study-nodes" and name in {"src/host.css", "src/host.js"}:
             return NODES

@@ -84,7 +84,7 @@ function easeAttachment(entry,node,box,dt) {
   const old=entry.position, mark=entry.markBounds;
   if (old.side!==box.side || old.alignment!==box.alignment || old.gap!==box.gap || entry.shape!==node.shape) {
     const dx=old.x-(entry.photoShift?.x ?? 0)-(mark.x+mark.w/2) - (box.x-node.x);
-    const dy=old.y-(entry.photoShift?.y ?? 0)-(mark.y+mark.h/2) - (box.y-node.y);
+    const dy=old.y-(entry.clearanceY ?? 0)-(entry.photoShift?.y ?? 0)-(mark.y+mark.h/2) - (box.y-node.y);
     entry.slide={dx,dy,elapsed:0,duration:clamp(.22+Math.hypot(dx,dy)*.0017,.26,.55)};
   }
   const slide=entry.slide;
@@ -268,6 +268,38 @@ function clearObstructions(rows,width,height,unlabeledMarks) {
   if (affected.size>count) tryFit();
 }
 
+// The final attachment can be clear while two chapter names cross in flight.
+// Leave the hub, reading pivot and pointer targets alone. Only a passing label
+// can give way, then it eases back onto the same branch as the text clears.
+function separateChapters(rows,height,dt) {
+  const fixed = row => row.node.kind !== 'project' || row.label.current ||
+    row.pointed || row.entry.pointerBox || row.entry.button === document.activeElement;
+  const padding=8; // Four pixels on each button, outside its visible text.
+  const placed=rows.filter(fixed).map(row=>row.rect);
+  for (const row of rows) {
+    const {entry,rect,label}=row;
+    if (fixed(row) || label.opacity===0) {
+      entry.clearanceY=0;
+      continue;
+    }
+    const old=entry.clearanceY || 0;
+    let shift=0;
+    for (const other of placed) {
+      if (rect.x+rect.w <= other.x+padding || other.x+other.w <= rect.x+padding) continue;
+      const above=other.y+padding-rect.h-rect.y;
+      const below=other.y+other.h-padding-rect.y;
+      if (above>=shift || below<=shift) continue;
+      shift=Math.abs(above-old) < Math.abs(below-old) ? above : below;
+    }
+    const target=clamp(shift, -18, 18);
+    const dy=entry.alpha<.12 ? target : old+clamp(target-old,-dt*240,dt*240);
+    const y=dy ? fitAtEdge(rect.y+dy,rect.h,row.node.y,height) : rect.y;
+    entry.clearanceY=y-rect.y;
+    rect.y=y;
+    placed.push(rect);
+  }
+}
+
 // A growing name near the viewport edge can fold back across its own mark.
 // Slide along its attached edge without changing the original click target.
 function clearCaptions(rows,width,height,dt,previewId,reduced) {
@@ -330,18 +362,23 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
   const entries = new Map();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  let fontRevision=0;
-  document.fonts.addEventListener('loadingdone',()=>{fontRevision++;});
+  let fontRevision=0, captionWidth;
+  document.fonts.addEventListener('loadingdone',()=>{fontRevision++; captionWidth=undefined;});
   let lastTime, restoreFocus, previousWidth, previousHeight, resizeSettlesAt=Infinity;
   let lastGroup, lastPreview, nextObstructionCheck=0, manualView=false;
   let zoomCheck=false;
-  let captionWidth;
   function setCaptionLimit(width) {
     if (width===captionWidth) return;
     captionWidth=width;
-    // Keep a whole number of mono characters from 12 to 16px. A small
-    // fraction of a cell covers glyph rounding during the transition.
-    const columns=Math.floor(width*.38/(12*.6));
+    // Use the actual mono advance so the 38% wrap limit survives a font
+    // change. Only measure on load or resize, never during hover animation.
+    const probe=document.createElement('span');
+    probe.style.cssText='position:absolute;visibility:hidden;width:10ch';
+    layer.append(probe);
+    const advance=probe.getBoundingClientRect().width/10;
+    probe.remove();
+    if (!advance) return;
+    const columns=Math.floor(width*.38/advance);
     layer.style.setProperty('--caption-limit',(columns+.35)+'ch');
   }
   function clearPointerBox(entry) {
@@ -623,6 +660,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     }
     if (previewId || rows.some(row=>row.pointed || row.entry.photoShift))
       clearCaptions(rows,width,height,dt,previewId,reduce.matches);
+    if (caseMap && !reduce.matches) separateChapters(rows,height,dt);
     for (const row of rows) {
       const {node,label,entry,priority,rect}=row;
       // A cropped case-study embed draws in translated screen coordinates.

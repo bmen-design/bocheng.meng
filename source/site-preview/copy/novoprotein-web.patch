@@ -1,32 +1,44 @@
+-**Translating Novoprotein’s refreshed North American visual identity into responsive `1440px` desktop and `390px` mobile homepage demonstration pages.**
++**I adapted Novoprotein’s new identity for desktop and mobile. On the homepage, researchers can find reagents, compare laboratory services and request a quote.**
+
 -After delivering **Novoprotein’s** refreshed North American visual identity, the client was not yet commissioning a full multi-hundred-page website rebuild—they wanted to see how the new branding would apply to their public homepage. As the branding team, we produced responsive **homepage demonstration pages** at **`1440px` desktop** and **`390px` mobile** (brought accurately into Figma via `html.to.design` as the visual reference).
-+After delivering **Novoprotein’s** refreshed North American visual identity, we produced **homepage demonstration pages** for the client.
++After the identity project at N/A Design, I designed two homepage layouts for Novoprotein’s web team, one at 1440 pixels and one at 390.
 
 -In our preceding brand audit, domestic biotech homepages often greeted visitors with rotating promotional banners, dense SKU tables, and loud full-bleed color floods that weakened scientific credibility for North American buyers. At the same time, simply applying a print-and-deck brand manual to a webpage without a clear buyer sequence leaves first-time visitors unsure where to search reagents, review CDMO services, or verify FDA DMF and GMP credentials.
-+The homepage needed clear routes to search for reagents, review CDMO services, and check manufacturing credentials.
++A researcher who knows a reagent’s name can go straight to search. Someone planning a project may need to start with an application or a service.
 
 -We structured both the **`1440px` desktop** and **`390px` mobile** pages around an **eight-stage vertical funnel**—alternating crisp `#FFFFFF` and warm `#F5F4F0` surfaces to separate discovery workflows before pausing on a dark `#2B2521` manufacturing credibility band and landing on direct inquiry capture.
-+We structured both pages around **eight sections**—alternating `#FFFFFF` and warm `#F5F4F0` surfaces before a dark manufacturing and quality section and a direct inquiry form.
++I kept the same order on both screens. Search and product categories come first, followed by services, manufacturing information and news. An inquiry form closes the page.
 
 -For life-science researchers, biopharma partners, and procurement teams landing on Novoprotein for the first time, the homepage addresses **three core questions in order**: *What reagents do you make? Can you support my R&D workflow or custom expression service? Why should I trust your manufacturing quality?*
-+We framed the homepage around **three core questions**: *What reagents do you make? Can you support my R&D workflow or custom expression service? Why should I trust your manufacturing quality?*
++These three questions illustrate how a scientist, a development partner and a buyer might each approach the same page.
+
+-Translating the refreshed identity onto the web meant turning brand guidelines—especially color restraint and typographic pacing—into concrete page decisions:
++I gave the protein illustrations the most space at the top of the page. Farther down, I used the brand orange for active tabs, key figures and the inquiry button.
+
+-Above the fold, the refined `#FF6E1F` wordmark and seven top-level links (`Products`, `Services`, `Solutions`, `Quality`, `Resources`, `Activities`, `About us`) frame an `Orbitron Bold` headline (*“GROWTH FACTORS AND CYTOKINES”*), a category-scoped search bar, four numbered quick-jump tabs (`01`–`04`), and Novoprotein’s AIGC folded protein ribbon artwork.
++On desktop, the category picker sits beside the search field. On mobile, I moved it above the field to leave room for long product names. The four links below the illustration wrap into two rows.
 
 -Below the hero, the upper funnel moves from a five-stage **Research Solutions** switcher (`01 Cell Culture` through `05 ADC Drug R&D` paired with `IBM Plex Serif` summaries) into four pastel-coded **Featured Workflow** cards (muted sage for *GMP-Grade Cytokines*, warm peach for *CRISPR/Cas9*, mist blue for *Target Proteins*, and soft sand for *mRNA Raw Materials*) and a pill-tabbed **Core Building Blocks** category showcase.
-+Below the hero, a five-stage **Research Solutions** switcher (`01 Cell Culture` through `05 ADC Drug R&D`) leads into four pastel-coded **Featured Workflow** cards (muted sage for *GMP-Grade Cytokines*, warm peach for *CRISPR/Cas9*, mist blue for *Target Proteins*, and soft sand for *mRNA Raw Materials*) and a tabbed **Core Building Blocks** category showcase.
++Visitors can also browse by research area. Four illustrated cards group related products, and the tabs below open individual categories. On a phone, the cards stack in one column.
 
 -Custom services (*Protein Expression Services*, *Recombinant Protein CMC Process*, *BiO4AI Wet Lab Platform*, and *Antibody Development Services*) represent high-value B2B partnerships, yet showing four separate thumbnail cards often fragments a homepage into repetitive boxes.
-+The four services are *Protein Expression Services*, *Recombinant Protein CMC Process*, *Bio4AI Wet Lab Platform*, and *Antibody Development Services*.
++The services section covers protein expression, process development, a wet lab platform and antibody development.
 
 -In the **CDMO Services** section (`1440 × 600 px`), we spanned one warm, shallow-depth-of-field laboratory photograph across all four columns separated by `1px` vertical hairlines. Only the hovered or active column renders at full contrast in white `IBM Plex Serif` with a detached split button (`Explore More` + `→`), while sibling service titles recede to translucent white so buyers can scan all four pillars across a single horizon.
-+In the **CDMO Services** section (`1440 × 600 px`), we spanned one warm, shallow-depth-of-field laboratory photograph across all four columns separated by vertical hairlines. Only the hovered or active column renders at full contrast in white `IBM Plex Serif` with a detached split button (`Explore More` + `→`), while sibling service titles recede to translucent white.
++I used one laboratory photograph across all four columns. Hovering over a service brings its title and button forward in white while the other titles fade.
 
 -Below the services horizon, both viewports shift into a `#2B2521` **Scale & Quality** credibility block highlighting operational milestones (`17` years of expertise, `4,000` catalog products, `200` species covered, `19` products with FDA DMF) in `#FF6E1F` numerals beside `GMP / DMF / HALAL` badges.
-+The dark **Scale & Quality** section sets the figures in `#FF6E1F` alongside the `GMP / DMF / HALAL` badges.
++I set the manufacturing figures in orange on a dark background. The four figures run across the desktop page in one row and form a two-by-two grid on mobile.
 
 -The page then returns to light editorial surfaces for **Scientific Updates** (pairing a featured laboratory story with a three-row technical bulletin list) and closes on an inline **Quick Inquiry** card over a ghosted protein watermark (*“YOUR IDEAL SOLUTION STARTS HERE.”*) above a dark multi-region footer—reflowing cleanly into `390px` mobile stacks without losing legibility or tap targets.
-+The page then returns to light editorial surfaces for **Scientific Updates** (pairing a featured laboratory story with a three-row technical bulletin list) and closes on an inline **Quick Inquiry** card over a ghosted protein watermark (*“YOUR IDEAL SOLUTION STARTS HERE.”*) above a dark multi-region footer—reflowing into `390px` mobile stacks.
++The page returns to a light background for the news and inquiry form. On the phone, the lead story, updates and form follow one another vertically.
 
 -A key principle carried directly from the visual identity into the web interface: **`#FF6E1F` Brand Orange works best on screen as an intentional signal—active category pills, primary submit triggers, hover states, and headline metrics—rather than a wall-to-wall background flood.**
-+We used **`#FF6E1F` Brand Orange** for active category tabs, submit buttons, hover states, and headline figures.
++The component sheets show how I adapted type, spacing and controls for the two layouts.
 
 -Every surface and typographic interval traces back to the web token specification: primary brand orange (`#FF6E1F`), light/dark structural grounds (`#FFFFFF`, `#F5F4F0`, `#222B38`), the four pastel reagent family fills (`#DFE5D5`, `#F8E0C8`, `#E1E7ED`, `#E8E1D9`), desktop (`72/72`) and mobile (`29/29`) `Orbitron Bold` display headers, `IBM Plex Serif` (`30/36`) sub-heads, `Noto Sans` body copy, and the `24px / 40px / 32px / 20px / 12px` spacing intervals from the visual identity guide.
-+The web specification pairs `Orbitron Bold` display headers (`72/72` desktop, `29/29` mobile) with `IBM Plex Serif` (`30/36`) sub-heads and `Noto Sans` body copy. It sets out four pastel fills (`#DFE5D5`, `#F8E0C8`, `#E1E7ED`, `#E8E1D9`) and the `24px / 40px / 32px / 20px / 12px` spacing intervals from the visual identity guide.
++The main Orbitron heading drops from 72 pixels on desktop to 29 on mobile. IBM Plex Serif sets the subheadings and Noto Sans carries the longer text.
+
+-Interactive states were specified across both viewports: desktop and stacked mobile product search bars, black-to-orange hover states on split-arrow buttons (`Explore More` + `→` and `All Services` + `→`), category filter pill states (`Enzymes & Reagents`), mobile R&D solution tabs, and the `Quick Inquiry` form card.
++Orange marks an active tab or a button under the pointer. In the inquiry form, the first and last name fields sit side by side on desktop and stack on mobile.
