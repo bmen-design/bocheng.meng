@@ -52,7 +52,7 @@ On wide screens, headings, paragraphs and lists share a measure of 44.94 times t
 
 When text between two plates introduces the next image, allow 55px above and 35px below. At widths up to 1023px those spaces are 40px and 25px.
 
-Keep the avatar and CV fixed. The breadcrumb buttons stay on one line and scroll continuously. Fade up to 20px at each edge with more content. Each button has its own mask and backdrop so the 4px gaps stay clear. Use a corner radius of 4% of the button height and keep the avatar circular. Check both ends and a partial swipe, then use Tab to reach the earlier links. Case buttons use 78% fill and 6px blur.
+Keep the avatar and CV fixed. The breadcrumb buttons stay on one line and scroll continuously. Fade up to 20px at each edge with more content. Each button has its own mask and backdrop so the 4px gaps stay clear. Set the button corner radius to one eighth of its height and keep the avatar circular. Check both ends and a partial swipe, then use Tab to reach the earlier links. Case buttons use 78% fill and 6px blur.
 
 The export copies each linked artwork file byte for byte. Restart the server after adding media or editing Python files, Info rows or chapter introductions.
 

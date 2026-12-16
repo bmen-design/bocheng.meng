@@ -22,7 +22,7 @@ def check_toolbar(page):
     }"""), "CV link covered"
     assert page.locator(".owner-toolbar .c-bUIkFP:visible").evaluate_all("""buttons =>
         buttons.length >= 2 && buttons.every(el =>
-            getComputedStyle(el).borderRadius === el.getBoundingClientRect().height * .04 + 'px')
+            getComputedStyle(el).borderRadius === el.getBoundingClientRect().height / 8 + 'px')
     """), "toolbar corner radius"
 
 
