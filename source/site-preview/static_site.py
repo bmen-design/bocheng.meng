@@ -53,8 +53,8 @@ def rebase(text, target, revision):
     root = "../" * len(Path(target).parent.parts) or "./"
     if target.endswith(".html"):
         text = HOME_HREF.sub(lambda m: m[1] + root, text)
-        # Update the reader assets together. The map has its own module versions.
-        text = re.sub(r"""(/site/[\w-]+\.(?:css|js))(?:\?v=[\da-f]+)?(?=["'])""",
+        # Version the reader and its embedded chapter document together.
+        text = re.sub(r"""(/site/[\w-]+(?:\.(?:css|js)|-map\.html))(?:\?v=[\da-f]+)?(?=["'])""",
                       lambda m: m[1] + "?v=" + revision, text)
     elif target.startswith("site/") and target.endswith(".js"):
         text = re.sub(r"""(from ['"]\./[\w-]+\.js)(?=['"])""", lambda m: m[1] + "?v=" + revision, text)

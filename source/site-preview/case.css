@@ -27,7 +27,11 @@ main[data-case-study] {
 }
 [data-case-backdrop][data-map-visible] { visibility: visible; }
 [data-layout-study] > [data-case-backdrop] {
-  --case-frame-height: var(--reveal-height);
+  /* Leave room for the 8px scroll follow without exposing a canvas edge. */
+  --map-travel: 8px;
+  inset-block: calc(-1 * var(--map-travel));
+  height: calc(100% + 2 * var(--map-travel));
+  padding-block: 0;
 }
 .case-hero, [data-chapter-id] {
   position: relative;

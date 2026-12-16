@@ -159,6 +159,32 @@ def check_short_rail(page):
         page.set_viewport_size(start)
 
 
+def check_chapter_surface(page, slug):
+    """Keep the drawing surface full bleed and the chapter aligned to the text grid."""
+    fits = page.locator("#chapter-map").evaluate("""frame => {
+        const doc = frame.contentDocument;
+        const slot = document.querySelector('[data-reveal-window]').getBoundingClientRect();
+        const stage = doc.querySelector('nav.map').getBoundingClientRect();
+        const outer = frame.getBoundingClientRect();
+        const ratio = frame.contentWindow.devicePixelRatio;
+        const covers = canvas => {
+            const box = canvas.getBoundingClientRect();
+            return outer.left + box.left <= 1 && outer.top + box.top <= 1 &&
+                outer.left + box.right >= document.documentElement.clientWidth - 1 &&
+                outer.top + box.bottom >= document.documentElement.clientHeight - 1 &&
+                Math.abs(canvas.width - box.width * ratio) <= 1 &&
+                Math.abs(canvas.height - box.height * ratio) <= 1;
+        };
+        const canvases = [...doc.querySelectorAll('nav.map canvas')];
+        return canvases.length > 0 && canvases.every(covers) &&
+            Math.abs(outer.left + stage.left - slot.left) <= 1 &&
+            Math.abs(stage.width - slot.width) <= 1 && Math.abs(stage.height - slot.height) <= 1 &&
+            Math.abs(stage.top + stage.height / 2 - outer.height / 2) <= 1 &&
+            getComputedStyle(doc.querySelector('nav.map')).overflow === 'visible';
+    }""")
+    assert fits, f"{slug}: chapter map clipped or moved off its grid"
+
+
 def check(browser, base, width):
     page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce",
                             has_touch=width <= 840, is_mobile=width <= 840)
@@ -237,6 +263,7 @@ def check(browser, base, width):
         page.wait_for_function("!!document.querySelector('[data-case-backdrop]')?.caseMapRuntime?.orbitBy")
         frame = page.frame_locator("#chapter-map")
         frame.locator("a.map-label-button").last.wait_for(state="attached")
+        check_chapter_surface(page, slug)
         links = frame.locator("a.map-label-button")
         assert links.evaluate_all("els => els.map(el => el.hash.slice(1))") == [s["id"] for s in sections], slug
         assert links.all_text_contents() == [

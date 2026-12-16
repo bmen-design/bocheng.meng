@@ -25,7 +25,7 @@
     inset-block-start: var(--study-pin);
     min-inline-size: 0;
     z-index: 2;
-    background: var(--colors-background);
+    background: transparent;
     pointer-events: auto;
   }
   [data-study-stack] .c-dUFvmU { grid-row-start: 3; }
@@ -102,19 +102,25 @@
     width: 100%;
     justify-self: center;
   }
-  /* Mask the entire nine-track map between chapter windows, including
-     the unprinted track at either edge of a plate. */
+  /* The page, including the margin under the rail, fades at the same
+     height. Text and plates stay on opaque paper between chapters. */
   #__next [data-study-stack] .case-body::before {
     content: "";
     position: absolute;
     z-index: -1;
     inset-block: 0;
-    inset-inline: calc((100% + var(--layout-column-gap)) / -7);
+    --track: calc((100% + var(--layout-column-gap)) / 7);
+    inset-inline-start: calc(-4 * var(--track) - var(--snap-left));
+    inset-inline-end: calc(-1 * var(--track) - var(--snap-right));
     background: var(--case-paper);
   }
   #__next [data-study-stack] [data-chapter-id="overview"] > .case-body {
     grid-row: 4;
     padding-block-start: var(--copy-offset);
+  }
+  /* The title and Info rows precede the first plate on the same paper. */
+  #__next [data-study-stack] [data-chapter-id="overview"] > .case-body::before {
+    inset-block-start: calc(-1 * (var(--case-section-start) + var(--study-title-height) + var(--study-title-gap)));
   }
   /* A native fragment may be restored after the reader has positioned the
      first block. The sticky label and its content need the same landing. */
@@ -129,9 +135,14 @@
     grid-column: 4 / -1;
     grid-row: var(--study-row);
   }
+  /* Soften only where the pinned text sits. Either gradient restores the
+     ink outside the rail, including the unprinted space below the facts. */
   [data-study-stack] > [data-case-backdrop] {
-    width: calc(100% - var(--snap-left) - var(--snap-right) - var(--study-rail-width) - var(--layout-column-gap));
-    inset-inline: auto var(--snap-right);
+    --rail-end: calc(var(--snap-left) + var(--study-rail-width));
+    --ink-end: calc(var(--rail-bottom, 0px) + var(--map-travel));
+    mask-image:
+      linear-gradient(to right, rgb(0 0 0 / .27) calc(var(--rail-end) - 16px), black calc(var(--rail-end) + 56px)),
+      linear-gradient(to bottom, transparent var(--ink-end), black calc(var(--ink-end) + 48px));
   }
   /* Allow the last illustration to land beside its heading, even for a short plate. */
   #__next [data-study-stack] > section:last-child > .case-body {

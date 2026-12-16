@@ -1,3 +1,10 @@
+/* The label layer stays in the chapter column. Both drawing backends
+   share the full viewport and can paint beyond the logical stage. */
+nav.map { overflow: visible; }
+nav.map canvas { position: fixed; }
+/* The 600px caption breakpoint belongs to the column, too. */
+nav.map[data-compact] .case-map-labels .map-label-button { text-align: left; }
+
 /* Chapter links use the homepage's type and animation. Keep the extra
    four pixels of touch clearance within the space reserved by the fitter. */
 .case-map-labels .section-link {

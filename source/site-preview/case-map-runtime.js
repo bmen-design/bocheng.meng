@@ -1,3 +1,4 @@
+import {bounds, fitOpening} from './reading-surface.js';
 import {restingBranchBlue, restingBranchGreen, activeBranchBlue, activeBranchGreen} from '../editions-map/branch-colours.js?v=72d2189d';
 import {createBranchMotion, createScrollFollow} from '../editions-map/branch-motion.js?v=5aea89ea';
 import {liftStemOpacity, stemOpacity} from '../editions-map/stem-opacity.js?v=895cae70';
@@ -47,10 +48,10 @@ function followScroll(ms) {
   const distance = y - (lastScrollY ?? y);
   lastScrollY = y;
   // Ignore a discontinuity but allow the previous movement to settle.
-  const travel = ms > 140 || Math.abs(distance) > innerHeight ? 0 : distance;
+  const travel = ms > 140 || Math.abs(distance) > bounds.height ? 0 : distance;
   // Hold a pressed target still until the tap ends or native scrolling takes over.
   if (!travel && (!carry || document.documentElement.matches(':active'))) return;
-  carry = scrollFollow.advance(travel, Math.min(ms,50)/1000, Math.min(8,innerHeight*.018));
+  carry = scrollFollow.advance(travel, Math.min(ms,50)/1000, Math.min(8,bounds.height*.018));
   frame.style.translate = carry ? '0 ' + carry + 'px' : '';
 }
 
@@ -93,6 +94,7 @@ function synchronize() {
 
 export async function whenMapVisible() {
   await firstExposure;
+  fitOpening();
   if (embedded) {
     // Match the branch used to open the project.
     const blue = frame.ownerDocument.documentElement.dataset.branch === 'blue';
@@ -188,11 +190,11 @@ function shapeBranches(scene, hub, chapters) {
   const ink = frame.caseMapRuntime.ink;
   const rootIndex = nodes.findIndex(n => n.id === 'environment:@root');
   const root = nodes[rootIndex];
-  const narrow = innerWidth < 700;
+  const narrow = bounds.width < 700;
   if (root) {
     // Reconnect the actual background junction, keeping its original depth.
     const [turn,distance] = rootPose;
-    const room = narrow ? Math.min(innerWidth/390,innerHeight/410) : innerHeight/450;
+    const room = narrow ? Math.min(bounds.width/390,bounds.height/410) : bounds.height/450;
     const reach = distance * Math.max(.6,Math.min(1,room));
     const x = root.x-hub.x, y = root.y-hub.y;
     root.x = hub.x + (x*Math.cos(turn)-y*Math.sin(turn))*reach;
@@ -287,13 +289,13 @@ function shapeChapters(scene, hubId, chapters, activeId) {
     // Rise just past the resting position, then ease back as the last tips
     // open. Unroll the drift so the lift reads upward in every chapter.
     const strength = Math.min(1, unfoldDuration / 920);
-    const lift = Math.min(6, innerHeight * .013) * strength;
+    const lift = Math.min(6, bounds.height * .013) * strength;
     const crest = .55 + .055*c;
     const x = lift * .38*s * Math.sin(Math.PI*t)**2;
     const y = lift * (1 - 1.4*smooth(t/crest) + .4*smooth((t-crest)/(1-crest)));
     scene.openingDrift = {x:c*x + s*y, y:c*y - s*x, strength};
   }
-  const spread = Math.min(.48, Math.max(0, (innerWidth / innerHeight - 1) * .32));
+  const spread = Math.min(.48, Math.max(0, (bounds.width / bounds.height - 1) * .32));
   const active = chapters.findIndex(chapter => chapter.id === activeId);
   const endpoints = [];
   for (let i = 0; i < chapters.length; i++) {

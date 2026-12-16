@@ -21,13 +21,15 @@ The map has ten projects, six specialisms and two main branches. Each article su
 | Display copy and chapter labels | [Text edits](copy/) · [Short titles](section_titles.py) · [Chapter introductions](chapter-intros.json) · [Info rows](header-facts.json) |
 | Article layout | [Markdown reader](case_layout.py) · [Styles](case-gallery.css) |
 | Chapter rail and reading position | [Stack](study-stack.js) · [Styles](study-stack.css) · [Reader](case-reading.js) |
-| Chapter map | [Template](../case-study-nodes/maps/the-red-pack.html) · [Slots](../case-study-nodes/src/chapter-slots.json) · [Motion](case-map-runtime.js) |
+| Chapter map | [Template](../case-study-nodes/maps/the-red-pack.html) · [Slots](../case-study-nodes/src/chapter-slots.json) · [Motion](case-map-runtime.js) · [Drawing surface](reading-surface.js) |
 
 Each project folder contains a `case-study.md` file and its media. The five Info rows in [header-facts.json](header-facts.json) replace the opening summary table or `module-00-project-context.svg` strip. Both formats stay in the source manuscripts. The gallery opens with the first artwork. Each second-level heading starts a chapter. Smaller headings stay within it. Text, lists, captions and media follow the manuscript order. A film link keeps its caption and adds a player immediately below it.
 
 The reader applies the line pairs in `copy/<slug>.patch` in memory. Each pair contains one exact source line prefixed with `-` and its display text prefixed with `+`. Separate pairs with a blank line. Remove a pair to restore that line. The build stops if it cannot match an edit uniquely. Shorter labels apply to the article, chapter links and map. Update [existing bookmarks](case-reading.js) when changing chapter anchors.
 
 The chapter map numbers the links in reading order. The sidebar and mobile headings show the title alone. Each chapter has a separate introduction in `chapter-intros.json`, keyed by project slug and existing chapter anchor. Write enough for at least two lines at the widest measure of 36em. Keep the opening of the main text in mind since phone readers see both paragraphs in sequence.
+
+Keep the chapter camera, labels and pointer positions aligned to the opening in the grid. Both canvas backends draw across the viewport so branches can run under the left column. Fade the page over the full width above and below the opening. Soften the ink behind pinned text and leave the space below the index clear for the branches.
 
 On screens wider than 840px the chapter introduction and the first item in the right column start 10px below the heading rule. Leave 20px after the visible Info block in the pinned sidebar. The next heading covers the previous introduction as the reader scrolls. At 840px and below, leave 45px after Info and after each chapter introduction.
 

@@ -26,7 +26,7 @@ MOUNTS = {
 SITE_ASSETS = {"home-route.js", "case.css", "shell.css", "case-hero.js",
                "case-gallery.css", "layout-map-type.css", "study-stack.css", "study-stack.js", "study-diagrams.css",
                "case-layers.js", "case-map-input.js", "case-map-runtime.js",
-               "case-reading.js", "reading-camera.js"}
+               "case-reading.js", "reading-camera.js", "reading-surface.js"}
 # Only publish the artwork layers referenced by the case reader.
 SITE_ASSETS.add("masks/banner-cut.png")
 SITE_ASSETS.update(f"masks/{name}.svg" for name in
@@ -122,16 +122,27 @@ def backdrop_document(project):
     # The embedded case-labels module numbers links in reading order.
     imports["archive/camera.js"] = imports["locked/camera.js"]
     imports["locked/camera.js"] = "/site/reading-camera.js"
+    imports["archive/graph-renderer.js"] = imports["locked/vendor/graph-renderer.js"]
+    imports["locked/vendor/graph-renderer.js"] = "/site/reading-surface.js"
     document = before + '<script type="importmap">' + json.dumps(import_map, separators=(",", ":")) + "</script>" + after
     head, entry = document.split(marker, 1)
     script, foot = entry.split("</script>", 1)
     setup = """
 import {requestMapFrame as requestAnimationFrame, whenMapVisible} from '/site/case-map-runtime.js';
+import {bounds as openingBox} from '/site/reading-surface.js';
 await whenMapVisible();
 if (window.frameElement?.caseMapRuntime) {
   window.frameElement.caseMapRuntime.orbitBy = (dx, dy) => orbit(dx * orbitScale, dy * orbitScale, true);
 }
 """
+    # Native pointer positions are relative to the now full-viewport iframe.
+    # Keep clicks, hover and orbit in the original chapter coordinates.
+    pointer = "const { clientX: x, clientY: y, pointerType } = event;"
+    if script.count(pointer) != 1:
+        raise ValueError("Missing chapter pointer hook")
+    script = script.replace(pointer, "const x = event.clientX, y = event.clientY, {pointerType} = event;")
+    script = script.replace("event.clientX", "(event.clientX - openingBox.x)")
+    script = script.replace("event.clientY", "(event.clientY - openingBox.y)")
     # A click requests a scroll. Keep the chapter, camera and opening on
     # the same scroll sample, even before the context message arrives.
     draw = "  const frame = chapterFrame(dt);"

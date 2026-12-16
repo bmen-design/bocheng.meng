@@ -3,6 +3,7 @@ const desktop = matchMedia('(width > 840px)');
 const avatar = document.querySelector('.owner-account img');
 const shell = avatar.closest('.site-shell');
 const title = study.querySelector('h1');
+const backdrop = study.querySelector('[data-case-backdrop]');
 const info = study.querySelector('.study-info');
 const facts = info.querySelector('.study-facts');
 const chapters = [...study.querySelectorAll('.study-chapter-copy')];
@@ -24,10 +25,15 @@ let frame = 0;
 function updateStack() {
   frame = 0;
   if (!desktop.matches) return;
-  const clip = Math.max(0, titleBottom - info.getBoundingClientRect().top);
+  const infoBox = info.getBoundingClientRect();
+  const clip = Math.max(0, titleBottom - infoBox.top);
   const boxes = chapters.map(copy => copy.getBoundingClientRect());
   // The map previews the next chapter. The reading index follows the actual text.
-  const selected = links[boxes.findLastIndex((box, i) => box.top <= pins[i] + 1)];
+  const pinned = boxes.findLastIndex((box, i) => box.top <= pins[i] + 1);
+  const selected = links[pinned];
+  // Keep the wash behind the visible index, not the empty space below it.
+  const inkBottom = Math.max(titleBottom, infoBox.bottom, boxes[pinned]?.bottom ?? 0);
+  backdrop.style.setProperty('--rail-bottom', inkBottom + 'px');
   if (selected !== current) {
     current?.removeAttribute('aria-current');
     selected?.setAttribute('aria-current', 'location');
