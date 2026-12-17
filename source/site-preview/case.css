@@ -119,6 +119,8 @@ main[data-layout-study] > [data-chapter-id] {
   margin-block: 0 var(--space-2);
 }
 .c-cUoLFD > .c-gpJXAo::before { content: "/" / ""; }
+/* Use the same rule as the project facts, keeping Info as the group heading. */
+[data-layout-study] [data-chapter-heading] { border-bottom-color: var(--colors-gray1); }
 .study-facts {
   display: grid;
   gap: var(--study-row-gap);
@@ -171,8 +173,8 @@ main[data-layout-study] > [data-chapter-id] {
   line-height: 1.45;
   letter-spacing: normal;
 }
-/* Chapter introductions and Info share the channel's small text style. */
-#__next [data-layout-study] .c-cUoLFD > .c-gBwTof {
+/* The Info summary uses the channel's small text style. */
+#__next [data-layout-study] .study-info > .c-gBwTof {
   font-size: var(--fontSizes-1);
   line-height: 1.35;
   color: var(--colors-foreground);
@@ -185,10 +187,6 @@ main[data-layout-study] > [data-chapter-id] {
   font-weight: 400;
   color: inherit;
   letter-spacing: inherit;
-}
-#__next [data-layout-study] .study-chapter-copy p {
-  max-inline-size: 36em;
-  text-wrap: balance;
 }
 #__next [data-layout-study] .c-gBwTof ol { list-style: decimal outside; padding-inline-start: 1.5em; }
 #__next [data-layout-study] .c-gBwTof ul { list-style: disc outside; padding-inline-start: 1.25em; }
@@ -297,11 +295,9 @@ main[data-layout-study] > [data-chapter-id] {
 }
 @media (max-width: 840px) {
   .study-info { margin-block: var(--study-title-gap) var(--space-7); }
-  .study-chapter-copy + .case-body { margin-block-start: var(--space-7); }
 }
 @media (680px <= width <= 840px) {
   /* Six of the twelve tracks, aligned with the chapter label. */
-  #__next [data-layout-study] .study-chapter-copy > .c-gBwTof,
   #__next [data-layout-study] .case-body > :is(p, h3, h4, ol, ul, blockquote) {
     box-sizing: border-box;
     inline-size: calc((100% - var(--layout-column-gap)) / 2);

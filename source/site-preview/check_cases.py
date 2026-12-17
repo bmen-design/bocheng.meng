@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 from xml.etree.ElementTree import TreeBuilder
 
 from case_layout import dimensions, manuscript
-from case_page import CHAPTER_INTROS, FACTS, FACT_FIELDS, FOLDERS, ROOT as MANUSCRIPTS, article, artwork
+from case_page import FACTS, FACT_FIELDS, FOLDERS, ROOT as MANUSCRIPTS, article, artwork
 from check_sources import POSTERS, check_sources, plate_plan
 from shell import CV_URL
 from static_site import asset_revisions
@@ -328,20 +328,16 @@ class Audit:
                    and [(c["section"], c["en"]) for c in marks] == chapters
                    and chapters == [(s["id"], s["label"]) for s in story["sections"]],
                    f"{slug}: chapter labels or project map differ from the article")
-        self.check(set(CHAPTER_INTROS[slug]) == {s["id"] for s in story["sections"]},
-                   f"{slug}: chapter introductions do not match the article")
         for section, spec in zip(sections, story["sections"]):
             key = f"{slug}/{spec['id']}"
-            rail_path = "./div[@class='study-chapter-copy c-cUoLFD']"
-            heading = section.find(rail_path + "/h2")
+            rail = section.find("./div[@class='study-chapter-copy c-cUoLFD']")
+            self.check(rail is not None and len(rail) == 1 and rail[0].tag == "h2"
+                       and content(rail) == spec["label"], f"{key}: expected a title-only chapter row")
+            heading = rail.find("h2") if rail is not None else None
             self.check(heading is not None and heading.get("id") == spec["id"]
                        and content(heading) == spec["label"]
                        and not re.match(r"^(?:\d+|[IVX]+)\s*[.·]\s", content(heading)),
                        f"{key}: chapter heading or anchor")
-            summaries = section.findall(rail_path + "/div[@class='c-gBwTof']/p")
-            self.check(len(summaries) == 1 and content(summaries[0])
-                       and content(summaries[0]) == CHAPTER_INTROS[slug][spec["id"]],
-                       f"{key}: missing or incorrect chapter introduction")
             check_body(section, spec["body"], key)
         self.check_plates(main, slug, files)
         for name, source in files.items():

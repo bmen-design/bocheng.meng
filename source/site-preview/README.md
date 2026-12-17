@@ -18,7 +18,7 @@ The map has ten projects, six specialisms and two main branches. Each article su
 | Navigation, toolbar and page | [Navigation](home-route.js) · [Shared shell](shell.py) · [Case renderer](case_page.py) |
 | Type and color | [Areal](../editions-map/areal.css) · [Toolbar and theme](shell.css) · [Case text](case.css) · [Diagrams](study-diagrams.css) · [Map labels](../editions-map/labels.css) |
 | Manuscripts and linked images, diagrams and films | [Project folders](../Case%20Study%20重做/) |
-| Display copy and chapter labels | [Text edits](copy/) · [Short titles](section_titles.py) · [Chapter introductions](chapter-intros.json) · [Info rows](header-facts.json) |
+| Display copy and chapter labels | [Text edits](copy/) · [Short titles](section_titles.py) · [Info rows](header-facts.json) |
 | Article layout | [Markdown reader](case_layout.py) · [Styles](case-gallery.css) |
 | Chapter rail and reading position | [Stack](study-stack.js) · [Styles](study-stack.css) · [Reader](case-reading.js) |
 | Chapter map | [Template](../case-study-nodes/maps/the-red-pack.html) · [Slots](../case-study-nodes/src/chapter-slots.json) · [Motion](case-map-runtime.js) · [Drawing surface](reading-surface.js) |
@@ -27,11 +27,11 @@ Each project folder contains a `case-study.md` file and its media. The five Info
 
 The reader applies the line pairs in `copy/<slug>.patch` in memory. Each pair contains one exact source line prefixed with `-` and its display text prefixed with `+`. Separate pairs with a blank line. Remove a pair to restore that line. The build stops if it cannot match an edit uniquely. Shorter labels apply to the article, chapter links and map. Update [existing bookmarks](case-reading.js) when changing chapter anchors.
 
-The chapter map numbers the links in reading order. The sidebar and mobile headings show the title alone. Each chapter has a separate introduction in `chapter-intros.json`, keyed by project slug and existing chapter anchor. Write enough for at least two lines at the widest measure of 36em. Keep the opening of the main text in mind since phone readers see both paragraphs in sequence.
+The chapter map numbers the links in reading order. The sidebar and mobile headings show the title alone. Chapter rules use the same 1px line as the project facts (`--colors-gray1`). The Info label keeps its darker group rule (`--colors-gray2`).
 
 Keep the chapter camera, labels and pointer positions aligned to the opening in the grid. Both canvas backends draw across the viewport so branches can run under the left column. Fade the page over the full width above and below the opening. Soften the ink behind pinned text and leave the space below the index clear for the branches.
 
-On screens wider than 840px the chapter introduction and the first item in the right column start 10px below the heading rule. Leave 20px after the visible Info block in the pinned sidebar. The next heading covers the previous introduction as the reader scrolls. At 840px and below, leave 45px after Info and after each chapter introduction.
+Each chapter starts 10px below its heading rule, matching the space between the Info label and its summary. On screens wider than 840px the title pins on the left and the chapter opens in the right column. Leave 20px after the visible Info block in the pinned sidebar. At 840px and below, keep the 45px gap after Info.
 
 ## Typography and color
 
@@ -43,7 +43,7 @@ The portfolio uses the [M+STYLE channel](https://www.are.na/bocheng-meng-upxjrl3
 | Toolbar label in Söhne Mono | 12 in a 24px control, or a 37px control at 520px and below. The label drops to 11px at 340px and below. | 300 |
 | Info and chapter labels in Söhne Mono | 11 / 11 | 300 |
 | Fact labels in Söhne Mono | 11 / 16.875 | 300 |
-| Summary, chapter introductions, fact values and captions | 12.5 / 16.875 | 400 |
+| Info summary, fact values and captions | 12.5 / 16.875 | 400 |
 | Article paragraph | 16 / 23.2 | 400 |
 | Article heading (h3) | 19.2 / 27.84 | 700 |
 | Nested heading (h4) | 16 / 23.2 | 700 |
@@ -56,7 +56,7 @@ When text between two plates introduces the next image, allow 55px above and 35p
 
 Keep the avatar and CV fixed. The breadcrumb buttons stay on one line and scroll continuously. Fade up to 20px at each edge with more content. Each button has its own mask and backdrop so the 4px gaps stay clear. Set the button corner radius to one eighth of its height and keep the avatar circular. Check both ends and a partial swipe, then use Tab to reach the earlier links. Case buttons use 78% fill and 6px blur.
 
-The export copies each linked artwork file byte for byte. Restart the server after adding media or editing Python files, Info rows or chapter introductions.
+The export copies each linked artwork file byte for byte. Restart the server after adding media or editing Python files or Info rows.
 
 ## Check and export
 

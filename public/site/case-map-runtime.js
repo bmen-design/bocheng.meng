@@ -1,4 +1,4 @@
-import {bounds, fitOpening} from './reading-surface.js?v=1228960608';
+import {bounds, fitOpening} from './reading-surface.js?v=e227fa10b7';
 import {restingBranchBlue, restingBranchGreen, activeBranchBlue, activeBranchGreen} from '../editions-map/branch-colours.js?v=72d2189d';
 import {createBranchMotion, createScrollFollow} from '../editions-map/branch-motion.js?v=5aea89ea';
 import {liftStemOpacity, stemOpacity} from '../editions-map/stem-opacity.js?v=895cae70';

@@ -57,7 +57,7 @@ def check_layout(page, slug, project_id):
         }
         const type = [
             ['h1', small ? 19.2 : 28, small ? 27.84 : 35, 700],
-            ['.study-info p, .study-facts dd, .study-chapter-copy p, figcaption, .plate-note', 12.5, 16.875, 400],
+            ['.study-info p, .study-facts dd, figcaption, .plate-note', 12.5, 16.875, 400],
             ['.case-body > p', 16, 23.2, 400],
             ['.case-body h3', 19.2, 27.84, 700],
             ['.case-body h4', 16, 23.2, 700],
@@ -77,25 +77,34 @@ def check_layout(page, slug, project_id):
         for (const family of ['areal', 'sohne-mono'])
             check([...document.fonts].some(f => f.family === family && f.status === 'loaded'), family);
         const plate = 'figure, .study-pair, .soundwalk-feature';
+        const factRule = getComputedStyle(document.querySelector('.study-facts > div')).borderBottom;
+        const summary = document.querySelector('.study-info p');
+        const infoLabel = document.querySelector('[data-info-label]');
+        check(near(gap(infoLabel, summary), 10) && getComputedStyle(infoLabel).borderBottomColor === 'rgb(224, 219, 218)',
+            'Info rule or summary gap');
         for (const side of all('.study-info, .study-chapter-copy')) {
             const label = side.querySelector('.c-gpJXAo');
-            const intro = side.querySelector('p');
             const copy = side.nextElementSibling;
-            check(getComputedStyle(label).borderBottomWidth === '1px' && near(gap(label, intro), 10),
-                'rule ' + label.textContent);
-            if (label.id) {
-                check(rect(intro).height >= 33, 'short intro ' + label.id);
+            const chapter = label.hasAttribute('data-chapter-heading');
+            const style = getComputedStyle(label);
+            check(style.borderBottomWidth === '1px', 'rule ' + label.textContent);
+            if (chapter) {
+                check(side.childElementCount === 1 && side.firstElementChild === label, 'chapter row ' + label.id);
+                check(style.borderBottom === factRule && style.borderBottomColor === 'rgb(234, 230, 229)',
+                    'chapter rule ' + label.id);
                 if (rail) {
                     const link = label.querySelector('a');
                     check(link && getComputedStyle(link).textDecorationLine === 'none', 'link ' + label.id);
                 }
             }
+            if (chapter || rail) {
+                check(near(gap(label, copy.firstElementChild), 10), 'text below rule ' + label.textContent);
+            } else {
+                check(near(gap(side, copy.firstElementChild), 45), 'mobile Info gap');
+            }
             if (rail) {
-                check(near(rect(copy.firstElementChild).top, rect(intro).top), 'rail ' + label.textContent);
                 const texts = [...copy.children].filter(el => el.matches('p, h3, h4, ul, ol, blockquote'));
                 for (const el of texts) check(near(rect(el).left, rect(texts[0]).left), 'text edge ' + label.id);
-            } else {
-                check(near(gap(side, copy.firstElementChild), 45), 'intro gap ' + label.textContent);
             }
             for (const el of [...copy.children].slice(1)) {
                 const prev = el.previousElementSibling;
@@ -135,7 +144,7 @@ def check_layout(page, slug, project_id):
 
 
 def check_short_rail(page):
-    """A short landscape viewport must leave room to read the whole chapter intro."""
+    """Keep the last chapter label and the start of its article visible in landscape."""
     start = page.viewport_size
     try:
         for width, height in ((844, 390), (896, 320)):
@@ -147,11 +156,12 @@ def check_short_rail(page):
                 const first = rail.nextElementSibling.firstElementChild;
                 first.scrollIntoView({behavior: 'instant', block: 'start'});
                 await settle();
-                const intro = rail.querySelector('p').getBoundingClientRect();
+                const label = rail.querySelector('[data-chapter-heading]').getBoundingClientRect();
+                const firstTop = first.getBoundingClientRect().top;
                 const title = document.querySelector('h1').getBoundingClientRect();
                 const toolbar = document.querySelector('.owner-account img').getBoundingClientRect();
-                return [title.top >= toolbar.bottom, intro.bottom <= innerHeight,
-                    Math.abs(intro.top - first.getBoundingClientRect().top) <= 1,
+                return [title.top >= toolbar.bottom, label.top >= title.bottom, firstTop < innerHeight,
+                    Math.abs(firstTop - label.bottom - 10) <= 1,
                     !!rail.querySelector('a[aria-current="location"]')];
             }""")
             assert all(result), ("short rail", width, height, result)
