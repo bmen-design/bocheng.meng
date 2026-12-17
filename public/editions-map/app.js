@@ -1,6 +1,6 @@
 import {portfolio, projectEntrance, routeKey} from './data/portfolio.js?v=5b816da1';
-import {createGraph} from './graph-engine.js?v=a1c2b9dd';
-import {createLabels} from './labels.js?v=88561d28';
+import {createGraph} from './graph-engine.js?v=3e300956';
+import {createLabels} from './labels.js?v=a65aeceb';
 import {createScene} from './scene.js?v=7afe12fc';
 import {createBranchMotion} from './branch-motion.js?v=5aea89ea';
 
@@ -98,6 +98,7 @@ async function start() {
   const heroBranch = new Set();
   const heroLinks = new Map();
   if (heroProject) {
+    routeHost.ownerDocument.documentElement.dataset.branch = entrance.direction.branch;
     const direction = heroSkill.parentId;
     heroBranch.add(direction).add(heroProject.id);
     // Use the toolbar's URLs, including the deployment's base path. The
@@ -782,7 +783,10 @@ async function start() {
       canvas.style.cursor = 'default';
       labels.pointLink(null);
       const href = !moved && !cancelled && heroDestination(target);
-      if (href) window.parent.location.assign(href);
+      if (href) {
+        if (routeHost.openPage) routeHost.openPage(href);
+        else window.parent.location.assign(href);
+      }
       return;
     }
     if (orbiting) {

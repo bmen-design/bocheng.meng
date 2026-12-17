@@ -12,6 +12,7 @@ from preview import (CASE_MAPS, GRID, GRID_ASSETS, HERE, LEGACY, MOUNTS, PROJECT
                      render_case, render_home)
 
 MAP = MOUNTS["editions-map"]
+MAP_REVISION = hashlib.sha256((MAP / "index.html").read_bytes()).hexdigest()[:10]
 MAP_FILES = {
     "app.js", "branch-colours.js", "branch-motion.js", "camera.js", "flower-layout.js",
     "graph-engine.js", "index.html", "inline-branch.js", "labels.css", "labels.js",
@@ -53,6 +54,8 @@ def rebase(text, target, revision):
     root = "../" * len(Path(target).parent.parts) or "./"
     if target.endswith(".html"):
         text = HOME_HREF.sub(lambda m: m[1] + root, text)
+        # The hero and the homepage share the same version of the interactive map.
+        text = text.replace('src="/editions-map/index.html"', f'src="/editions-map/index.html?v={MAP_REVISION}"')
         # Version the reader and its embedded chapter document together.
         text = re.sub(r"""(/site/[\w-]+(?:\.(?:css|js)|-map\.html))(?:\?v=[\da-f]+)?(?=["'])""",
                       lambda m: m[1] + "?v=" + revision, text)

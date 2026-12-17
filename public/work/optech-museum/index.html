@@ -1,5 +1,24 @@
 <!doctype html>
 <html lang="en" class="t-jffJHW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Resolve the compact entrance before layout. Keep it on refresh and history traversal.
+(() => {
+  const url = new URL(location.href);
+  const key = "brand-identity";
+  const fromMap = (url.searchParams.get('via') ?? history.state?.via) === key;
+  document.documentElement.toggleAttribute('data-from-map', fromMap);
+  // A streamed article can arrive in multiple chunks. Never paint an
+  // unfinished one-column rail. If loading is interrupted, fail open.
+  document.documentElement.setAttribute('data-fitting', '');
+  document.addEventListener('readystatechange', () => {
+    setTimeout(() => document.documentElement.removeAttribute('data-fitting'), 900);
+  }, {once:true});
+  if (url.searchParams.has('via')) {
+    url.searchParams.delete('via');
+    history.replaceState({...history.state, via:fromMap ? key : null}, '', url);
+  }
+})();
+</script>
 <meta name="description" content="I designed an identity for an imagined museum of optics. The four corners of a viewfinder became a mark, a set of signs and a way to frame exhibition images.">
 <title>Optech Museum · Bocheng Meng</title><link rel="icon" href="../../m-style/favicon.ico">
 <meta name="theme-color" content="#F5F1F0">
@@ -39,11 +58,10 @@
 <link rel="stylesheet" href="../../m-style/grid.css?v=bc0c71a12a7d3904">
 <link rel="stylesheet" href="../../m-style/account-nav.css?v=c4478ef876f81fd3">
 <link rel="stylesheet" href="../../editions-map/areal.css">
-<link rel="stylesheet" href="../../site/shell.css?v=acda00561a">
-<link rel="stylesheet" href="../../site/case.css?v=acda00561a"><link rel="stylesheet" href="../../site/case-gallery.css?v=acda00561a"><link rel="stylesheet" href="../../site/study-stack.css?v=acda00561a"><link rel="stylesheet" href="../../site/study-diagrams.css?v=acda00561a"><script type="module" src="../../site/study-stack.js?v=acda00561a"></script>
-<script type="module" src="../../site/case-layers.js?v=acda00561a"></script>
-<script type="module" src="../../site/case-hero.js?v=acda00561a"></script>
-<script type="module" src="../../site/home-route.js?v=acda00561a"></script>
+<link rel="stylesheet" href="../../site/shell.css?v=02d613cb35">
+<link rel="stylesheet" href="../../site/case.css?v=02d613cb35"><link rel="stylesheet" href="../../site/case-gallery.css?v=02d613cb35"><link rel="stylesheet" href="../../site/study-stack.css?v=02d613cb35"><link rel="stylesheet" href="../../site/study-diagrams.css?v=02d613cb35">
+<script type="module" src="../../site/case-layers.js?v=02d613cb35"></script>
+<script type="module" src="../../site/case-hero.js?v=02d613cb35"></script>
 </head><body class="case-page"><div id="__next">
 
 <header class="site-shell" data-ms-owner data-case-topbar>
@@ -55,8 +73,8 @@
         </span>
       </a>
       <div class="shell-trail">
-        <a class="owner-name c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm" href="../../"><span class="owner-control-label">Bocheng Meng</span></a>
-        <a class="c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm" data-home-direction href="../../?direction=graphic-systems">graphic systems</a><a class="c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm" data-home-skill href="../../?direction=graphic-systems&amp;skill=brand-identity">Brand identity</a><span class="c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm shell-project-title" aria-current="page">Optech Museum</span>
+        <a class="owner-name c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm" href="../../"><span class="owner-control-label">Bocheng Meng</span><sup aria-hidden="true">2</sup></a>
+        <a class="c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm" data-home-direction href="../../?direction=graphic-systems" title="graphic systems">graphic systems<sup aria-hidden="true">3</sup></a><a class="c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm" data-home-skill href="../../?direction=graphic-systems&amp;skill=brand-identity" title="Brand identity">Brand identity<sup aria-hidden="true">3</sup></a><span class="c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm shell-project-title" aria-current="page">Optech Museum<sup aria-hidden="true">4</sup></span>
       </div>
     </div>
     <div class="shell-action">
@@ -64,12 +82,145 @@
          aria-description="PDF, opens in a new tab">CV</a>
     </div>
   </nav>
-</header>
+</header><script>(() => {
+  const trail = document.querySelector('.shell-trail');
+  // Fade only the sides that still have content beyond the visible buttons.
+  function updateEdges() {
+    const overflow = trail.scrollWidth - trail.clientWidth;
+    const left = trail.scrollLeft;
+    const fade = distance => (distance <= 1 ? 0 : Math.min(distance, 20)) + 'px';
+    trail.toggleAttribute('data-overflow', overflow > 1);
+    if (overflow <= 1) return;
+    trail.style.setProperty('--trail-scroll', left + 'px');
+    trail.style.setProperty('--fade-left', fade(left));
+    trail.style.setProperty('--fade-right', fade(overflow - left));
+  }
+
+  function measure(showEnd) {
+    if (showEnd) trail.scrollLeft = trail.scrollWidth;
+    // Align each button's mask with the visible trail. Measure only on layout changes.
+    if (trail.scrollWidth > trail.clientWidth + 1) {
+      const {left, width} = trail.getBoundingClientRect();
+      const origin = left - trail.scrollLeft;
+      const offsets = Array.from(trail.children, button => button.getBoundingClientRect().left - origin);
+      trail.style.setProperty('--trail-width', width + 'px');
+      offsets.forEach((x, i) => trail.children[i].style.setProperty('--button-x', x + 'px'));
+    }
+    updateEdges();
+  }
+
+  let browsing = false;
+  function showCurrent() {
+    browsing = false;
+    measure(true);
+  }
+  trail.addEventListener('scroll', () => {
+    browsing = trail.scrollWidth - trail.clientWidth - trail.scrollLeft > 1;
+    updateEdges();
+  }, {passive:true});
+  const resize = () => measure(!browsing);
+  new ResizeObserver(resize).observe(trail);
+  document.fonts.ready.then(resize);
+  trail.showCurrent = showCurrent;
+  showCurrent();
+})();
+</script><script>// A temporary sheet keeps filters off the fixed toolbar, sticky rail and canvas.
+(() => {
+  if (!Element.prototype.animate) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const glass = document.createElement('div');
+  glass.className = 'page-glass';
+  glass.setAttribute('aria-hidden', 'true');
+  let effect, leaving = false, depart, recovery;
+
+  function cancelEffect() {
+    if (!effect) return;
+    effect.onfinish = null;
+    effect.cancel();
+    effect = null;
+  }
+
+  function clear() {
+    clearTimeout(depart);
+    clearTimeout(recovery);
+    leaving = false;
+    cancelEffect();
+    glass.remove();
+  }
+
+  function fade(opacity, duration, branch = false) {
+    cancelEffect();
+    glass.classList.toggle('branch-glass', branch);
+    document.body.append(glass);
+    effect = glass.animate({opacity}, {
+      duration, easing: 'cubic-bezier(.32,0,.25,1)', fill: 'forwards'
+    });
+    return effect;
+  }
+
+  function enter() {
+    clear();
+    if (!reduced.matches) fade([1, 0], 170).onfinish = clear;
+  }
+
+  // Only a completed navigation goes through here. Dragging a node, scrolling
+  // the trail, a chapter jump and opening the CV keep their normal behaviour.
+  function openPage(url) {
+    if (leaving) return;
+    if (reduced.matches) return location.assign(url);
+    leaving = true;
+    const opacity = glass.isConnected ? Number(getComputedStyle(glass).opacity) : 0;
+    fade([opacity, 1], 90);
+    // Don't depend on an animation event: browsers can pause the compositor.
+    depart = setTimeout(() => {
+      // Restore the current page if the browser cancels the navigation.
+      recovery = setTimeout(enter, 1200);
+      location.assign(url);
+    }, 90);
+  }
+
+  // Start with the toolbar, even when the rest of the article is still in transit.
+  const toolbar = document.querySelector('[data-case-topbar]');
+  if (toolbar) {
+    function follow(event) {
+      const link = event.target.closest('a[href]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey || reduced.matches ||
+          link.target === '_blank' || link.origin !== location.origin) return;
+      event.preventDefault();
+      openPage(link.href);
+    }
+    toolbar.addEventListener('click', follow);
+    document.addEventListener('project-hero-ready', ({target: map}) => {
+      map.openPage = openPage;
+      map.contentDocument.addEventListener('click', follow);
+    }, true);
+    // A late photo has already reserved its place. Ease in just its pixels,
+    // retaining each illustration's original opacity, masks and blend mode.
+    document.addEventListener('load', ({target: img}) => {
+      if (img.matches?.('.case-body img') && !reduced.matches && !document.hidden &&
+          !document.documentElement.hasAttribute('data-fitting'))
+        img.animate([{opacity: 0}, {}], {duration: 140, easing: 'ease-out'});
+    }, true);
+  } else {
+    document.addEventListener('portfolio:map-ready', ({target: map}) => {
+      map.openPage = openPage;
+      map.changeBranch = () => {
+        if (!reduced.matches && !leaving) fade([0, .42, 0], 160, true).onfinish = clear;
+      };
+    });
+  }
+  window.addEventListener('pagehide', clear);
+  window.addEventListener('pageshow', event => { if (event.persisted) enter(); });
+  window.addEventListener('popstate', () => { if (leaving) clear(); });
+  enter();
+})();
+</script>
 <main id="overview" data-case-study data-layout-study data-project="optech-museum" tabindex="-1">
   <iframe id="chapter-map" data-case-map data-case-backdrop inert aria-hidden="true" aria-label="Optech Museum · Chapter map"
-    src="../../site/optech-museum-map.html?v=acda00561a"></iframe>
+    src="../../site/optech-museum-map.html?v=02d613cb35"></iframe>
   <div class="case-hero" data-hero-stage><iframe data-project-hero data-home-project="optech-museum"
-    src="../../editions-map/index.html" aria-label="Optech Museum project network"></iframe></div>
+    src="../../editions-map/index.html?v=03c5f5d0c5" aria-label="Optech Museum project network"></iframe></div>
 
 <section data-case-intro class="PJLV c-dDmWjQ" data-chapter-id="overview" aria-labelledby="case-title">
   <div class="c-dUFvmU"><header class="c-lgwVNZ c-lgwVNZ-Oovis-size-2xl c-lgwVNZ-idbzpDl-css"><h1 id="case-title" class="PJLV c-eogPdn c-eogPdn-jAkmBv-active-true">Optech Museum</h1></header></div>
@@ -121,5 +272,364 @@
   <div class="study-chapter-copy c-cUoLFD"><h2 id="website-wayfinding" data-chapter-heading="" tabindex="-1" class="c-lgwVNZ c-gpJXAo"><span>Website &amp; Wayfinding</span></h2></div>
   <div class="case-body c-gBwTof"><p>I kept each exhibition image beside its title on both desktop and mobile. On a phone, opening the menu fills the screen with white lettering on blue.</p><figure class="case-gallery" data-plate="full"><div class="plate-stage"><img alt="Desktop exhibition homepage pairing split cobalt title blocks with full-bleed exhibition photography" src="../../art/optech-museum/images/15-desktop-exhibition-homepage.png" width="3672" height="2376" decoding="async" loading="lazy"></div></figure><figure class="case-gallery" data-plate="devices"><div class="plate-stage"><div class="plate-unit"><div class="plate-window" style="aspect-ratio:675/1370"><img alt="Exhibitions, the menu with About selected and the museum introduction." src="../../art/optech-museum/images/16-mobile-navigation-and-exhibits.png" width="3672" height="2376" decoding="async" loading="lazy" style="width:544.000000%;left:-32.592593%;top:-36.496350%"></div></div><div class="plate-unit"><div class="plate-window" style="aspect-ratio:675/1370"><img alt="" src="../../art/optech-museum/images/16-mobile-navigation-and-exhibits.png" width="3672" height="2376" decoding="async" loading="lazy" style="width:544.000000%;left:-284.444444%;top:-36.496350%" aria-hidden="true"></div></div><div class="plate-unit"><div class="plate-window" style="aspect-ratio:675/1370"><img alt="" src="../../art/optech-museum/images/16-mobile-navigation-and-exhibits.png" width="3672" height="2376" decoding="async" loading="lazy" style="width:544.000000%;left:-410.370370%;top:-36.496350%" aria-hidden="true"></div></div></div></figure><figure class="case-gallery" data-plate="full"><div class="plate-stage"><img alt="Mobile exhibition schedule in hand" src="../../art/optech-museum/images/17-mobile-homepage-in-hand.jpg" width="3672" height="2376" decoding="async" loading="lazy"></div></figure><p>A blue stair symbol marks the entrance. Inside the darker galleries, white lettering and arrows stand out against black.</p><figure class="case-gallery" data-plate="full"><div class="plate-stage"><img alt="A blue stair symbol beside the word Entrance." src="../../art/optech-museum/images/18-lobby-entrance-wayfinding.png" width="3600" height="2397" decoding="async" loading="lazy"></div></figure><div class="study-pair"><figure class="case-gallery" data-plate="full"><div class="plate-stage"><img alt="Illuminated dark-gallery wayfinding totems flanking The Hubble Traveling Exhibit hall" src="../../art/optech-museum/images/19-dark-gallery-wayfinding-hall.jpg" width="3672" height="2376" decoding="async" loading="lazy"></div></figure><figure class="case-gallery" data-plate="full"><div class="plate-stage"><img alt="Screening room projection for I.M. Pei: Learning From The Light" src="../../art/optech-museum/images/20-im-pei-projection-theater.jpg" width="3672" height="2376" decoding="async" loading="lazy"></div></figure></div></div>
 </section>
-</main>
+</main><script>(() => {
+// Retain older bookmarks. A pair points to the chapter and then its
+// subheading in reading order. The current map always uses the new headings.
+const bookmarks = {
+  'the-red-pack': {'modular-case': 2, 'plant-care': 3, 'mars-community': 1, 'context': 2, 'process': 2, 'design': 3, 'reflection': 1},
+  'ldtx': {'wordmark': 1, 'tickets': 3},
+  'john-cage': {'spreads': 2},
+  'the-moon-zine': {'crew': 1, 'liftoff': 2, 'earth': 3, 'landing': 4},
+  'optech-museum': {'mark': 1, 'scale': 3, 'exhibitions': 4, 'wayfinding': 4},
+  'urban-interactions': {'drawing': 1, 'street': 2, 'passes': 2, 'sound-map': 3},
+  'novoprotein-identity': {'wordmark': 2, 'lockups': [2, 1], 'colour': 3, 'illustration': 4, 'slides': 5},
+  'uxtester': {'study': [3, 1], 'live': [3, 2], 'playback': [3, 5], 'reports': [3, 6], 'components': 4, 'handoff': 5},
+  'bull-user-echo': {'counting': [3, 1], 'compare': [3, 2], 'charts': [3, 5], 'alerts': [3, 6], 'details': [4, 2]},
+  'novoprotein-web': {'visitors': 3, 'browse': [4, 1], 'services': [4, 2], 'details': 5, 'enquiry': [4, 3]},
+};
+
+function connectCaseReading(study, sendActive, sendOpening) {
+  const sections = [...study.querySelectorAll(':scope > [data-chapter-id]')];
+  const headings = new Map(sections.map(section => {
+    const id = section.dataset.chapterId;
+    return [id, document.getElementById(id)];
+  }));
+  const bar = document.querySelector('[data-case-topbar]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const restoring = ['back_forward', 'reload'].includes(navigation?.type);
+  const last = sections.at(-1).dataset.chapterId;
+  const useOpenings = study.hasAttribute('data-layout-study');
+  const fadeBeforeOpening = useOpenings ? parseFloat(getComputedStyle(study).getPropertyValue('--case-section-end')) : 0;
+  // Each opening introduces the section immediately after it.
+  const starts = sections.slice(1).map(section => {
+    const id = section.dataset.chapterId;
+    const opening = section.previousElementSibling;
+    const marker = useOpenings && opening?.matches('[data-reveal-window]') ? opening : headings.get(id);
+    const firstBlock = section.querySelector(':scope > .case-body > :first-child');
+    return {id, marker, landing: firstBlock || marker};
+  });
+  let active = 'overview', revealedOpening = null;
+  let line, height, observer, raf = 0;
+
+  function chapterTarget(id) {
+    if (study.hasAttribute('data-study-stack')) return starts.find(start => start.id === id)?.landing;
+    return headings.get(id);
+  }
+
+  function atChapterLink() {
+    const target = location.hash && chapterTarget(location.hash.slice(1));
+    if (!target) return false;
+    const inset = parseFloat(getComputedStyle(target).scrollMarginBlockStart);
+    return Math.abs(target.getBoundingClientRect().top - inset) <= 1;
+  }
+
+  function read() {
+    raf = 0;
+    let chapter = 'overview';
+    let openingBounds;
+    let nearest = Infinity;
+    for (const {id, marker} of starts) {
+      const bounds = marker.getBoundingClientRect();
+      const {top, bottom} = bounds;
+      if (top - fadeBeforeOpening > line + 1) break;
+      if (useOpenings && bottom > 0) {
+        // Two openings can share a tall viewport. Follow the one over the fixed map.
+        const distance = Math.abs((top + bottom - height) / 2);
+        if (distance > nearest) break;
+        nearest = distance;
+      }
+      chapter = id;
+      openingBounds = bounds;
+    }
+    // A short closing section can reach the end of the page before the toolbar.
+    if (scrollY > 0 && Math.ceil(scrollY + height) >= document.scrollingElement.scrollHeight) {
+      if (sendOpening && chapter !== last) openingBounds = starts.at(-1)?.marker.getBoundingClientRect();
+      chapter = last;
+    }
+    if (chapter !== active) {
+      active = chapter;
+      sendActive(active);
+    }
+    if (sendOpening) {
+      // Start as the opening uncovers the hub. Keep the same reveal alive
+      // until even the last painted part of that opening has passed the map.
+      const center = height / 2;
+      // A link can land with part of the map exposed without crossing its hub.
+      // Static maps also need the current chapter's pose at the edges.
+      const reach = openingBounds && (revealedOpening === chapter || reducedMotion.matches || atChapterLink())
+        ? openingBounds.height / 2 + fadeBeforeOpening : 16;
+      const next = openingBounds && openingBounds.top < center + reach && openingBounds.bottom > center - reach
+        ? chapter : null;
+      if (next !== revealedOpening) {
+        revealedOpening = next;
+        sendOpening(next);
+      }
+    }
+  }
+
+  function schedule() {
+    if (!raf) raf = requestAnimationFrame(read);
+  }
+
+  function fit() {
+    const nextHeight = document.documentElement.clientHeight;
+    const inset = Math.max(0, Math.ceil(bar.getBoundingClientRect().bottom));
+    study.style.setProperty('--case-topbar-height', inset + 'px');
+    const anchor = headings.get(last);
+    const margin = parseFloat(getComputedStyle(anchor).scrollMarginBlockStart) || inset;
+    const nextLine = useOpenings ? nextHeight - 2 : Math.max(0, Math.min(nextHeight - 2, Math.ceil(margin)));
+    if (nextLine !== line || nextHeight !== height) {
+      height = nextHeight;
+      line = nextLine;
+      observer?.disconnect();
+      observer = new IntersectionObserver(schedule, {
+        rootMargin: '-' + line + 'px 0px -' + (height - line - 2) + 'px 0px'
+      });
+      for (const {marker} of starts) observer.observe(marker);
+      for (const section of sections) observer.observe(section);
+    }
+    schedule();
+  }
+
+  function scrollToChapter(id, behavior, focusLink = false) {
+    const heading = headings.get(id);
+    if (!heading) return;
+    // Restore a URL at its heading. Reserve link focus for interactive jumps.
+    const link = focusLink && heading.querySelector(':scope > a[href]');
+    (link || heading).focus({preventScroll:true});
+    if (id === 'overview') window.scrollTo({top:0, behavior});
+    else (chapterTarget(id) ?? heading).scrollIntoView({block:'start', behavior});
+    schedule();
+  }
+
+  function jump(id) {
+    if (!headings.has(id)) return;
+    const hash = '#' + encodeURIComponent(id);
+    if (location.hash !== hash) {
+      // A traversal between two chapters should restore the reading offset
+      // saved by the browser. A newly pasted fragment still goes to its label.
+      if (location.hash) {
+        const resume = {y: scrollY, width: innerWidth};
+        history.replaceState({...history.state, chapter: location.hash, resume}, '');
+      }
+      history.pushState({...history.state, chapter: hash, resume: null}, '', hash);
+    }
+    scrollToChapter(id, reducedMotion.matches ? 'instant' : 'smooth', true);
+  }
+
+  // Align new links with the first block. Leave a restored reading position
+  // alone on Back, Forward and reload even when the URL still has a hash.
+  function restoreChapterLink() {
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    if (headings.has(id)) return scrollToChapter(id, 'instant');
+    const old = bookmarks[study.dataset.project]?.[id];
+    if (!old) return;
+    const [chapter, sub] = Array.isArray(old) ? old : [old];
+    const section = sections[chapter];
+    if (!section) return;
+    const target = sub && section.querySelectorAll('h3, h4')[sub - 1];
+    if (target) {
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      // In a single column the chapter label sits above its opening
+      // subheading. Keep both clear of the toolbar on old deep links.
+      const landing = target === starts[chapter - 1]?.landing
+        ? chapterTarget(section.dataset.chapterId) : target;
+      landing.scrollIntoView({block:'start', behavior:'instant'});
+      schedule();
+    } else {
+      const anchor = section.dataset.chapterId;
+      history.replaceState(history.state, '', '#' + anchor);
+      scrollToChapter(anchor, 'instant');
+    }
+  }
+  if (useOpenings) {
+    if (restoring && location.hash) {
+      // Mobile WebKit can restore the reader, then reapply the fragment
+      // between DOMContentLoaded and load. Undo only that second move.
+      document.addEventListener('DOMContentLoaded', () => {
+        const y = scrollY, hash = location.hash;
+        window.addEventListener('load', () => {
+          if (y > 0 && location.hash === hash && Math.abs(scrollY - y) > 1 && atChapterLink())
+            window.scrollTo({top:y, behavior:'instant'});
+        }, {once:true});
+      }, {once:true});
+    }
+    study.addEventListener('click', event => {
+      const link = event.target.closest('[data-chapter-heading] > a[href]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      jump(link.hash.slice(1));
+    });
+    window.addEventListener('hashchange', () => {
+      if (history.state?.chapter !== location.hash) {
+        requestAnimationFrame(restoreChapterLink);
+        return;
+      }
+      // Chrome on mobile can focus the heading again during a traversal.
+      const saved = history.state.resume;
+      if (saved?.width === innerWidth && atChapterLink())
+        window.scrollTo({top:saved.y, behavior:'instant'});
+    });
+  }
+
+  // Also sample scrollbar jumps that land between two observer targets.
+  window.addEventListener('scroll', schedule, {passive:true});
+  reducedMotion.addEventListener('change', schedule);
+  window.addEventListener('pageshow', fit);
+  window.addEventListener('resize', fit);
+  const sizes = new ResizeObserver(fit);
+  sizes.observe(bar);
+  for (const section of sections) sizes.observe(section);
+  fit();
+  return {
+    jump,
+    openLink() { if (!restoring) restoreChapterLink(); },
+    publish: () => sendActive(active),
+    get opening() { return revealedOpening; }
+  };
+}
+
+const study = document.querySelector('[data-layout-study]');
+const desktop = matchMedia('(width > 840px)');
+const avatar = document.querySelector('.owner-account img');
+const shell = avatar.closest('.site-shell');
+const title = study.querySelector('h1');
+const backdrop = study.querySelector('[data-case-backdrop]');
+const info = study.querySelector('.study-info');
+const facts = info.querySelector('.study-facts');
+const chapters = [...study.querySelectorAll('.study-chapter-copy')];
+const headings = chapters.map(copy => copy.querySelector('h2'));
+const runs = headings.map(heading => heading.firstElementChild);
+const links = headings.map(heading => {
+  const link = document.createElement('a');
+  link.href = '#' + heading.id;
+  return link;
+});
+const pins = [];
+let current;
+let titleBottom = 0;
+let frame = 0;
+
+function updateStack() {
+  frame = 0;
+  if (!desktop.matches) return;
+  const infoBox = info.getBoundingClientRect();
+  const clip = Math.max(0, titleBottom - infoBox.top);
+  const boxes = chapters.map(copy => copy.getBoundingClientRect());
+  // The map previews the next chapter. The reading index follows the actual text.
+  const pinned = boxes.findLastIndex((box, i) => box.top <= pins[i] + 1);
+  const selected = links[pinned];
+  // Keep the wash behind the visible index, not the empty space below it.
+  const inkBottom = Math.max(titleBottom, infoBox.bottom, boxes[pinned]?.bottom ?? 0);
+  backdrop.style.setProperty('--rail-bottom', inkBottom + 'px');
+  if (selected !== current) {
+    current?.removeAttribute('aria-current');
+    selected?.setAttribute('aria-current', 'location');
+    current = selected;
+  }
+  info.style.setProperty('--info-clip', clip + 'px');
+}
+
+function schedule() {
+  if (desktop.matches && !frame) frame = requestAnimationFrame(updateStack);
+}
+
+function measure() {
+  if (!desktop.matches) return;
+  // WebKit may still be moving the fixed header while the viewport resizes.
+  // Measure inside the header so a transient shift cannot move the chapter rail.
+  const toolbar = avatar.getBoundingClientRect().bottom - shell.getBoundingClientRect().top;
+  const titleHeight = title.getBoundingClientRect().height;
+  study.style.setProperty('--study-title-height', titleHeight + 'px');
+  const style = getComputedStyle(study);
+  const titleGap = parseFloat(style.getPropertyValue('--study-title-gap'));
+  const rowGap = parseFloat(style.getPropertyValue('--study-row-gap'));
+  const infoGap = parseFloat(style.getPropertyValue('--study-info-gap'));
+  const {height: infoHeight, width: railWidth, top: infoTop} = info.getBoundingClientRect();
+  study.style.setProperty('--study-rail-width', railWidth + 'px');
+  const summaryTop = info.querySelector('.c-gBwTof').getBoundingClientRect().top;
+  const ruleGap = summaryTop - info.querySelector('[data-info-label]').getBoundingClientRect().bottom;
+  info.parentElement.style.setProperty('--copy-offset', (summaryTop - infoTop) + 'px');
+  const lastRow = facts.lastElementChild.getBoundingClientRect();
+  study.style.setProperty('--study-row-height', lastRow.height + 'px');
+  // Keep the opening lines of the article visible below the last pinned row.
+  const heights = headings.map(heading => heading.getBoundingClientRect().height);
+  const readingHeight = heights.reduce((sum, h) => sum + h + rowGap, 0) + 96;
+  const height = document.documentElement.clientHeight;
+  const pin = Math.max(toolbar + 12, Math.min(toolbar + 80, height - titleHeight - readingHeight - 8));
+  study.style.setProperty('--study-pin', pin + 'px');
+  // On shorter screens let the Info summary scroll away before the facts.
+  // Snap to complete rows so the title never clips a pinned value in half.
+  const room = height - pin - titleHeight - readingHeight;
+  const datesHeight = lastRow.bottom - facts.lastElementChild.previousElementSibling.getBoundingClientRect().top;
+  const visibleInfo = [infoHeight, facts.getBoundingClientRect().height, datesHeight]
+    .find(size => size + infoGap + 8 <= room) ?? 0;
+  const gap = visibleInfo ? infoGap : rowGap;
+  titleBottom = pin + titleHeight + Math.max(8, Math.min(titleGap, room - visibleInfo - gap));
+  let top = titleBottom + visibleInfo + gap;
+  info.style.setProperty('--info-pin', titleBottom + visibleInfo - infoHeight + 'px');
+  chapters.forEach((copy, index) => {
+    const section = copy.parentElement;
+    pins[index] = top;
+    // Match the Info rule-to-text distance even for a wrapped chapter title.
+    section.style.setProperty('--copy-offset', (heights[index] + ruleGap) + 'px');
+    section.style.setProperty('--chapter-pin', pins[index] + 'px');
+    section.previousElementSibling.style.setProperty('--chapter-pin', pins[index] + 'px');
+    top += heights[index] + rowGap;
+  });
+  schedule();
+}
+
+function setLayout() {
+  study.toggleAttribute('data-study-stack', desktop.matches);
+  headings.forEach((heading, i) => {
+    if (desktop.matches) {
+      links[i].append(runs[i]);
+      heading.replaceChildren(links[i]);
+    } else {
+      heading.replaceChildren(runs[i]);
+    }
+  });
+  if (!desktop.matches) {
+    current?.removeAttribute('aria-current');
+    current = null;
+  }
+  measure();
+}
+
+study.style.setProperty('--study-chapters', chapters.length);
+chapters.forEach((copy, index) => {
+  const row = 5 + index * 2;
+  copy.parentElement.style.setProperty('--study-row', row);
+  copy.parentElement.previousElementSibling.style.setProperty('--study-row', row);
+});
+setLayout();
+// Resolve bookmarks without waiting for the map modules, images or page load.
+study.reading = connectCaseReading(study, active => {
+  backdrop.dataset.readingChapter = active;
+  backdrop.contentWindow?.postMessage({type: 'case-map:context', active}, location.origin);
+}, opening => backdrop.caseMapRuntime?.setOpening(opening));
+// On a cold visit the web font can add a line to the title or to Info.
+// Use the final metrics for both columns before exposing either one.
+function present() {
+  measure();
+  document.documentElement.removeAttribute('data-fitting');
+  if (location.hash) {
+    study.reading.openLink();
+    updateStack();
+  }
+}
+document.fonts.load('400 1em areal').then(present, present);
+desktop.addEventListener('change', setLayout);
+const sizes = new ResizeObserver(measure);
+for (const element of [avatar, title, info, ...headings]) sizes.observe(element);
+window.addEventListener('resize', measure);
+window.addEventListener('scroll', schedule, {passive: true});
+window.addEventListener('pageshow', measure);
+
+})();</script>
 </div></body></html>

@@ -1,3 +1,12 @@
+/* Keep the hero interactive as the first text rows are measured. */
+html[data-fitting] [data-layout-study] > [data-chapter-id] { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-fitting]) [data-case-intro] > * {
+    animation: show-intro 130ms ease-out;
+  }
+  @keyframes show-intro { from { opacity: 0; } }
+}
+
 /* Structural spacing for the two existing canvases and the reading surface. */
 main[data-case-study] {
   --case-anchor-space: var(--space-3);

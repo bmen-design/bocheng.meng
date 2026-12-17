@@ -13,6 +13,43 @@ from shell import CV_URL
 PROJECTS = {slug: article(slug)[0] for slug in FOLDERS}
 
 
+def track_entrance(page):
+    """Watch actual paints, including the frames before the network is ready."""
+    page.add_init_script("""(() => {
+        if (self !== top) return;
+        const frames = window.entranceFrames = [];
+        const sample = () => {
+            if (window.entranceDone) return;
+            const hero = document.querySelector('[data-project-hero]');
+            if (!hero && document.readyState !== 'loading') return;
+            const trail = document.querySelector('.shell-trail');
+            const title = document.querySelector('#case-title');
+            if (hero && title && trail && getComputedStyle(title).visibility === 'visible') {
+                const info = document.querySelector('.study-info');
+                const plate = document.querySelector('[data-case-intro] .case-body > :first-child');
+                const top = el => el.getBoundingClientRect().top + scrollY;
+                frames.push([hero.clientHeight, top(title), top(info), top(plate),
+                             trail.scrollWidth - trail.clientWidth - trail.scrollLeft,
+                             trail.querySelectorAll('sup').length]);
+            }
+            requestAnimationFrame(sample);
+        };
+        requestAnimationFrame(sample);
+    })()""")
+
+
+def check_entrance(page, slug, via_map):
+    page.wait_for_function("window.entranceFrames.length >= 2")
+    frames = page.evaluate("() => { window.entranceDone = true; return window.entranceFrames; }")
+    for label, values in zip(("hero", "title", "Info", "first plate"), zip(*frames)):
+        assert max(values) - min(values) <= 1, (slug, label, min(values), max(values))
+    assert all(abs(row[4]) <= 1 and row[5] == 4 for row in frames), (slug, "path not ready")
+    assert page.evaluate("!document.querySelector('.page-glass')"), "reduce motion should skip glass"
+    if via_map:
+        height = min(480, max(280, page.viewport_size["height"] * .44))
+        assert abs(frames[0][0] - height) <= 1, (slug, "first frame used the direct entrance")
+
+
 def check_toolbar(page):
     cv = page.get_by_role("link", name="CV", exact=True)
     assert cv.get_attribute("href") == CV_URL and cv.get_attribute("target") == "_blank"
@@ -207,6 +244,7 @@ def check_chapter_surface(page, slug):
 def check(browser, base, width):
     page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce",
                             has_touch=width <= 840, is_mobile=width <= 840)
+    track_entrance(page)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 and r.url.startswith(base) else None)
@@ -241,6 +279,7 @@ def check(browser, base, width):
             page.goto(url)
         page.wait_for_selector("[data-project-framed]", state="attached")
         page.evaluate("document.fonts.ready")
+        check_entrance(page, slug, slug == "bull-user-echo")
         case = PROJECTS[slug]
         sections = case["sections"]
         assert page.locator("h1").inner_text() == case["title"], slug
@@ -299,6 +338,41 @@ def check(browser, base, width):
     print(f"Chrome {width}px passed the map, {len(projects)} articles, typography, image and chapter checks.", flush=True)
 
 
+def check_navigation_motion(browser, base, width):
+    """A new chapter URL and a return to that URL have different landing points."""
+    page = browser.new_page(viewport={"width": width, "height": 850},
+                            is_mobile=width <= 840, has_touch=width <= 840,
+                            reduced_motion="no-preference")
+    page.add_init_script("""(() => {
+        if (self !== top) return;
+        window.glassShown = false;
+        const observer = new MutationObserver(records => {
+            if (records.some(r => [...r.addedNodes].some(n => n.matches?.('.page-glass')))) {
+                window.glassShown = true;
+                observer.disconnect();
+            }
+        });
+        observer.observe(document, {subtree:true, childList:true});
+    })()""")
+    chapter = PROJECTS["novoprotein-web"]["sections"][0]["id"]
+    page.goto(urljoin(base, f"work/novoprotein-web/?via=web-design#{chapter}"))
+    page.wait_for_function("window.glassShown && !document.querySelector('.page-glass')")
+    page.wait_for_function("scrollY > 0")
+    start = page.evaluate("scrollY")
+    page.evaluate("scrollBy(0, 368)")
+    page.wait_for_function("offset => scrollY > offset + 360", arg=start)
+    position = page.evaluate("scrollY")
+    page.locator(".owner-account").click()
+    page.wait_for_url(base)
+    page.wait_for_function("window.glassShown && !document.querySelector('.page-glass')")
+    page.go_back()
+    page.wait_for_function("document.querySelector('html[data-from-map]') && !document.querySelector('.page-glass')")
+    restored = page.evaluate("scrollY")
+    assert abs(restored - position) <= 1, (width, "chapter reset on return", position, restored)
+    page.close()
+    print(f"Chrome {width}px passed animated navigation and chapter history.", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", required=True)
@@ -309,6 +383,8 @@ def main():
         try:
             for width in (1440, 1920, 820, 390, 320):
                 check(browser, base, width)
+            for width in (390, 1440):
+                check_navigation_motion(browser, base, width)
         finally:
             browser.close()
 

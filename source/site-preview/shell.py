@@ -1,5 +1,6 @@
 """The M+STYLE toolbar and style imports shared by both portfolio page types."""
 from html import escape
+import json
 from pathlib import Path
 import re
 from urllib.parse import urlencode
@@ -23,23 +24,33 @@ SHELL_STYLES = "\n".join([
     '<link rel="stylesheet" href="/site/shell.css">',
 ])
 
+TRAIL_INIT = Path(__file__).with_name('shell-trail.js').read_text()
+PAGE_MOTION = Path(__file__).with_name('page-motion.js').read_text()
 BUTTON = "c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm"
 CV_URL = "https://drive.google.com/file/d/1FtdlKCZ91JhXjOknmGWjZbNk4QxxTy0V/view?usp=sharing"
 
 
-def render_topbar(title=None, navigation=None):
+def render_topbar(title=None, navigation=None, chapters=0, *, paths=None):
+    def count(n):
+        return f'<sup aria-hidden="true">{n}</sup>' if n else ""
+
+    path_data = ""
     if title is None:
+        owner = count(len(paths))
+        path_data = f' data-paths="{escape(json.dumps(paths, separators=(",", ":")))}"'
         context = (f'<a class="{BUTTON}" data-home-direction href="/" hidden></a>'
                    f'<a class="{BUTTON}" data-home-skill href="/" hidden></a>')
         page_hook = ""
         root_hook = " data-home-root"
     else:
         direction, skill = navigation["direction"], navigation["skill"]
+        root_count, branches, works = navigation["counts"]
+        owner = count(root_count)
         direction_url = "/?" + urlencode({"direction": direction["key"]})
         skill_url = "/?" + urlencode({"direction": direction["key"], "skill": skill["key"]})
-        context = (f'<a class="{BUTTON}" data-home-direction href="{escape(direction_url)}">{escape(direction["title"])}</a>'
-                   f'<a class="{BUTTON}" data-home-skill href="{escape(skill_url)}">{escape(skill["title"])}</a>'
-                   f'<span class="{BUTTON} shell-project-title" aria-current="page">{escape(title)}</span>')
+        context = (f'<a class="{BUTTON}" data-home-direction href="{escape(direction_url)}" title="{escape(direction["title"])}">{escape(direction["title"])}{count(branches)}</a>'
+                   f'<a class="{BUTTON}" data-home-skill href="{escape(skill_url)}" title="{escape(skill["title"])}">{escape(skill["title"])}{count(works)}</a>'
+                   f'<span class="{BUTTON} shell-project-title" aria-current="page">{escape(title)}{count(chapters)}</span>')
         page_hook = " data-case-topbar"
         root_hook = ""
     return f"""
@@ -51,8 +62,8 @@ def render_topbar(title=None, navigation=None):
           <img src="/m-style/assets/bocheng-meng-avatar.jpg" alt="" width="37" height="37">
         </span>
       </a>
-      <div class="shell-trail">
-        <a class="owner-name {BUTTON}" href="/"{root_hook}><span class="owner-control-label">Bocheng Meng</span></a>
+      <div class="shell-trail"{path_data}>
+        <a class="owner-name {BUTTON}" href="/"{root_hook}><span class="owner-control-label">Bocheng Meng</span>{owner}</a>
         {context}
       </div>
     </div>
@@ -61,4 +72,4 @@ def render_topbar(title=None, navigation=None):
          aria-description="PDF, opens in a new tab">CV</a>
     </div>
   </nav>
-</header>"""
+</header><script>{TRAIL_INIT}</script><script>{PAGE_MOTION}</script>"""

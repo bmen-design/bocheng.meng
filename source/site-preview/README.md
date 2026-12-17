@@ -16,6 +16,7 @@ The map has ten projects, six specialisms and two main branches. Each article su
 | --- | --- |
 | Map, related projects and thumbnails | [Graph](../editions-map/) · [Project data](../editions-map/data/portfolio.js) · [Paths](../Portfolio_2026_Node_Mapping.md) |
 | Navigation, toolbar and page | [Navigation](home-route.js) · [Shared shell](shell.py) · [Case renderer](case_page.py) |
+| Page transitions and mobile breadcrumbs | [Motion](page-motion.js) · [Path scrolling and fades](shell-trail.js) |
 | Type and color | [Areal](../editions-map/areal.css) · [Toolbar and theme](shell.css) · [Case text](case.css) · [Diagrams](study-diagrams.css) · [Map labels](../editions-map/labels.css) |
 | Manuscripts and linked images, diagrams and films | [Project folders](../Case%20Study%20重做/) |
 | Display copy and chapter labels | [Text edits](copy/) · [Short titles](section_titles.py) · [Info rows](header-facts.json) |

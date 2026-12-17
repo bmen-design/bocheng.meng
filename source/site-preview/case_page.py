@@ -11,6 +11,8 @@ from section_titles import TITLES
 from shell import SHELL_STYLES, render_topbar
 
 ROOT = Path(__file__).resolve().parents[1] / "Case Study 重做"
+STACK_INIT = Path(__file__).with_name('study-stack.js').read_text()
+READER_INIT = Path(__file__).with_name('case-reading.js').read_text()
 FACT_FIELDS = ('client', 'role', 'tools', 'started', 'length')
 FACTS = json.loads(Path(__file__).with_name('header-facts.json').read_text(encoding='utf-8'))
 FOLDERS = {
@@ -139,20 +141,41 @@ def render_case(project):
 </section>""")
     return f"""<!doctype html>
 <html lang="en" class="t-jffJHW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Resolve the compact entrance before layout. Keep it on refresh and history traversal.
+(() => {{
+  const url = new URL(location.href);
+  const key = {json.dumps(project['navigation']['skill']['key'])};
+  const fromMap = (url.searchParams.get('via') ?? history.state?.via) === key;
+  document.documentElement.toggleAttribute('data-from-map', fromMap);
+  // A streamed article can arrive in multiple chunks. Never paint an
+  // unfinished one-column rail. If loading is interrupted, fail open.
+  document.documentElement.setAttribute('data-fitting', '');
+  document.addEventListener('readystatechange', () => {{
+    setTimeout(() => document.documentElement.removeAttribute('data-fitting'), 900);
+  }}, {{once:true}});
+  if (url.searchParams.has('via')) {{
+    url.searchParams.delete('via');
+    history.replaceState({{...history.state, via:fromMap ? key : null}}, '', url);
+  }}
+}})();
+</script>
 <meta name="description" content="{description}">
 <title>{title} · Bocheng Meng</title><link rel="icon" href="/m-style/favicon.ico">
 {SHELL_STYLES}
-<link rel="stylesheet" href="/site/case.css"><link rel="stylesheet" href="/site/case-gallery.css"><link rel="stylesheet" href="/site/study-stack.css"><link rel="stylesheet" href="/site/study-diagrams.css"><script type="module" src="/site/study-stack.js"></script>
+<link rel="stylesheet" href="/site/case.css"><link rel="stylesheet" href="/site/case-gallery.css"><link rel="stylesheet" href="/site/study-stack.css"><link rel="stylesheet" href="/site/study-diagrams.css">
 <script type="module" src="/site/case-layers.js"></script>
 <script type="module" src="/site/case-hero.js"></script>
-<script type="module" src="/site/home-route.js"></script>
 </head><body class="case-page"><div id="__next">
-{render_topbar(story['title'], project["navigation"])}
+{render_topbar(story['title'], project["navigation"], len(story["sections"]))}
 <main id="overview" data-case-study data-layout-study data-project="{slug}" tabindex="-1">
   <iframe id="chapter-map" data-case-map data-case-backdrop inert aria-hidden="true" aria-label="{title} · Chapter map"
     src="/site/{slug}-map.html"></iframe>
   <div class="case-hero" data-hero-stage><iframe data-project-hero data-home-project="{slug}"
     src="/editions-map/index.html" aria-label="{title} project network"></iframe></div>
 {'<div data-reveal-window aria-hidden="true"></div>'.join(sections)}
-</main>
+</main><script>(() => {{
+{READER_INIT}
+{STACK_INIT}
+}})();</script>
 </div></body></html>"""

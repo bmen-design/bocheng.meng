@@ -307,6 +307,28 @@ function separateCaptions(rows,height,dt,pivot=null,immediate=false) {
   }
 }
 
+// During a camera move a tag can cross a sibling or the return label.
+// Fade only the passing text. Do not retarget its node or the current path.
+function stageTags(rows,active,remaining) {
+  const fixed=row=>row.node.kind!=='tag' || row.node.id===active || row.pointed ||
+    row.entry.pointerBox || row.entry.button===document.activeElement;
+  const visible=rows.filter(row=>(row.label.opacity??1)>.01 && (!row.photoTitle || row.pointed));
+  const placed=visible.filter(fixed).map(row=>row.rect);
+  for (const row of visible) {
+    if (fixed(row)) continue;
+    const a=row.rect;
+    let clearance=18;
+    for (const b of placed) {
+      // Exclude the four pixels of hit padding on each label.
+      const gap=Math.max(a.x-b.x-b.w,b.x-a.x-a.w,a.y-b.y-b.h,b.y-a.y-a.h)+8;
+      clearance=Math.min(clearance,gap);
+    }
+    const t=clamp(clearance/18,0,1);
+    row.reveal=1-(1-t*t*(3-2*t))*clamp(remaining/160,0,1);
+    placed.push(a);
+  }
+}
+
 // A growing name near the viewport edge can fold back across its own mark.
 // Slide along its attached edge without changing the original click target.
 function clearCaptions(rows,width,height,dt,previewId,reduced) {
@@ -372,7 +394,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
   let fontRevision=0, captionWidth;
   document.fonts.addEventListener('loadingdone',()=>{fontRevision++; captionWidth=undefined;});
   let lastTime, restoreFocus, pointedLink, previousWidth, previousHeight, resizeSettlesAt=Infinity;
-  let lastGroup, lastPreview, nextObstructionCheck=0, manualView=false;
+  let lastGroup, lastPreview, nextObstructionCheck=0, manualView=false, movingUntil=0;
   let zoomCheck=false;
   function setCaptionLimit(width) {
     if (width===captionWidth) return;
@@ -617,6 +639,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     if (current!==lastGroup || previewId!==lastPreview) {
       // Give the camera time to reach the positions used for the first fit.
       nextObstructionCheck=now+(current!==lastGroup ? 680 : 420);
+      movingUntil=nextObstructionCheck;
       lastGroup=current; lastPreview=previewId;
     }
     const attach=rows.some(({entry})=>!entry.side);
@@ -695,6 +718,8 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
       clearCaptions(rows,width,height,dt,previewId,reduce.matches);
     if (caseMap && !reduce.matches) separateCaptions(rows,height,dt);
     else if (parent) separateCaptions([title,parent],height,dt,title,reduce.matches);
+    else if (pointerInput && !caseMap && !reduce.matches && now<movingUntil)
+      stageTags(rows,previewId,movingUntil-now);
     for (const row of rows) {
       const {node,label,entry,priority,rect}=row;
       // A cropped case-study embed draws in translated screen coordinates.
@@ -741,9 +766,10 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
       const keyboardFocus = entry.button === document.activeElement && inputMethod() === 'keyboard';
       const opacity = focus ? labelOpacity(node,focus) : keyboardFocus ? 1 : node.depthOpacity ?? 1;
       const highlight = !pointerInput && entry.link && (keyboardFocus || node.id === pointedLink);
-      entry.wrap.style.opacity = String(entry.alpha * (highlight ? 1 : opacity));
+      const alpha=entry.alpha*(row.reveal??1);
+      entry.wrap.style.opacity = String(alpha * (highlight ? 1 : opacity));
       entry.wrap.style.zIndex = String(priority);
-      entry.wrap.style.pointerEvents = (pointerInput || entry.link) && showName && label.interactive && entry.alpha > .15 ? 'auto':'none';
+      entry.wrap.style.pointerEvents = (pointerInput || entry.link) && showName && label.interactive && alpha > .15 ? 'auto':'none';
       if (restoreFocus === node.id && !entry.button.disabled && entry.alpha>.3) {
         restoring = true;
         entry.button.focus({preventScroll:true});

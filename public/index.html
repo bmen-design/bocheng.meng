@@ -40,8 +40,8 @@
 <link rel="stylesheet" href="./m-style/grid.css?v=bc0c71a12a7d3904">
 <link rel="stylesheet" href="./m-style/account-nav.css?v=c4478ef876f81fd3">
 <link rel="stylesheet" href="./editions-map/areal.css">
-<link rel="stylesheet" href="./site/shell.css?v=629f8604cb">
-<script type="module" src="./site/home-route.js?v=629f8604cb"></script></head>
+<link rel="stylesheet" href="./site/shell.css?v=c5975a8979">
+</head>
 <body class="home-page"><div id="__next">
 <header class="site-shell" data-ms-owner>
   <nav class="owner-toolbar" aria-label="Portfolio navigation">
@@ -51,8 +51,8 @@
           <img src="./m-style/assets/bocheng-meng-avatar.jpg" alt="" width="37" height="37">
         </span>
       </a>
-      <div class="shell-trail">
-        <a class="owner-name c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm" href="./" data-home-root><span class="owner-control-label">Bocheng Meng</span></a>
+      <div class="shell-trail" data-paths="{&quot;digital-experiences&quot;:{&quot;title&quot;:&quot;digital experiences&quot;,&quot;key&quot;:&quot;digital-experiences&quot;,&quot;count&quot;:3,&quot;skills&quot;:{&quot;product-interfaces&quot;:{&quot;title&quot;:&quot;Product interfaces&quot;,&quot;key&quot;:&quot;product-interfaces&quot;,&quot;count&quot;:2},&quot;web-design&quot;:{&quot;title&quot;:&quot;Web design&quot;,&quot;key&quot;:&quot;web-design&quot;,&quot;count&quot;:1},&quot;speculative-design&quot;:{&quot;title&quot;:&quot;Speculative design&quot;,&quot;key&quot;:&quot;speculative-design&quot;,&quot;count&quot;:1}}},&quot;graphic-systems&quot;:{&quot;title&quot;:&quot;graphic systems&quot;,&quot;key&quot;:&quot;graphic-systems&quot;,&quot;count&quot;:3,&quot;skills&quot;:{&quot;editorial-design&quot;:{&quot;title&quot;:&quot;Editorial design&quot;,&quot;key&quot;:&quot;editorial-design&quot;,&quot;count&quot;:2},&quot;brand-identity&quot;:{&quot;title&quot;:&quot;Brand identity&quot;,&quot;key&quot;:&quot;brand-identity&quot;,&quot;count&quot;:3},&quot;generative-graphics&quot;:{&quot;title&quot;:&quot;Generative graphics&quot;,&quot;key&quot;:&quot;generative-graphics&quot;,&quot;count&quot;:1}}}}">
+        <a class="owner-name c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm" href="./" data-home-root><span class="owner-control-label">Bocheng Meng</span><sup aria-hidden="true">2</sup></a>
         <a class="c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm" data-home-direction href="./" hidden></a><a class="c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm" data-home-skill href="./" hidden></a>
       </div>
     </div>
@@ -61,8 +61,274 @@
          aria-description="PDF, opens in a new tab">CV</a>
     </div>
   </nav>
-</header>
-<main><iframe class="home-network" src="./editions-map/index.html"
+</header><script>(() => {
+  const trail = document.querySelector('.shell-trail');
+  // Fade only the sides that still have content beyond the visible buttons.
+  function updateEdges() {
+    const overflow = trail.scrollWidth - trail.clientWidth;
+    const left = trail.scrollLeft;
+    const fade = distance => (distance <= 1 ? 0 : Math.min(distance, 20)) + 'px';
+    trail.toggleAttribute('data-overflow', overflow > 1);
+    if (overflow <= 1) return;
+    trail.style.setProperty('--trail-scroll', left + 'px');
+    trail.style.setProperty('--fade-left', fade(left));
+    trail.style.setProperty('--fade-right', fade(overflow - left));
+  }
+
+  function measure(showEnd) {
+    if (showEnd) trail.scrollLeft = trail.scrollWidth;
+    // Align each button's mask with the visible trail. Measure only on layout changes.
+    if (trail.scrollWidth > trail.clientWidth + 1) {
+      const {left, width} = trail.getBoundingClientRect();
+      const origin = left - trail.scrollLeft;
+      const offsets = Array.from(trail.children, button => button.getBoundingClientRect().left - origin);
+      trail.style.setProperty('--trail-width', width + 'px');
+      offsets.forEach((x, i) => trail.children[i].style.setProperty('--button-x', x + 'px'));
+    }
+    updateEdges();
+  }
+
+  let browsing = false;
+  function showCurrent() {
+    browsing = false;
+    measure(true);
+  }
+  trail.addEventListener('scroll', () => {
+    browsing = trail.scrollWidth - trail.clientWidth - trail.scrollLeft > 1;
+    updateEdges();
+  }, {passive:true});
+  const resize = () => measure(!browsing);
+  new ResizeObserver(resize).observe(trail);
+  document.fonts.ready.then(resize);
+  trail.showCurrent = showCurrent;
+  showCurrent();
+})();
+</script><script>// A temporary sheet keeps filters off the fixed toolbar, sticky rail and canvas.
+(() => {
+  if (!Element.prototype.animate) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const glass = document.createElement('div');
+  glass.className = 'page-glass';
+  glass.setAttribute('aria-hidden', 'true');
+  let effect, leaving = false, depart, recovery;
+
+  function cancelEffect() {
+    if (!effect) return;
+    effect.onfinish = null;
+    effect.cancel();
+    effect = null;
+  }
+
+  function clear() {
+    clearTimeout(depart);
+    clearTimeout(recovery);
+    leaving = false;
+    cancelEffect();
+    glass.remove();
+  }
+
+  function fade(opacity, duration, branch = false) {
+    cancelEffect();
+    glass.classList.toggle('branch-glass', branch);
+    document.body.append(glass);
+    effect = glass.animate({opacity}, {
+      duration, easing: 'cubic-bezier(.32,0,.25,1)', fill: 'forwards'
+    });
+    return effect;
+  }
+
+  function enter() {
+    clear();
+    if (!reduced.matches) fade([1, 0], 170).onfinish = clear;
+  }
+
+  // Only a completed navigation goes through here. Dragging a node, scrolling
+  // the trail, a chapter jump and opening the CV keep their normal behaviour.
+  function openPage(url) {
+    if (leaving) return;
+    if (reduced.matches) return location.assign(url);
+    leaving = true;
+    const opacity = glass.isConnected ? Number(getComputedStyle(glass).opacity) : 0;
+    fade([opacity, 1], 90);
+    // Don't depend on an animation event: browsers can pause the compositor.
+    depart = setTimeout(() => {
+      // Restore the current page if the browser cancels the navigation.
+      recovery = setTimeout(enter, 1200);
+      location.assign(url);
+    }, 90);
+  }
+
+  // Start with the toolbar, even when the rest of the article is still in transit.
+  const toolbar = document.querySelector('[data-case-topbar]');
+  if (toolbar) {
+    function follow(event) {
+      const link = event.target.closest('a[href]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey || reduced.matches ||
+          link.target === '_blank' || link.origin !== location.origin) return;
+      event.preventDefault();
+      openPage(link.href);
+    }
+    toolbar.addEventListener('click', follow);
+    document.addEventListener('project-hero-ready', ({target: map}) => {
+      map.openPage = openPage;
+      map.contentDocument.addEventListener('click', follow);
+    }, true);
+    // A late photo has already reserved its place. Ease in just its pixels,
+    // retaining each illustration's original opacity, masks and blend mode.
+    document.addEventListener('load', ({target: img}) => {
+      if (img.matches?.('.case-body img') && !reduced.matches && !document.hidden &&
+          !document.documentElement.hasAttribute('data-fitting'))
+        img.animate([{opacity: 0}, {}], {duration: 140, easing: 'ease-out'});
+    }, true);
+  } else {
+    document.addEventListener('portfolio:map-ready', ({target: map}) => {
+      map.openPage = openPage;
+      map.changeBranch = () => {
+        if (!reduced.matches && !leaving) fade([0, .42, 0], 160, true).onfinish = clear;
+      };
+    });
+  }
+  window.addEventListener('pagehide', clear);
+  window.addEventListener('pageshow', event => { if (event.persisted) enter(); });
+  window.addEventListener('popstate', () => { if (leaving) clear(); });
+  enter();
+})();
+</script>
+<script>(() => {
+// The static path and the interactive map share one rendering pass. Install
+// the route before the iframe can paint an overview on a deep link.
+const rootCrumb = document.querySelector('.shell-trail .owner-name');
+const directionCrumb = document.querySelector('[data-home-direction]');
+const skillCrumb = document.querySelector('[data-home-skill]');
+const avatar = document.querySelector('.owner-account');
+const trail = document.querySelector('.shell-trail');
+let connection;
+
+const paths = new Map(Object.entries(JSON.parse(trail.dataset.paths)));
+let displayedPath;
+
+function pathFromUrl() {
+  const params = new URLSearchParams(location.search);
+  const direction = paths.get(params.get('direction'));
+  const oldKey = params.get('skill');
+  const key = ['ux-design','interface-design'].includes(oldKey) ? 'product-interfaces' : oldKey;
+  const skill = direction && Object.hasOwn(direction.skills, key) ? direction.skills[key] : null;
+  return {direction, skill};
+}
+
+function hierarchyURL(direction, skill) {
+  const url = new URL(location.href);
+  for (const [key, node] of Object.entries({direction, skill})) {
+    if (node) url.searchParams.set(key, node.key);
+    else url.searchParams.delete(key);
+  }
+  return url;
+}
+
+function updateCrumb(link, node, url, current) {
+  link.hidden = !node;
+  if (node && link !== rootCrumb && link.title !== node.title) {
+    link.textContent = link.title = node.title;
+    const sup = document.createElement('sup');
+    sup.setAttribute('aria-hidden', 'true');
+    sup.textContent = node.count;
+    link.append(sup);
+  }
+  link.href = url;
+  if (current && node) link.setAttribute('aria-current', 'location');
+  else link.removeAttribute('aria-current');
+}
+
+function display({direction, skill}) {
+  const url = hierarchyURL(direction, skill);
+  if (displayedPath !== url.href) {
+    updateCrumb(rootCrumb, true, hierarchyURL(null, null), !direction);
+    updateCrumb(directionCrumb, direction, hierarchyURL(direction, null), !skill);
+    updateCrumb(skillCrumb, skill, url, !!skill);
+    if (displayedPath) connection?.frame.changeBranch?.();
+    displayedPath = url.href;
+    trail.showCurrent();
+  }
+  return url;
+}
+
+function connect({target: frame}) {
+  const map = frame.portfolioMapNavigation;
+  if (!map || connection?.map === map) return;
+  connection?.listeners.abort();
+  const listeners = new AbortController();
+  const {signal} = listeners;
+  const byId = new Map(map.nodes.map(node => [node.id, node]));
+  const projects = new Map(map.nodes.filter(node => node.kind === 'project').map(node => [node.slug, node]));
+  const pages = new Map(Object.entries(JSON.parse(frame.dataset.projectPages || '{}')));
+  map.hasProjectPage = slug => pages.has(slug);
+  let chosenDirection = null, chosenSkill = null;
+
+  function restore() {
+    const path = pathFromUrl();
+    chosenDirection = map.nodes.find(n => n.kind === 'direction' && n.title === path.direction?.title);
+    chosenSkill = map.nodes.find(n => n.kind === 'tag' && n.parentId === chosenDirection?.id && n.title === path.skill?.title);
+    map.restore(chosenDirection?.id ?? null, chosenSkill?.id ?? null);
+    const url = display(path);
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
+  function sync() {
+    if (connection?.map !== map) return;
+    const next = byId.get(map.direction);
+    const tag = byId.get(map.skill);
+    if (next === chosenDirection && tag === chosenSkill) return;
+    chosenDirection = next;
+    chosenSkill = tag;
+    const direction = [...paths.values()].find(n => n.title === next?.title);
+    const skill = direction && Object.values(direction.skills).find(n => n.title === tag?.title);
+    history.pushState(history.state, '', display({direction, skill}));
+  }
+
+  for (const crumb of [avatar, rootCrumb, directionCrumb, skillCrumb]) {
+    crumb?.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const home = crumb === avatar || crumb === rootCrumb;
+      const direction = home ? null : chosenDirection?.id ?? null;
+      const skill = crumb === skillCrumb ? chosenSkill?.id ?? null : null;
+      const reset = crumb === avatar || (direction === map.direction && skill === map.skill);
+      map.restore(direction, skill);
+      if (reset) map.resetView();
+      sync();
+    }, {signal});
+  }
+
+  // Only the map knows whether a gesture hit a node, a wire or empty space.
+  const content = frame.contentWindow;
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== content) return;
+    const {type, slug} = event.data ?? {};
+    const project = projects.get(slug);
+    if (type !== 'portfolio:open-project' || !project || project.parentId !== chosenSkill?.id) return;
+    const path = pages.get(slug);
+    if (!path) return;
+    const url = new URL(path, rootCrumb.href);
+    url.searchParams.set('via', pathFromUrl().skill.key);
+    if (frame.openPage) frame.openPage(url);
+    else location.assign(url);
+  }, {signal});
+
+  connection = {frame, map, listeners, restore};
+  map.onChange = sync;
+  restore();
+}
+
+display(pathFromUrl());
+document.addEventListener('portfolio:map-ready', connect);
+window.addEventListener('popstate', () => connection?.restore());
+window.addEventListener('pageshow', event => {
+  if (event.persisted) connection?.restore();
+});
+
+})();</script>
+<main><iframe class="home-network" src="./editions-map/index.html?v=03c5f5d0c5"
               data-project-pages="{&quot;bull-user-echo&quot;: &quot;work/bull-user-echo/&quot;, &quot;john-cage&quot;: &quot;work/john-cage/&quot;, &quot;ldtx&quot;: &quot;work/ldtx/&quot;, &quot;novoprotein-identity&quot;: &quot;work/novoprotein-identity/&quot;, &quot;novoprotein-web&quot;: &quot;work/novoprotein-web/&quot;, &quot;optech-museum&quot;: &quot;work/optech-museum/&quot;, &quot;the-moon-zine&quot;: &quot;work/the-moon-zine/&quot;, &quot;the-red-pack&quot;: &quot;work/the-red-pack/&quot;, &quot;urban-interactions&quot;: &quot;work/urban-interactions/&quot;, &quot;uxtester&quot;: &quot;work/uxtester/&quot;}"
               title="Bocheng Meng’s interactive portfolio map"></iframe>
 </main></div></body></html>

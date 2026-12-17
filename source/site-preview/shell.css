@@ -5,8 +5,22 @@
   font-weight: 300;
   font-display: swap;
 }
+/* Match the advances of the final faces while their preloads are in flight.
+   Do not let the browser synthesize bold from the regular Arial fallback. */
+@font-face {
+  font-family: "areal Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 700;
+  size-adjust: 98.5%;
+}
+@font-face {
+  font-family: "sohne-mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
+  font-weight: 300;
+  size-adjust: 99.94%;
+}
 html:root {
-  --portfolio-mono: sohne-mono, monospace;
+  --portfolio-mono: sohne-mono, "sohne-mono Fallback", monospace;
   --portfolio-mono-size: 12px;
   font-family: var(--fonts-sans);
 }
@@ -153,6 +167,21 @@ body:is(.home-page, .case-page) > #__next .owner-toolbar .c-bUIkFP {
 }
 
 .home-page { overflow: hidden; }
+.page-glass {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  background: rgb(245 241 240 / 72%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.page-glass.branch-glass {
+  z-index: 1;
+  background: transparent;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
 .home-network {
   position: fixed;
   inset: 0;

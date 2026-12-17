@@ -1,5 +1,4 @@
-import {connectMapInput} from './case-map-input.js?v=acda00561a';
-import {connectCaseReading} from './case-reading.js?v=acda00561a';
+import {connectMapInput} from './case-map-input.js?v=02d613cb35';
 
 const frame = document.querySelector('iframe[data-case-backdrop]');
 const study = frame.parentElement;
@@ -10,10 +9,7 @@ const exposed = new Set();
 const minimumExposure = 0.000001;
 let pastHero = false;
 
-const reading = connectCaseReading(study, active => {
-  if (layoutStudy) frame.dataset.readingChapter = active;
-  frame.contentWindow?.postMessage({type: 'case-map:context', active}, location.origin);
-}, layoutStudy ? opening => frame.caseMapRuntime?.setOpening(opening) : undefined);
+const reading = study.reading;
 
 function sync() {
   const visible = (layoutStudy || pastHero) && exposed.size > 0;

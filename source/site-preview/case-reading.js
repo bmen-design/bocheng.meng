@@ -13,7 +13,7 @@ const bookmarks = {
   'novoprotein-web': {'visitors': 3, 'browse': [4, 1], 'services': [4, 2], 'details': 5, 'enquiry': [4, 3]},
 };
 
-export function connectCaseReading(study, sendActive, sendOpening) {
+function connectCaseReading(study, sendActive, sendOpening) {
   const sections = [...study.querySelectorAll(':scope > [data-chapter-id]')];
   const headings = new Map(sections.map(section => {
     const id = section.dataset.chapterId;
@@ -21,6 +21,8 @@ export function connectCaseReading(study, sendActive, sendOpening) {
   }));
   const bar = document.querySelector('[data-case-topbar]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const restoring = ['back_forward', 'reload'].includes(navigation?.type);
   const last = sections.at(-1).dataset.chapterId;
   const useOpenings = study.hasAttribute('data-layout-study');
   const fadeBeforeOpening = useOpenings ? parseFloat(getComputedStyle(study).getPropertyValue('--case-section-end')) : 0;
@@ -129,40 +131,57 @@ export function connectCaseReading(study, sendActive, sendOpening) {
   function jump(id) {
     if (!headings.has(id)) return;
     const hash = '#' + encodeURIComponent(id);
-    if (location.hash !== hash) history.pushState(history.state, '', hash);
+    if (location.hash !== hash) {
+      // A traversal between two chapters should restore the reading offset
+      // saved by the browser. A newly pasted fragment still goes to its label.
+      if (location.hash) {
+        const resume = {y: scrollY, width: innerWidth};
+        history.replaceState({...history.state, chapter: location.hash, resume}, '');
+      }
+      history.pushState({...history.state, chapter: hash, resume: null}, '', hash);
+    }
     scrollToChapter(id, reducedMotion.matches ? 'instant' : 'smooth', true);
   }
 
-  // A native fragment targets the sticky heading. After the browser restores
-  // its scroll position, align desktop links with the chapter's first block.
+  // Align new links with the first block. Leave a restored reading position
+  // alone on Back, Forward and reload even when the URL still has a hash.
   function restoreChapterLink() {
     if (!location.hash) return;
-    requestAnimationFrame(() => {
-      const id = location.hash.slice(1);
-      if (headings.has(id)) return scrollToChapter(id, 'instant');
-      const old = bookmarks[study.dataset.project]?.[id];
-      if (!old) return;
-      const [chapter, sub] = Array.isArray(old) ? old : [old];
-      const section = sections[chapter];
-      if (!section) return;
-      const target = sub && section.querySelectorAll('h3, h4')[sub - 1];
-      if (target) {
-        target.tabIndex = -1;
-        target.focus({preventScroll:true});
-        // In a single column the chapter label sits above its opening
-        // subheading. Keep both clear of the toolbar on old deep links.
-        const landing = target === starts[chapter - 1]?.landing
-          ? chapterTarget(section.dataset.chapterId) : target;
-        landing.scrollIntoView({block:'start', behavior:'instant'});
-        schedule();
-      } else {
-        const anchor = section.dataset.chapterId;
-        history.replaceState(history.state, '', '#' + anchor);
-        scrollToChapter(anchor, 'instant');
-      }
-    });
+    const id = location.hash.slice(1);
+    if (headings.has(id)) return scrollToChapter(id, 'instant');
+    const old = bookmarks[study.dataset.project]?.[id];
+    if (!old) return;
+    const [chapter, sub] = Array.isArray(old) ? old : [old];
+    const section = sections[chapter];
+    if (!section) return;
+    const target = sub && section.querySelectorAll('h3, h4')[sub - 1];
+    if (target) {
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      // In a single column the chapter label sits above its opening
+      // subheading. Keep both clear of the toolbar on old deep links.
+      const landing = target === starts[chapter - 1]?.landing
+        ? chapterTarget(section.dataset.chapterId) : target;
+      landing.scrollIntoView({block:'start', behavior:'instant'});
+      schedule();
+    } else {
+      const anchor = section.dataset.chapterId;
+      history.replaceState(history.state, '', '#' + anchor);
+      scrollToChapter(anchor, 'instant');
+    }
   }
   if (useOpenings) {
+    if (restoring && location.hash) {
+      // Mobile WebKit can restore the reader, then reapply the fragment
+      // between DOMContentLoaded and load. Undo only that second move.
+      document.addEventListener('DOMContentLoaded', () => {
+        const y = scrollY, hash = location.hash;
+        window.addEventListener('load', () => {
+          if (y > 0 && location.hash === hash && Math.abs(scrollY - y) > 1 && atChapterLink())
+            window.scrollTo({top:y, behavior:'instant'});
+        }, {once:true});
+      }, {once:true});
+    }
     study.addEventListener('click', event => {
       const link = event.target.closest('[data-chapter-heading] > a[href]');
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
@@ -170,8 +189,16 @@ export function connectCaseReading(study, sendActive, sendOpening) {
       event.preventDefault();
       jump(link.hash.slice(1));
     });
-    window.addEventListener('pageshow', restoreChapterLink);
-    window.addEventListener('hashchange', restoreChapterLink);
+    window.addEventListener('hashchange', () => {
+      if (history.state?.chapter !== location.hash) {
+        requestAnimationFrame(restoreChapterLink);
+        return;
+      }
+      // Chrome on mobile can focus the heading again during a traversal.
+      const saved = history.state.resume;
+      if (saved?.width === innerWidth && atChapterLink())
+        window.scrollTo({top:saved.y, behavior:'instant'});
+    });
   }
 
   // Also sample scrollbar jumps that land between two observer targets.
@@ -183,5 +210,10 @@ export function connectCaseReading(study, sendActive, sendOpening) {
   sizes.observe(bar);
   for (const section of sections) sizes.observe(section);
   fit();
-  return {jump, publish: () => sendActive(active), get opening() { return revealedOpening; }};
+  return {
+    jump,
+    openLink() { if (!restoring) restoreChapterLink(); },
+    publish: () => sendActive(active),
+    get opening() { return revealedOpening; }
+  };
 }

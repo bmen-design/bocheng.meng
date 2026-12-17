@@ -23,10 +23,11 @@ from shell import SHELL_STYLES, render_topbar
 MOUNTS = {
     "editions-map": WORKSPACE / "editions-map",
 }
-SITE_ASSETS = {"home-route.js", "case.css", "shell.css", "case-hero.js",
-               "case-gallery.css", "layout-map-type.css", "study-stack.css", "study-stack.js", "study-diagrams.css",
+HOME_ROUTE = (HERE / "home-route.js").read_text()
+SITE_ASSETS = {"case.css", "shell.css", "case-hero.js",
+               "case-gallery.css", "layout-map-type.css", "study-stack.css", "study-diagrams.css",
                "case-layers.js", "case-map-input.js", "case-map-runtime.js",
-               "case-reading.js", "reading-camera.js", "reading-surface.js"}
+               "reading-camera.js", "reading-surface.js"}
 # Only publish the artwork layers referenced by the case reader.
 SITE_ASSETS.add("masks/banner-cut.png")
 SITE_ASSETS.update(f"masks/{name}.svg" for name in
@@ -189,6 +190,12 @@ def project_index():
             navigation = {key: {"title": title, "key": title.lower().replace(" ", "-")}
                            for key, title in (("direction", direction), ("skill", second))}
             projects[slug] = {"slug": slug, "title": first.split(" · `")[0], "navigation": navigation}
+    # Reserve each count on the first paint, before the map module loads.
+    for project in projects.values():
+        path = project["navigation"]
+        path["counts"] = [len(set(directions.values())),
+                          list(directions.values()).count(path["direction"]["title"]),
+                          sum(p["navigation"]["skill"] == path["skill"] for p in projects.values())]
     return projects
 
 
@@ -198,14 +205,23 @@ def catalogue():
 
 
 def render_home():
+    paths = {}
+    for project in catalogue().values():
+        nav = project["navigation"]
+        direction, skill = nav["direction"], nav["skill"]
+        branch = paths.setdefault(direction["key"], {**direction, "count": nav["counts"][1], "skills": {}})
+        branch["skills"][skill["key"]] = {**skill, "count": nav["counts"][2]}
     return f"""<!doctype html>
 <html lang="en" class="t-jffJHW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bocheng Meng · Portfolio</title>
 <link rel="icon" href="/m-style/favicon.ico">
 {SHELL_STYLES}
-<script type="module" src="/site/home-route.js"></script></head>
-<body class="home-page"><div id="__next">{render_topbar()}
+</head>
+<body class="home-page"><div id="__next">{render_topbar(paths=paths)}
+<script>(() => {{
+{HOME_ROUTE}
+}})();</script>
 <main><iframe class="home-network" src="/editions-map/index.html"
               data-project-pages="{escape(json.dumps(PROJECT_PAGES))}"
               title="Bocheng Meng’s interactive portfolio map"></iframe>

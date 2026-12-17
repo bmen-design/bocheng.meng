@@ -113,6 +113,22 @@ chapters.forEach((copy, index) => {
   copy.parentElement.previousElementSibling.style.setProperty('--study-row', row);
 });
 setLayout();
+// Resolve bookmarks without waiting for the map modules, images or page load.
+study.reading = connectCaseReading(study, active => {
+  backdrop.dataset.readingChapter = active;
+  backdrop.contentWindow?.postMessage({type: 'case-map:context', active}, location.origin);
+}, opening => backdrop.caseMapRuntime?.setOpening(opening));
+// On a cold visit the web font can add a line to the title or to Info.
+// Use the final metrics for both columns before exposing either one.
+function present() {
+  measure();
+  document.documentElement.removeAttribute('data-fitting');
+  if (location.hash) {
+    study.reading.openLink();
+    updateStack();
+  }
+}
+document.fonts.load('400 1em areal').then(present, present);
 desktop.addEventListener('change', setLayout);
 const sizes = new ResizeObserver(measure);
 for (const element of [avatar, title, info, ...headings]) sizes.observe(element);
