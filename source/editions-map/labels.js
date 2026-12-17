@@ -85,7 +85,7 @@ function easeAttachment(entry,node,box,dt) {
   if (old.side!==box.side || old.alignment!==box.alignment || old.gap!==box.gap || entry.shape!==node.shape) {
     const dx=old.x-(entry.photoShift?.x ?? 0)-(mark.x+mark.w/2) - (box.x-node.x);
     const dy=old.y-(entry.clearanceY ?? 0)-(entry.photoShift?.y ?? 0)-(mark.y+mark.h/2) - (box.y-node.y);
-    entry.slide={dx,dy,elapsed:0,duration:clamp(.22+Math.hypot(dx,dy)*.0017,.26,.55)};
+    entry.slide={dx,dy,elapsed:0,duration:clamp(.28+Math.hypot(dx,dy)*.0021,.32,.68)};
   }
   const slide=entry.slide;
   if (!slide) return;
@@ -299,7 +299,7 @@ function separateCaptions(rows,height,dt,pivot=null,immediate=false) {
       shift=Math.abs(above-old) < Math.abs(below-old) ? above : below;
     }
     const target=clamp(shift, -18, 18);
-    const dy=immediate || entry.alpha<.12 ? target : old+clamp(target-old,-dt*240,dt*240);
+    const dy=immediate || entry.alpha<.12 ? target : old+clamp(target-old,-dt*190,dt*190);
     const y=dy ? fitAtEdge(rect.y+dy,rect.h,row.node.y,height) : rect.y;
     entry.clearanceY=y-rect.y;
     rect.y=y;
@@ -376,7 +376,7 @@ function clearCaptions(rows,width,height,dt,previewId,reduced) {
     }
     // Move only the clearance offset, never delay the underlying branch.
     const distance=Math.hypot(dx-old.x,dy-old.y);
-    const follow=reduced || distance<.1 ? 1 : Math.min(1-Math.exp(-dt*16),dt*320/distance);
+    const follow=reduced || distance<.1 ? 1 : Math.min(1-Math.exp(-dt*13),dt*250/distance);
     rect.x=fitAtEdge(x+old.x+(dx-old.x)*follow,rect.w,row.node.x,width);
     rect.y=fitAtEdge(y+old.y+(dy-old.y)*follow,rect.h,row.node.y,height);
     entry.photoShift=rect.x===x && rect.y===y ? null : {x:rect.x-x,y:rect.y-y};
@@ -592,7 +592,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
       const pointed = pointerInput && label.interactive && label.hovered && (photoTitle || inputMethod()!=='touch');
       const mode = pointed || label.ambient ? 'title' : emphasized ? 'focused' : 'section';
       if ((entry.wrap.dataset.fullsize==='title') !== (mode==='title'))
-        nextObstructionCheck=Math.max(nextObstructionCheck,now+240);
+        nextObstructionCheck=Math.max(nextObstructionCheck,now+290);
       if (entry.pointerBox && (resizeSettlesAt!==Infinity || !pointed)) clearPointerBox(entry);
       entry.wrap.dataset.fullsize = mode;
       entry.wrap.toggleAttribute('data-emphasized',emphasized);
@@ -638,7 +638,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     rows.sort((a,b) => a.node.id.localeCompare(b.node.id));
     if (current!==lastGroup || previewId!==lastPreview) {
       // Give the camera time to reach the positions used for the first fit.
-      nextObstructionCheck=now+(current!==lastGroup ? 680 : 420);
+      nextObstructionCheck=now+(current!==lastGroup ? 850 : 420);
       movingUntil=nextObstructionCheck;
       lastGroup=current; lastPreview=previewId;
     }

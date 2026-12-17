@@ -124,6 +124,11 @@ def check_layout(page, slug, project_id):
             check([...document.fonts].some(f => f.family === family && f.status === 'loaded'), family);
         const plate = 'figure, .study-pair, .soundwalk-feature';
         const factRule = getComputedStyle(document.querySelector('.study-facts > div')).borderBottom;
+        const facts = rect(document.querySelector('.study-facts'));
+        for (const value of all('.study-facts dd')) {
+            check(near(rect(value).left, facts.left + facts.width / 2)
+                && getComputedStyle(value).textAlign === 'start', 'Info value alignment');
+        }
         const summary = document.querySelector('.study-info p');
         const infoLabel = document.querySelector('[data-info-label]');
         check(near(gap(infoLabel, summary), 10) && getComputedStyle(infoLabel).borderBottomColor === 'rgb(224, 219, 218)',
@@ -203,12 +208,14 @@ def check_short_rail(page):
                 first.scrollIntoView({behavior: 'instant', block: 'start'});
                 await settle();
                 const label = rail.querySelector('[data-chapter-heading]').getBoundingClientRect();
+                const current = rail.querySelector('a[aria-current="location"]');
                 const firstTop = first.getBoundingClientRect().top;
                 const title = document.querySelector('h1').getBoundingClientRect();
                 const toolbar = document.querySelector('.owner-account img').getBoundingClientRect();
                 return [title.top >= toolbar.bottom, label.top >= title.bottom, firstTop < innerHeight,
                     Math.abs(firstTop - label.bottom - 10) <= 1,
-                    !!rail.querySelector('a[aria-current="location"]')];
+                    !!current && Math.abs(parseFloat(getComputedStyle(current, '::before').left)
+                        - label.width / 2) < 1];
             }""")
             assert all(result), ("short rail", width, height, result)
     finally:

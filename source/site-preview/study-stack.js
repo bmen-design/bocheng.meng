@@ -6,9 +6,88 @@ const title = study.querySelector('h1');
 const backdrop = study.querySelector('[data-case-backdrop]');
 const info = study.querySelector('.study-info');
 const facts = info.querySelector('.study-facts');
+// Short forms are local to the rail. Keep the full credits, headings and
+// chapter links in the document, and show the longest wording that fits.
+const shortForms = new Map([
+  ['UI lead, three-person team', ['UI lead, team of 3', 'UI lead']],
+  ['Sole UI and data visualisation designer', ['Solo UI & data visualisation', 'Solo UI & data viz', 'UI & data viz']],
+  ['Web UI and component designer', ['Web UI & components', 'UI & components', 'Web UI']],
+  ['Scientific illustration lead, N/A Design', ['Sci. illustration lead, N/A Design', 'Illus. lead, N/A Design', 'Illustration lead']],
+  ['Independent exhibition concept', ['Exhibition concept', 'Exhibit concept']],
+  ['Sole product and interaction designer', ['Solo product & interaction', 'Solo product & IxD', 'Product & IxD']],
+  ['Self-initiated museum concept', ['Museum concept', 'Self-initiated']],
+  ['Academic project', ['Course project']],
+  ['Independent study', ['Indep. study']],
+  ['Sole book designer', ['Book design']],
+  ['Sole identity, wayfinding and web designer', ['Solo identity, wayfinding & web', 'Identity, signage & web', 'Brand, signs & web', 'Brand & web']],
+  ['Self-initiated publication', ['Self-initiated zine', 'Self-initiated']],
+  ['Sole editorial designer', ['Solo editorial']],
+  ['Sole identity and type designer', ['Solo identity & type', 'Identity & type']],
+  ['Figma, Illustrator, InDesign', ['Figma, Ai, InDesign', 'Figma, Ai, Id']],
+  ['Illustrator, Premiere Pro, Blender', ['Illustrator, Pr, Blender', 'Ai, Pr, Blender']],
+  ['Illustrator, Figma, Photoshop', ['Illustrator, Figma, Ps', 'Ai, Figma, Ps']],
+  ['InDesign, Illustrator, Photoshop', ['InDesign, Illustrator, Ps', 'InDesign, Ai, Ps']],
+  ['Illustrator, Photoshop', ['Illustrator, Ps']],
+  ['Study Stages', ['Stages']],
+  ['Core Workflows', ['Workflows']],
+  ['Visual System', ['Visuals']],
+  ['Testing & Handoff', ['Test/Handoff', 'Testing']],
+  ['Platform Structure', ['Structure']],
+  ['Review Analysis', ['Analysis']],
+  ['Chart System', ['Charts']],
+  ['Figma Canvas', ['Figma']],
+  ['Color & Type', ['Color/type']],
+  ['Illustration', ['Illus.']],
+  ['Sound Sketches & p5.js', ['Sound Sketches', 'Sound & p5']],
+  ['Street Graphics', ['Street Gfx']],
+  ['Urban Soundwalk', ['Soundwalk']],
+  ['Closed Loop & Identity', ['Loop & Identity', 'Identity']],
+  ['Modular Suitcase', ['Suitcase']],
+  ['Transparent Smart Panel', ['Smart Panel']],
+  ['Aperture & Pictograms', ['Aperture & Icons', 'Pictograms']],
+  ['Optotypes & Cobalt', ['Type & Cobalt', 'Optotypes']],
+  ['Print & Hardware', ['Print & HW']],
+  ['Website & Wayfinding', ['Web & Wayfinding', 'Web & Signs']],
+  ['Crew & Callsigns', ['Callsigns']],
+  ['Liftoff & Ascent', ['Liftoff']],
+  ['Receding Earth', ['Earth']],
+  ['Landing & Solo Orbit', ['Landing & Orbit', 'Landing']],
+  ['L → D → T → X', ['L→D→T→X']],
+  ['Studio & Stage', ['Studio/Stage', 'Stage']],
+  ['Posters & Tickets', ['Posters/Tickets', 'Posters']],
+  ['Studio Variations', ['Variations']],
+  ['Paper Grain & Room Tone', ['Grain & Room Tone', 'Room Tone']]
+]);
+function variants(elements) {
+  return [...elements].filter(el => shortForms.has(el.textContent))
+    .map(el => ({el, original: el.textContent, contents: [...el.childNodes]}));
+}
+const credits = variants(facts.querySelectorAll('dd'));
+const ruler = document.createElement('canvas').getContext('2d');
+function fitText(labels, width) {
+  if (!labels.length || !ruler) return;
+  const css = getComputedStyle(labels[0].el);
+  ruler.font = css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily;
+  for (const {el, original, contents} of labels) {
+    const options = [original, ...shortForms.get(original)];
+    const value = options.find(text => ruler.measureText(text).width <= width - 1) ?? options.at(-1);
+    if (el.textContent === value) continue;
+    const control = el.closest('a, dd');
+    if (value === original) {
+      el.replaceChildren(...contents);
+      el.removeAttribute('title');
+      control?.removeAttribute('aria-label');
+    } else {
+      el.title = original;
+      el.textContent = value;
+      control?.setAttribute('aria-label', original);
+    }
+  }
+}
 const chapters = [...study.querySelectorAll('.study-chapter-copy')];
 const headings = chapters.map(copy => copy.querySelector('h2'));
 const runs = headings.map(heading => heading.firstElementChild);
+const chapterLabels = variants(runs);
 const links = headings.map(heading => {
   const link = document.createElement('a');
   link.href = '#' + heading.id;
@@ -44,6 +123,9 @@ function schedule() {
 }
 
 function measure() {
+  const half = facts.getBoundingClientRect().width / 2;
+  fitText(credits, half);
+  fitText(chapterLabels, desktop.matches ? half - 15 : Infinity);
   if (!desktop.matches) return;
   // WebKit may still be moving the fixed header while the viewport resizes.
   // Measure inside the header so a transient shift cannot move the chapter rail.
@@ -53,7 +135,6 @@ function measure() {
   const style = getComputedStyle(study);
   const titleGap = parseFloat(style.getPropertyValue('--study-title-gap'));
   const rowGap = parseFloat(style.getPropertyValue('--study-row-gap'));
-  const infoGap = parseFloat(style.getPropertyValue('--study-info-gap'));
   const {height: infoHeight, width: railWidth, top: infoTop} = info.getBoundingClientRect();
   study.style.setProperty('--study-rail-width', railWidth + 'px');
   const summaryTop = info.querySelector('.c-gBwTof').getBoundingClientRect().top;
@@ -72,10 +153,9 @@ function measure() {
   const room = height - pin - titleHeight - readingHeight;
   const datesHeight = lastRow.bottom - facts.lastElementChild.previousElementSibling.getBoundingClientRect().top;
   const visibleInfo = [infoHeight, facts.getBoundingClientRect().height, datesHeight]
-    .find(size => size + infoGap + 8 <= room) ?? 0;
-  const gap = visibleInfo ? infoGap : rowGap;
-  titleBottom = pin + titleHeight + Math.max(8, Math.min(titleGap, room - visibleInfo - gap));
-  let top = titleBottom + visibleInfo + gap;
+    .find(size => size + rowGap + 8 <= room) ?? 0;
+  titleBottom = pin + titleHeight + Math.max(8, Math.min(titleGap, room - visibleInfo - rowGap));
+  let top = titleBottom + visibleInfo + rowGap;
   info.style.setProperty('--info-pin', titleBottom + visibleInfo - infoHeight + 'px');
   chapters.forEach((copy, index) => {
     const section = copy.parentElement;

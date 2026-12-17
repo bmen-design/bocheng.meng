@@ -22,6 +22,7 @@ export function createCamera(homeNavigation=false) {
   let yaw=0,pitch=0,targetYaw=0,targetPitch=0,lookYaw=0,lookPitch=0,pointerYaw=0,pointerPitch=0;
   let quiet=0,idlePhase=0,focusedIdleSpeed=0,hovered=false,grabbed=false,reduced=false;
   let focus=0,initialized=false,view=rotation(0,0),rest=view;
+  let frameInterval=1/60;
   let displayedFan=null,orbitFan=null;
   const eyeTarget={x:0,y:0,z:0};
   let destination;
@@ -155,7 +156,11 @@ export function createCamera(homeNavigation=false) {
     if (displayedFan!==fanId) orbitFan=null;
     displayedFan=fanId;
     if (grabbed) return;
-    const t=reduced?1:1-Math.exp(-dt*7.5);
+    // Follow the display cadence, but don't catch up a missed frame in one
+    // large camera step. Keep each label and its mark on the same projection.
+    frameInterval=mix(frameInterval,dt,.15);
+    dt=Math.min(dt,frameInterval);
+    const t=reduced?1:1-Math.exp(-dt*6.2);
     quiet=Math.max(0,quiet-dt);
     focus=mix(focus,focusPoint?1:0,t);
     // A project embed keeps its label selected while the camera drifts around it.
@@ -190,7 +195,8 @@ export function createCamera(homeNavigation=false) {
     // Rotation is already eased above. A second spring on the phone's
     // safety frame would let a direction slide offscreen during a swipe.
     const followOverview=!focusPoint && framePoints.length && focus<.002 && manualZoom===0;
-    const settleRate=10;
+    // The labels travel with their marks, including the long flight home.
+    const settleRate=8;
     function travel(key,from,to,rate=settleRate) {
       if (reduced || followOverview) { velocity[key]=0;return to; }
       const decay=Math.exp(-rate*dt), delta=from-to, term=velocity[key]+rate*delta;

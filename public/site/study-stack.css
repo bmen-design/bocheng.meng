@@ -49,7 +49,9 @@
     min-block-size: var(--study-row-height);
     margin-block-end: 0;
     padding-block: 0;
-    padding-inline-end: 13px;
+    /* Reserve the same second column as the Info values, including on hover. */
+    padding-inline-end: calc(50% + 5px);
+    text-wrap: balance;
     align-items: center;
   }
   /* The whole ruled row, including the slash, is one target. */
@@ -64,7 +66,7 @@
   [data-study-stack] [data-chapter-heading] a:is([aria-current], :hover, :focus-visible)::before {
     content: "";
     position: absolute;
-    inset-inline-end: 4px;
+    inset-inline-start: 50%;
     inset-block-start: 50%;
     transform: translateY(-50%);
     width: 5px;

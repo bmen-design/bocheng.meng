@@ -49,10 +49,10 @@
 }
 .map-label {
   transition-property: font-size, line-height, color;
-  transition-duration: 170ms;
+  transition-duration: 210ms;
   transition-timing-function: var(--label-ease);
 }
-.map-label[data-fullsize="title"] { transition-duration: 210ms }
+.map-label[data-fullsize="title"] { transition-duration: 260ms }
 .map-label[data-green] { --label-accent: #49F190 }
 .map-label[data-pointed] { color: #342c2a }
 .map-label[data-pointed] .map-label-button::before {
