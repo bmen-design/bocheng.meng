@@ -123,12 +123,10 @@ study.reading = connectCaseReading(study, active => {
 function present() {
   measure();
   document.documentElement.removeAttribute('data-fitting');
-  if (location.hash) {
-    study.reading.openLink();
-    updateStack();
-  }
+  study.reading.placeReader();
+  updateStack();
 }
-document.fonts.load('400 1em areal').then(present, present);
+Promise.allSettled([document.fonts.load('400 1em areal'), study.reading.positioned]).then(present);
 desktop.addEventListener('change', setLayout);
 const sizes = new ResizeObserver(measure);
 for (const element of [avatar, title, info, ...headings]) sizes.observe(element);

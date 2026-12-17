@@ -167,6 +167,12 @@
   // the trail, a chapter jump and opening the CV keep their normal behaviour.
   function openPage(url) {
     if (leaving) return;
+    // Keep the offset on this entry only. WebKit sometimes restores a
+    // chapter fragment instead of the position at which it was left.
+    if (toolbar) {
+      const returnPoint = {y: scrollY, width: innerWidth};
+      history.replaceState({...history.state, returnPoint}, '');
+    }
     if (reduced.matches) return location.assign(url);
     leaving = true;
     const opacity = glass.isConnected ? Number(getComputedStyle(glass).opacity) : 0;
@@ -185,7 +191,7 @@
     function follow(event) {
       const link = event.target.closest('a[href]');
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
-          event.ctrlKey || event.shiftKey || event.altKey || reduced.matches ||
+          event.ctrlKey || event.shiftKey || event.altKey ||
           link.target === '_blank' || link.origin !== location.origin) return;
       event.preventDefault();
       openPage(link.href);
@@ -211,7 +217,13 @@
     });
   }
   window.addEventListener('pagehide', clear);
-  window.addEventListener('pageshow', event => { if (event.persisted) enter(); });
+  window.addEventListener('pageshow', event => {
+    if (history.state?.returnPoint) {
+      const {returnPoint, ...state} = history.state;
+      history.replaceState(state, '');
+    }
+    if (event.persisted) enter();
+  });
   window.addEventListener('popstate', () => { if (leaving) clear(); });
   enter();
 })();
@@ -316,6 +328,20 @@ function connectCaseReading(study, sendActive, sendOpening) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const navigation = performance.getEntriesByType('navigation')[0];
   const restoring = ['back_forward', 'reload'].includes(navigation?.type);
+  const saved = navigation?.type === 'back_forward' && history.state?.returnPoint;
+  const returnY = saved?.width === innerWidth ? saved.y : null;
+  // WebKit can paint the top of a streamed article for one frame before
+  // applying the history offset. Let the browser place the viewport first.
+  const positioned = new Promise(resolve => {
+    if (!restoring || returnY !== null || scrollY || document.readyState === 'complete') return resolve();
+    const ready = () => {
+      window.removeEventListener('scroll', ready);
+      window.removeEventListener('pageshow', ready);
+      resolve();
+    };
+    window.addEventListener('scroll', ready, {passive:true});
+    window.addEventListener('pageshow', ready);
+  });
   const last = sections.at(-1).dataset.chapterId;
   const useOpenings = study.hasAttribute('data-layout-study');
   const fadeBeforeOpening = useOpenings ? parseFloat(getComputedStyle(study).getPropertyValue('--case-section-end')) : 0;
@@ -468,10 +494,22 @@ function connectCaseReading(study, sendActive, sendOpening) {
       // Mobile WebKit can restore the reader, then reapply the fragment
       // between DOMContentLoaded and load. Undo only that second move.
       document.addEventListener('DOMContentLoaded', () => {
-        const y = scrollY, hash = location.hash;
+        const hash = location.hash;
+        // Once the article is visible the reader may have scrolled further
+        // while deferred scripts or the embedded maps were still loading.
+        let y = document.documentElement.hasAttribute('data-fitting') ? returnY ?? scrollY : scrollY;
+        if (returnY === null && !y) return;
+        function keepOffset() {
+          if (location.hash !== hash || Math.abs(scrollY - y) <= 1) return;
+          if (atChapterLink()) window.scrollTo({top:y, behavior:'instant'});
+          else y = scrollY;
+        }
+        // A slow iframe can leave several frames between the native fragment
+        // scroll and load. Correct the fragment in that same scroll frame.
+        window.addEventListener('scroll', keepOffset, {passive:true});
         window.addEventListener('load', () => {
-          if (y > 0 && location.hash === hash && Math.abs(scrollY - y) > 1 && atChapterLink())
-            window.scrollTo({top:y, behavior:'instant'});
+          keepOffset();
+          window.removeEventListener('scroll', keepOffset);
         }, {once:true});
       }, {once:true});
     }
@@ -504,8 +542,13 @@ function connectCaseReading(study, sendActive, sendOpening) {
   for (const section of sections) sizes.observe(section);
   fit();
   return {
-    jump,
-    openLink() { if (!restoring) restoreChapterLink(); },
+    jump, positioned,
+    placeReader() {
+      // Restoring before the font fits lets scroll anchoring shift a
+      // deep chapter by a line when a paragraph above it loses a row.
+      if (returnY !== null) window.scrollTo({top: returnY, behavior:'instant'});
+      else if (!restoring) restoreChapterLink();
+    },
     publish: () => sendActive(active),
     get opening() { return revealedOpening; }
   };
@@ -636,12 +679,10 @@ study.reading = connectCaseReading(study, active => {
 function present() {
   measure();
   document.documentElement.removeAttribute('data-fitting');
-  if (location.hash) {
-    study.reading.openLink();
-    updateStack();
-  }
+  study.reading.placeReader();
+  updateStack();
 }
-document.fonts.load('400 1em areal').then(present, present);
+Promise.allSettled([document.fonts.load('400 1em areal'), study.reading.positioned]).then(present);
 desktop.addEventListener('change', setLayout);
 const sizes = new ResizeObserver(measure);
 for (const element of [avatar, title, info, ...headings]) sizes.observe(element);

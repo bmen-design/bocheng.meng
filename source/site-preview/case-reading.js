@@ -23,6 +23,20 @@ function connectCaseReading(study, sendActive, sendOpening) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const navigation = performance.getEntriesByType('navigation')[0];
   const restoring = ['back_forward', 'reload'].includes(navigation?.type);
+  const saved = navigation?.type === 'back_forward' && history.state?.returnPoint;
+  const returnY = saved?.width === innerWidth ? saved.y : null;
+  // WebKit can paint the top of a streamed article for one frame before
+  // applying the history offset. Let the browser place the viewport first.
+  const positioned = new Promise(resolve => {
+    if (!restoring || returnY !== null || scrollY || document.readyState === 'complete') return resolve();
+    const ready = () => {
+      window.removeEventListener('scroll', ready);
+      window.removeEventListener('pageshow', ready);
+      resolve();
+    };
+    window.addEventListener('scroll', ready, {passive:true});
+    window.addEventListener('pageshow', ready);
+  });
   const last = sections.at(-1).dataset.chapterId;
   const useOpenings = study.hasAttribute('data-layout-study');
   const fadeBeforeOpening = useOpenings ? parseFloat(getComputedStyle(study).getPropertyValue('--case-section-end')) : 0;
@@ -175,10 +189,22 @@ function connectCaseReading(study, sendActive, sendOpening) {
       // Mobile WebKit can restore the reader, then reapply the fragment
       // between DOMContentLoaded and load. Undo only that second move.
       document.addEventListener('DOMContentLoaded', () => {
-        const y = scrollY, hash = location.hash;
+        const hash = location.hash;
+        // Once the article is visible the reader may have scrolled further
+        // while deferred scripts or the embedded maps were still loading.
+        let y = document.documentElement.hasAttribute('data-fitting') ? returnY ?? scrollY : scrollY;
+        if (returnY === null && !y) return;
+        function keepOffset() {
+          if (location.hash !== hash || Math.abs(scrollY - y) <= 1) return;
+          if (atChapterLink()) window.scrollTo({top:y, behavior:'instant'});
+          else y = scrollY;
+        }
+        // A slow iframe can leave several frames between the native fragment
+        // scroll and load. Correct the fragment in that same scroll frame.
+        window.addEventListener('scroll', keepOffset, {passive:true});
         window.addEventListener('load', () => {
-          if (y > 0 && location.hash === hash && Math.abs(scrollY - y) > 1 && atChapterLink())
-            window.scrollTo({top:y, behavior:'instant'});
+          keepOffset();
+          window.removeEventListener('scroll', keepOffset);
         }, {once:true});
       }, {once:true});
     }
@@ -211,8 +237,13 @@ function connectCaseReading(study, sendActive, sendOpening) {
   for (const section of sections) sizes.observe(section);
   fit();
   return {
-    jump,
-    openLink() { if (!restoring) restoreChapterLink(); },
+    jump, positioned,
+    placeReader() {
+      // Restoring before the font fits lets scroll anchoring shift a
+      // deep chapter by a line when a paragraph above it loses a row.
+      if (returnY !== null) window.scrollTo({top: returnY, behavior:'instant'});
+      else if (!restoring) restoreChapterLink();
+    },
     publish: () => sendActive(active),
     get opening() { return revealedOpening; }
   };

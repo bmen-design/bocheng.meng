@@ -30,7 +30,7 @@ def track_entrance(page):
                 const top = el => el.getBoundingClientRect().top + scrollY;
                 frames.push([hero.clientHeight, top(title), top(info), top(plate),
                              trail.scrollWidth - trail.clientWidth - trail.scrollLeft,
-                             trail.querySelectorAll('sup').length]);
+                             trail.querySelectorAll('sup').length, scrollY]);
             }
             requestAnimationFrame(sample);
         };
@@ -343,6 +343,7 @@ def check_navigation_motion(browser, base, width):
     page = browser.new_page(viewport={"width": width, "height": 850},
                             is_mobile=width <= 840, has_touch=width <= 840,
                             reduced_motion="no-preference")
+    track_entrance(page)
     page.add_init_script("""(() => {
         if (self !== top) return;
         window.glassShown = false;
@@ -354,21 +355,25 @@ def check_navigation_motion(browser, base, width):
         });
         observer.observe(document, {subtree:true, childList:true});
     })()""")
-    chapter = PROJECTS["novoprotein-web"]["sections"][0]["id"]
+    # Include the long desktop article, where reflow well above the viewport
+    # can otherwise displace an apparently stable chapter after its font loads.
+    chapter = PROJECTS["novoprotein-web"]["sections"][0 if width <= 840 else -1]["id"]
     page.goto(urljoin(base, f"work/novoprotein-web/?via=web-design#{chapter}"))
-    page.wait_for_function("window.glassShown && !document.querySelector('.page-glass')")
+    page.wait_for_function("window.glassShown && !document.querySelector('.page-glass, html[data-fitting]')")
     page.wait_for_function("scrollY > 0")
     start = page.evaluate("scrollY")
     page.evaluate("scrollBy(0, 368)")
     page.wait_for_function("offset => scrollY > offset + 360", arg=start)
     position = page.evaluate("scrollY")
+    page.evaluate("window.entranceFrames.length = 0")
     page.locator(".owner-account").click()
     page.wait_for_url(base)
     page.wait_for_function("window.glassShown && !document.querySelector('.page-glass')")
     page.go_back()
     page.wait_for_function("document.querySelector('html[data-from-map]') && !document.querySelector('.page-glass')")
-    restored = page.evaluate("scrollY")
-    assert abs(restored - position) <= 1, (width, "chapter reset on return", position, restored)
+    page.wait_for_function("window.entranceFrames.length >= 2")
+    restored = page.evaluate("entranceFrames.map(row => row.at(-1))")
+    assert all(abs(y - position) <= 1 for y in restored), (width, "chapter reset on return", position, restored)
     page.close()
     print(f"Chrome {width}px passed animated navigation and chapter history.", flush=True)
 
