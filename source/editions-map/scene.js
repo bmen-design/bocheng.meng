@@ -2,7 +2,7 @@ import {createCamera} from './camera.js?v=0521df9e';
 import {CanvasRenderer, createRenderer} from './vendor/graph-renderer.js?v=5a5cfb36';
 import {flowerOffset,skillTurn,createPetalClearance} from './flower-layout.js?v=fdb1922a';
 import {createStemBrush} from './stem-brush.js';
-import {stemFadeEnd, stemOpacity, stemVisibilityThreshold} from './stem-opacity.js?v=895cae70';
+import {stemFadeEnd, stemOpacity} from './stem-opacity.js?v=2aff7094';
 
 const NODE_STRIDE = 16;
 const EDGE_STRIDE = 20;
@@ -715,7 +715,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
         // Register the very same clipped segment, including links to skills
         // outside the current direction. A collapsing fan no longer takes input.
         if (from && to?.kind==='project' && to.interactive && to.opacity>=.12 &&
-            Math.max(source[j+11],source[j+15])>stemVisibilityThreshold) {
+            Math.max(source[j+11],source[j+15])>.005) {
           skillWires.add(from.workId ?? from.id,to.id,[a,b],'skill-wire');
         }
         // Keep the last quarter at full strength on straight links too.

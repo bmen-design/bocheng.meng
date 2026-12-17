@@ -1,7 +1,7 @@
 import {portfolio, projectEntrance} from './data/portfolio.js?v=5b816da1';
-import {createGraph} from './graph-engine.js?v=ab9910f6';
+import {createGraph} from './graph-engine.js?v=04433c5a';
 import {createLabels} from './labels.js?v=dfa7d430';
-import {createScene} from './scene.js?v=1903abb3';
+import {createScene} from './scene.js?v=0fb44d33';
 import {createBranchMotion} from './branch-motion.js?v=5aea89ea';
 
 const host = document.querySelector('main');

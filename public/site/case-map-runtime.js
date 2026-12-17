@@ -1,7 +1,7 @@
-import {bounds, fitOpening} from './reading-surface.js?v=e227fa10b7';
+import {bounds, fitOpening} from './reading-surface.js?v=acda00561a';
 import {restingBranchBlue, restingBranchGreen, activeBranchBlue, activeBranchGreen} from '../editions-map/branch-colours.js?v=72d2189d';
 import {createBranchMotion, createScrollFollow} from '../editions-map/branch-motion.js?v=5aea89ea';
-import {liftStemOpacity, stemOpacity} from '../editions-map/stem-opacity.js?v=895cae70';
+import {stemOpacity} from '../editions-map/stem-opacity.js?v=2aff7094';
 
 // Only the standalone chapter map's animation loop imports this scheduler.
 // Preserve its next callback while an opaque section covers the shared iframe.
@@ -317,7 +317,6 @@ function shapeChapters(scene, hubId, chapters, activeId) {
     endpoints.push({angle:Math.atan2(tip.y-hub.y,tip.x-hub.x),unfoldDelay:tip.unfoldDelay});
   }
   if (endpoints.length) shapeBranches(scene,hub,endpoints);
-  liftStemOpacity(scene);
 }
 
 document.addEventListener('visibilitychange', synchronize);
