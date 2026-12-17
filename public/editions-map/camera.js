@@ -40,9 +40,10 @@ export function createCamera(homeNavigation=false) {
   }
   function world(x,y,z) { const scale=1-z/focal;return {x:(x-cx)*scale,y:(y-cy)*scale,z}; }
   function fitOverview(points,basis) {
-    // Only mapped marks constrain the phone overview.
-    // Keep the origin centred unless a core mark needs the camera to move.
-    const roomX=Math.max(1,cx-20)/focal, roomY=Math.max(1,cy-16)/focal;
+    // Use the width up to the label inset on a portrait phone. Only the
+    // mapped marks constrain the overview. Outer petals can cross the edge.
+    const portrait=homeNavigation && cy>cx;
+    const roomX=Math.max(1,cx-(portrait ? 8 : 20))/focal, roomY=Math.max(1,cy-16)/focal;
     let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity,nearest=-Infinity;
     for (const point of points) {
       const p=rotate(point.x,point.y,point.z,basis);
@@ -53,9 +54,12 @@ export function createCamera(homeNavigation=false) {
     }
     // Account for the perspective depth of each mark while finding the
     // shortest distance that can contain the core on both axes.
-    const fit=Math.max(focal,nearest+nearFraction*focal+1,(right-left)/(2*roomX),(bottom-top)/(2*roomY));
+    const fit=Math.max(portrait ? .98*focal : focal,nearest+nearFraction*focal+1,(right-left)/(2*roomX),(bottom-top)/(2*roomY));
     const x=clamp(0,right-fit*roomX,left+fit*roomX);
-    const y=clamp(0,bottom-fit*roomY,top+fit*roomY);
+    // Balance the map below the floating controls, even when perspective
+    // changes the camera distance. Keep the offset in screen pixels.
+    const inset=portrait ? Math.min(28,cy*.08) : 0;
+    const y=clamp(-inset*fit/focal,bottom-fit*roomY,top+fit*roomY);
     return {target:unrotate(x,y,0,basis),distance:fit*Math.exp(-manualZoom)};
   }
   // Measure the second step at the selected tag's depth. A fixed world-space

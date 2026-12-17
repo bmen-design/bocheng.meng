@@ -1,7 +1,7 @@
-import {portfolio, projectEntrance} from './data/portfolio.js?v=5b816da1';
-import {createGraph} from './graph-engine.js?v=04433c5a';
-import {createLabels} from './labels.js?v=dfa7d430';
-import {createScene} from './scene.js?v=0fb44d33';
+import {portfolio, projectEntrance, routeKey} from './data/portfolio.js?v=5b816da1';
+import {createGraph} from './graph-engine.js?v=a1c2b9dd';
+import {createLabels} from './labels.js?v=88561d28';
+import {createScene} from './scene.js?v=7afe12fc';
 import {createBranchMotion} from './branch-motion.js?v=5aea89ea';
 
 const host = document.querySelector('main');
@@ -96,10 +96,22 @@ async function start() {
   const entities = new Map(portfolio.nodes.map(node => [node.id, node]));
   // Fit the local flower independently of which straight links the work has.
   const heroBranch = new Set();
+  const heroLinks = new Map();
   if (heroProject) {
     const direction = heroSkill.parentId;
     heroBranch.add(direction).add(heroProject.id);
-    for (const node of entities.values()) if (node.parentId === direction) heroBranch.add(node.id);
+    // Use the toolbar's URLs, including the deployment's base path. The
+    // neighbouring skills are siblings of the current breadcrumb.
+    const trail = routeHost.ownerDocument.querySelector('.shell-trail');
+    const skillURL = trail.querySelector('[data-home-skill]').href;
+    heroLinks.set(portfolio.rootId, trail.querySelector('.owner-name').href);
+    heroLinks.set(direction, trail.querySelector('[data-home-direction]').href);
+    for (const node of entities.values()) if (node.parentId === direction) {
+      heroBranch.add(node.id);
+      const url = new URL(skillURL);
+      url.searchParams.set('skill', routeKey(node));
+      heroLinks.set(node.id, url.href);
+    }
   }
   let headerHeight = 0, structureFitted = false, framingProject = !!heroProject;
   let structureX = 1, structureY = 1;
@@ -283,6 +295,7 @@ async function start() {
   }
   const labels = createLabels(host, {
     onHover:id => hover(id), onSelect:select, inputMethod:() => inputMethod,
+    linkFor:heroProject ? ({id}) => heroLinks.has(id) && {href:heroLinks.get(id),target:'_parent'} : undefined,
     pointerInput:!heroProject, hierarchyEmphasis:true
   });
   function resize() {
@@ -352,14 +365,18 @@ async function start() {
       pull.x = at ? at.x - node.x : pull.screenX;
       pull.y = at ? at.y - node.y : pull.screenY;
     }
-    for (const button of labelLayer.querySelectorAll('.map-label > button')) {
+    for (const button of labelLayer.querySelectorAll('.map-label-button')) {
       const el = button.parentElement, node = nodes.get(button.dataset.nodeId);
       const pull = projectPulls.get(node?.id);
       if (el.hidden || !node || (!opening && !pull)) { el.style.translate = ''; continue; }
       const x = node.x + (pull?.x ?? 0), y = node.y + (pull?.y ?? 0);
       const p = opening ? opening.project(x,y) : {x,y};
       el.style.translate = (p.x-node.x)+'px '+(p.y-node.y)+'px';
-      if (opening) el.style.opacity = Number(el.style.opacity) * opening.opacity(node.x,node.y,true);
+      if (opening) {
+        const reveal = opening.opacity(node.x,node.y,true);
+        el.style.opacity = Number(el.style.opacity) * reveal;
+        if (reveal < .15) el.style.pointerEvents = 'none';
+      }
     }
   }
   // Refit after drawing so marks and stems always use the same projection.
@@ -530,6 +547,8 @@ async function start() {
   function clearHeroPointer() {
     graph.stirHero(null);
     scene.setPointer(null);
+    labels.pointLink(null);
+    canvas.style.cursor = 'default';
   }
   function syncAnimation() {
     cancelAnimationFrame(frameId);
@@ -548,7 +567,7 @@ async function start() {
   document.addEventListener('visibilitychange', syncAnimation);
 
   const touches = new Map();
-  let pinchDistance = null, pinchMoved = false, suppressTouchClick = false;
+  let pinchDistance = null, pinchMoved = false, suppressPointerClick = false;
   function fingerDistance() {
     if (touches.size < 2) return 0;
     const [first, second] = touches.values();
@@ -569,10 +588,28 @@ async function start() {
     canvas.setPointerCapture(event.pointerId);
     if (!heroProject && event.pointerType === 'touch' && target?.kind === 'project') hover(target.id);
   }
+  function heroDestination(target) {
+    if (!target || target.x == null || (opening && opening.opacity(target.x,target.y)<.15)) return;
+    return heroLinks.get(target.id);
+  }
   // Capture on the host so a pinch can start on either a label or the canvas.
   host.addEventListener('pointerdown', e => {
     scene.brushAt(null);
-    if (!touches.size) suppressTouchClick = false;
+    if (!touches.size) suppressPointerClick = false;
+    // A drag can begin on the name as well as the square. Use the same
+    // gesture for both, leaving keyboard and modified link clicks native.
+    const link = heroProject && e.target.closest('a[data-node-id]');
+    if (link && !touches.size && !gesture && e.button===0 &&
+        !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      const mark = scene.markFor(link.dataset.nodeId);
+      if (mark) {
+        if (e.pointerType==='touch') touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        startGesture(e,e.clientX,e.clientY,mark);
+        suppressPointerClick = true;
+        consume(e);
+        return;
+      }
+    }
     if (e.pointerType !== 'touch') return;
     touches.set(e.pointerId, {x:e.clientX, y:e.clientY});
     if (touches.size === 1) {
@@ -583,13 +620,13 @@ async function start() {
         const x = e.clientX - bounds.left, y = e.clientY - bounds.top;
         const point = mapPoint(x,y);
         startGesture(e, x, y, scene.pick(point.x,point.y,true));
-        suppressTouchClick = true;
+        suppressPointerClick = true;
         consume(e);
       }
       return;
     }
     if (gesture) finishGesture(true);
-    suppressTouchClick = true;
+    suppressPointerClick = true;
     if (pinchDistance === null) pinchMoved = false;
     pinchDistance = fingerDistance();
     hover(null);
@@ -622,7 +659,7 @@ async function start() {
   host.addEventListener('pointerup', releaseTouch, {capture:true, passive:false});
   host.addEventListener('pointercancel', releaseTouch, {capture:true, passive:false});
   host.addEventListener('click', e => {
-    if (suppressTouchClick && e.detail) consume(e);
+    if (suppressPointerClick && e.detail) consume(e);
   }, true);
   host.addEventListener('wheel', e => {
     const units = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? height : 1;
@@ -642,6 +679,14 @@ async function start() {
     const bounds = host.getBoundingClientRect();
     // The particle field fills the canvas even when the project is framed off-center.
     graph.stirHero(e.clientX - bounds.left, e.clientY - bounds.top, e.timeStamp, e.pointerType);
+    if (heroProject && !gesture && e.pointerType !== 'touch') {
+      const point = mapPoint(e.clientX-bounds.left,e.clientY-bounds.top);
+      const mark = scene.pick(point.x,point.y);
+      const link = e.target.closest('a[data-node-id]');
+      const href = heroDestination(mark);
+      labels.pointLink(link?.dataset.nodeId ?? (href ? mark.id : null));
+      canvas.style.cursor = href ? 'pointer' : 'default';
+    }
   }, {passive: true});
   canvas.addEventListener('pointerdown', e => {
     if (e.button !== 0 || gesture) return;
@@ -656,8 +701,12 @@ async function start() {
     const target = samePointer ? hit : scene.pick(point.x, point.y, e.pointerType !== 'mouse');
     startGesture(e, e.offsetX, e.offsetY, target);
   });
-  canvas.addEventListener('pointermove', e => {
-    const x = e.offsetX, y = e.offsetY;
+  // WebKit can deliver moves and releases to the original label even
+  // after the canvas takes pointer capture. Listen on their common host.
+  const gestureSurface = heroProject ? host : canvas;
+  gestureSurface.addEventListener('pointermove', e => {
+    if (e.target !== canvas && !gesture) return;
+    const x = heroProject ? e.clientX : e.offsetX, y = heroProject ? e.clientY : e.offsetY;
     const point = mapPoint(x,y);
     if (gesture) {
       if (gesture.pointer !== e.pointerId) return;
@@ -668,7 +717,7 @@ async function start() {
         if (dy > 4 && dy >= dx) gesture.scrolling = true;
         if (gesture.scrolling) return;
       }
-      const dragThreshold = !heroProject && gesture.input === 'touch' ? 9 : 4;
+      const dragThreshold = gesture.input === 'touch' ? 9 : 4;
       if (!gesture.moved && Math.hypot(x - gesture.x, y - gesture.y) > dragThreshold) {
         gesture.moved = true;
         const n = gesture.target;
@@ -719,7 +768,8 @@ async function start() {
     const {target, moved, orbiting, anchor, pull, scrolling, input, startedAt} = gesture;
     gesture = null;
     if (scrolling) return;
-    // The embedded map accepts drags and zoom, but a tap never selects a node.
+    // Only a completed tap leaves the article. The current work is the
+    // end of the trail and has no destination, just like its toolbar title.
     if (heroProject) {
       if (moved) scene.setPointer(null);
       if (orbiting) scene.resetOrbit();
@@ -730,6 +780,9 @@ async function start() {
         scene.endInteraction();
       }
       canvas.style.cursor = 'default';
+      labels.pointLink(null);
+      const href = !moved && !cancelled && heroDestination(target);
+      if (href) window.parent.location.assign(href);
       return;
     }
     if (orbiting) {
@@ -745,10 +798,10 @@ async function start() {
     else if (target?.kind === 'skill-wire') followWire(target);
     else if (target?.kind !== 'preview-stem') select(target?.id ?? null, input, target?.proxyId);
   }
-  canvas.addEventListener('pointerup', e => {
+  gestureSurface.addEventListener('pointerup', e => {
     if (gesture?.pointer === e.pointerId) finishGesture(false, e.timeStamp);
   });
-  canvas.addEventListener('pointercancel', e => {
+  gestureSurface.addEventListener('pointercancel', e => {
     if (gesture?.pointer === e.pointerId) finishGesture(true);
   });
   canvas.addEventListener('lostpointercapture', e => {
@@ -758,7 +811,8 @@ async function start() {
     graph.stirHero(null);
     if (!gesture && e.pointerType !== 'touch') {
       scene.setPointer(null);
-      if (!heroProject) { hover(null); graph.pointer(null); }
+      if (heroProject) labels.pointLink(null);
+      else { hover(null); graph.pointer(null); }
     }
   });
   window.addEventListener('keydown', e => {

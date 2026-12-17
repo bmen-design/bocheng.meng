@@ -88,6 +88,7 @@
   line-height: 1.45;
 }
 .map-label-button { width: 100%; cursor: pointer }
+a.map-label-button { text-decoration: none }
 .map-label-button:disabled { opacity: 1; cursor: default }
 @media (min-width: 600px) {
   .map-label[data-side="left"] .map-label-button { text-align: right }

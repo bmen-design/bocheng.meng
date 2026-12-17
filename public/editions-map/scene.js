@@ -1,4 +1,4 @@
-import {createCamera} from './camera.js?v=0521df9e';
+import {createCamera} from './camera.js?v=ed3ce45e';
 import {CanvasRenderer, createRenderer} from './vendor/graph-renderer.js?v=5a5cfb36';
 import {flowerOffset,skillTurn,createPetalClearance} from './flower-layout.js?v=fdb1922a';
 import {createStemBrush} from './stem-brush.js';
@@ -386,11 +386,12 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       const parentIndex = n.branchChild ? n.branchParentIndex : pose.parent;
       if (parentIndex < 0) {
         if (n.introExtent!=null) pose.z=pose.homeZ*n.introExtent;
-        // Bring the two foreground flowers in from opposite corners. Their
-        // children inherit this translation without changing the mark scale.
+        // Open the two trunks vertically on portrait phones. Move each
+        // flower as a unit so its tips and labels keep their proportions.
         if (root && n.overview && !frame.projectHero) {
+          const portrait=frame.phoneFraming && viewportHeight>viewportWidth;
           pose.dx = (root.x-n.x)*n.overview*(frame.phoneFraming ? .16 : .12);
-          pose.dy = (root.y-n.y)*n.overview*(frame.phoneFraming ? .05 : .12);
+          pose.dy = (root.y-n.y)*n.overview*(portrait ? -.09 : frame.phoneFraming ? .05 : .12);
         }
         return pose;
       }
@@ -811,6 +812,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
     beginInteraction:camera.beginInteraction, endInteraction:camera.endInteraction,
     projectRestAnchor:camera.projectRestAnchor,
     branchGeometry:id=>incomingStems.get(id),
+    markFor:id=>targets.findLast(n => n.id===id && n.interactive),
     branchView(id) {
       const marks = targets.filter(n => n.interactive && n.opacity >= .12 && n.r > 0);
       const anchor = marks.findLast(n => n.id === id);
@@ -892,7 +894,7 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
           : hint ? {...n, id:n.branchParent} : n;
         if (gap <= 0) return target;
         if (markOnly) continue;
-        const touchHit = homeNavigation && touch && squareDistance <= 20;
+        const touchHit = touch && squareDistance <= 20 && (homeNavigation || n.interactive);
         if (gap < best && (touchHit || gap <= Math.max(3,(touch ? 15 : 10)-n.r) || n.shape === 'ring' && squareDistance <= n.r)) {
           best = gap;
           closest = target;

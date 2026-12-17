@@ -371,7 +371,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   let fontRevision=0, captionWidth;
   document.fonts.addEventListener('loadingdone',()=>{fontRevision++; captionWidth=undefined;});
-  let lastTime, restoreFocus, previousWidth, previousHeight, resizeSettlesAt=Infinity;
+  let lastTime, restoreFocus, pointedLink, previousWidth, previousHeight, resizeSettlesAt=Infinity;
   let lastGroup, lastPreview, nextObstructionCheck=0, manualView=false;
   let zoomCheck=false;
   function setCaptionLimit(width) {
@@ -403,10 +403,12 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     const button = document.createElement(link ? 'a' : 'button');
     button.className = 'map-label-button';
     if (link) {
-      button.classList.add('section-link');
       button.href=link.href;
       button.target=link.target;
-      button.dataset.id=link.section;
+      if (link.section) {
+        button.classList.add('section-link');
+        button.dataset.id=link.section;
+      } else button.draggable=false;
     } else button.type = 'button';
     button.dataset.nodeId = node.id;
     const split = node.title.lastIndexOf(' ')+1;
@@ -419,7 +421,11 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     button.append(node.title.slice(0,split),ending);
     wrap.append(button);
     layer.append(wrap);
-    const entry = {wrap,button,count,alpha:0};
+    const entry = {wrap,button,count,link,alpha:0};
+    entries.set(node.id,entry);
+    // The opening map follows real links in the parent window. It never
+    // expands a different branch inside the project frame.
+    if (!pointerInput) return entry;
     // A moving label must not take hover from a stationary pointer.
     wrap.addEventListener('pointermove',event => {
       if (event.pointerType === 'touch' || caseMap && event.buttons) return;
@@ -442,7 +448,6 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
       event.stopPropagation();
       onSelect(node.id, inputMethod());
     });
-    entries.set(node.id,entry);
     return entry;
   }
   function fitIfNeeded(entry,width,countChanged=false) {
@@ -578,9 +583,9 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
         entry.tally = tally;
         entry.count.textContent = tally ?? '';
       }
-      const canAct = !!label.interactive;
-      entry.button.disabled = !canAct;
-      if (node.kind === 'tag') entry.button.setAttribute('aria-expanded',String(node.id === previewId));
+      const canAct = pointerInput && !!label.interactive;
+      if (!entry.link) entry.button.disabled = !canAct;
+      if (canAct && node.kind === 'tag') entry.button.setAttribute('aria-expanded',String(node.id === previewId));
       if (direction && canAct) entry.button.setAttribute('aria-expanded',String(isCurrent));
       if (label.current!==undefined && entry.current!==label.current) {
         entry.current=label.current;
@@ -710,7 +715,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
         rect.sliding=true;
       entry.position = toolbar ? {...rect,x:x-dx,y:y-dy} : rect;
       entry.markBounds = {x:node.x-dx-row.rx, y:node.y-dy-row.ry, w:2*row.rx, h:2*row.ry};
-      entry.button.tabIndex = inView && (!node.captionDestination || (label.opacity??1) >= .006) ? 0 : -1;
+      entry.button.tabIndex = inView && !entry.button.disabled && (!node.captionDestination || (label.opacity??1) >= .006) ? 0 : -1;
       // Keep the measured button in the tab order, but never leave an
       // invisible click target beside a thumbnail.
       const showName = !row.photoTitle || row.pointed;
@@ -735,9 +740,10 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
       entry.wrap.style.transform = 'translate('+(x-dx)+'px,'+(y-dy)+'px)';
       const keyboardFocus = entry.button === document.activeElement && inputMethod() === 'keyboard';
       const opacity = focus ? labelOpacity(node,focus) : keyboardFocus ? 1 : node.depthOpacity ?? 1;
-      entry.wrap.style.opacity = String(entry.alpha * opacity);
+      const highlight = !pointerInput && entry.link && (keyboardFocus || node.id === pointedLink);
+      entry.wrap.style.opacity = String(entry.alpha * (highlight ? 1 : opacity));
       entry.wrap.style.zIndex = String(priority);
-      entry.wrap.style.pointerEvents = pointerInput && showName && label.interactive && entry.alpha > .15 ? 'auto':'none';
+      entry.wrap.style.pointerEvents = (pointerInput || entry.link) && showName && label.interactive && entry.alpha > .15 ? 'auto':'none';
       if (restoreFocus === node.id && !entry.button.disabled && entry.alpha>.3) {
         restoring = true;
         entry.button.focus({preventScroll:true});
@@ -771,6 +777,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     }
   }
   return {render,visibleBounds,containsPoint,captionSizes,focusNode,refreshHrefs,
+    pointLink(id){pointedLink=id;},
     beginViewChange(){manualView=true; zoomCheck=false;},
     // With reduced motion, keep the orbit stable but resolve collisions once
     // after a zoom brings two fixed-size captions together.

@@ -40,8 +40,17 @@ def check_layout(page, slug, project_id):
         const check = (ok, label) => { if (!ok) issues.push(label); };
         const small = innerWidth <= 520, rail = innerWidth > 840;
         const hero = document.querySelector('iframe[data-project-hero]');
+        const routes = [...hero.contentDocument.querySelectorAll('a.map-label-button[target="_parent"]')];
+        for (const selector of ['.owner-name', '[data-home-direction]', '[data-home-skill]']) {
+            const crumb = document.querySelector('.shell-trail ' + selector);
+            const link = routes.find(a => a.href === crumb?.href);
+            check(!!link, 'missing project map link to ' + selector);
+            if (link && link.tabIndex === 0)
+                check(getComputedStyle(link).pointerEvents === 'auto', 'inactive project map link ' + selector);
+        }
         const title = hero.contentDocument.querySelector('[data-node-id="' + projectId + '"]');
         check(title && rect(title).width > 0, 'missing opening label');
+        check(!title?.matches('a[href]'), 'current project links to itself');
         if (title) {
             const box = rect(title);
             check(box.left >= -0.5 && box.right <= hero.clientWidth + 0.5 &&
