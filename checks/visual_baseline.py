@@ -369,11 +369,12 @@ def check_navigation_motion(browser, base, width):
     page.locator(".owner-account").click()
     page.wait_for_url(base)
     page.wait_for_function("window.glassShown && !document.querySelector('.page-glass')")
-    page.go_back()
-    page.wait_for_function("document.querySelector('html[data-from-map]') && !document.querySelector('.page-glass')")
-    page.wait_for_function("window.entranceFrames.length >= 2")
-    restored = page.evaluate("entranceFrames.map(row => row.at(-1))")
-    assert all(abs(y - position) <= 1 for y in restored), (width, "chapter reset on return", position, restored)
+    for action, navigate in (("return", page.go_back), ("reload", page.reload)):
+        navigate()
+        page.wait_for_function("document.querySelector('html[data-from-map]') && !document.querySelector('.page-glass')")
+        page.wait_for_function("window.entranceFrames.length >= 2")
+        restored = page.evaluate("entranceFrames.map(row => row.at(-1))")
+        assert all(abs(y - position) <= 1 for y in restored), (width, f"chapter reset on {action}", position, restored)
     page.close()
     print(f"Chrome {width}px passed animated navigation and chapter history.", flush=True)
 

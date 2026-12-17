@@ -310,7 +310,7 @@ function connectCaseReading(study, sendActive, sendOpening) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const navigation = performance.getEntriesByType('navigation')[0];
   const restoring = ['back_forward', 'reload'].includes(navigation?.type);
-  const saved = navigation?.type === 'back_forward' && history.state?.returnPoint;
+  const saved = navigation?.type === 'reload' ? history.state?.resume : history.state?.returnPoint;
   const returnY = saved?.width === innerWidth ? saved.y : null;
   // WebKit can paint the top of a streamed article for one frame before
   // applying the history offset. Let the browser place the viewport first.
@@ -429,16 +429,22 @@ function connectCaseReading(study, sendActive, sendOpening) {
     schedule();
   }
 
+  function rememberChapter() {
+    const hash = location.hash;
+    if (!hash || !headings.has(hash.slice(1)) || document.documentElement.hasAttribute('data-fitting')) return;
+    const resume = {y: scrollY, width: innerWidth};
+    const state = history.state;
+    if (state?.chapter === hash && state.resume?.y === resume.y && state.resume.width === resume.width) return;
+    history.replaceState({...state, chapter: hash, resume}, '');
+  }
+
   function jump(id) {
     if (!headings.has(id)) return;
     const hash = '#' + encodeURIComponent(id);
     if (location.hash !== hash) {
       // A traversal between two chapters should restore the reading offset
       // saved by the browser. A newly pasted fragment still goes to its label.
-      if (location.hash) {
-        const resume = {y: scrollY, width: innerWidth};
-        history.replaceState({...history.state, chapter: location.hash, resume}, '');
-      }
+      rememberChapter();
       history.pushState({...history.state, chapter: hash, resume: null}, '', hash);
     }
     scrollToChapter(id, reducedMotion.matches ? 'instant' : 'smooth', true);
@@ -472,27 +478,25 @@ function connectCaseReading(study, sendActive, sendOpening) {
     }
   }
   if (useOpenings) {
+    // A reload can follow the hash even when the reader has scrolled on.
+    // Capture at rest, with pagehide for browsers without scrollend.
+    document.addEventListener('scrollend', rememberChapter);
+    window.addEventListener('pagehide', rememberChapter);
     if (restoring && location.hash) {
-      // Mobile WebKit can restore the reader, then reapply the fragment
-      // between DOMContentLoaded and load. Undo only that second move.
-      document.addEventListener('DOMContentLoaded', () => {
-        const hash = location.hash;
-        // Once the article is visible the reader may have scrolled further
-        // while deferred scripts or the embedded maps were still loading.
-        let y = document.documentElement.hasAttribute('data-fitting') ? returnY ?? scrollY : scrollY;
-        if (returnY === null && !y) return;
-        function keepOffset() {
-          if (location.hash !== hash || Math.abs(scrollY - y) <= 1) return;
-          if (atChapterLink()) window.scrollTo({top:y, behavior:'instant'});
-          else y = scrollY;
-        }
-        // A slow iframe can leave several frames between the native fragment
-        // scroll and load. Correct the fragment in that same scroll frame.
-        window.addEventListener('scroll', keepOffset, {passive:true});
-        window.addEventListener('load', () => {
-          keepOffset();
-          window.removeEventListener('scroll', keepOffset);
-        }, {once:true});
+      // WebKit can reset scrollY at DOMContentLoaded and follow the hash
+      // again before load. Undo that jump in the same frame, but keep any
+      // further scrolling by the reader while scripts and maps arrive.
+      const hash = location.hash;
+      let y = returnY ?? (scrollY || null);
+      function keepOffset() {
+        if (location.hash !== hash || scrollY === y) return;
+        if (y !== null && atChapterLink()) window.scrollTo({top:y, behavior:'instant'});
+        else if (!document.documentElement.hasAttribute('data-fitting')) y = scrollY;
+      }
+      window.addEventListener('scroll', keepOffset, {passive:true});
+      window.addEventListener('load', () => {
+        keepOffset();
+        window.removeEventListener('scroll', keepOffset);
       }, {once:true});
     }
     study.addEventListener('click', event => {
