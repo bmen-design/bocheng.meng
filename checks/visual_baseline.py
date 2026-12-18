@@ -30,7 +30,7 @@ def track_entrance(page):
                 const top = el => el.getBoundingClientRect().top + scrollY;
                 frames.push([hero.clientHeight, top(title), top(info), top(plate),
                              trail.scrollWidth - trail.clientWidth - trail.scrollLeft,
-                             trail.querySelectorAll('sup').length, scrollY]);
+                             trail.children.length === 4 && !trail.querySelector('sup'), scrollY]);
             }
             requestAnimationFrame(sample);
         };
@@ -43,7 +43,7 @@ def check_entrance(page, slug, via_map):
     frames = page.evaluate("() => { window.entranceDone = true; return window.entranceFrames; }")
     for label, values in zip(("hero", "title", "Info", "first plate"), zip(*frames)):
         assert max(values) - min(values) <= 1, (slug, label, min(values), max(values))
-    assert all(abs(row[4]) <= 1 and row[5] == 4 for row in frames), (slug, "path not ready")
+    assert all(abs(row[4]) <= 1 and row[5] for row in frames), (slug, "path not ready")
     assert page.evaluate("!document.querySelector('.page-glass')"), "reduce motion should skip glass"
     if via_map:
         height = min(480, max(280, page.viewport_size["height"] * .44))
@@ -51,6 +51,11 @@ def check_entrance(page, slug, via_map):
 
 
 def check_toolbar(page):
+    assert page.locator(".owner-toolbar sup").count() == 0, "toolbar count"
+    assert page.locator(".shell-trail .owner-name").inner_text() == "Bocheng Meng"
+    assert page.locator(".shell-trail [title]:visible").evaluate_all(
+        "links => links.every(link => link.textContent === link.title)"
+    ), "toolbar path labels"
     cv = page.get_by_role("link", name="CV", exact=True)
     assert cv.get_attribute("href") == CV_URL and cv.get_attribute("target") == "_blank"
     assert cv.evaluate("""el => {
@@ -131,8 +136,23 @@ def check_layout(page, slug, project_id):
         }
         const summary = document.querySelector('.study-info p');
         const infoLabel = document.querySelector('[data-info-label]');
-        check(near(gap(infoLabel, summary), 10) && near(facts.top - rect(summary).bottom, 25),
+        check(near(gap(infoLabel, summary), 12) && near(facts.top - rect(summary).bottom, 24),
             'Info summary spacing');
+        // Measure the spaces themselves. Rule heights, type metrics and grid
+        // positions can be fractional even when the spacing is a multiple of four.
+        const onGrid = (value, step = 4) => near(value, Math.round(parseFloat(value) / step) * step);
+        for (const el of all('.owner-toolbar, .shell-trail, .owner-toolbar .c-bUIkFP, ' +
+                '.case-body > *, .plate-stage, .plate-sheet, .plate-unit, .soundwalk-feature, ' +
+                '.diagram-grid, .diagram-item, .diagram-x, .diagram-y, figcaption, .plate-note, li')) {
+            const css = getComputedStyle(el);
+            for (const prop of ['marginTop', 'marginBottom', 'paddingTop', 'paddingRight',
+                                'paddingBottom', 'paddingLeft', 'rowGap', 'columnGap']) {
+                const value = css[prop];
+                if (value === 'normal') continue;
+                const fine = el.matches('[data-plate="script"] .plate-sheet') && prop === 'paddingBottom';
+                check(onGrid(value, fine ? 2 : 4), 'spacing ' + el.localName + ' ' + prop + ' ' + value);
+            }
+        }
         check(factRule === '1px solid rgb(234, 230, 229)', 'Client rule');
         for (const row of all('.study-facts > div'))
             check(getComputedStyle(row).borderBottom === factRule, 'Info row rule');
@@ -150,9 +170,9 @@ def check_layout(page, slug, project_id):
                 }
             }
             if (chapter || rail) {
-                check(near(gap(label, copy.firstElementChild), 10), 'text below rule ' + label.textContent);
+                check(near(gap(label, copy.firstElementChild), 12), 'text below rule ' + label.textContent);
             } else {
-                check(near(gap(side, copy.firstElementChild), 45), 'mobile Info gap');
+                check(near(gap(side, copy.firstElementChild), 44), 'mobile Info gap');
             }
             if (rail) {
                 const texts = [...copy.children].filter(el => el.matches('p, h3, h4, ul, ol, blockquote'));
@@ -163,7 +183,7 @@ def check_layout(page, slug, project_id):
                 if (el.matches(plate) && prev.matches(plate))
                     check(near(gap(prev, el), 16), 'plate spacing ' + label.id);
                 if (el.matches('p,h4') && prev.matches('h3,h4'))
-                    check(near(gap(prev, el), 10), 'heading spacing ' + label.id);
+                    check(near(gap(prev, el), 12), 'heading spacing ' + label.id);
             }
         }
         const toolbar = document.querySelector('.shell-trail');
@@ -214,7 +234,7 @@ def check_short_rail(page):
                 const title = document.querySelector('h1').getBoundingClientRect();
                 const toolbar = document.querySelector('.owner-account img').getBoundingClientRect();
                 return [title.top >= toolbar.bottom, label.top >= title.bottom, firstTop < innerHeight,
-                    Math.abs(firstTop - label.bottom - 10) <= 1,
+                    Math.abs(firstTop - label.bottom - 12) <= 1,
                     !!current && Math.abs(parseFloat(getComputedStyle(current, '::before').left)
                         - label.width / 2) < 1];
             }""")
@@ -260,7 +280,7 @@ def check(browser, base, width):
     page.wait_for_function("!!document.querySelector('.home-network')?.portfolioMapNavigation?.skill")
     skill = page.locator("[data-home-skill]")
     assert skill.get_attribute("title") == "Product interfaces"
-    assert skill.locator("sup").inner_text() == "2"
+    assert skill.inner_text() == "Product interfaces"
     check_toolbar(page)
     home = page.locator(".home-network")
     projects = home.evaluate("""async frame => {
@@ -292,7 +312,7 @@ def check(browser, base, width):
         sections = case["sections"]
         assert page.locator("h1").inner_text() == case["title"], slug
         assert page.locator("[data-case-section]").count() == len(sections)
-        assert page.locator(".shell-project-title sup").inner_text() == str(len(sections))
+        assert page.locator(".shell-project-title").inner_text() == case["title"]
         check_toolbar(page)
         check_layout(page, slug, projects[slug])
         labels = page.locator(".c-cUoLFD > .c-gpJXAo")

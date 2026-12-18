@@ -28,11 +28,11 @@ Each project folder contains a `case-study.md` file and its media. The five Info
 
 The reader applies the line pairs in `copy/<slug>.patch` in memory. Each pair contains one exact source line prefixed with `-` and its display text prefixed with `+`. Separate pairs with a blank line. Remove a pair to restore that line. The build stops if it cannot match an edit uniquely. Shorter labels apply to the article, chapter links and map. Update [existing bookmarks](case-reading.js) when changing chapter anchors.
 
-The chapter map numbers the links in reading order. The sidebar and mobile headings show the title alone. Chapter rules use the same 1px line as the project facts (`--colors-gray1`). The Info label keeps its darker group rule (`--colors-gray2`).
+The toolbar shows names only. Counts stay on the map. The chapter map numbers the links in reading order. The sidebar and mobile headings show the title alone. Info, project facts and chapter headings share the same 1px rule (`--colors-gray1`).
 
 Keep the chapter camera, labels and pointer positions aligned to the opening in the grid. Both canvas backends draw across the viewport so branches can run under the left column. Fade the page over the full width above and below the opening. Soften the ink behind pinned text and leave the space below the index clear for the branches.
 
-Each chapter starts 10px below its heading rule, matching the space between the Info label and its summary. On screens wider than 840px the title pins on the left and the chapter opens in the right column. Leave 20px after the visible Info block in the pinned sidebar. At 840px and below, keep the 45px gap after Info.
+Use 4px spacing steps across the portfolio, with 2px steps for fine adjustments around rules and artwork edges. Start the summary and chapter copy 12px below their rules. Leave 24px from the end of the summary to Client. Above 840px the title pins on the left and chapters open in the right column. The gap from Length to the first pinned chapter matches the 2px gap between rows. At 840px and below, the article starts 44px after the facts.
 
 ## Typography and color
 
@@ -49,11 +49,11 @@ The portfolio uses the [M+STYLE channel](https://www.are.na/bocheng-meng-upxjrl3
 | Article heading (h3) | 19.2 / 27.84 | 700 |
 | Nested heading (h4) | 16 / 23.2 | 700 |
 
-The case grid keeps 12 columns and 16px gutters. Prose uses a 10px gap, captions sit 5px below the image and successive plates stay 16px apart. The book covers and spreads in The Moon Zine and John Cage use the original paper and shadow masks on the same Dawn ground as the other mounted work.
+The case grid keeps 12 columns and 16px gutters. Prose uses a 12px gap, captions sit 4px below the image and successive plates stay 16px apart. The book covers and spreads in The Moon Zine and John Cage use the original paper and shadow masks on the same Dawn ground as the other mounted work.
 
-On wide screens, headings, paragraphs and lists share a measure of 44.94 times the body size (about 719px at 16px). When an h4 directly follows an h3, keep 10px between them. A new heading after prose gets 20px.
+On wide screens, headings, paragraphs and lists share a measure of 44.94 times the body size (about 719px at 16px). When an h4 directly follows an h3, keep 12px between them. A new heading after prose gets 20px.
 
-When text between two plates introduces the next image, allow 55px above and 35px below. At widths up to 1023px those spaces are 40px and 25px.
+When text between two plates introduces the next image, allow 56px above and 36px below. At widths up to 1023px those spaces are 40px and 24px.
 
 Keep the avatar and CV fixed. The breadcrumb buttons stay on one line and scroll continuously. Fade up to 20px at each edge with more content. Each button has its own mask and backdrop so the 4px gaps stay clear. Set the button corner radius to one eighth of its height and keep the avatar circular. Check both ends and a partial swipe, then use Tab to reach the earlier links. Case buttons use 78% fill and 6px blur.
 

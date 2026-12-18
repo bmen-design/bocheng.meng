@@ -32,10 +32,6 @@ function updateCrumb(link, node, url, current) {
   link.hidden = !node;
   if (node && link !== rootCrumb && link.title !== node.title) {
     link.textContent = link.title = node.title;
-    const sup = document.createElement('sup');
-    sup.setAttribute('aria-hidden', 'true');
-    sup.textContent = node.count;
-    link.append(sup);
   }
   link.href = url;
   if (current && node) link.setAttribute('aria-current', 'location');

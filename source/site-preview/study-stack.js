@@ -125,7 +125,8 @@ function schedule() {
 function measure() {
   const half = facts.getBoundingClientRect().width / 2;
   fitText(credits, half);
-  fitText(chapterLabels, desktop.matches ? half - 15 : Infinity);
+  const labelWidth = desktop.matches ? links[0]?.getBoundingClientRect().width : undefined;
+  fitText(chapterLabels, labelWidth ?? Infinity);
   if (!desktop.matches) return;
   // WebKit may still be moving the fixed header while the viewport resizes.
   // Measure inside the header so a transient shift cannot move the chapter rail.
@@ -146,7 +147,11 @@ function measure() {
   const heights = headings.map(heading => heading.getBoundingClientRect().height);
   const readingHeight = heights.reduce((sum, h) => sum + h + rowGap, 0) + 96;
   const height = document.documentElement.clientHeight;
-  const pin = Math.max(toolbar + 12, Math.min(toolbar + 80, height - titleHeight - readingHeight - 8));
+  // On short screens only round the available gaps. The text and dividers
+  // keep their measured heights so the two columns stay aligned.
+  const step = parseFloat(style.getPropertyValue('--space-1'));
+  const fitGap = (space, min, max) => Math.max(min, Math.min(max, Math.floor(space / step) * step));
+  const pin = toolbar + fitGap(height - toolbar - titleHeight - readingHeight - 8, 12, 80);
   study.style.setProperty('--study-pin', pin + 'px');
   // On shorter screens let the Info summary scroll away before the facts.
   // Snap to complete rows so the title never clips a pinned value in half.
@@ -154,7 +159,7 @@ function measure() {
   const datesHeight = lastRow.bottom - facts.lastElementChild.previousElementSibling.getBoundingClientRect().top;
   const visibleInfo = [infoHeight, facts.getBoundingClientRect().height, datesHeight]
     .find(size => size + rowGap + 8 <= room) ?? 0;
-  titleBottom = pin + titleHeight + Math.max(8, Math.min(titleGap, room - visibleInfo - rowGap));
+  titleBottom = pin + titleHeight + fitGap(room - visibleInfo - rowGap, 8, titleGap);
   let top = titleBottom + visibleInfo + rowGap;
   info.style.setProperty('--info-pin', titleBottom + visibleInfo - infoHeight + 'px');
   chapters.forEach((copy, index) => {

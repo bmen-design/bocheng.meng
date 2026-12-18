@@ -1,5 +1,5 @@
 import {GraphController, getExponentialGraphPayload, activeBranchGreen} from './vendor/graph-runtime.js?v=08f317d6';
-import {createInlineBranch, portfolioInk} from './inline-branch.js?v=84e6c11d';
+import {createInlineBranch, portfolioInk} from './inline-branch.js?v=57031bf8';
 import {portfolio} from './data/portfolio.js?v=5b816da1';
 
 const NODE = 16, EDGE = 20;

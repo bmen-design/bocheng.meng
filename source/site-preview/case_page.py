@@ -167,7 +167,7 @@ def render_case(project):
 <script type="module" src="/site/case-layers.js"></script>
 <script type="module" src="/site/case-hero.js"></script>
 </head><body class="case-page"><div id="__next">
-{render_topbar(story['title'], project["navigation"], len(story["sections"]))}
+{render_topbar(story['title'], project["navigation"])}
 <main id="overview" data-case-study data-layout-study data-project="{slug}" tabindex="-1">
   <iframe id="chapter-map" data-case-map data-case-backdrop inert aria-hidden="true" aria-label="{title} · Chapter map"
     src="/site/{slug}-map.html"></iframe>

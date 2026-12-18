@@ -1,6 +1,6 @@
 import {portfolio, projectEntrance, routeKey} from './data/portfolio.js?v=5b816da1';
-import {createGraph} from './graph-engine.js?v=74365dd5';
-import {createLabels} from './labels.js?v=0da895e1';
+import {createGraph} from './graph-engine.js?v=6b312015';
+import {createLabels} from './labels.js?v=aefb2ae4';
 import {createScene} from './scene.js?v=053036d8';
 import {createBranchMotion} from './branch-motion.js?v=5aea89ea';
 

@@ -1,6 +1,6 @@
 // Add inline branches to the native frame before its shared 3D paint and pick pass.
 import {SectionBloom, restingBranchGreen, activeBranchGreen, activeBranchBlue as portfolioInk} from './vendor/graph-runtime.js?v=08f317d6';
-import {attachedLabelBox} from './labels.js?v=0da895e1';
+import {attachedLabelBox} from './labels.js?v=aefb2ae4';
 import {blueTip as update} from './branch-colours.js?v=72d2189d';
 export {portfolioInk};
 const NODE = 16, EDGE = 20;
@@ -359,10 +359,8 @@ function placeFan(anchor, items, obstacles, width, height, view, previousPoses, 
       distance,ux:(p.x-center.x)/distance,uy:(p.y-center.y)/distance};
     const label=carried[i];
     if (label) {
-      const horizontal=label.side==='left' || label.side==='right';
-      const gap=r+1;
-      const x=horizontal ? (label.side==='left' ? p.x-gap-label.w : p.x+gap) : p.x-label.w*label.alignment;
-      const y=horizontal ? p.y-label.h*(label.alignment??.5) : label.side==='above' ? p.y-gap-label.h : p.y+gap;
+      // r includes 2px of collision clearance. Fit the caption to the actual mark.
+      const {x,y}=attachedLabelBox(p.x,p.y,r-2,r-2,label.w,label.h,label.side,label.alignment);
       tip.caption={x:clamp(x,8,width-8-label.w),y:clamp(y,8,height-8-label.h),w:label.w,h:label.h};
     }
     return tip;

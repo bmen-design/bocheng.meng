@@ -11,8 +11,9 @@ function labelOpacity(node, focus) {
 
 export function attachedLabelBox(x,y,rx,ry,w,h,side,alignment=.5,title=false) {
   const horizontal = side === 'left' || side === 'right';
-  const left = horizontal ? x + (side === 'left' ? -rx-3-w : rx+3) : x-w*alignment;
-  const top = horizontal ? y-h*alignment-(title ? 16 : 0) : y + (side === 'above' ? -ry-3-h : ry+3);
+  const gap = 4;
+  const left = horizontal ? x + (side === 'left' ? -rx-gap-w : rx+gap) : x-w*alignment;
+  const top = horizontal ? y-h*alignment-(title ? 16 : 0) : y + (side === 'above' ? -ry-gap-h : ry+gap);
   return {x:left,y:top,w,h};
 }
 

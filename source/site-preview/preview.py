@@ -190,12 +190,6 @@ def project_index():
             navigation = {key: {"title": title, "key": title.lower().replace(" ", "-")}
                            for key, title in (("direction", direction), ("skill", second))}
             projects[slug] = {"slug": slug, "title": first.split(" · `")[0], "navigation": navigation}
-    # Reserve each count on the first paint, before the map module loads.
-    for project in projects.values():
-        path = project["navigation"]
-        path["counts"] = [len(set(directions.values())),
-                          list(directions.values()).count(path["direction"]["title"]),
-                          sum(p["navigation"]["skill"] == path["skill"] for p in projects.values())]
     return projects
 
 
@@ -209,8 +203,8 @@ def render_home():
     for project in catalogue().values():
         nav = project["navigation"]
         direction, skill = nav["direction"], nav["skill"]
-        branch = paths.setdefault(direction["key"], {**direction, "count": nav["counts"][1], "skills": {}})
-        branch["skills"][skill["key"]] = {**skill, "count": nav["counts"][2]}
+        branch = paths.setdefault(direction["key"], {**direction, "skills": {}})
+        branch["skills"][skill["key"]] = skill
     return f"""<!doctype html>
 <html lang="en" class="t-jffJHW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

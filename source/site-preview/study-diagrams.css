@@ -13,8 +13,8 @@
   --title: var(--fontSizes-4);
   --icon: clamp(30px,5cqw,48px);
   /* Leave about an eighth of each card either side of the artwork. */
-  --pad: clamp(22px,4.4cqw,48px);
-  --pad-y: clamp(28px,5cqw,55px);
+  --pad: clamp(24px,4.4cqw,48px);
+  --pad-y: clamp(28px,5cqw,56px);
   --cols: 3;
   --gutter: var(--plate-gap);
   grid-template-columns: repeat(var(--cols),minmax(0,1fr));
@@ -31,7 +31,9 @@
 }
 .diagram-item {
   position: relative;
-  padding: var(--pad-y) var(--pad);
+  --inset-x: round(nearest, var(--pad), 4px);
+  --inset-y: round(nearest, var(--pad-y), 4px);
+  padding: var(--inset-y) var(--inset-x);
   /* Let adjacent cards share heading height when only one title wraps. */
   grid-row: span 3;
   grid-template-rows: subgrid;
@@ -67,13 +69,13 @@
 .diagram-item[data-ink="red"] { --symbol: #ba415c; }
 :is([data-diagram="comparison"],[data-diagram="alerts"]) .diagram-grid {
   --cols: 2;
-  --pad: clamp(28px,5.6cqw,66px);
+  --pad: clamp(28px,5.6cqw,68px);
   --pad-y: var(--pad);
 }
 :is([data-diagram="areas"],[data-diagram="funnel"]) .diagram-grid {
   --cols: 4;
   --icon: clamp(28px,4.1cqw,40px);
-  --pad: clamp(19px,2.95cqw,36px);
+  --pad: clamp(20px,2.95cqw,36px);
   --pad-y: clamp(24px,3.8cqw,48px);
 }
 [data-diagram="tiers"] .diagram-item > svg {
@@ -84,7 +86,7 @@
 [data-diagram="tiers"] .diagram-item:nth-child(3) { --symbol: #8563b7; }
 [data-diagram="stages"] .diagram-grid {
   --icon: clamp(27px,3.8cqw,38px);
-  --pad: clamp(19px,4cqw,44px);
+  --pad: clamp(20px,4cqw,44px);
   --pad-y: clamp(24px,4.55cqw,48px);
   counter-reset: step;
 }
@@ -92,18 +94,19 @@
   content: counter(step,decimal-leading-zero);
   counter-increment: step;
   position: absolute;
-  right: var(--pad);
-  top: var(--pad-y);
+  right: var(--inset-x);
+  top: var(--inset-y);
   color: var(--colors-gray5);
   font: 400 var(--fontSizes-1)/1.35 var(--fonts-mono);
   font-variation-settings: "MONO" 100;
 }
 /* Keep both axes next to the same four quadrants on every device. */
 [data-diagram="quadrants"] .diagram-grid {
-  grid-template-columns: calc(2.5cqw + 1.35em) repeat(2,minmax(0,1fr));
+  --axis-inset: round(nearest, 2.5cqw, 4px);
+  grid-template-columns: calc(var(--axis-inset) + 1.35em) repeat(2,minmax(0,1fr));
   grid-template-rows: 1fr 1fr auto;
-  padding: 10cqw 13cqw 8.5cqw 10cqw;
-  --gutter: clamp(4px,1cqw,8px);
+  padding: round(nearest, 10cqw, 4px) round(nearest, 13cqw, 4px) round(nearest, 8.5cqw, 4px) round(nearest, 10cqw, 4px);
+  --gutter: round(nearest, clamp(4px,1cqw,8px), 4px);
   background: var(--mat);
   border-radius: var(--case-radius);
 }
@@ -112,7 +115,7 @@
   grid-row: auto;
   grid-template-areas: 'title' 'detail';
   grid-template-rows: auto auto;
-  padding: 5cqw 1.5cqw;
+  padding: round(nearest, 5cqw, 4px) round(nearest, 1.5cqw, 4px);
   align-content: center;
   justify-items: center;
   text-align: center;
@@ -128,10 +131,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .5em;
+  gap: 8px;
 }
-.diagram-y { grid-area: 1 / 1 / 3 / 2; writing-mode: vertical-rl; transform: rotate(180deg); padding-left: 2.5cqw; }
-.diagram-x { grid-area: 3 / 2 / 4 / 4; padding-top: 2cqw; }
+.diagram-y { grid-area: 1 / 1 / 3 / 2; writing-mode: vertical-rl; transform: rotate(180deg); padding-left: var(--axis-inset); }
+.diagram-x { grid-area: 3 / 2 / 4 / 4; padding-top: round(nearest, 2cqw, 4px); }
 .diagram-x::after { content: '→'; }
 .diagram-y::after { content: '↓'; writing-mode: horizontal-tb; }
 [data-brand="novo"] .diagram-grid {
@@ -143,7 +146,7 @@
 [data-diagram="decisions"] .diagram-grid {
   --cols: 1;
   --pad: clamp(7%,16% - 36px,12%);
-  --pad-y: clamp(23px,4.5cqw,48px);
+  --pad-y: clamp(24px,4.5cqw,48px);
 }
 [data-diagram="decisions"] .diagram-item {
   align-items: center;
@@ -199,13 +202,13 @@
     --pad: 8.5cqw;
     --pad-y: 7.5cqw;
   }
-  #__next .case-gallery .diagram-item:has(svg) { column-gap: 6cqw; }
+  #__next .case-gallery .diagram-item:has(svg) { column-gap: round(nearest, 6cqw, 4px); }
   .diagram-item > svg { align-self: center; margin-bottom: 0; }
   :is([data-diagram="areas"], [data-diagram="funnel"], [data-diagram="stages"]) .diagram-item > svg {
     margin-bottom: var(--space-3);
   }
   [data-diagram="tiers"] .diagram-item { --icon: 21cqw; }
   .diagram-grid .diagram-detail { max-width: none; }
-  [data-diagram="quadrants"] .diagram-grid { padding: 9cqw 8cqw 8cqw 6cqw; }
-  #__next [data-diagram="quadrants"] .diagram-item { padding: 6cqw 1.6cqw; }
+  [data-diagram="quadrants"] .diagram-grid { padding: round(nearest, 9cqw, 4px) round(nearest, 8cqw, 4px) round(nearest, 8cqw, 4px) round(nearest, 6cqw, 4px); }
+  #__next [data-diagram="quadrants"] .diagram-item { padding: round(nearest, 6cqw, 4px) round(nearest, 1.6cqw, 4px); }
 }

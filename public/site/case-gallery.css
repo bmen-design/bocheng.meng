@@ -3,9 +3,12 @@
   container: article / inline-size;
   --mat: var(--colors-gray1);
   --plate-gap: var(--case-block-gap);
-  --mount-x: clamp(8%, 19% - 40px, 13%);
-  --mount-y: calc(var(--mount-x) * .73);
-  --screen-x: calc(var(--mount-x) + 1.5%);
+  /* Round the space around the artwork after scaling it to the column.
+     Crops, masks and the image's own aspect ratio stay in source units. */
+  --mount: clamp(8%, 19% - 40px, 13%);
+  --mount-x: round(nearest, var(--mount), 4px);
+  --mount-y: round(nearest, var(--mount) * .73, 4px);
+  --screen-x: round(nearest, var(--mount) + 1.5%, 4px);
 }
 [data-layout-study] :is(.case-gallery, .study-pair, .case-gallery img, .case-body video) {
   display: block;
@@ -142,7 +145,10 @@
   border-radius: var(--case-radius);
   overflow: hidden;
 }
-#__next .case-gallery[data-plate="ink"] > img { width: 78%; margin: 0 auto; }
+#__next .case-gallery[data-plate="ink"] > img {
+  width: calc(100% - 2 * round(nearest, 11%, 4px));
+  margin: 0 auto;
+}
 /* Windows crop the exported artboard at its recorded coordinates. The UI
    inside a window always scales uniformly, even if the board changes shape. */
 #__next .case-gallery .plate-stage {
@@ -171,17 +177,18 @@
   background: transparent;
 }
 #__next [data-layout-study] .case-body > [data-plate="pinup"] {
-  width: min(100%, 470px, 64svh);
+  --print-inset: round(up, max(0px, 50% - 235px, 50% - 32svh), 4px);
+  width: calc(100% - 2 * var(--print-inset));
   margin-inline: auto;
 }
 #__next :is([data-plate="drawing"],[data-plate="soundwalk"]) .plate-stage {
   /* Allow for the space already inside the SVG viewBox. */
-  padding: 6% 8%;
+  padding: round(nearest, 6%, 4px) round(nearest, 8%, 4px);
 }
 /* White is the unprinted area on the monochrome construction sheets. */
 #__next [data-plate="blueprint"] .plate-stage {
   isolation: isolate;
-  padding: 3% 5%;
+  padding: round(nearest, 3%, 4px) round(nearest, 5%, 4px);
 }
 [data-plate="blueprint"] .plate-stage > img { mix-blend-mode: multiply; }
 #__next .case-gallery :is(.plate-unit, .plate-window) {
@@ -196,7 +203,7 @@
   display: block;
   box-sizing: border-box;
   width: 100%;
-  padding: var(--sheet-inset, 6%);
+  padding: round(nearest, var(--sheet-inset, 6%), 4px);
   border-radius: var(--ui-corner);
   background: var(--stock, white);
   overflow: hidden;
@@ -217,7 +224,7 @@
   [data-plate="metrics"], [data-plate="mark"], [data-plate="script"], [data-plate="controls"],
   [data-plate="canvas"]) .plate-stage {
   grid-template-columns: minmax(0,1fr);
-  padding: calc(var(--mount-y) + 1.5%) var(--screen-x);
+  padding: round(nearest, var(--mount-y) + 1.5%, 4px) var(--screen-x);
 }
 :is([data-plate="console"], [data-plate="metrics"], [data-plate="mark"],
   [data-plate="launcher"], [data-plate="controls"], [data-plate="recruit"], [data-plate="clips"],
@@ -251,8 +258,8 @@
   background: white;
 }
 /* Finish both columns of the script where the next scenario would start. */
-[data-plate="script"] .plate-sheet {
-  --sheet-inset: 0 0 1.4%;
+#__next [data-plate="script"] .plate-sheet {
+  padding: 0 0 round(nearest, 1.4%, 2px);
   --stock: #f2f6f9;
 }
 [data-plate="script"] .plate-sheet .plate-window::before,
@@ -274,14 +281,14 @@
   width: 82.04%;
   background: white;
 }
-#__next [data-plate="controls"] .plate-stage { padding-inline: 21%; }
+#__next [data-plate="controls"] .plate-stage { padding-inline: round(nearest, 21%, 4px); }
 #__next [data-plate="launcher"] .plate-stage {
-  padding-inline: 17%;
+  padding-inline: round(nearest, 17%, 4px);
   grid-template-columns: repeat(2,minmax(0,330px));
   justify-content: center;
 }
 #__next [data-plate="script"] .plate-unit:last-child { width: 94%; }
-#__next [data-plate="mark"] .plate-stage { padding-inline: 19%; }
+#__next [data-plate="mark"] .plate-stage { padding-inline: round(nearest, 19%, 4px); }
 #__next :is([data-plate="canvas"],[data-plate="spec"]) .plate-stage {
   padding: var(--mount-y) var(--mount-x);
 }
@@ -328,10 +335,10 @@
 }
 #__next [data-plate="icons"] .plate-unit:not(:first-child) {
   box-sizing: border-box;
-  padding-block: 5cqw;
+  padding-block: round(nearest, 5cqw, 4px);
 }
-#__next [data-plate="icons"] .plate-unit:nth-child(even) { padding-left: 5cqw; }
-#__next [data-plate="icons"] .plate-unit:nth-child(odd):not(:first-child) { padding-right: 5cqw; }
+#__next [data-plate="icons"] .plate-unit:nth-child(even) { padding-left: round(nearest, 5cqw, 4px); }
+#__next [data-plate="icons"] .plate-unit:nth-child(odd):not(:first-child) { padding-right: round(nearest, 5cqw, 4px); }
 #__next [data-plate="icons"] .plate-unit:is(:nth-child(2),:nth-child(3)) { background: #fcfdfe; }
 #__next [data-plate="icons"] .plate-unit:nth-child(2) { border-radius: var(--ui-corner) 0 0 var(--ui-corner); }
 #__next [data-plate="icons"] .plate-unit:nth-child(3) { border-radius: 0 var(--ui-corner) var(--ui-corner) 0; }
@@ -351,18 +358,18 @@
   }
   #__next [data-plate="script"] .narrow-diagram { max-width: 322px; }
   #__next :is([data-plate="drawing"], [data-plate="soundwalk"]) .plate-stage {
-    padding-block: 9cqw;
+    padding-block: round(nearest, 9cqw, 4px);
   }
   /* An inner caption needs room below its last line, even on a phone. */
   .case-gallery :is(.plate-stage:has(.plate-note), .plate-stage:has(.narrow-diagram)),
   [data-plate="icons"] .plate-stage {
-    --mount-x: clamp(9%, 19% - 36px, 13%);
-    --mount-y: clamp(8.5%, 19% - 36px, 11%);
+    --mount-x: round(nearest, clamp(9%, 19% - 36px, 13%), 4px);
+    --mount-y: round(nearest, clamp(8.5%, 19% - 36px, 11%), 4px);
   }
   #__next .case-gallery img:has(+ .narrow-diagram) { display: none; }
   #__next [data-plate="icons"] .plate-stage { grid-template-columns: 1fr; }
   #__next [data-plate="icons"] .plate-unit:first-child { width: 60cqw; }
-  #__next [data-plate="icons"] .plate-stage .plate-unit:not(:first-child) { padding: 6cqw 9cqw; }
+  #__next [data-plate="icons"] .plate-stage .plate-unit:not(:first-child) { padding: round(nearest, 6cqw, 4px) round(nearest, 9cqw, 4px); }
   #__next [data-plate="icons"] .plate-stage .plate-unit:nth-child(even) { padding-bottom: 0; }
   #__next [data-plate="icons"] .plate-unit:nth-child(2) { border-radius: var(--ui-corner) var(--ui-corner) 0 0; }
   #__next [data-plate="icons"] .plate-unit:nth-child(3) { border-radius: 0 0 var(--ui-corner) var(--ui-corner); }
@@ -375,7 +382,7 @@
    Leave the status column and the word cloud legible on either side of the fold. */
 #__next [data-plate="alert"] .plate-stage {
   grid-template-columns: 1fr;
-  padding: calc(var(--mount-y) + 2%) var(--screen-x);
+  padding: round(nearest, var(--mount-y) + 2%, 4px) var(--screen-x);
 }
 #__next [data-plate="alert"] .plate-unit {
   grid-area: 1 / 1;
@@ -399,19 +406,19 @@
 }
 #__next [data-plate="discovery"] .plate-stage {
   grid-template-columns: 1660fr 303.8fr;
-  padding-inline: 16%;
+  padding-inline: round(nearest, 16%, 4px);
 }
 #__next [data-plate="inquiry"] .plate-stage {
   grid-template-columns: 1640fr 338.2fr;
-  padding-inline: 16%;
+  padding-inline: round(nearest, 16%, 4px);
 }
 #__next :is([data-plate="start"],[data-plate="devices"]) .plate-stage {
   grid-template-columns: repeat(3,minmax(0,1fr));
-  padding: 10% 15%;
+  padding: round(nearest, 10%, 4px) round(nearest, 15%, 4px);
 }
 #__next [data-plate="phones"] .plate-stage {
   grid-template-columns: repeat(2,minmax(0,1fr));
-  padding-inline: 25%;
+  padding-inline: round(nearest, 25%, 4px);
 }
 :is([data-plate="phones"],[data-plate="devices"],[data-plate="start"]) .plate-window {
   border-radius: 17% / 8.5%;
@@ -422,7 +429,7 @@
 [data-plate="devices"] .plate-stage { background: #000; }
 [data-plate="devices"] .plate-window { box-shadow: none; }
 
-#__next [data-plate="type"] .plate-stage { padding-block: 11cqw; isolation: isolate; }
+#__next [data-plate="type"] .plate-stage { padding-block: round(nearest, 11cqw, 4px); isolation: isolate; }
 [data-plate="type"] .plate-window { mix-blend-mode: multiply; }
 
 /* The two sketches each have three prints. Pair the first print with
@@ -459,7 +466,7 @@
   display: grid;
   align-items: center;
   grid-template-columns: 2fr 3fr;
-  gap: 7cqw;
+  gap: round(nearest, 7cqw, 4px);
   padding: var(--mount-y) var(--mount-x);
 }
 #__next .soundwalk-feature .soundwalk-detail {
@@ -471,13 +478,13 @@
   mask: url("./masks/soundwalk.png") center / 100% 100% no-repeat;
 }
 #__next .soundwalk-feature .soundwalk-copy { display: block; }
-#__next [data-layout-study] .soundwalk-feature .soundwalk-copy ol { margin-top: 1.1em; }
+#__next [data-layout-study] .soundwalk-feature .soundwalk-copy ol { margin-top: var(--space-3); }
 
 /* Research and identity guide pages include their own type margins.
    Keep each original sheet legible at the full column measure. */
 #__next [data-plate="document"] .plate-stage {
   --page-inset: clamp(5%, 10% - 18px, 9%);
-  padding: calc(var(--page-inset) * .73) var(--page-inset);
+  padding: round(nearest, var(--page-inset) * .73, 4px) round(nearest, var(--page-inset), 4px);
 }
 [data-plate="document"] .plate-stage > img {
   border-radius: var(--ui-corner);
@@ -488,7 +495,7 @@
 }
 #__next [data-plate="family"] .plate-unit {
   box-sizing: border-box;
-  padding: 9% 5%;
+  padding: round(nearest, 9%, 4px) round(nearest, 5%, 4px);
   background: #f2f2ed;
   border-radius: var(--ui-corner);
 }
@@ -547,7 +554,7 @@
 #__next [data-plate="listening"] [data-set="recordings"] .plate-sheet {
   border-radius: var(--case-radius);
   --stock: #000;
-  --sheet-inset: 6.5% 8%;
+  padding: round(nearest, 6.5%, 4px) round(nearest, 8%, 4px);
 }
 
 /* In a group of separate pictures the image owns the rounded edge.
@@ -587,12 +594,12 @@
   display: grid;
   align-content: center;
   box-sizing: border-box;
-  padding: 2.5cqw;
+  padding: round(nearest, 2.5cqw, 4px);
   background: white;
   border-radius: var(--ui-corner);
 }
 #__next [data-plate="mars"] [data-set="identity"] .plate-unit {
-  padding: 4.25cqw 3cqw;
+  padding: round(nearest, 4.25cqw, 4px) round(nearest, 3cqw, 4px);
   background: #f8f7f2;
 }
 /* Each row is a sequence on the same lid. Match the glass size between
@@ -613,7 +620,7 @@
 }
 #__next .case-body [data-plate="panel"] :is([data-set="growing"], [data-set="humidity"]) {
   grid-template-columns: repeat(2, var(--panel-width));
-  padding-inline: 6%;
+  padding-inline: round(nearest, 6%, 4px);
 }
 [data-plate="panel"] .plate-stage:not([data-set="material"]) .plate-window {
   -webkit-mask: url("./masks/panel.svg") center / 100% 100% no-repeat;
@@ -630,13 +637,13 @@
   #__next .case-body [data-plate="panel"] :is([data-set="growing"], [data-set="humidity"]) {
     grid-column: auto;
     --panel-width: min(18cqw, 208px);
-    padding-block: 8cqw;
+    padding-block: round(nearest, 8cqw, 4px);
   }
 }
 @container article (width < 630px) {
   #__next [data-plate="panel"] .plate-stage:not([data-set="material"]) {
     --panel-width: 23cqw;
-    padding-inline: 8%;
+    padding-inline: round(nearest, 8%, 4px);
   }
   #__next .case-body [data-plate="panel"] :is([data-set="growing"], [data-set="humidity"]) {
     --panel-width: 27cqw;
@@ -672,8 +679,8 @@
 }
 @container article (width < 550px) {
   #__next [data-plate="mars"] .plate-stage[data-set] { grid-template-columns: minmax(0,1fr); }
-  #__next [data-plate="mars"] .plate-unit { padding: 5cqw; }
-  #__next [data-plate="mars"] [data-set="identity"] .plate-unit { padding: 8cqw; }
+  #__next [data-plate="mars"] .plate-unit { padding: round(nearest, 5cqw, 4px); }
+  #__next [data-plate="mars"] [data-set="identity"] .plate-unit { padding: round(nearest, 8cqw, 4px); }
   #__next [data-plate="keywords"] .plate-stage { grid-template-columns: min(72cqw, 310px); }
   #__next [data-plate="panel"] [data-set="material"] { grid-template-columns: 1fr; }
 
@@ -697,13 +704,13 @@
   #__next [data-plate="drilldown"] [data-set="result"] .plate-unit { width: 100%; }
   #__next [data-plate="launcher"] .plate-stage { padding-inline: var(--mount-x); }
   #__next [data-plate="type"] .plate-unit { width: 78%; }
-  #__next [data-layout-study] .case-body .soundwalk-feature { grid-template-columns: 1fr; gap: 6cqw; padding: 10cqw; }
+  #__next [data-layout-study] .case-body .soundwalk-feature { grid-template-columns: 1fr; gap: round(nearest, 6cqw, 4px); padding: round(nearest, 10cqw, 4px); }
   #__next .soundwalk-feature .soundwalk-detail { width: 48%; justify-self: center; }
   #__next :is([data-plate="start"],[data-plate="devices"]) .plate-stage { padding-inline: var(--mount-x); }
-  #__next [data-plate="phones"] .plate-stage { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 10cqw 15cqw; }
+  #__next [data-plate="phones"] .plate-stage { grid-template-columns: repeat(2,minmax(0,1fr)); padding: round(nearest, 10cqw, 4px) round(nearest, 15cqw, 4px); }
 }
 @container article (width < 470px) {
-  #__next [data-plate="alert"] .plate-stage { gap: 0; padding: 11cqw 10cqw; }
+  #__next [data-plate="alert"] .plate-stage { gap: 0; padding: round(nearest, 11cqw, 4px) round(nearest, 10cqw, 4px); }
   #__next [data-plate="alert"] .plate-stage .plate-unit { grid-area: auto; width: 92%; }
   #__next [data-plate="alert"] .plate-unit:first-child { transform: translateY(2%) rotate(-2deg); z-index: 0; }
 }
