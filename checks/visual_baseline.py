@@ -111,16 +111,11 @@ def check_layout(page, slug, project_id):
                 check(x <= 8 || y <= 8, 'opening label covered by ' + other.textContent);
             }
         }
-        const heading = document.querySelector('#case-title');
-        const digital = document.querySelector('[data-home-direction]').href.includes('direction=digital-experiences');
-        const ink = getComputedStyle(heading).getPropertyValue('--title-ink').trim();
-        check(ink === (digital ? '#009f6b' : '#2284ff'), 'project title branch colour');
-        const letters = [...CSS.highlights].filter(([name]) => name.startsWith('case-title-'));
-        const shades = letters.map(([name]) => getComputedStyle(heading, '::highlight(' + name + ')').color);
-        check(letters.map(([, ranges]) => [...ranges].join('')).join('') === heading.textContent.replace(/\\s/g, '')
-            && new Set(shades).size === letters.length, 'project title colour steps');
+        const shortRail = rail && innerWidth <= 1100 && innerHeight < 370;
+        const narrowRail = rail && innerWidth <= 960;
+        const titleSize = small || shortRail ? [19.2, 27.84] : narrowRail ? [24, 30] : [28, 35];
         const type = [
-            ['h1', small ? 19.2 : 28, small ? 27.84 : 35, 700],
+            ['h1', ...titleSize, 300, 'uppercase'],
             ['.study-info p, .study-facts dd, figcaption, .plate-note', 12.5, 16.875, 400],
             ['.case-body > p', 16, 23.2, 400],
             ['.case-body h3', 19.2, 27.84, 700],
@@ -128,13 +123,13 @@ def check_layout(page, slug, project_id):
             ['[data-info-label], [data-chapter-heading]', 11, 11, 300],
             ['.study-facts dt', 11, 16.875, 300],
         ];
-        for (const [selector, size, leading, weight] of type) {
+        for (const [selector, size, leading, weight, transform = 'none'] of type) {
             const face = weight === 300 ? 'sohne-mono' : 'areal';
             for (const el of all(selector)) {
                 const s = getComputedStyle(el);
                 check(s.fontFamily.toLowerCase().startsWith(face) && near(s.fontSize, size)
                     && near(s.lineHeight, leading) && +s.fontWeight === weight
-                    && s.textTransform === 'none', 'type ' + selector);
+                    && s.textTransform === transform, 'type ' + selector);
                 check(el.scrollWidth <= el.clientWidth + 1, 'overflow ' + selector);
             }
         }
@@ -331,7 +326,10 @@ def check(browser, base, width):
         check_entrance(page, slug, slug == "bull-user-echo")
         case = PROJECTS[slug]
         sections = case["sections"]
-        assert page.locator("h1").inner_text() == case["title"], slug
+        heading = page.locator("#case-title")
+        assert heading.text_content() == case["title"], slug
+        assert heading.inner_text() == case["title"].upper(), slug
+        assert heading.evaluate("el => getComputedStyle(el).color") == "rgb(74, 66, 64)", slug
         assert page.locator("[data-case-section]").count() == len(sections)
         title = page.locator(".shell-project-title")
         assert title.evaluate("el => el.firstChild.textContent") == case["title"]

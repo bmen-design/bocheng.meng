@@ -36,13 +36,11 @@ Use 4px spacing steps across the portfolio, with 2px steps for fine adjustments 
 
 ## Typography and color
 
-The portfolio uses the [M+STYLE channel](https://www.are.na/bocheng-meng-upxjrl3y5ek/m-style-mnjdcuxsgyi) as a reference. It loads Areal locally and uses Are.na’s Dawn theme. The page background is `#F5F1F0`, Info copy is `#342C2A`, section headings and buttons use `#4A4240`, and labels use `#7F7977`. The Novoprotein diagrams use neutral `#666666` ink. Preserve the spelling and capitalization of each name. Map labels use Areal’s mono axis.
-
-Only the main project title changes colour, letter by letter, from near black to green (`#009f6b`) for digital experiences or blue (`#2284ff`) for graphic systems. Spaces count as steps and a line break continues the sequence. Text highlights preserve kerning and ligatures. Browsers without support use a horizontal gradient.
+The portfolio uses the [M+STYLE channel](https://www.are.na/bocheng-meng-upxjrl3y5ek/m-style-mnjdcuxsgyi) as a reference. It loads Areal locally and uses Are.na’s Dawn theme. The page background is `#F5F1F0`, Info copy is `#342C2A`, headings and buttons use `#4A4240`, and labels use `#7F7977`. The Novoprotein diagrams use neutral `#666666` ink. Preserve the spelling and capitalization of each name. Map labels use Areal’s mono axis.
 
 | Element | Size / line height in CSS pixels | Weight |
 | --- | --- | --- |
-| Project title | 28 / 35, or 19.2 / 27.84 at 520px and below and in short landscape sidebars (over 840px through 1100px wide and under 370px tall) | 700 |
+| Project title in Söhne Mono (uppercase via CSS only) | 28 / 35 by default, 24 / 30 over 840px through 960px, 19.2 / 27.84 at 520px and below and in short landscape sidebars (over 840px through 1100px wide and under 370px tall) | 300 |
 | Toolbar label in Söhne Mono | 12 in a 24px control, or a 37px control at 520px and below. The label drops to 11px at 340px and below. | 300 |
 | Info and chapter labels in Söhne Mono | 11 / 11 | 300 |
 | Fact labels in Söhne Mono | 11 / 16.875 | 300 |

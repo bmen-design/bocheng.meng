@@ -174,48 +174,6 @@ function measure() {
   schedule();
 }
 
-// Paint the existing text so kerning, ligatures and line breaks stay intact.
-// Count spaces and keep one colour sequence through the optional name prefix.
-function shadeTitle() {
-  if (!CSS.highlights || !window.Highlight || !Intl.Segmenter ||
-      !CSS.supports('color', 'color-mix(in srgb, black, white)')) {
-    title.classList.add('title-gradient');
-    return;
-  }
-  const letters = new Intl.Segmenter('en', {granularity: 'grapheme'});
-  const count = [...letters.segment(title.textContent)].length;
-  const nodes = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
-  const rules = [];
-  const shades = new Map();
-  let step = 0;
-  while (nodes.nextNode()) {
-    const node = nodes.currentNode;
-    for (const {segment, index} of letters.segment(node.data)) {
-      step++;
-      if (!segment.trim()) continue;
-      const range = new Range();
-      range.setStart(node, index);
-      range.setEnd(node, index + segment.length);
-      const key = 'case-title-' + step;
-      shades.set(key, new Highlight(range));
-      rules.push(`::highlight(${key}) { color: color-mix(in srgb, var(--title-ink) ${100 * step / count}%, black); }`);
-    }
-  }
-  const style = document.createElement('style');
-  style.textContent = rules.join('\n');
-  document.head.append(style);
-  // Even unstyled highlights can look like selected text in forced colours.
-  const screen = matchMedia('screen and (forced-colors: none)');
-  function syncInk() {
-    for (const [key, shade] of shades) {
-      if (screen.matches) CSS.highlights.set(key, shade);
-      else CSS.highlights.delete(key);
-    }
-  }
-  screen.addEventListener('change', syncInk);
-  syncInk();
-}
-
 function setLayout() {
   study.toggleAttribute('data-study-stack', desktop.matches);
   headings.forEach((heading, i) => {
@@ -233,7 +191,6 @@ function setLayout() {
   measure();
 }
 
-shadeTitle();
 study.style.setProperty('--study-chapters', chapters.length);
 chapters.forEach((copy, index) => {
   const row = 5 + index * 2;
@@ -254,7 +211,11 @@ function present() {
   study.reading.placeReader();
   updateStack();
 }
-Promise.allSettled([document.fonts.load('400 1em areal'), study.reading.positioned]).then(present);
+Promise.allSettled([
+  document.fonts.load('300 1em sohne-mono'),
+  document.fonts.load('400 1em areal'),
+  study.reading.positioned
+]).then(present);
 desktop.addEventListener('change', setLayout);
 const sizes = new ResizeObserver(measure);
 for (const element of [avatar, title, info, ...headings]) sizes.observe(element);

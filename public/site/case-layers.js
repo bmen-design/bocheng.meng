@@ -1,4 +1,4 @@
-import {connectMapInput} from './case-map-input.js?v=71f15b29ad';
+import {connectMapInput} from './case-map-input.js?v=4d67156e06';
 
 const frame = document.querySelector('iframe[data-case-backdrop]');
 const study = frame.parentElement;

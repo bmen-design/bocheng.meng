@@ -151,6 +151,14 @@
   }
 }
 
+/* Fit “NOVOPROTEIN ·” and “INTERACTIONS,” on intact lines in the narrowest rail. */
+@media (840px < width <= 960px) {
+  #__next [data-study-stack] .c-dUFvmU h1 {
+    font-size: var(--fontSizes-5);
+    line-height: 1.25;
+  }
+}
+
 /* Keep a long pinned title and the last chapter link in view on a short
    landscape screen. Reuse the narrow title scale within the same rail. */
 @media (840px < width <= 1100px) and (height < 370px) {
