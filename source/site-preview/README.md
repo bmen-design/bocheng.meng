@@ -36,7 +36,9 @@ Use 4px spacing steps across the portfolio, with 2px steps for fine adjustments 
 
 ## Typography and color
 
-The portfolio uses the [M+STYLE channel](https://www.are.na/bocheng-meng-upxjrl3y5ek/m-style-mnjdcuxsgyi) as a reference. It loads Areal locally and uses Are.na’s Dawn theme. The page background is `#F5F1F0`, Info copy is `#342C2A`, headings and buttons use `#4A4240`, and labels use `#7F7977`. The Novoprotein diagrams use neutral `#666666` ink. Preserve the spelling and capitalization of each name. Map labels use Areal’s mono axis.
+The portfolio uses the [M+STYLE channel](https://www.are.na/bocheng-meng-upxjrl3y5ek/m-style-mnjdcuxsgyi) as a reference. It loads Areal locally and uses Are.na’s Dawn theme. The page background is `#F5F1F0`, Info copy is `#342C2A`, section headings and buttons use `#4A4240`, and labels use `#7F7977`. The Novoprotein diagrams use neutral `#666666` ink. Preserve the spelling and capitalization of each name. Map labels use Areal’s mono axis.
+
+Only the main project title changes colour, letter by letter, from near black to green (`#009f6b`) for digital experiences or blue (`#2284ff`) for graphic systems. Spaces count as steps and a line break continues the sequence. Text highlights preserve kerning and ligatures. Browsers without support use a horizontal gradient.
 
 | Element | Size / line height in CSS pixels | Weight |
 | --- | --- | --- |

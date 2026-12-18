@@ -111,6 +111,14 @@ def check_layout(page, slug, project_id):
                 check(x <= 8 || y <= 8, 'opening label covered by ' + other.textContent);
             }
         }
+        const heading = document.querySelector('#case-title');
+        const digital = document.querySelector('[data-home-direction]').href.includes('direction=digital-experiences');
+        const ink = getComputedStyle(heading).getPropertyValue('--title-ink').trim();
+        check(ink === (digital ? '#009f6b' : '#2284ff'), 'project title branch colour');
+        const letters = [...CSS.highlights].filter(([name]) => name.startsWith('case-title-'));
+        const shades = letters.map(([name]) => getComputedStyle(heading, '::highlight(' + name + ')').color);
+        check(letters.map(([, ranges]) => [...ranges].join('')).join('') === heading.textContent.replace(/\\s/g, '')
+            && new Set(shades).size === letters.length, 'project title colour steps');
         const type = [
             ['h1', small ? 19.2 : 28, small ? 27.84 : 35, 700],
             ['.study-info p, .study-facts dd, figcaption, .plate-note', 12.5, 16.875, 400],

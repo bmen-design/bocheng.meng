@@ -113,6 +113,19 @@ main[data-layout-study] > [data-chapter-id] {
   height: auto;
   margin: 0;
 }
+/* The bright green map marker needs a darker tint as text on Dawn. */
+html[data-branch="green"] #case-title { --title-ink: #009f6b; }
+html[data-branch="blue"] #case-title { --title-ink: #2284ff; }
+@media screen and (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    #__next #case-title.title-gradient {
+      background-image: linear-gradient(to right, black, var(--title-ink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
 /* Match the label spacing in the desktop rail and the stacked layout. */
 #__next [data-layout-study] .c-dUFvmU > header { column-gap: var(--space-3); }
 #__next [data-layout-study] .c-cUoLFD > .c-gpJXAo,

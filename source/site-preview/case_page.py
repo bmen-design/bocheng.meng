@@ -106,6 +106,9 @@ def render_case(project):
     story, _ = article(slug)
     title = escape(story['title'])
     description = escape(plain(story['lead']))
+    # Resolve the same branch as the hero before its map has loaded.
+    direction = project['navigation']['direction']['key']
+    branch = {'digital-experiences': 'green', 'graphic-systems': 'blue'}[direction]
     h1 = story['heading']
     h1.attrib.update({'id': 'case-title', 'class': 'PJLV c-eogPdn c-eogPdn-jAkmBv-active-true'})
     # Keep a title's separator with the name when the left column narrows.
@@ -140,7 +143,7 @@ def render_case(project):
   <div class="case-body c-gBwTof">{html(section['body'])}</div>
 </section>""")
     return f"""<!doctype html>
-<html lang="en" class="t-jffJHW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" class="t-jffJHW" data-branch="{branch}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 // Resolve the compact entrance before layout. Keep it on refresh and history traversal.
 (() => {{

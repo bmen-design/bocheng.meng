@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="t-jffJHW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" class="t-jffJHW" data-branch="green"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 // Resolve the compact entrance before layout. Keep it on refresh and history traversal.
 (() => {
@@ -58,10 +58,10 @@
 <link rel="stylesheet" href="../../m-style/grid.css?v=bc0c71a12a7d3904">
 <link rel="stylesheet" href="../../m-style/account-nav.css?v=c4478ef876f81fd3">
 <link rel="stylesheet" href="../../editions-map/areal.css">
-<link rel="stylesheet" href="../../site/shell.css?v=36b668d1cd">
-<link rel="stylesheet" href="../../site/case.css?v=36b668d1cd"><link rel="stylesheet" href="../../site/case-gallery.css?v=36b668d1cd"><link rel="stylesheet" href="../../site/study-stack.css?v=36b668d1cd"><link rel="stylesheet" href="../../site/study-diagrams.css?v=36b668d1cd">
-<script type="module" src="../../site/case-layers.js?v=36b668d1cd"></script>
-<script type="module" src="../../site/case-hero.js?v=36b668d1cd"></script>
+<link rel="stylesheet" href="../../site/shell.css?v=71f15b29ad">
+<link rel="stylesheet" href="../../site/case.css?v=71f15b29ad"><link rel="stylesheet" href="../../site/case-gallery.css?v=71f15b29ad"><link rel="stylesheet" href="../../site/study-stack.css?v=71f15b29ad"><link rel="stylesheet" href="../../site/study-diagrams.css?v=71f15b29ad">
+<script type="module" src="../../site/case-layers.js?v=71f15b29ad"></script>
+<script type="module" src="../../site/case-hero.js?v=71f15b29ad"></script>
 </head><body class="case-page"><div id="__next">
 
 <header class="site-shell" data-ms-owner data-case-topbar>
@@ -230,7 +230,7 @@
 </script>
 <main id="overview" data-case-study data-layout-study data-project="bull-user-echo" tabindex="-1">
   <iframe id="chapter-map" data-case-map data-case-backdrop inert aria-hidden="true" aria-label="Bull User Echo · Chapter map"
-    src="../../site/bull-user-echo-map.html?v=36b668d1cd"></iframe>
+    src="../../site/bull-user-echo-map.html?v=71f15b29ad"></iframe>
   <div class="case-hero" data-hero-stage><iframe data-project-hero data-home-project="bull-user-echo"
     src="../../editions-map/index.html?v=f98b7a61c5" aria-label="Bull User Echo project network"></iframe></div>
 
@@ -727,6 +727,48 @@ function measure() {
   schedule();
 }
 
+// Paint the existing text so kerning, ligatures and line breaks stay intact.
+// Count spaces and keep one colour sequence through the optional name prefix.
+function shadeTitle() {
+  if (!CSS.highlights || !window.Highlight || !Intl.Segmenter ||
+      !CSS.supports('color', 'color-mix(in srgb, black, white)')) {
+    title.classList.add('title-gradient');
+    return;
+  }
+  const letters = new Intl.Segmenter('en', {granularity: 'grapheme'});
+  const count = [...letters.segment(title.textContent)].length;
+  const nodes = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+  const rules = [];
+  const shades = new Map();
+  let step = 0;
+  while (nodes.nextNode()) {
+    const node = nodes.currentNode;
+    for (const {segment, index} of letters.segment(node.data)) {
+      step++;
+      if (!segment.trim()) continue;
+      const range = new Range();
+      range.setStart(node, index);
+      range.setEnd(node, index + segment.length);
+      const key = 'case-title-' + step;
+      shades.set(key, new Highlight(range));
+      rules.push(`::highlight(${key}) { color: color-mix(in srgb, var(--title-ink) ${100 * step / count}%, black); }`);
+    }
+  }
+  const style = document.createElement('style');
+  style.textContent = rules.join('\n');
+  document.head.append(style);
+  // Even unstyled highlights can look like selected text in forced colours.
+  const screen = matchMedia('screen and (forced-colors: none)');
+  function syncInk() {
+    for (const [key, shade] of shades) {
+      if (screen.matches) CSS.highlights.set(key, shade);
+      else CSS.highlights.delete(key);
+    }
+  }
+  screen.addEventListener('change', syncInk);
+  syncInk();
+}
+
 function setLayout() {
   study.toggleAttribute('data-study-stack', desktop.matches);
   headings.forEach((heading, i) => {
@@ -744,6 +786,7 @@ function setLayout() {
   measure();
 }
 
+shadeTitle();
 study.style.setProperty('--study-chapters', chapters.length);
 chapters.forEach((copy, index) => {
   const row = 5 + index * 2;
