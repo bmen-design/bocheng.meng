@@ -28,7 +28,7 @@ Each project folder contains a `case-study.md` file and its media. The five Info
 
 The reader applies the line pairs in `copy/<slug>.patch` in memory. Each pair contains one exact source line prefixed with `-` and its display text prefixed with `+`. Separate pairs with a blank line. Remove a pair to restore that line. The build stops if it cannot match an edit uniquely. Shorter labels apply to the article, chapter links and map. Update [existing bookmarks](case-reading.js) when changing chapter anchors.
 
-The toolbar shows names only. Counts stay on the map. The chapter map numbers the links in reading order. The sidebar and mobile headings show the title alone. Info, project facts and chapter headings share the same 1px rule (`--colors-gray1`).
+In the toolbar, keep Bocheng Meng and CV free of counts. Direction, skill and project buttons show the number of skills, projects and chapters respectively as small superscripts. The chapter map numbers the links in reading order. The sidebar and mobile headings show the title alone. Info, project facts and chapter headings share the same 1px rule (`--colors-gray1`).
 
 Keep the chapter camera, labels and pointer positions aligned to the opening in the grid. Both canvas backends draw across the viewport so branches can run under the left column. Fade the page over the full width above and below the opening. Soften the ink behind pinned text and leave the space below the index clear for the branches.
 

@@ -139,9 +139,19 @@ body:is(.home-page, .case-page) > #__next .owner-toolbar .c-bUIkFP {
   font: 300 var(--portfolio-mono-size)/1 var(--portfolio-mono);
   letter-spacing: -.3px;
   padding: 0 var(--toolbar-pad, var(--space-2));
+  column-gap: var(--space-1);
   border: var(--toolbar-border, 1px) solid transparent;
   /* Size the corners by height so short and long labels have the same curve. */
   border-radius: calc(var(--toolbar-button-height) / 8);
+}
+.shell-trail sup {
+  font: inherit;
+  font-size: .83em;
+  vertical-align: baseline;
+  letter-spacing: 0;
+  color: inherit;
+  position: relative;
+  top: -.3em;
 }
 @media (max-width: 520px) {
   body:is(.home-page, .case-page) > #__next {

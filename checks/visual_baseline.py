@@ -30,7 +30,8 @@ def track_entrance(page):
                 const top = el => el.getBoundingClientRect().top + scrollY;
                 frames.push([hero.clientHeight, top(title), top(info), top(plate),
                              trail.scrollWidth - trail.clientWidth - trail.scrollLeft,
-                             trail.children.length === 4 && !trail.querySelector('sup'), scrollY]);
+                             trail.children.length === 4 && trail.querySelectorAll('sup').length === 3
+                                 && !trail.querySelector('.owner-name sup'), scrollY]);
             }
             requestAnimationFrame(sample);
         };
@@ -51,11 +52,12 @@ def check_entrance(page, slug, via_map):
 
 
 def check_toolbar(page):
-    assert page.locator(".owner-toolbar sup").count() == 0, "toolbar count"
+    assert page.locator(".owner-name sup, .shell-action sup").count() == 0, "unexpected toolbar count"
     assert page.locator(".shell-trail .owner-name").inner_text() == "Bocheng Meng"
-    assert page.locator(".shell-trail [title]:visible").evaluate_all(
-        "links => links.every(link => link.textContent === link.title)"
-    ), "toolbar path labels"
+    assert page.locator(".shell-trail [title]:visible").evaluate_all("""links => links.every(link =>
+        link.firstChild.textContent === link.title && link.childElementCount === 1 &&
+        Number(link.querySelector('sup[aria-hidden="true"]')?.textContent) > 0)
+    """), "toolbar path labels and counts"
     cv = page.get_by_role("link", name="CV", exact=True)
     assert cv.get_attribute("href") == CV_URL and cv.get_attribute("target") == "_blank"
     assert cv.evaluate("""el => {
@@ -87,6 +89,9 @@ def check_layout(page, slug, project_id):
             const crumb = document.querySelector('.shell-trail ' + selector);
             const link = routes.find(a => a.href === crumb?.href);
             check(!!link, 'missing project map link to ' + selector);
+            if (link && selector !== '.owner-name')
+                check(crumb.querySelector('sup')?.textContent === link.querySelector('.map-count')?.textContent,
+                    'toolbar and map counts differ for ' + selector);
             if (link && link.tabIndex === 0)
                 check(getComputedStyle(link).pointerEvents === 'auto', 'inactive project map link ' + selector);
         }
@@ -287,7 +292,8 @@ def check(browser, base, width):
     page.wait_for_function("!!document.querySelector('.home-network')?.portfolioMapNavigation?.skill")
     skill = page.locator("[data-home-skill]")
     assert skill.get_attribute("title") == "Product interfaces"
-    assert skill.inner_text() == "Product interfaces"
+    assert page.locator("[data-home-direction] sup").inner_text() == "3"
+    assert skill.locator("sup").inner_text() == "2"
     check_toolbar(page)
     home = page.locator(".home-network")
     projects = home.evaluate("""async frame => {
@@ -319,7 +325,9 @@ def check(browser, base, width):
         sections = case["sections"]
         assert page.locator("h1").inner_text() == case["title"], slug
         assert page.locator("[data-case-section]").count() == len(sections)
-        assert page.locator(".shell-project-title").inner_text() == case["title"]
+        title = page.locator(".shell-project-title")
+        assert title.evaluate("el => el.firstChild.textContent") == case["title"]
+        assert title.locator("sup").inner_text() == str(len(sections))
         check_toolbar(page)
         check_layout(page, slug, projects[slug])
         labels = page.locator(".c-cUoLFD > .c-gpJXAo")

@@ -31,7 +31,11 @@ function hierarchyURL(direction, skill) {
 function updateCrumb(link, node, url, current) {
   link.hidden = !node;
   if (node && link !== rootCrumb && link.title !== node.title) {
-    link.textContent = link.title = node.title;
+    const count = document.createElement('sup');
+    count.setAttribute('aria-hidden', 'true');
+    count.textContent = node.count;
+    link.title = node.title;
+    link.replaceChildren(node.title, count);
   }
   link.href = url;
   if (current && node) link.setAttribute('aria-current', 'location');

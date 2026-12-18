@@ -30,7 +30,10 @@ BUTTON = "c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm"
 CV_URL = "https://drive.google.com/file/d/1FtdlKCZ91JhXjOknmGWjZbNk4QxxTy0V/view?usp=sharing"
 
 
-def render_topbar(title=None, navigation=None, *, paths=None):
+def render_topbar(title=None, navigation=None, chapters=0, *, paths=None):
+    def count(n):
+        return f'<sup aria-hidden="true">{n}</sup>' if n else ""
+
     path_data = ""
     if title is None:
         path_data = f' data-paths="{escape(json.dumps(paths, separators=(",", ":")))}"'
@@ -42,9 +45,9 @@ def render_topbar(title=None, navigation=None, *, paths=None):
         direction, skill = navigation["direction"], navigation["skill"]
         direction_url = "/?" + urlencode({"direction": direction["key"]})
         skill_url = "/?" + urlencode({"direction": direction["key"], "skill": skill["key"]})
-        context = (f'<a class="{BUTTON}" data-home-direction href="{escape(direction_url)}" title="{escape(direction["title"])}">{escape(direction["title"])}</a>'
-                   f'<a class="{BUTTON}" data-home-skill href="{escape(skill_url)}" title="{escape(skill["title"])}">{escape(skill["title"])}</a>'
-                   f'<span class="{BUTTON} shell-project-title" aria-current="page">{escape(title)}</span>')
+        context = (f'<a class="{BUTTON}" data-home-direction href="{escape(direction_url)}" title="{escape(direction["title"])}">{escape(direction["title"])}{count(direction["count"])}</a>'
+                   f'<a class="{BUTTON}" data-home-skill href="{escape(skill_url)}" title="{escape(skill["title"])}">{escape(skill["title"])}{count(skill["count"])}</a>'
+                   f'<span class="{BUTTON} shell-project-title" aria-current="page">{escape(title)}{count(chapters)}</span>')
         page_hook = " data-case-topbar"
         root_hook = ""
     return f"""

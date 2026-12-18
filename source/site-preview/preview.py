@@ -5,6 +5,7 @@ import hashlib
 import json
 import sys
 import webbrowser
+from collections import Counter, defaultdict
 from html import escape
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -194,8 +195,20 @@ def project_index():
 
 
 def catalogue():
-    projects = project_index()
-    return {slug: projects[slug] for slug in PROJECT_PAGES}
+    index = project_index()
+    projects = {slug: index[slug] for slug in PROJECT_PAGES}
+    # Both the interactive home path and the static case headers use these
+    # counts before the map loads. Only include published projects.
+    branches = defaultdict(Counter)
+    for project in projects.values():
+        nav = project["navigation"]
+        branches[nav["direction"]["key"]][nav["skill"]["key"]] += 1
+    for project in projects.values():
+        nav = project["navigation"]
+        skills = branches[nav["direction"]["key"]]
+        nav["direction"]["count"] = len(skills)
+        nav["skill"]["count"] = skills[nav["skill"]["key"]]
+    return projects
 
 
 def render_home():
