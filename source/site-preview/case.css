@@ -131,7 +131,7 @@ main[data-layout-study] > [data-chapter-id] {
 .study-facts {
   display: grid;
   gap: var(--study-row-gap);
-  margin-block: var(--space-4) 0;
+  margin-block: var(--space-5) 0;
 }
 #__next .study-facts > div {
   display: grid;

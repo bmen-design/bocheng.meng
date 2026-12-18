@@ -131,7 +131,7 @@ def check_layout(page, slug, project_id):
         }
         const summary = document.querySelector('.study-info p');
         const infoLabel = document.querySelector('[data-info-label]');
-        check(near(gap(infoLabel, summary), 10) && near(facts.top - rect(summary).bottom, 20),
+        check(near(gap(infoLabel, summary), 10) && near(facts.top - rect(summary).bottom, 25),
             'Info summary spacing');
         check(factRule === '1px solid rgb(234, 230, 229)', 'Client rule');
         for (const row of all('.study-facts > div'))
