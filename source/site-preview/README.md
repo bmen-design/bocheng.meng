@@ -32,7 +32,7 @@ In the toolbar, keep Bocheng Meng and CV free of counts. Direction, skill and pr
 
 Keep the chapter camera, labels and pointer positions aligned to the opening in the grid. Both canvas backends draw across the viewport so branches can run under the left column. Fade the page over the full width above and below the opening. Soften the ink behind pinned text and leave the space below the index clear for the branches.
 
-Use 4px spacing steps across the portfolio, with 2px steps for fine adjustments around rules and artwork edges. Start the summary and chapter copy 12px below their rules. Leave 24px from the end of the summary to Client. Above 840px the title pins on the left and chapters open in the right column. The gap from Length to the first pinned chapter matches the 2px gap between rows. At 840px and below, the article starts 44px after the facts.
+Use 4px spacing steps across the portfolio, with 2px steps for fine adjustments around rules and artwork edges. Start the summary and chapter copy 12px below their rules. Leave 24px from the end of the summary to Client. Above 840px the title pins on the left and chapters open in the right column. Leave 20px between the visible Info rows and the first pinned chapter. Keep the 2px gap between chapter rows. At 840px and below, the article starts 44px after the facts or chapter summary.
 
 ## Typography and color
 
@@ -40,14 +40,14 @@ The portfolio uses the [M+STYLE channel](https://www.are.na/bocheng-meng-upxjrl3
 
 | Element | Size / line height in CSS pixels | Weight |
 | --- | --- | --- |
-| Project title in Georgia (initial capitals via CSS) | 28 / 35 by default, 24 / 30 over 840px through 960px, 19.2 / 27.84 at 520px and below and in short landscape sidebars (over 840px through 1100px wide and under 370px tall) | 400 |
+| Project title in Söhne Mono (initial capitals, −0.05em letter spacing and −0.18em word spacing) | 28 / 35 by default, 24 / 30 over 840px through 960px, 19.2 / 27.84 at 520px and below and in short landscape sidebars (over 840px through 1100px wide and under 370px tall) | 300 |
 | Toolbar label in Söhne Mono | 12 in a 24px control, or a 37px control at 520px and below. The label drops to 11px at 340px and below. | 300 |
 | Info and chapter labels in Söhne Mono | 11 / 11 | 300 |
 | Fact labels in Söhne Mono | 11 / 16.875 | 300 |
 | Info and chapter summaries, fact values and captions in Areal | 12.5 / 16.875 | 400 |
-| Article paragraphs, lists and quotations in Georgia | 16 / 23.2 | 400 |
-| Article heading (h3) | 19.2 / 27.84 | 700 |
-| Nested heading (h4) | 16 / 23.2 | 700 |
+| Article paragraphs, lists and quotations in Areal | 16 / 23.2 | 400 |
+| Article heading (h3) in Dawn gray5 | 19.2 / 27.84 | 700 |
+| Nested heading (h4) in Dawn gray5 | 16 / 23.2 | 700 |
 
 The case grid keeps 12 columns and 16px gutters. Prose uses a 12px gap, captions sit 4px below the image and successive plates stay 16px apart. The book covers and spreads in The Moon Zine and John Cage use the original paper and shadow masks on the same Dawn ground as the other mounted work.
 

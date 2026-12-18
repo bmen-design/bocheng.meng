@@ -77,7 +77,6 @@ main[data-case-study] {
 
 main[data-layout-study] {
   --portfolio-mono-size: 11px;
-  --study-serif: Georgia, "Times New Roman", Times, serif;
   --reveal-height: 48svh;
   --case-caption-gap: var(--space-1);
   --case-prose-gap: var(--space-2);
@@ -88,6 +87,7 @@ main[data-layout-study] {
   --channel-columns: 12;
   --case-radius: 16px;
   --study-title-gap: var(--space-7);
+  --study-info-gap: var(--space-4);
   --study-row-height: var(--space-4);
   --study-row-gap: var(--space-nudge);
 }
@@ -105,9 +105,10 @@ main[data-layout-study] > [data-chapter-id] {
 #__next [data-layout-study] .c-dUFvmU h1 {
   display: block;
   font: inherit;
-  font-family: var(--study-serif);
-  font-weight: 400;
-  letter-spacing: -.012em;
+  font-family: var(--portfolio-mono);
+  font-weight: 300;
+  letter-spacing: -.05em;
+  word-spacing: -.18em;
   text-transform: capitalize;
   color: var(--colors-link);
   white-space: normal;
@@ -208,10 +209,6 @@ main[data-layout-study] > [data-chapter-id] {
   max-inline-size: 36em;
   text-wrap: balance;
 }
-/* Keep the article lettering out of plates, captions, and the reading index. */
-#__next [data-layout-study] .case-body > :is(p, ol, ul, blockquote) {
-  font-family: var(--study-serif);
-}
 #__next [data-layout-study] .c-gBwTof ol { list-style: decimal outside; padding-inline-start: var(--space-5); }
 #__next [data-layout-study] .c-gBwTof ul { list-style: disc outside; padding-inline-start: var(--space-4); }
 #__next [data-layout-study] .c-gBwTof li { display: list-item; padding-inline-start: var(--space-1); }
@@ -272,7 +269,7 @@ main[data-layout-study] > [data-chapter-id] {
   font: 700 var(--fontSizes-3)/1.45 var(--fonts-sans);
   letter-spacing: normal;
   text-wrap: balance;
-  color: var(--colors-link);
+  color: var(--colors-gray5);
 }
 #__next [data-layout-study] .case-body h3 { font-size: var(--fontSizes-4); }
 /* The three fields occupy the same three tracks as the plates. Keep the

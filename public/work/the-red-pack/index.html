@@ -58,10 +58,10 @@
 <link rel="stylesheet" href="../../m-style/grid.css?v=bc0c71a12a7d3904">
 <link rel="stylesheet" href="../../m-style/account-nav.css?v=c4478ef876f81fd3">
 <link rel="stylesheet" href="../../editions-map/areal.css">
-<link rel="stylesheet" href="../../site/shell.css?v=db3d66f8bd">
-<link rel="stylesheet" href="../../site/case.css?v=db3d66f8bd"><link rel="stylesheet" href="../../site/case-gallery.css?v=db3d66f8bd"><link rel="stylesheet" href="../../site/study-stack.css?v=db3d66f8bd"><link rel="stylesheet" href="../../site/study-diagrams.css?v=db3d66f8bd">
-<script type="module" src="../../site/case-layers.js?v=db3d66f8bd"></script>
-<script type="module" src="../../site/case-hero.js?v=db3d66f8bd"></script>
+<link rel="stylesheet" href="../../site/shell.css?v=f1931cee84">
+<link rel="stylesheet" href="../../site/case.css?v=f1931cee84"><link rel="stylesheet" href="../../site/case-gallery.css?v=f1931cee84"><link rel="stylesheet" href="../../site/study-stack.css?v=f1931cee84"><link rel="stylesheet" href="../../site/study-diagrams.css?v=f1931cee84">
+<script type="module" src="../../site/case-layers.js?v=f1931cee84"></script>
+<script type="module" src="../../site/case-hero.js?v=f1931cee84"></script>
 </head><body class="case-page"><div id="__next">
 
 <header class="site-shell" data-ms-owner data-case-topbar>
@@ -230,7 +230,7 @@
 </script>
 <main id="overview" data-case-study data-layout-study data-project="the-red-pack" tabindex="-1">
   <iframe id="chapter-map" data-case-map data-case-backdrop inert aria-hidden="true" aria-label="The Red Pack · Chapter map"
-    src="../../site/the-red-pack-map.html?v=db3d66f8bd"></iframe>
+    src="../../site/the-red-pack-map.html?v=f1931cee84"></iframe>
   <div class="case-hero" data-hero-stage><iframe data-project-hero data-home-project="the-red-pack"
     src="../../editions-map/index.html?v=f98b7a61c5" aria-label="The Red Pack project network"></iframe></div>
 
@@ -692,6 +692,7 @@ function measure() {
   const style = getComputedStyle(study);
   fadeHeight = parseFloat(style.getPropertyValue('--space-4'));
   const titleGap = parseFloat(style.getPropertyValue('--study-title-gap'));
+  const infoGap = parseFloat(style.getPropertyValue('--study-info-gap'));
   const rowGap = parseFloat(style.getPropertyValue('--study-row-gap'));
   const {height: infoHeight, width: railWidth, top: infoTop} = info.getBoundingClientRect();
   study.style.setProperty('--study-rail-width', railWidth + 'px');
@@ -722,9 +723,10 @@ function measure() {
   const room = height - pin - titleHeight - readingHeight;
   const datesHeight = lastRow.bottom - facts.lastElementChild.previousElementSibling.getBoundingClientRect().top;
   const visibleInfo = [infoHeight, facts.getBoundingClientRect().height, datesHeight]
-    .find(size => size + rowGap + 8 <= room) ?? 0;
-  titleBottom = pin + titleHeight + fitGap(room - visibleInfo - rowGap, 8, titleGap);
-  let top = titleBottom + visibleInfo + rowGap;
+    .find(size => size + infoGap + 8 <= room) ?? 0;
+  const gap = visibleInfo ? infoGap : rowGap;
+  titleBottom = pin + titleHeight + fitGap(room - visibleInfo - gap, 8, titleGap);
+  let top = titleBottom + visibleInfo + gap;
   info.style.setProperty('--info-pin', titleBottom + visibleInfo - infoHeight + 'px');
   chapters.forEach((copy, index) => {
     const section = copy.parentElement;

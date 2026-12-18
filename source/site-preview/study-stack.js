@@ -145,6 +145,7 @@ function measure() {
   const style = getComputedStyle(study);
   fadeHeight = parseFloat(style.getPropertyValue('--space-4'));
   const titleGap = parseFloat(style.getPropertyValue('--study-title-gap'));
+  const infoGap = parseFloat(style.getPropertyValue('--study-info-gap'));
   const rowGap = parseFloat(style.getPropertyValue('--study-row-gap'));
   const {height: infoHeight, width: railWidth, top: infoTop} = info.getBoundingClientRect();
   study.style.setProperty('--study-rail-width', railWidth + 'px');
@@ -175,9 +176,10 @@ function measure() {
   const room = height - pin - titleHeight - readingHeight;
   const datesHeight = lastRow.bottom - facts.lastElementChild.previousElementSibling.getBoundingClientRect().top;
   const visibleInfo = [infoHeight, facts.getBoundingClientRect().height, datesHeight]
-    .find(size => size + rowGap + 8 <= room) ?? 0;
-  titleBottom = pin + titleHeight + fitGap(room - visibleInfo - rowGap, 8, titleGap);
-  let top = titleBottom + visibleInfo + rowGap;
+    .find(size => size + infoGap + 8 <= room) ?? 0;
+  const gap = visibleInfo ? infoGap : rowGap;
+  titleBottom = pin + titleHeight + fitGap(room - visibleInfo - gap, 8, titleGap);
+  let top = titleBottom + visibleInfo + gap;
   info.style.setProperty('--info-pin', titleBottom + visibleInfo - infoHeight + 'px');
   chapters.forEach((copy, index) => {
     const section = copy.parentElement;

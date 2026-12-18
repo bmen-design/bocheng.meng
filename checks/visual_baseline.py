@@ -115,16 +115,16 @@ def check_layout(page, slug, project_id):
         const narrowRail = rail && innerWidth <= 960;
         const titleSize = small || shortRail ? [19.2, 27.84] : narrowRail ? [24, 30] : [28, 35];
         const type = [
-            ['h1', ...titleSize, 400, 'capitalize', 'georgia'],
+            ['h1', ...titleSize, 300, 'capitalize'],
             ['.study-info p, .study-chapter-copy p, .study-facts dd, figcaption, .plate-note', 12.5, 16.875, 400],
-            ['.case-body > :is(p, ol, ul, blockquote)', 16, 23.2, 400, 'none', 'georgia'],
+            ['.case-body > :is(p, ol, ul, blockquote)', 16, 23.2, 400],
             ['.case-body h3', 19.2, 27.84, 700],
             ['.case-body h4', 16, 23.2, 700],
             ['[data-info-label], [data-chapter-heading]', 11, 11, 300],
             ['.study-facts dt', 11, 16.875, 300],
         ];
-        for (const [selector, size, leading, weight, transform = 'none', family] of type) {
-            const face = family ?? (weight === 300 ? 'sohne-mono' : 'areal');
+        for (const [selector, size, leading, weight, transform = 'none'] of type) {
+            const face = weight === 300 ? 'sohne-mono' : 'areal';
             for (const el of all(selector)) {
                 const s = getComputedStyle(el);
                 check(s.fontFamily.toLowerCase().startsWith(face) && near(s.fontSize, size)
@@ -135,6 +135,13 @@ def check_layout(page, slug, project_id):
         }
         for (const family of ['areal', 'sohne-mono'])
             check([...document.fonts].some(f => f.family === family && f.status === 'loaded'), family);
+        for (const el of all('#case-title, #case-title .study-phrase')) {
+            const s = getComputedStyle(el);
+            check(near(s.letterSpacing, -.05 * titleSize[0]) && near(s.wordSpacing, -.18 * titleSize[0]),
+                'project title spacing');
+        }
+        for (const el of all('.case-body :is(h3, h4), .case-body :is(h3, h4) code'))
+            check(getComputedStyle(el).color === 'rgb(127, 121, 119)', 'subheading color ' + el.textContent);
         const plate = 'figure, .study-pair, .soundwalk-feature';
         const factRule = getComputedStyle(document.querySelector('.study-facts > div')).borderBottom;
         const facts = rect(document.querySelector('.study-facts'));
@@ -146,6 +153,12 @@ def check_layout(page, slug, project_id):
         const infoLabel = document.querySelector('[data-info-label]');
         check(near(gap(infoLabel, summary), 12) && near(facts.top - rect(summary).bottom, 24),
             'Info summary spacing');
+        if (rail) {
+            const info = document.querySelector('.study-info');
+            const first = document.querySelector('.study-chapter-copy');
+            const infoEnd = parseFloat(getComputedStyle(info).top) + rect(info).height;
+            check(near(parseFloat(getComputedStyle(first).top) - infoEnd, 20), 'pinned Info spacing');
+        }
         // Measure the spaces themselves. Rule heights, type metrics and grid
         // positions can be fractional even when the spacing is a multiple of four.
         const onGrid = (value, step = 4) => near(value, Math.round(parseFloat(value) / step) * step);
