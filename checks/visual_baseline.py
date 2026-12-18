@@ -131,18 +131,19 @@ def check_layout(page, slug, project_id):
         }
         const summary = document.querySelector('.study-info p');
         const infoLabel = document.querySelector('[data-info-label]');
-        check(near(gap(infoLabel, summary), 10) && getComputedStyle(infoLabel).borderBottomColor === 'rgb(224, 219, 218)',
-            'Info rule or summary gap');
+        check(near(gap(infoLabel, summary), 10) && near(facts.top - rect(summary).bottom, 20),
+            'Info summary spacing');
+        check(factRule === '1px solid rgb(234, 230, 229)', 'Client rule');
+        for (const row of all('.study-facts > div'))
+            check(getComputedStyle(row).borderBottom === factRule, 'Info row rule');
         for (const side of all('.study-info, .study-chapter-copy')) {
             const label = side.querySelector('.c-gpJXAo');
             const copy = side.nextElementSibling;
             const chapter = label.hasAttribute('data-chapter-heading');
             const style = getComputedStyle(label);
-            check(style.borderBottomWidth === '1px', 'rule ' + label.textContent);
+            check(style.borderBottom === factRule, 'rule ' + label.textContent);
             if (chapter) {
                 check(side.childElementCount === 1 && side.firstElementChild === label, 'chapter row ' + label.id);
-                check(style.borderBottom === factRule && style.borderBottomColor === 'rgb(234, 230, 229)',
-                    'chapter rule ' + label.id);
                 if (rail) {
                     const link = label.querySelector('a');
                     check(link && getComputedStyle(link).textDecorationLine === 'none', 'link ' + label.id);

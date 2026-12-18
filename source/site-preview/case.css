@@ -124,15 +124,14 @@ main[data-layout-study] > [data-chapter-id] {
   align-items: baseline;
   column-gap: 4px;
   overflow-wrap: anywhere;
+  border-bottom-color: var(--colors-gray1);
   margin-block: 0 var(--space-2);
 }
 .c-cUoLFD > .c-gpJXAo::before { content: "/" / ""; }
-/* Use the same rule as the project facts, keeping Info as the group heading. */
-[data-layout-study] [data-chapter-heading] { border-bottom-color: var(--colors-gray1); }
 .study-facts {
   display: grid;
   gap: var(--study-row-gap);
-  margin-block: var(--space-2) 0;
+  margin-block: var(--space-4) 0;
 }
 #__next .study-facts > div {
   display: grid;
