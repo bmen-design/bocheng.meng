@@ -141,6 +141,13 @@ def check_layout(page, slug, project_id):
         // Measure the spaces themselves. Rule heights, type metrics and grid
         // positions can be fractional even when the spacing is a multiple of four.
         const onGrid = (value, step = 4) => near(value, Math.round(parseFloat(value) / step) * step);
+        for (const stage of all('[data-plate="icons"] .plate-stage')) {
+            const [mark, icons] = [...stage.children].map(rect);
+            check(stage.childElementCount === 2 && near(mark.width, icons.width)
+                && near(mark.height, icons.height), 'wordmark and icon panel sizes');
+            check(near(icons.left - mark.right, 16) || near(icons.top - mark.bottom, 16),
+                'wordmark and icon panel spacing');
+        }
         for (const el of all('.owner-toolbar, .shell-trail, .owner-toolbar .c-bUIkFP, ' +
                 '.case-body > *, .plate-stage, .plate-sheet, .plate-unit, .soundwalk-feature, ' +
                 '.diagram-grid, .diagram-item, .diagram-x, .diagram-y, figcaption, .plate-note, li')) {

@@ -320,34 +320,24 @@
   }
 }
 
-/* In the original two-page icon sheet, many symbols would render at just
-   a few pixels. Let the real light and dark controls share a common scale. */
+/* Use the original wordmark's proportions for both panels, including
+   when they stack. The two four-icon crops stay at their natural ratio. */
 #__next [data-plate="icons"] .plate-stage {
-  gap: 0;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+  grid-auto-rows: 1fr;
 }
-#__next [data-plate="icons"] .plate-unit:first-child {
-  grid-column: 1 / -1;
-  width: min(48cqw,500px);
-  margin-bottom: var(--plate-gap);
+#__next [data-plate="icons"] .plate-unit {
   border-radius: var(--ui-corner);
   overflow: hidden;
 }
-#__next [data-plate="icons"] .plate-unit:not(:first-child) {
+#__next [data-plate="icons"] .plate-unit:last-child {
+  display: grid;
   box-sizing: border-box;
-  /* The icon crops already include space above and below the glyphs. */
-  padding-block: round(nearest, 1.5cqw, 4px);
+  align-content: center;
+  row-gap: var(--plate-gap);
+  padding-inline: round(nearest, 8%, 4px);
+  background: #fcfdfe;
 }
-#__next [data-plate="icons"] .plate-unit:nth-child(even) { padding-left: round(nearest, 5cqw, 4px); }
-#__next [data-plate="icons"] .plate-unit:nth-child(odd):not(:first-child) { padding-right: round(nearest, 5cqw, 4px); }
-#__next [data-plate="icons"] .plate-unit:is(:nth-child(2),:nth-child(3)) { background: #fcfdfe; }
-#__next [data-plate="icons"] .plate-unit:nth-child(2) { border-radius: var(--ui-corner) 0 0 var(--ui-corner); }
-#__next [data-plate="icons"] .plate-unit:nth-child(3) { border-radius: 0 var(--ui-corner) var(--ui-corner) 0; }
-#__next [data-plate="icons"] .plate-unit:nth-child(n+4) { margin-top: var(--plate-gap); }
-#__next [data-plate="icons"] .plate-unit:nth-child(n+4) { background: #252b35; }
-#__next [data-plate="icons"] .plate-unit:nth-child(4) { border-radius: var(--ui-corner) 0 0 var(--ui-corner); }
-#__next [data-plate="icons"] .plate-unit:last-child { border-radius: 0 var(--ui-corner) var(--ui-corner) 0; }
-#__next [data-plate="icons"] .plate-window { border-radius: 0; }
 #__next .case-gallery .narrow-diagram { display: none; }
 @container article (width < 605px) {
   /* Keep the labels at reading size on either side of the tablet breakpoint. */
@@ -368,17 +358,6 @@
     --mount-y: round(nearest, clamp(8.5%, 19% - 36px, 11%), 4px);
   }
   #__next .case-gallery img:has(+ .narrow-diagram) { display: none; }
-  #__next [data-plate="icons"] .plate-stage { grid-template-columns: 1fr; }
-  #__next [data-plate="icons"] .plate-unit:first-child { width: 60cqw; }
-  #__next [data-plate="icons"] .plate-stage .plate-unit:not(:first-child) {
-    padding: round(nearest, 2.25cqw, 4px) round(nearest, 9cqw, 4px);
-  }
-  #__next [data-plate="icons"] .plate-stage .plate-unit:nth-child(even) { padding-bottom: 0; }
-  #__next [data-plate="icons"] .plate-unit:nth-child(2) { border-radius: var(--ui-corner) var(--ui-corner) 0 0; }
-  #__next [data-plate="icons"] .plate-unit:nth-child(3) { border-radius: 0 0 var(--ui-corner) var(--ui-corner); }
-  #__next [data-plate="icons"] .plate-unit:last-child { margin-top: 0; }
-  #__next [data-plate="icons"] .plate-unit:nth-child(4) { border-radius: var(--ui-corner) var(--ui-corner) 0 0; }
-  #__next [data-plate="icons"] .plate-unit:last-child { border-radius: 0 0 var(--ui-corner) var(--ui-corner); }
 }
 
 /* The alert list and the selected report belong to one continuous view.
@@ -697,7 +676,7 @@
     [data-plate="masthead"], [data-plate="discovery"], [data-plate="inquiry"]) .plate-stage {
     padding: var(--mount-y) var(--mount-x);
   }
-  #__next :is([data-plate="recruit"],[data-plate="clips"],[data-plate="tokens"],[data-plate="kit"],
+  #__next :is([data-plate="recruit"],[data-plate="clips"],[data-plate="icons"],[data-plate="tokens"],[data-plate="kit"],
     [data-plate="catalog"], [data-plate="rule"], [data-plate="compare"], [data-plate="export"],
     [data-plate="expert"], [data-plate="topics-modal"], [data-plate="type"], [data-plate="drilldown"]) .plate-stage {
     grid-template-columns: minmax(0,1fr);

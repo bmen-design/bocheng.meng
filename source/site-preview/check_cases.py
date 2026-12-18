@@ -355,7 +355,7 @@ class Audit:
             "topics": [1, 3], "drilldown": [2, 1], "listening": [1, 2],
             "sketch": [2, 2], "edition": [1, 3, 3], "phones": [2, 2],
             "family": [3, 3], "deck": [2, 1, 1, 3, 1, 1, 3, 2, 2],
-            "icons": [5], "kit": [3],
+            "icons": [2], "kit": [3],
         }
         if name in expected:
             self.check(list(map(len, groups)) == expected[name],
@@ -369,8 +369,13 @@ class Audit:
         if name == "panel":
             self.check(len(figure.findall(".//span[@class='panel-ink']")) == 13,
                        f"{slug}: missing screen detail repairs")
-        # Component collections contain samples rather than independent pages.
-        if name in {"icons", "kit"}:
+        if name == "icons":
+            crops = [[view.get("style") for view in unit.findall("./div[@class='plate-window']")]
+                     for group in groups for unit in group]
+            self.check(crops == [["aspect-ratio:680/279"], ["aspect-ratio:560/80"] * 2],
+                       f"{slug}: expected the wordmark and two rows of four study icons")
+        # The kit contains samples of several sizes.
+        if name == "kit":
             return
         for group in groups:
             self.check(len(group) <= 3, f"{slug}: split crowded {name} group")

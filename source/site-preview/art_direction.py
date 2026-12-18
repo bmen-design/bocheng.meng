@@ -137,8 +137,8 @@ SCREENS = {
         '18': ('canvas', [(None, '')]),
         '19': ('icons', [
             ((662, 268, 1342, 547), ''),
-            ((202, 594, 777, 674), ''), ((777, 594, 1352, 674), ''),
-            ((1628, 910, 2140, 980), ''), ((2268, 910, 2780, 980), ''),
+            # Keep both rows centered on their icons, inside the dashed guide.
+            ((209, 594, 769, 674), ''), ((785, 594, 1345, 674), ''),
         ]),
         '20': ('tokens', [((150, 180, 1430, 1511), ''), ((1570, 180, 2850, 1587), '')]),
         '21': ('spec', [((400, 180, 2600, 2052), '')]),
@@ -492,7 +492,7 @@ def present(figure, files, slug, number):
         ET.SubElement(figure, 'figcaption').text = 'I pictured a personal kit to take on board, closer to a phone than to a greenhouse.'
     if layout:
         if layout[0] == 'icons':
-            image.set('alt', 'The uxtester mark, product and study icons on light surfaces, and playback controls on a dark surface.')
+            image.set('alt', 'The uxtester wordmark and eight blue icons for products and studies.')
         if layout[0] == 'panel':
             image.set('alt', 'Thirteen lid states, from unlocking and checking space weather to revealing '
                       'the tray, adjusting humidity and viewing the plant. Two close-ups show the glass.')
@@ -523,6 +523,11 @@ def present(figure, files, slug, number):
                 pane(frame, plate_source(files, slug, *primary), rect, note)
             else:
                 pane(frame, image, rect, note, repeated=i > (1 if primary else 0))
+        if layout[0] == 'icons':
+            # Both four-icon strips form one panel paired with the wordmark.
+            _, top, bottom = frame
+            top.extend(bottom)
+            frame.remove(bottom)
         if layout[0] == 'panel':
             # The board has a single flattened layer. Register the vector
             # repairs to the board itself, never to the responsive mount.
