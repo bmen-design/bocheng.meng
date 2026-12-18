@@ -86,6 +86,7 @@ function fitText(labels, width) {
 }
 const chapters = [...study.querySelectorAll('.study-chapter-copy')];
 const headings = chapters.map(copy => copy.querySelector('h2'));
+const intros = chapters.map(copy => copy.querySelector('.c-gBwTof'));
 const runs = headings.map(heading => heading.firstElementChild);
 const chapterLabels = variants(runs);
 const links = headings.map(heading => {
@@ -94,8 +95,10 @@ const links = headings.map(heading => {
   return link;
 });
 const pins = [];
+const offsets = [];
 let current;
 let titleBottom = 0;
+let fadeHeight = 0;
 let frame = 0;
 
 function updateStack() {
@@ -116,6 +119,12 @@ function updateStack() {
     current = selected;
   }
   info.style.setProperty('--info-clip', clip + 'px');
+  for (let i = 0; i < boxes.length - 1; i++) {
+    const next = boxes[i + 1].top;
+    const style = intros[i].style;
+    if (next >= boxes[i].bottom + fadeHeight) style.removeProperty('--intro-edge');
+    else style.setProperty('--intro-edge', Math.max(0, next - boxes[i].top - offsets[i]) + 'px');
+  }
 }
 
 function schedule() {
@@ -134,18 +143,26 @@ function measure() {
   const titleHeight = title.getBoundingClientRect().height;
   study.style.setProperty('--study-title-height', titleHeight + 'px');
   const style = getComputedStyle(study);
+  fadeHeight = parseFloat(style.getPropertyValue('--space-4'));
   const titleGap = parseFloat(style.getPropertyValue('--study-title-gap'));
   const rowGap = parseFloat(style.getPropertyValue('--study-row-gap'));
   const {height: infoHeight, width: railWidth, top: infoTop} = info.getBoundingClientRect();
   study.style.setProperty('--study-rail-width', railWidth + 'px');
-  const summaryTop = info.querySelector('.c-gBwTof').getBoundingClientRect().top;
-  const ruleGap = summaryTop - info.querySelector('[data-info-label]').getBoundingClientRect().bottom;
-  info.parentElement.style.setProperty('--copy-offset', (summaryTop - infoTop) + 'px');
+  const infoOffset = info.querySelector('.c-gBwTof').getBoundingClientRect().top - infoTop;
+  info.parentElement.style.setProperty('--copy-offset', infoOffset + 'px');
   const lastRow = facts.lastElementChild.getBoundingClientRect();
   study.style.setProperty('--study-row-height', lastRow.height + 'px');
-  // Keep the opening lines of the article visible below the last pinned row.
-  const heights = headings.map(heading => heading.getBoundingClientRect().height);
-  const readingHeight = heights.reduce((sum, h) => sum + h + rowGap, 0) + 96;
+  const steps = headings.map(heading => heading.getBoundingClientRect().height + rowGap);
+  // Align the right column with the first line under the rule, even when
+  // the heading wraps. Pinned rows only reserve space for the current intro.
+  let stack = 0;
+  const readingHeight = Math.max(...chapters.map((copy, i) => {
+    const box = copy.getBoundingClientRect();
+    offsets[i] = intros[i].getBoundingClientRect().top - box.top;
+    const bottom = stack + box.height;
+    stack += steps[i];
+    return Math.max(stack + 96, bottom + 16);
+  }));
   const height = document.documentElement.clientHeight;
   // On short screens only round the available gaps. The text and dividers
   // keep their measured heights so the two columns stay aligned.
@@ -153,7 +170,7 @@ function measure() {
   const fitGap = (space, min, max) => Math.max(min, Math.min(max, Math.floor(space / step) * step));
   const pin = toolbar + fitGap(height - toolbar - titleHeight - readingHeight - 8, 12, 80);
   study.style.setProperty('--study-pin', pin + 'px');
-  // On shorter screens let the Info summary scroll away before the facts.
+  // On shorter screens let the introduction scroll away before the facts.
   // Snap to complete rows so the title never clips a pinned value in half.
   const room = height - pin - titleHeight - readingHeight;
   const datesHeight = lastRow.bottom - facts.lastElementChild.previousElementSibling.getBoundingClientRect().top;
@@ -165,11 +182,10 @@ function measure() {
   chapters.forEach((copy, index) => {
     const section = copy.parentElement;
     pins[index] = top;
-    // Match the Info rule-to-text distance even for a wrapped chapter title.
-    section.style.setProperty('--copy-offset', (heights[index] + ruleGap) + 'px');
+    section.style.setProperty('--copy-offset', offsets[index] + 'px');
     section.style.setProperty('--chapter-pin', pins[index] + 'px');
     section.previousElementSibling.style.setProperty('--chapter-pin', pins[index] + 'px');
-    top += heights[index] + rowGap;
+    top += steps[index];
   });
   schedule();
 }
@@ -218,7 +234,7 @@ Promise.allSettled([
 ]).then(present);
 desktop.addEventListener('change', setLayout);
 const sizes = new ResizeObserver(measure);
-for (const element of [avatar, title, info, ...headings]) sizes.observe(element);
+for (const element of [avatar, title, info, ...headings, ...intros]) sizes.observe(element);
 window.addEventListener('resize', measure);
 window.addEventListener('scroll', schedule, {passive: true});
 window.addEventListener('pageshow', measure);

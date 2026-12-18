@@ -19,7 +19,7 @@ The map has ten projects, six specialisms and two main branches. Each article su
 | Page transitions and mobile breadcrumbs | [Motion](page-motion.js) · [Path scrolling and fades](shell-trail.js) |
 | Type and color | [Areal](../editions-map/areal.css) · [Toolbar and theme](shell.css) · [Case text](case.css) · [Diagrams](study-diagrams.css) · [Map labels](../editions-map/labels.css) |
 | Manuscripts and linked images, diagrams and films | [Project folders](../Case%20Study%20重做/) |
-| Display copy and chapter labels | [Text edits](copy/) · [Short titles](section_titles.py) · [Info rows](header-facts.json) |
+| Display copy and chapter labels | [Text edits](copy/) · [Short titles](section_titles.py) · [Chapter summaries](chapter-intros.json) · [Info rows](header-facts.json) |
 | Article layout | [Markdown reader](case_layout.py) · [Styles](case-gallery.css) |
 | Chapter rail and reading position | [Stack](study-stack.js) · [Styles](study-stack.css) · [Reader](case-reading.js) |
 | Chapter map | [Template](../case-study-nodes/maps/the-red-pack.html) · [Slots](../case-study-nodes/src/chapter-slots.json) · [Motion](case-map-runtime.js) · [Drawing surface](reading-surface.js) |
@@ -28,7 +28,7 @@ Each project folder contains a `case-study.md` file and its media. The five Info
 
 The reader applies the line pairs in `copy/<slug>.patch` in memory. Each pair contains one exact source line prefixed with `-` and its display text prefixed with `+`. Separate pairs with a blank line. Remove a pair to restore that line. The build stops if it cannot match an edit uniquely. Shorter labels apply to the article, chapter links and map. Update [existing bookmarks](case-reading.js) when changing chapter anchors.
 
-In the toolbar, keep Bocheng Meng and CV free of counts. Direction, skill and project buttons show the number of skills, projects and chapters respectively as small superscripts. The chapter map numbers the links in reading order. The sidebar and mobile headings show the title alone. Info, project facts and chapter headings share the same 1px rule (`--colors-gray1`).
+In the toolbar, keep Bocheng Meng and CV free of counts. Direction, skill and project buttons show the number of skills, projects and chapters respectively as small superscripts. The chapter map numbers the links in reading order. The sidebar and mobile headings omit these numbers. A summary sits beneath each chapter heading. As the next row pins, the previous summary fades away. Info, project facts and chapter headings share the same 1px rule (`--colors-gray1`).
 
 Keep the chapter camera, labels and pointer positions aligned to the opening in the grid. Both canvas backends draw across the viewport so branches can run under the left column. Fade the page over the full width above and below the opening. Soften the ink behind pinned text and leave the space below the index clear for the branches.
 
@@ -40,12 +40,12 @@ The portfolio uses the [M+STYLE channel](https://www.are.na/bocheng-meng-upxjrl3
 
 | Element | Size / line height in CSS pixels | Weight |
 | --- | --- | --- |
-| Project title in Söhne Mono (uppercase via CSS only) | 28 / 35 by default, 24 / 30 over 840px through 960px, 19.2 / 27.84 at 520px and below and in short landscape sidebars (over 840px through 1100px wide and under 370px tall) | 300 |
+| Project title in Georgia (initial capitals via CSS) | 28 / 35 by default, 24 / 30 over 840px through 960px, 19.2 / 27.84 at 520px and below and in short landscape sidebars (over 840px through 1100px wide and under 370px tall) | 400 |
 | Toolbar label in Söhne Mono | 12 in a 24px control, or a 37px control at 520px and below. The label drops to 11px at 340px and below. | 300 |
 | Info and chapter labels in Söhne Mono | 11 / 11 | 300 |
 | Fact labels in Söhne Mono | 11 / 16.875 | 300 |
-| Info summary, fact values and captions | 12.5 / 16.875 | 400 |
-| Article paragraph | 16 / 23.2 | 400 |
+| Info and chapter summaries, fact values and captions in Areal | 12.5 / 16.875 | 400 |
+| Article paragraphs, lists and quotations in Georgia | 16 / 23.2 | 400 |
 | Article heading (h3) | 19.2 / 27.84 | 700 |
 | Nested heading (h4) | 16 / 23.2 | 700 |
 

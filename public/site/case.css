@@ -77,6 +77,7 @@ main[data-case-study] {
 
 main[data-layout-study] {
   --portfolio-mono-size: 11px;
+  --study-serif: Georgia, "Times New Roman", Times, serif;
   --reveal-height: 48svh;
   --case-caption-gap: var(--space-1);
   --case-prose-gap: var(--space-2);
@@ -104,10 +105,10 @@ main[data-layout-study] > [data-chapter-id] {
 #__next [data-layout-study] .c-dUFvmU h1 {
   display: block;
   font: inherit;
-  font-family: var(--portfolio-mono);
-  font-weight: 300;
+  font-family: var(--study-serif);
+  font-weight: 400;
   letter-spacing: -.012em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--colors-link);
   white-space: normal;
   text-wrap: balance;
@@ -188,8 +189,8 @@ main[data-layout-study] > [data-chapter-id] {
   line-height: 1.45;
   letter-spacing: normal;
 }
-/* The Info summary uses the channel's small text style. */
-#__next [data-layout-study] .study-info > .c-gBwTof {
+/* Chapter introductions and Info share the channel's small text style. */
+#__next [data-layout-study] .c-cUoLFD > .c-gBwTof {
   font-size: var(--fontSizes-1);
   line-height: 1.35;
   color: var(--colors-foreground);
@@ -202,6 +203,14 @@ main[data-layout-study] > [data-chapter-id] {
   font-weight: 400;
   color: inherit;
   letter-spacing: inherit;
+}
+#__next [data-layout-study] .study-chapter-copy p {
+  max-inline-size: 36em;
+  text-wrap: balance;
+}
+/* Keep the article lettering out of plates, captions, and the reading index. */
+#__next [data-layout-study] .case-body > :is(p, ol, ul, blockquote) {
+  font-family: var(--study-serif);
 }
 #__next [data-layout-study] .c-gBwTof ol { list-style: decimal outside; padding-inline-start: var(--space-5); }
 #__next [data-layout-study] .c-gBwTof ul { list-style: disc outside; padding-inline-start: var(--space-4); }
@@ -310,9 +319,11 @@ main[data-layout-study] > [data-chapter-id] {
 }
 @media (max-width: 840px) {
   .study-info { margin-block: var(--study-title-gap) var(--space-7); }
+  .study-chapter-copy + .case-body { margin-block-start: var(--space-7); }
 }
 @media (680px <= width <= 840px) {
   /* Six of the twelve tracks, aligned with the chapter label. */
+  #__next [data-layout-study] .study-chapter-copy > .c-gBwTof,
   #__next [data-layout-study] .case-body > :is(p, h3, h4, ol, ul, blockquote) {
     box-sizing: border-box;
     inline-size: calc((100% - var(--layout-column-gap)) / 2);

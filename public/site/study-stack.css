@@ -47,7 +47,6 @@
     position: relative;
     box-sizing: border-box;
     min-block-size: var(--study-row-height);
-    margin-block-end: 0;
     padding-block: 0;
     /* Reserve the same second column as the Info values, including on hover. */
     display: grid;
@@ -55,6 +54,10 @@
     column-gap: var(--space-1);
     text-wrap: balance;
     align-items: center;
+  }
+  /* The next heading slides over the introduction, leaving the link in place. */
+  [data-study-stack] .study-chapter-copy > .c-gBwTof {
+    mask-image: linear-gradient(black calc(var(--intro-edge) - var(--space-4)), transparent var(--intro-edge));
   }
   /* The whole ruled row, including the slash, is one target. */
   [data-study-stack] [data-chapter-heading] a::after {
@@ -151,7 +154,7 @@
   }
 }
 
-/* Fit “NOVOPROTEIN ·” and “INTERACTIONS,” on intact lines in the narrowest rail. */
+/* Keep long project names together in the narrowest rail. */
 @media (840px < width <= 960px) {
   #__next [data-study-stack] .c-dUFvmU h1 {
     font-size: var(--fontSizes-5);
@@ -159,7 +162,7 @@
   }
 }
 
-/* Keep a long pinned title and the last chapter link in view on a short
+/* Keep a long pinned title and the last chapter intro in view on a short
    landscape screen. Reuse the narrow title scale within the same rail. */
 @media (840px < width <= 1100px) and (height < 370px) {
   #__next [data-study-stack] .c-dUFvmU h1 {

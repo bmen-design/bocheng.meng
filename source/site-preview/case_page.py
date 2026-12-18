@@ -15,6 +15,7 @@ STACK_INIT = Path(__file__).with_name('study-stack.js').read_text()
 READER_INIT = Path(__file__).with_name('case-reading.js').read_text()
 FACT_FIELDS = ('client', 'role', 'tools', 'started', 'length')
 FACTS = json.loads(Path(__file__).with_name('header-facts.json').read_text(encoding='utf-8'))
+CHAPTER_INTROS = json.loads(Path(__file__).with_name('chapter-intros.json').read_text(encoding='utf-8'))
 FOLDERS = {
     "bull-user-echo": "Bull User Echo",
     "john-cage": "John Cage 4′33″",
@@ -136,7 +137,10 @@ def render_case(project):
         sections.append(f"""
 <section data-case-section class="PJLV c-dDmWjQ" data-chapter-id="{anchor}"
          data-chapter-title="{escape(section['label'])}" aria-labelledby="{anchor}">
-  <div class="study-chapter-copy c-cUoLFD">{html([heading])}</div>
+  <div class="study-chapter-copy c-cUoLFD">
+    {html([heading])}
+    <div class="c-gBwTof"><p>{escape(CHAPTER_INTROS[slug][anchor])}</p></div>
+  </div>
   <div class="case-body c-gBwTof">{html(section['body'])}</div>
 </section>""")
     return f"""<!doctype html>

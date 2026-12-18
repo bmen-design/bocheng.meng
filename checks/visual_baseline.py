@@ -115,16 +115,16 @@ def check_layout(page, slug, project_id):
         const narrowRail = rail && innerWidth <= 960;
         const titleSize = small || shortRail ? [19.2, 27.84] : narrowRail ? [24, 30] : [28, 35];
         const type = [
-            ['h1', ...titleSize, 300, 'uppercase'],
-            ['.study-info p, .study-facts dd, figcaption, .plate-note', 12.5, 16.875, 400],
-            ['.case-body > p', 16, 23.2, 400],
+            ['h1', ...titleSize, 400, 'capitalize', 'georgia'],
+            ['.study-info p, .study-chapter-copy p, .study-facts dd, figcaption, .plate-note', 12.5, 16.875, 400],
+            ['.case-body > :is(p, ol, ul, blockquote)', 16, 23.2, 400, 'none', 'georgia'],
             ['.case-body h3', 19.2, 27.84, 700],
             ['.case-body h4', 16, 23.2, 700],
             ['[data-info-label], [data-chapter-heading]', 11, 11, 300],
             ['.study-facts dt', 11, 16.875, 300],
         ];
-        for (const [selector, size, leading, weight, transform = 'none'] of type) {
-            const face = weight === 300 ? 'sohne-mono' : 'areal';
+        for (const [selector, size, leading, weight, transform = 'none', family] of type) {
+            const face = family ?? (weight === 300 ? 'sohne-mono' : 'areal');
             for (const el of all(selector)) {
                 const s = getComputedStyle(el);
                 check(s.fontFamily.toLowerCase().startsWith(face) && near(s.fontSize, size)
@@ -177,17 +177,20 @@ def check_layout(page, slug, project_id):
             const chapter = label.hasAttribute('data-chapter-heading');
             const style = getComputedStyle(label);
             check(style.borderBottom === factRule, 'rule ' + label.textContent);
+            const intro = side.querySelector('p');
+            check(near(gap(label, intro), 12), 'intro below rule ' + label.textContent);
             if (chapter) {
-                check(side.childElementCount === 1 && side.firstElementChild === label, 'chapter row ' + label.id);
+                check(side.childElementCount === 2 && side.firstElementChild === label, 'chapter row ' + label.id);
+                check(rect(intro).height >= 2 * 16.875 - 1, 'short chapter intro ' + label.id);
                 if (rail) {
                     const link = label.querySelector('a');
                     check(link && getComputedStyle(link).textDecorationLine === 'none', 'link ' + label.id);
                 }
             }
-            if (chapter || rail) {
-                check(near(gap(label, copy.firstElementChild), 12), 'text below rule ' + label.textContent);
+            if (rail) {
+                check(near(rect(intro).top, rect(copy.firstElementChild).top), 'copy alignment ' + label.textContent);
             } else {
-                check(near(gap(side, copy.firstElementChild), 44), 'mobile Info gap');
+                check(near(gap(side, copy.firstElementChild), 44), 'mobile intro gap ' + label.textContent);
             }
             if (rail) {
                 const texts = [...copy.children].filter(el => el.matches('p, h3, h4, ul, ol, blockquote'));
@@ -231,7 +234,7 @@ def check_layout(page, slug, project_id):
 
 
 def check_short_rail(page):
-    """Keep the last chapter label and the start of its article visible in landscape."""
+    """Keep the last chapter intro and the start of its article visible in landscape."""
     start = page.viewport_size
     try:
         for width, height in ((844, 390), (896, 320)):
@@ -244,11 +247,13 @@ def check_short_rail(page):
                 first.scrollIntoView({behavior: 'instant', block: 'start'});
                 await settle();
                 const label = rail.querySelector('[data-chapter-heading]').getBoundingClientRect();
+                const intro = rail.querySelector('p').getBoundingClientRect();
                 const current = rail.querySelector('a[aria-current="location"]');
                 const firstTop = first.getBoundingClientRect().top;
                 const title = document.querySelector('h1').getBoundingClientRect();
                 const toolbar = document.querySelector('.owner-account img').getBoundingClientRect();
                 return [title.top >= toolbar.bottom, label.top >= title.bottom, firstTop < innerHeight,
+                    intro.bottom <= innerHeight + 1, Math.abs(intro.top - firstTop) <= 1,
                     Math.abs(firstTop - label.bottom - 12) <= 1,
                     !!current && Math.abs(parseFloat(getComputedStyle(current, '::before').left)
                         - label.width / 2) < 1];
@@ -328,7 +333,7 @@ def check(browser, base, width):
         sections = case["sections"]
         heading = page.locator("#case-title")
         assert heading.text_content() == case["title"], slug
-        assert heading.inner_text() == case["title"].upper(), slug
+        assert heading.inner_text() == " ".join(w[:1].upper() + w[1:] for w in case["title"].split(" ")), slug
         assert heading.evaluate("el => getComputedStyle(el).color") == "rgb(74, 66, 64)", slug
         assert page.locator("[data-case-section]").count() == len(sections)
         title = page.locator(".shell-project-title")
