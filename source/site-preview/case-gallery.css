@@ -335,7 +335,8 @@
 }
 #__next [data-plate="icons"] .plate-unit:not(:first-child) {
   box-sizing: border-box;
-  padding-block: round(nearest, 5cqw, 4px);
+  /* The icon crops already include space above and below the glyphs. */
+  padding-block: round(nearest, 1.5cqw, 4px);
 }
 #__next [data-plate="icons"] .plate-unit:nth-child(even) { padding-left: round(nearest, 5cqw, 4px); }
 #__next [data-plate="icons"] .plate-unit:nth-child(odd):not(:first-child) { padding-right: round(nearest, 5cqw, 4px); }
@@ -369,7 +370,9 @@
   #__next .case-gallery img:has(+ .narrow-diagram) { display: none; }
   #__next [data-plate="icons"] .plate-stage { grid-template-columns: 1fr; }
   #__next [data-plate="icons"] .plate-unit:first-child { width: 60cqw; }
-  #__next [data-plate="icons"] .plate-stage .plate-unit:not(:first-child) { padding: round(nearest, 6cqw, 4px) round(nearest, 9cqw, 4px); }
+  #__next [data-plate="icons"] .plate-stage .plate-unit:not(:first-child) {
+    padding: round(nearest, 2.25cqw, 4px) round(nearest, 9cqw, 4px);
+  }
   #__next [data-plate="icons"] .plate-stage .plate-unit:nth-child(even) { padding-bottom: 0; }
   #__next [data-plate="icons"] .plate-unit:nth-child(2) { border-radius: var(--ui-corner) var(--ui-corner) 0 0; }
   #__next [data-plate="icons"] .plate-unit:nth-child(3) { border-radius: 0 0 var(--ui-corner) var(--ui-corner); }
