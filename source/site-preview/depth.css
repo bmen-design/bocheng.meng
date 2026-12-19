@@ -1,0 +1,119 @@
+/* All lenses live below these two surfaces. No filter is applied to type,
+   controls, or any of the authored artwork. */
+body.case-page .home-network { touch-action: pan-y pinch-zoom; }
+.home-network { z-index:0; }
+body.case-page main[data-layout-study] { z-index:1; overflow-anchor:none; }
+#__next [data-layout-study] .case-hero { background:none; pointer-events:none; }
+#__next [data-layout-study] > [data-chapter-id] { background:none; --case-paper:none; }
+#__next [data-study-stack] .case-body::before { content:none; }
+#__next [data-layout-study] > [data-case-backdrop] {
+  mask-image:none; background:transparent;
+}
+html[data-fitting] #__next [data-layout-study] > [data-case-intro] > * { visibility:hidden; }
+#__next [data-layout-study] > [data-case-intro] > * {
+  animation:none;
+  translate:0 var(--arrival,0px);
+  opacity:var(--paper-alpha,1);
+}
+/* Absorb a little of each scroll impulse without changing any sticky
+   anchors, text measurements or the alignment of the two resting columns. */
+@media (width > 840px) and (prefers-reduced-motion:no-preference) {
+  #__next [data-study-stack] .c-dUFvmU > header,
+  #__next [data-study-stack] .study-details > * {
+    translate: 0 var(--stack-carry,0px);
+  }
+  [data-study-stack] [data-chapter-heading] { transition: color .16s ease; }
+  [data-study-stack] .study-index::after {
+    transition: transform .24s cubic-bezier(.22,.7,.3,1), opacity .16s ease;
+  }
+  [data-study-stack] .study-index:not([data-selected])::after {
+    transition: opacity .16s ease;
+  }
+  [data-study-stack] .study-chapter-copy > .c-gBwTof[data-rail-fading] {
+    filter: blur(calc((1 - var(--rail-opacity)) * 2px));
+    translate: 0 calc((1 - var(--rail-opacity)) * 4px);
+  }
+  /* A stepped wheel can skip the scroll-linked crossfade in a single tick.
+     Cushion the new note separately, without moving the link or old note. */
+  [data-study-stack] .study-index .c-gBwTof:not([data-rail-hidden]) > p {
+    animation: note-focus 280ms cubic-bezier(.18,.67,.34,1);
+  }
+  @keyframes note-focus {
+    from { opacity: .14; filter: blur(2px); translate: 0 4px; }
+    to { opacity: 1; filter: blur(0); translate: 0 0; }
+  }
+}
+
+/* An advancing edge of ink on section titles, a shorter focus change on
+   copy, and a soft paper veil over the opaque plates. Only the veil moves. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  [data-arrival] {
+    --entry-ease: cubic-bezier(.22,.64,.26,1);
+    --entry-length: 400ms;
+  }
+  [data-arrival="row"] {
+    --entry-kind: read-in-row;
+    --entry-length: 360ms;
+    filter: opacity(.12) blur(1.4px);
+  }
+  [data-arrival="copy"] {
+    --entry-kind: read-in-copy;
+    opacity: .14;
+  }
+  [data-arrival="heading"] {
+    --entry-kind: read-in-heading;
+    --entry-length: 520ms;
+    mask-image: linear-gradient(to right, rgb(0 0 0 / .16) 26%, black 62%);
+    mask-size: 400% 100%;
+    mask-position: 0 0;
+  }
+  [data-arrival="art"] {
+    position: relative;
+    --entry-kind: read-in-art;
+    --entry-length: 560ms;
+  }
+  [data-arrival="art"]::after {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(transparent 14%, var(--colors-background) 62%) 0 100% / 100% 240%;
+    opacity: .88;
+  }
+  [data-arrival][data-entering]:not([data-arrival="art"]),
+  [data-arrival="art"][data-entering]::after {
+    animation: var(--entry-kind) var(--entry-length) var(--entry-ease) var(--entry-wait,0ms) both;
+  }
+  @keyframes read-in-row {
+    to { filter: opacity(1) blur(0); }
+  }
+  @keyframes read-in-copy {
+    from { opacity: .14; filter: blur(2px); }
+    to { opacity: 1; filter: blur(0); }
+  }
+  @keyframes read-in-heading {
+    to { mask-position: 100% 0; }
+  }
+  @keyframes read-in-art {
+    to { background-position: 0 0; opacity: 0; }
+  }
+}
+main[data-layout-study].departing {
+  position:fixed;
+  pointer-events:none;
+  z-index:1;
+  inset-inline:0;
+}
+.departing * { pointer-events:none!important; }
+[data-layout-study] :is(.case-gallery, .plate-stage, .study-pair, .soundwalk-feature) {
+  isolation:isolate;
+}
+[data-layout-study] .case-body :is(.case-gallery,.soundwalk-feature) {
+  background-color:var(--colors-background);
+  border-radius:var(--case-radius);
+}
+@media (prefers-reduced-motion:reduce) {
+  #__next [data-layout-study] > [data-case-intro] > * { translate:none; opacity:1; }
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Serve the integrated English portfolio from the existing workspace modules."""
 import argparse
+import base64
 import hashlib
 import json
 import sys
@@ -17,18 +18,18 @@ MEDIA_ARCHIVE = WORKSPACE / "bocheng.meng"
 
 sys.path.insert(0, str(MEDIA_ARCHIVE))
 from serve import PortfolioRequest
-from case_page import FOLDERS, article, artwork, render_case
+from case_page import FOLDERS, article, artwork, entry_head, render_case
 from shell import SHELL_STYLES, render_topbar
 
 
 MOUNTS = {
     "editions-map": WORKSPACE / "editions-map",
 }
-HOME_ROUTE = (HERE / "home-route.js").read_text()
+LINKED_ASSETS = {"home-route.js", "case-reading.js", "study-stack.js", "depth.js", "depth.css"}
 SITE_ASSETS = {"case.css", "shell.css", "case-hero.js",
                "case-gallery.css", "layout-map-type.css", "study-stack.css", "study-diagrams.css",
                "case-layers.js", "case-map-input.js", "case-map-runtime.js",
-               "reading-camera.js", "reading-surface.js"}
+               "reading-camera.js", "reading-surface.js"} | LINKED_ASSETS
 # Only publish the artwork layers referenced by the case reader.
 SITE_ASSETS.add("masks/banner-cut.png")
 SITE_ASSETS.update(f"masks/{name}.svg" for name in
@@ -126,6 +127,15 @@ def backdrop_document(project):
     imports["locked/camera.js"] = "/site/reading-camera.js"
     imports["archive/graph-renderer.js"] = imports["locked/vendor/graph-renderer.js"]
     imports["locked/vendor/graph-renderer.js"] = "/site/reading-surface.js"
+    # Keep the original label geometry and hit areas. Only the space that
+    # the ink leaves for a caption fades with the type on the reading layer.
+    prefix, payload = imports["locked/scene.js"].split(",", 1)
+    scene = base64.b64decode(payload).decode()
+    clearance = "return smoothStep(-2,6,distance);"
+    if scene.count(clearance) != 1:
+        raise ValueError("Missing chapter caption clearance")
+    scene = scene.replace(clearance, "return lerp(1, smoothStep(-2,6,distance), frame.captionOpacity ?? 1);")
+    imports["locked/scene.js"] = prefix + "," + base64.b64encode(scene.encode()).decode()
     document = before + '<script type="importmap">' + json.dumps(import_map, separators=(",", ":")) + "</script>" + after
     head, entry = document.split(marker, 1)
     script, foot = entry.split("</script>", 1)
@@ -155,6 +165,12 @@ if (window.frameElement?.caseMapRuntime) {
     if script.count(reveal) != 1:
         raise ValueError("Missing or ambiguous chapter reveal hook")
     script = script.replace(reveal, reveal + "\n    runtime?.shapeChapters?.(frame, hubId, chapters, activeId);", 1)
+    script = script.replace('frame.fitOpeningCaptions = runtime?.openingAngle !== lastOpeningAngle;',
+                            'frame.fitOpeningCaptions = runtime?.phase?.selected !== lastOpeningAngle;')
+    script = script.replace('lastOpeningAngle = runtime?.openingAngle;', 'lastOpeningAngle = runtime?.phase?.selected;')
+    script = script.replace("  const points = scene.paint(frame, dt, hoverId);", """  const points = scene.paint(frame, dt, hoverId);
+  const hub = points.find(p=>p.id===hubId);
+  if (hub) window.frameElement?.chapterHub?.(hub.x+openingBox.x,hub.y+openingBox.y);""")
     setup += """
 import {enableReadingOrbit} from '/site/case-map-runtime.js';
 import {pinReadingLabel, releaseReadingPivot} from '/site/reading-camera.js';
@@ -211,28 +227,48 @@ def catalogue():
     return projects
 
 
-def render_home():
+def render_home(slug=None):
     paths = {}
-    for project in catalogue().values():
+    projects = catalogue()
+    for project in projects.values():
         nav = project["navigation"]
         direction, skill = nav["direction"], nav["skill"]
         branch = paths.setdefault(direction["key"], {**direction, "skills": {}})
         branch["skills"][skill["key"]] = skill
+    title = "Bocheng Meng · Portfolio"
+    head = content = hero = ""
+    if slug:
+        project = projects[slug]
+        story, _ = article(slug)
+        title = story["title"] + " · Bocheng Meng"
+        head = entry_head(project, story)
+        toolbar = render_topbar(story["title"], project["navigation"], len(story["sections"]), paths=paths)
+        hero = f' data-project-hero data-current-project="{slug}"'
+        content = render_case(project, story)
+    else:
+        toolbar = render_topbar(paths=paths)
     return f"""<!doctype html>
 <html lang="en" class="t-jffJHW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bocheng Meng · Portfolio</title>
+{head}
+<title>{escape(title)}</title>
 <link rel="icon" href="/m-style/favicon.ico">
 {SHELL_STYLES}
+<link rel="stylesheet" href="/site/case.css">
+<link rel="stylesheet" href="/site/case-gallery.css">
+<link rel="stylesheet" href="/site/study-stack.css">
+<link rel="stylesheet" href="/site/study-diagrams.css">
+<link rel="stylesheet" href="/site/depth.css">
+<script>history.scrollRestoration="manual"</script>
+<script type="module" src="/site/home-route.js"></script>
 </head>
-<body class="home-page"><div id="__next">{render_topbar(paths=paths)}
-<script>(() => {{
-{HOME_ROUTE}
-}})();</script>
-<main><iframe class="home-network" src="/editions-map/index.html"
+<body class="{'case' if slug else 'home'}-page"><div id="__next">{toolbar}
+<iframe class="home-network"{hero} src="/editions-map/index.html"
+              data-catalogue="{escape(json.dumps(projects, separators=(',', ':')))}"
               data-project-pages="{escape(json.dumps(PROJECT_PAGES))}"
               title="Bocheng Meng’s interactive portfolio map"></iframe>
-</main></div></body></html>"""
+{content}
+</div></body></html>"""
 
 
 class SiteRequest(PortfolioRequest):
@@ -280,7 +316,8 @@ class SiteRequest(PortfolioRequest):
             if page in CASE_MAPS:
                 html = backdrop_document(self.server.projects[CASE_MAPS[page]])
             elif page in ROUTES:
-                html = render_case(self.server.projects[ROUTES[page]])
+                slug = ROUTES[page]
+                html = render_home(slug)
             elif page == LEGACY:
                 html = legacy_page()
             elif static is not None:
@@ -314,7 +351,7 @@ class PortfolioServer(ThreadingHTTPServer):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=4198)
+    parser.add_argument("--port", type=int, default=4286)
     parser.add_argument("--open", action="store_true")
     options = parser.parse_args()
     if not 0 <= options.port <= 65535:

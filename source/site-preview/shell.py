@@ -25,7 +25,6 @@ SHELL_STYLES = "\n".join([
 ])
 
 TRAIL_INIT = Path(__file__).with_name('shell-trail.js').read_text()
-PAGE_MOTION = Path(__file__).with_name('page-motion.js').read_text()
 BUTTON = "c-hTwdXI c-bUIkFP c-bUIkFP-jzSEFA-size-sm"
 CV_URL = "https://drive.google.com/file/d/1FtdlKCZ91JhXjOknmGWjZbNk4QxxTy0V/view?usp=sharing"
 
@@ -34,9 +33,8 @@ def render_topbar(title=None, navigation=None, chapters=0, *, paths=None):
     def count(n):
         return f'<sup aria-hidden="true">{n}</sup>' if n else ""
 
-    path_data = ""
+    path_data = f' data-paths="{escape(json.dumps(paths, separators=(",", ":")))}"'
     if title is None:
-        path_data = f' data-paths="{escape(json.dumps(paths, separators=(",", ":")))}"'
         context = (f'<a class="{BUTTON}" data-home-direction href="/" hidden></a>'
                    f'<a class="{BUTTON}" data-home-skill href="/" hidden></a>')
         page_hook = ""
@@ -69,4 +67,4 @@ def render_topbar(title=None, navigation=None, chapters=0, *, paths=None):
          aria-description="PDF, opens in a new tab">CV</a>
     </div>
   </nav>
-</header><script>{TRAIL_INIT}</script><script>{PAGE_MOTION}</script>"""
+</header><script>{TRAIL_INIT}</script>"""

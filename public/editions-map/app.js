@@ -1,8 +1,11 @@
 import {portfolio, projectEntrance, routeKey} from './data/portfolio.js?v=5b816da1';
 import {createGraph} from './graph-engine.js?v=6b312015';
-import {createLabels} from './labels.js?v=aefb2ae4';
-import {createScene} from './scene.js?v=053036d8';
+import {createLabels} from './labels.js?v=ad88fffada';
+import {createScene} from './scene.js?v=ad88fffada';
 import {createBranchMotion} from './branch-motion.js?v=5aea89ea';
+import {readingFlight} from './reading-flight.js?v=ad88fffada';
+import {prepareLens} from './lens.js?v=ad88fffada';
+import {restingBranchBlue,restingBranchGreen} from './branch-colours.js?v=72d2189d';
 
 const host = document.querySelector('main');
 const canvas = host.querySelector('canvas');
@@ -175,6 +178,10 @@ async function start() {
     returnFan = null;
     pendingSkill = null;
     graph.previewTag(id, items => branchView(id,items), plan);
+    if (routeHost?.portfolioMapNavigation?.enterProject) {
+      if ('requestIdleCallback' in window) requestIdleCallback(prepareLens,{timeout:600});
+      else setTimeout(prepareLens,350);
+    }
   }
   let arrivalTimer;
   function hover(id, hit = null) {
@@ -182,13 +189,13 @@ async function start() {
     scene.brushAt(null);
     if (!hit) canvasHit = null;
     const wire = hit?.kind === 'skill-wire';
-    const restingProject = heroProject && graph.previewId === heroSkill.id ? heroProject.id : null;
+    const restingProject = flight.id ?? (heroProject && graph.previewId === heroSkill.id ? heroProject.id : null);
     hovered = wire ? hit.projectId : id ?? restingProject;
     // A passive stem can light its path, but growing the tag button over
     // the pointer would turn a click on that line into a collapse.
     const passive = hit?.kind === 'preview-stem';
     graph.hover(passive ? null : hovered, hit?.proxyId, wire ? id : undefined, hit?.proxyId ?? hovered ?? graph.previewId);
-    scene.lockHover(!!id);
+    scene.lockHover(!!id && id!==flight.id);
     const overviewRoot = id === portfolio.rootId && !graph.focusedId;
     canvas.style.cursor = id && !heroProject && !overviewRoot && hit?.kind !== 'preview-stem' ? 'pointer' : 'default';
   }
@@ -229,6 +236,10 @@ async function start() {
   window.addEventListener('keydown', () => { inputMethod = 'keyboard'; }, true);
   function select(id, input = inputMethod, shortcut = null) {
     const node = entities.get(id);
+    if (flight.id) {
+      if (node && node.id!==flight.id) routeHost.portfolioMapNavigation.onReturn?.(node.id);
+      return;
+    }
     if (id === '@back' || id === portfolio.rootId && graph.focusedId) return goBack();
     if (node?.kind === 'direction') {
       if (id === graph.focusedId) {
@@ -263,7 +274,7 @@ async function start() {
       const canOpen = opensProjectPages && routeHost?.portfolioMapNavigation?.hasProjectPage?.(node.slug);
       hover(canOpen && input === 'touch' ? null : id);
       if (canOpen) {
-        rememberFan();
+        if (!routeHost?.portfolioMapNavigation?.enterProject) rememberFan();
         window.parent.postMessage({type:'portfolio:open-project',slug:node.slug},location.origin);
       }
     } else if (!id) {
@@ -294,11 +305,26 @@ async function start() {
     } else hover(tag.id);
     routeChanged();
   }
+  // The same hierarchy is visible on Home and in the project. Ordinary
+  // clicks keep the live camera, while modified clicks follow native links.
+  function hierarchyLink({id}) {
+    if (heroProject) return heroLinks.has(id) && {href:heroLinks.get(id),target:'_parent'};
+    if (!routeHost?.hasAttribute('data-project-pages')) return;
+    const node = entities.get(id);
+    const skill = node?.kind === 'tag' ? node : null;
+    const direction = skill ? entities.get(node.parentId) : node;
+    if (id !== portfolio.rootId && direction?.kind !== 'direction') return;
+    const url = new URL('../',location.href);
+    if (id !== portfolio.rootId) url.searchParams.set('direction',routeKey(direction));
+    if (skill) url.searchParams.set('skill',routeKey(skill));
+    return {href:url.href,target:'_parent'};
+  }
   const labels = createLabels(host, {
     onHover:id => hover(id), onSelect:select, inputMethod:() => inputMethod,
-    linkFor:heroProject ? ({id}) => heroLinks.has(id) && {href:heroLinks.get(id),target:'_parent'} : undefined,
+    linkFor:hierarchyLink,
     pointerInput:!heroProject, hierarchyEmphasis:true
   });
+  const flight = readingFlight(host,graph,scene,labels,reduced);
   function resize() {
     layoutReady = false;
     width = host.clientWidth; height = host.clientHeight;
@@ -527,21 +553,56 @@ async function start() {
     const frame = graph.frame(dt, inputMethod !== 'touch');
     if (!reduced.matches && (!heroProject || structureFitted)) {
       frame.branchMotion = branches;
-      frame.pivotId = heroProject?.id ?? graph.previewId ?? graph.focusedId;
+      frame.pivotId = flight.id ?? heroProject?.id ?? graph.previewId ?? graph.focusedId;
       frame.heldId = gesture?.target?.proxyId ?? gesture?.target?.id;
       frame.projectPulls = projectPulls;
-      frame.scrollY = heroProject ? window.parent.scrollY : 0;
+      frame.scrollY = heroProject || flight.id ? window.parent.scrollY : 0;
       frame.wheelTravel = wheelTravel;
     }
     wheelTravel = 0;
-    const points = scene.paint(frame, dt, hovered, heroProject ? p => positionProject(p, dt) : undefined);
-    if (!heroProject) labels.render(points, width, height, frame.focusedId, graph.previewId);
+    if (flight.active) {
+      const muted=new Set();
+      frame.readingBlend=flight.blend;
+      for (const [at,n] of frame.nodes.entries()) if (n.kind==='project' && n.label) {
+        if (n.id===flight.selected) {
+          n.label.hovered=false;
+          const t=flight.depth?.collapse ?? 0;
+          if (t>0) {
+            // Run the map's own square-to-photograph material backwards,
+            // including the outline and aspect ratio, right on the stem.
+            n.r+=(4-n.r)*t;
+            n.photoReveal=1-t;
+            n.ringWeight=0;
+            const j=at*16;
+            frame.packed.nodes[j+3]=5+(1-t);
+            frame.packed.nodes.set(n.green ? restingBranchGreen : restingBranchBlue,j+4);
+          }
+        }
+        else {
+          muted.add(at);
+          const keep=1-flight.collapsed;
+          n.label.opacity*=keep;
+          frame.packed.nodes[at*16+7]*=keep;
+          frame.packed.nodes[at*16+13]*=keep;
+          n.interactive=keep>.5;
+        }
+      }
+      for (const [i,e] of frame.edges.entries()) if (muted.has(e.targetIndex)||muted.has(e.sourceIndex)) {
+        frame.packed.edges[20*i+11]*=1-flight.collapsed;
+        frame.packed.edges[20*i+15]*=1-flight.collapsed;
+      }
+    }
+    const follow = flight.active ? p => cropOffset=flight.project(p,dt,width,height)
+      : heroProject ? p => positionProject(p, dt) : undefined;
+    const points = scene.paint(frame, dt, hovered, follow);
+    if (!heroProject && follow) flight.write(points,width,height,frame.focusedId,graph.previewId);
+    else if (!heroProject) labels.render(points, width, height, frame.focusedId, graph.previewId);
     else if (framingProject && !structureFitted) fitProject(points);
     layoutReady = true;
     // Use the same fitted tips and label bounds as a click on a visible skill.
     if (pendingSkill && frame.focusArrived && graph.hasSkillLayout(pendingSkill)) {
       preview(pendingSkill);
-      if (!hovered) hover(null);
+      if (flight.id || !hovered) hover(null);
     }
     frameId = requestAnimationFrame(animate);
   }
@@ -667,7 +728,7 @@ async function start() {
     if (!e.ctrlKey) {
       // Home has no scrolling document. Let its branches follow the wheel
       // without consuming the wheel or changing the camera's zoom.
-      if (!heroProject && !reduced.matches && !gesture) wheelTravel += e.deltaY * units;
+      if (!heroProject && !flight.id && !reduced.matches && !gesture) wheelTravel += e.deltaY * units;
       return;
     }
     e.preventDefault();
@@ -713,7 +774,7 @@ async function start() {
       if (gesture.pointer !== e.pointerId) return;
       // Leave a one-finger vertical swipe entirely to the surrounding page,
       // including the few moves that arrive before native pointercancel.
-      if (heroProject && gesture.input === 'touch' && !gesture.moved) {
+      if ((heroProject || flight.id) && gesture.input === 'touch' && !gesture.moved) {
         const dx = Math.abs(x-gesture.x), dy = Math.abs(y-gesture.y);
         if (dy > 4 && dy >= dx) gesture.scrolling = true;
         if (gesture.scrolling) return;
@@ -799,6 +860,7 @@ async function start() {
     }
     const heldPreview = input === 'touch' && target?.kind === 'project' && endedAt - startedAt >= 420;
     if (moved || cancelled || heldPreview) hover(null);
+    else if (flight.id) select(target?.id,input);
     else if (target?.kind === 'skill-wire') followWire(target);
     else if (target?.kind !== 'preview-stem') select(target?.id ?? null, input, target?.proxyId);
   }
@@ -826,6 +888,7 @@ async function start() {
         finishGesture(true);
         if (canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer);
       }
+      if (flight.id) return routeHost.portfolioMapNavigation.onReturn?.(graph.previewId);
       if (heroProject) return;
       if (selectedSkill()) {
         const owner = selectedSkill();
@@ -841,6 +904,23 @@ async function start() {
     routeHost.portfolioMapNavigation = {
       nodes: portfolio.nodes,
       resetView,
+      enterProject(slug,depth,animated) {
+        const project=portfolio.nodes.find(n=>n.slug===slug && n.kind==='project');
+        if (!project) return;
+        flight.enter(project,depth,animated);
+        if (graph.previewId===project.parentId) hover(null);
+        this.setVisible(true);
+      },
+      leaveProject() {
+        flight.leave();
+        hover(null);
+        this.setVisible(true);
+      },
+      setVisible(value) {
+        if (inView===value) return;
+        inView=value;
+        syncAnimation();
+      },
       get direction() { return graph.focusedId; },
       get skill() { return selectedSkill(); },
       restore(direction, skill) {

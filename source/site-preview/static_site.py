@@ -9,14 +9,13 @@ from tempfile import TemporaryDirectory
 
 from preview import (CASE_MAPS, GRID, GRID_ASSETS, HERE, LEGACY, MOUNTS, PROJECT_PAGES,
                      SITE_ASSETS, artwork, backdrop_document, catalogue, legacy_page,
-                     render_case, render_home)
+                     render_home)
 
 MAP = MOUNTS["editions-map"]
-MAP_REVISION = hashlib.sha256((MAP / "index.html").read_bytes()).hexdigest()[:10]
 MAP_FILES = {
     "app.js", "branch-colours.js", "branch-motion.js", "camera.js", "flower-layout.js",
     "graph-engine.js", "index.html", "inline-branch.js", "labels.css", "labels.js",
-    "scene.js", "stem-brush.js", "stem-opacity.js",
+    "scene.js", "reading-flight.js", "lens.js", "stem-brush.js", "stem-opacity.js",
     "data/portfolio.js", "data/graph.json", "data/config.json",
     "vendor/graph-renderer.js", "vendor/graph-runtime.js",
     "assets/neue-montreal.woff2", "areal.css", "assets/areal.woff2",
@@ -26,6 +25,8 @@ MAP_FILES.update("vendor/shaders/" + name for name in (
     "fluid-ambient-DZxvUrJl.wgsl", "glyph-glitch-B2Z5f8XO.wgsl", "nodes-Bn_GbK6F.wgsl"))
 PREFIX = re.compile(r"""(["'(,\s])/(?=(?:site|m-style|art|editions-map|work)(?:/|["']))""")
 HOME_HREF = re.compile(r"""(\bhref=["'])/(?=[?#"'])""")
+SHARED_MODULE = re.compile(
+    r"""(\./(?:app|labels|scene|reading-flight|lens)\.js|\.\./editions-map/lens\.js)(?:\?v=[\da-f]+)?(?=["'])""")
 
 
 def public_sources():
@@ -55,35 +56,37 @@ def rebase(text, target, revision):
     if target.endswith(".html"):
         text = HOME_HREF.sub(lambda m: m[1] + root, text)
         # The hero and the homepage share the same version of the interactive map.
-        text = text.replace('src="/editions-map/index.html"', f'src="/editions-map/index.html?v={MAP_REVISION}"')
+        text = text.replace('src="/editions-map/index.html"', f'src="/editions-map/index.html?v={revision}"')
         # Version the reader and its embedded chapter document together.
         text = re.sub(r"""(/site/[\w-]+(?:\.(?:css|js)|-map\.html))(?:\?v=[\da-f]+)?(?=["'])""",
                       lambda m: m[1] + "?v=" + revision, text)
     elif target.startswith("site/") and target.endswith(".js"):
         text = re.sub(r"""(from ['"]\./[\w-]+\.js)(?=['"])""", lambda m: m[1] + "?v=" + revision, text)
+    if target in {"editions-map/index.html", "editions-map/app.js", "editions-map/scene.js",
+                  "site/reading-surface.js"}:
+        text = SHARED_MODULE.sub(lambda m: m[1] + "?v=" + revision, text)
     if target == "m-style/account-nav.css":
         text = text.replace("url('/assets/", "url('./assets/")
     return PREFIX.sub(lambda m: m[1] + root, text)
 
 
-def asset_revisions():
-    """Return the cache keys for the shared toolbar and the case reader."""
-    def digest(names):
-        return hashlib.sha256(b"".join((HERE / n).read_bytes() for n in names)).hexdigest()[:10]
-
-    # Keep the published home URLs until one of its two assets changes.
-    shell = digest(("home-route.js", "shell.css"))
-    home_revision = "10a627b1ac" if shell == "2f6d3e0d7e" else shell
-    return home_revision, digest(sorted(SITE_ASSETS))
+def asset_revision():
+    """All entry points now share the same map, reader and optical layer."""
+    digest = hashlib.sha256()
+    for directory, names in ((HERE, SITE_ASSETS), (MAP, MAP_FILES),
+                             (HERE.parent / "case-study-nodes/maps", {"the-red-pack.html"})):
+        for name in sorted(names):
+            digest.update((directory / name).read_bytes())
+    return digest.hexdigest()[:10]
 
 
 def build(folder):
     sources = dict(public_sources())
-    home_revision, revision = asset_revisions()
+    revision = asset_revision()
     docs = {"index.html": render_home(), LEGACY + "/index.html": legacy_page()}
     projects = catalogue()
-    for slug, project in projects.items():
-        docs[PROJECT_PAGES[slug] + "index.html"] = render_case(project)
+    for slug in projects:
+        docs[PROJECT_PAGES[slug] + "index.html"] = render_home(slug)
     for path, slug in CASE_MAPS.items():
         docs[path] = backdrop_document(projects[slug])
     for target, src in sources.items():
@@ -96,7 +99,7 @@ def build(folder):
     for path, html in docs.items():
         dst = folder / path
         dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_text(rebase(html, path, home_revision if path == "index.html" else revision))
+        dst.write_text(rebase(html, path, revision))
     (folder / ".nojekyll").touch()
     return len(sources) + len(docs) + 1
 

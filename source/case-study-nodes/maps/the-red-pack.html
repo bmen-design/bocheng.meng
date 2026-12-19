@@ -230,6 +230,20 @@ function onContext(event) {
 function chapterFrame(dt) {
   const frame = graph.frame(dt);
   const packedNodes = frame.packed.nodes;
+  // Cross the highlight in the same coordinate as the turning branches.
+  // An article's discrete reading position must not flash through the glass.
+  const phase = window.frameElement?.caseMapRuntime?.phase;
+  const highlights = new Map();
+  if (branchInk) {
+    for (const [index, chapter] of chapters.entries()) {
+      let light = phase
+        ? (phase.a === index ? 1 - phase.f : 0) + (phase.b === index ? phase.f : 0)
+        : Number(chapter.id === activeId);
+      if (chapter.id === hoverId) light = 1;
+      const color = branchInk.map((v, i) => v + (activeInk[i] - v) * light);
+      highlights.set(chapter.id, {light, color});
+    }
+  }
   for (let index = 0; index < frame.nodes.length; index++) {
     const node = frame.nodes[index], offset = index * 16;
     if (plainHub && node.id === hubId) {
@@ -247,10 +261,10 @@ function chapterFrame(dt) {
       packedNodes[offset + 3] = node.shapeValue;
       if (branchInk) {
         // Preserve the reading location while previewing a different link.
-        const lit = node.id === activeId || node.id === hoverId;
-        if (lit) node.backgroundWeight = 0;
-        packedNodes.set(lit ? activeInk : branchInk, offset + 4);
-        if (!lit) packedNodes[offset + 7] *= .64;
+        const {light, color} = highlights.get(node.id);
+        node.backgroundWeight = (node.backgroundWeight ?? 0) * (1 - light);
+        packedNodes.set(color, offset + 4);
+        packedNodes[offset + 7] *= .64 + light * .36;
       } else if (node.green) packedNodes.set(restingBranchGreen, offset + 4);
     } else if (node.id === '@root' || node.id === 'merch' || node.id.startsWith('@cover:')) {
       node.id = 'environment:' + node.id;
@@ -275,16 +289,15 @@ function chapterFrame(dt) {
       frame.packed.edges[i * 20 + 15] *= decorationOpacity;
     } else if (branchInk) {
       const offset = i * 20;
-      const lit = edge.target === activeId || edge.target === hoverId;
-      if (lit) edge.backgroundWeight = 0;
+      const {light, color} = highlights.get(edge.target);
+      edge.backgroundWeight = (edge.backgroundWeight ?? 0) * (1 - light);
       const strokes = frame.packed.edges;
-      const ink = lit ? activeInk : branchInk;
-      strokes.set(ink, offset + 8);
-      strokes.set(ink, offset + 12);
+      strokes.set(color, offset + 8);
+      strokes.set(color, offset + 12);
       // Only strengthen the underlying stem. Preserve travelling light ramps.
       if (edge.t0 === 0 && edge.t1 === 1) {
-        strokes[offset + 11] = lit ? .65 : .22;
-        strokes[offset + 15] = lit ? .85 : .40;
+        strokes[offset + 11] = .22 + light * .43;
+        strokes[offset + 15] = .40 + light * .45;
       }
     }
   }
@@ -300,7 +313,7 @@ function draw(dt) {
     const section = byId.get(activeId).section;
     const runtime = window.frameElement?.caseMapRuntime;
     frame.revealProgress = runtime?.revealProgress(section, reducedMotion.matches) ?? 1;
-    frame.captionBounds = labels.visibleBounds();
+    frame.captionBounds = frame.captionOpacity === 0 ? null : labels.visibleBounds();
     frame.fitOpeningCaptions = runtime?.openingAngle !== lastOpeningAngle;
     lastOpeningAngle = runtime?.openingAngle;
   }

@@ -1,6 +1,7 @@
 // The reader's grid sets the camera and labels. Only the drawing surface
 // extends across the viewport, underneath the article and the sticky index.
 import {CanvasRenderer as NativeCanvas, createRenderer as nativeRenderer} from 'archive/graph-renderer.js';
+import {expose} from '../editions-map/lens.js';
 
 export const bounds = {x: 0, y: 0, width: innerWidth, height: innerHeight};
 const frame = window.frameElement;
@@ -34,7 +35,8 @@ export function fitOpening() {
 // the ink and expand its clip rectangles after fitting, picking and motion
 // have finished, so WebGPU and Canvas2D can use exactly the same geometry.
 function placeInk({nodes, nodeCount, edges, edgeCount}, width, height) {
-  const {x, y} = bounds;
+  const offset=frame?.junction?.();
+  const x=bounds.x+(offset?.x??0),y=bounds.y+(offset?.y??0);
   const nodeStride = 16, edgeStride = 20;
   for (let i = 0; i < nodeCount * nodeStride; i += nodeStride) {
     nodes[i] += x;
@@ -43,7 +45,10 @@ function placeInk({nodes, nodeCount, edges, edgeCount}, width, height) {
     nodes[i+10] = width;
     nodes[i+11] = height;
   }
+  const stems=frame?.lens?.stems ?? 1;
   for (let i = 0; i < edgeCount * edgeStride; i += edgeStride) {
+    edges[i+11] *= stems;
+    edges[i+15] *= stems;
     edges[i] += x;
     edges[i+1] += y;
     edges[i+2] += x;
@@ -55,7 +60,7 @@ function placeInk({nodes, nodeCount, edges, edgeCount}, width, height) {
 }
 
 class ReadingSurface {
-  constructor(renderer) { this.renderer = renderer; }
+  constructor(renderer, canvas) { this.renderer = renderer; this.canvas=canvas; }
   loadImages(...args) { return this.renderer.loadImages(...args); }
   imageAspect(slot) { return this.renderer.imageAspect(slot); }
   dispose() { this.renderer.dispose(); }
@@ -73,13 +78,14 @@ class ReadingSurface {
       this.resize();
     if (opening) placeInk(packed, this.width, this.height);
     this.renderer.draw(packed);
+    expose(this.canvas);
   }
 }
 
 export class CanvasRenderer extends ReadingSurface {
-  constructor(canvas) { super(new NativeCanvas(canvas)); }
+  constructor(canvas) { super(new NativeCanvas(canvas),canvas); }
 }
 
 export async function createRenderer(...args) {
-  return new ReadingSurface(await nativeRenderer(...args));
+  return new ReadingSurface(await nativeRenderer(...args),args[0]);
 }

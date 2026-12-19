@@ -20,8 +20,7 @@ def track_entrance(page):
         const frames = window.entranceFrames = [];
         const sample = () => {
             if (window.entranceDone) return;
-            const hero = document.querySelector('[data-project-hero]');
-            if (!hero && document.readyState !== 'loading') return;
+            const hero = document.querySelector('main:not(.departing) [data-hero-stage]');
             const trail = document.querySelector('.shell-trail');
             const title = document.querySelector('#case-title');
             if (hero && title && trail && getComputedStyle(title).visibility === 'visible') {
@@ -45,7 +44,8 @@ def check_entrance(page, slug, via_map):
     for label, values in zip(("hero", "title", "Info", "first plate"), zip(*frames)):
         assert max(values) - min(values) <= 1, (slug, label, min(values), max(values))
     assert all(abs(row[4]) <= 1 and row[5] for row in frames), (slug, "path not ready")
-    assert page.evaluate("!document.querySelector('.page-glass')"), "reduce motion should skip glass"
+    assert page.evaluate("""() => !document.querySelector('.page-glass') &&
+        document.querySelector('.home-network').lens?.force === 0"""), "reduce motion should skip refraction"
     if via_map:
         height = min(480, max(280, page.viewport_size["height"] * .44))
         assert abs(frames[0][0] - height) <= 1, (slug, "first frame used the direct entrance")
@@ -84,6 +84,8 @@ def check_layout(page, slug, project_id):
         const check = (ok, label) => { if (!ok) issues.push(label); };
         const small = innerWidth <= 520, rail = innerWidth > 840;
         const hero = document.querySelector('iframe[data-project-hero]');
+        check(hero.clientHeight >= innerHeight - 1 && getComputedStyle(hero).position === 'fixed',
+              'home network is not pinned behind the article');
         const routes = [...hero.contentDocument.querySelectorAll('a.map-label-button[target="_parent"]')];
         for (const selector of ['.owner-name', '[data-home-direction]', '[data-home-skill]']) {
             const crumb = document.querySelector('.shell-trail ' + selector);
@@ -155,9 +157,9 @@ def check_layout(page, slug, project_id):
             'Info summary spacing');
         if (rail) {
             const info = document.querySelector('.study-info');
-            const first = document.querySelector('.study-chapter-copy');
-            const infoEnd = parseFloat(getComputedStyle(info).top) + rect(info).height;
-            check(near(parseFloat(getComputedStyle(first).top) - infoEnd, 20), 'pinned Info spacing');
+            const index = document.querySelector('.study-index');
+            check(index && near(gap(info, index), 20) && getComputedStyle(index.parentElement).position === 'sticky',
+                'pinned Info spacing');
         }
         // Measure the spaces themselves. Rule heights, type metrics and grid
         // positions can be fractional even when the spacing is a multiple of four.
@@ -186,12 +188,14 @@ def check_layout(page, slug, project_id):
             check(getComputedStyle(row).borderBottom === factRule, 'Info row rule');
         for (const side of all('.study-info, .study-chapter-copy')) {
             const label = side.querySelector('.c-gpJXAo');
-            const copy = side.nextElementSibling;
             const chapter = label.hasAttribute('data-chapter-heading');
+            const copy = chapter && rail ? document.getElementById(label.querySelector('a').hash.slice(1))
+                : chapter ? side.nextElementSibling : document.querySelector('[data-case-intro] .case-body');
             const style = getComputedStyle(label);
             check(style.borderBottom === factRule, 'rule ' + label.textContent);
             const intro = side.querySelector('p');
-            check(near(gap(label, intro), 12), 'intro below rule ' + label.textContent);
+            const rule = chapter && rail ? all('[data-chapter-heading]').at(-1) : label;
+            check(near(gap(rule, intro), 12), 'intro below rule ' + label.textContent);
             if (chapter) {
                 check(side.childElementCount === 2 && side.firstElementChild === label, 'chapter row ' + label.id);
                 check(rect(intro).height >= 2 * 16.875 - 1, 'short chapter intro ' + label.id);
@@ -200,7 +204,13 @@ def check_layout(page, slug, project_id):
                     check(link && getComputedStyle(link).textDecorationLine === 'none', 'link ' + label.id);
                 }
             }
-            if (rail) {
+            if (rail && chapter) {
+                // Notes now share one slot under the index. Each article still
+                // starts one heading and one rule gap below the section start.
+                const padding = parseFloat(getComputedStyle(copy).paddingTop);
+                const start = parseFloat(getComputedStyle(copy).getPropertyValue('--case-section-start'));
+                check(near(padding, start + rect(label).height + 12), 'article inset ' + label.id);
+            } else if (rail) {
                 check(near(rect(intro).top, rect(copy.firstElementChild).top), 'copy alignment ' + label.textContent);
             } else {
                 check(near(gap(side, copy.firstElementChild), 44), 'mobile intro gap ' + label.textContent);
@@ -256,20 +266,23 @@ def check_short_rail(page):
                 const settle = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
                 await settle();
                 const rail = [...document.querySelectorAll('.study-chapter-copy')].at(-1);
-                const first = rail.nextElementSibling.firstElementChild;
+                const first = [...document.querySelectorAll('[data-case-section] .case-body')].at(-1).firstElementChild;
                 first.scrollIntoView({behavior: 'instant', block: 'start'});
                 await settle();
                 const label = rail.querySelector('[data-chapter-heading]').getBoundingClientRect();
                 const intro = rail.querySelector('p').getBoundingClientRect();
                 const current = rail.querySelector('a[aria-current="location"]');
+                const index = rail.closest('.study-index');
+                const marker = getComputedStyle(index, '::after');
                 const firstTop = first.getBoundingClientRect().top;
                 const title = document.querySelector('h1').getBoundingClientRect();
                 const toolbar = document.querySelector('.owner-account img').getBoundingClientRect();
                 return [title.top >= toolbar.bottom, label.top >= title.bottom, firstTop < innerHeight,
                     intro.bottom <= innerHeight + 1, Math.abs(intro.top - firstTop) <= 1,
                     Math.abs(firstTop - label.bottom - 12) <= 1,
-                    !!current && Math.abs(parseFloat(getComputedStyle(current, '::before').left)
-                        - label.width / 2) < 1];
+                    !!current && marker.opacity === '1' && Math.abs(parseFloat(marker.left) - label.width/2) < 1,
+                    Math.abs(index.getBoundingClientRect().top + parseFloat(index.style.getPropertyValue('--mark-y'))
+                        - (label.top + label.height / 2)) < 1];
             }""")
             assert all(result), ("short rail", width, height, result)
     finally:
@@ -411,37 +424,49 @@ def check_navigation_motion(browser, base, width):
                             is_mobile=width <= 840, has_touch=width <= 840,
                             reduced_motion="no-preference")
     track_entrance(page)
-    page.add_init_script("""(() => {
-        if (self !== top) return;
-        window.glassShown = false;
-        const observer = new MutationObserver(records => {
-            if (records.some(r => [...r.addedNodes].some(n => n.matches?.('.page-glass')))) {
-                window.glassShown = true;
-                observer.disconnect();
-            }
-        });
-        observer.observe(document, {subtree:true, childList:true});
-    })()""")
     # Include the long desktop article, where reflow well above the viewport
     # can otherwise displace an apparently stable chapter after its font loads.
     chapter = PROJECTS["novoprotein-web"]["sections"][0 if width <= 840 else -1]["id"]
     page.goto(urljoin(base, f"work/novoprotein-web/?via=web-design#{chapter}"))
-    page.wait_for_function("window.glassShown && !document.querySelector('.page-glass, html[data-fitting]')")
-    page.wait_for_function("scrollY > 0")
+    page.wait_for_function("""() => {
+        const map = document.querySelector('#chapter-map');
+        return scrollY > 0 && !document.querySelector('html[data-fitting]') &&
+            map?.caseMapRuntime && map.lens?.force === 1 && map.phase?.travel > .99 &&
+            ['lens','soft'].includes(map.contentDocument.documentElement.dataset.optics);
+    }""")
+    page.evaluate("window.sharedMap = document.querySelector('.home-network').contentDocument")
     start = page.evaluate("scrollY")
     page.evaluate("scrollBy(0, 368)")
     page.wait_for_function("offset => scrollY > offset + 360", arg=start)
     position = page.evaluate("scrollY")
-    page.evaluate("window.entranceFrames.length = 0")
     page.locator(".owner-account").click()
     page.wait_for_url(base)
-    page.wait_for_function("window.glassShown && !document.querySelector('.page-glass')")
+    page.wait_for_function("!document.querySelector('main[data-case-study]')")
+    assert page.evaluate("window.sharedMap === document.querySelector('.home-network').contentDocument")
+    page.evaluate("window.entranceFrames.length = 0")
     for action, navigate in (("return", page.go_back), ("reload", page.reload)):
         navigate()
-        page.wait_for_function("document.querySelector('html[data-from-map]') && !document.querySelector('.page-glass')")
+        page.wait_for_function("document.querySelector('html[data-from-map]:not([data-fitting])')")
+        if action == "return":
+            assert page.evaluate("window.sharedMap === document.querySelector('.home-network').contentDocument")
         page.wait_for_function("window.entranceFrames.length >= 2")
         restored = page.evaluate("entranceFrames.map(row => row.at(-1))")
         assert all(abs(y - position) <= 1 for y in restored), (width, f"chapter reset on {action}", position, restored)
+    # A chapter is sharp at its centre. Its captions leave early, while
+    # the glass canvas and its branches stay present even behind deep copy.
+    # The first two openings can share a screen on desktop. Use the final,
+    # long chapter to see the full defocus without the next opening arriving.
+    page.locator("[data-reveal-window]").last.evaluate("el => el.scrollIntoView({block:'center'})")
+    page.wait_for_function("""() => {
+        const map = document.querySelector('#chapter-map');
+        return map.lens?.veil < .01 && map.phase?.visibility > .98 && !map.inert;
+    }""")
+    page.locator("[data-reveal-window]").last.evaluate("el => scrollBy(0, el.getBoundingClientRect().height)")
+    page.wait_for_function("""() => {
+        const map = document.querySelector('#chapter-map');
+        return map.lens?.veil > .9 && map.lens.stems > .5 && map.phase?.visibility < .01 &&
+            map.inert && +getComputedStyle(map).opacity > .99;
+    }""")
     page.close()
     print(f"Chrome {width}px passed animated navigation and chapter history.", flush=True)
 

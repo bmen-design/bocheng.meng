@@ -15,11 +15,9 @@ let nextFrame = null;
 let beforeDraw;
 let releasePivot;
 let previousTime;
-const firstOpening = 1060;
-let unfoldDuration = firstOpening;
-let opening = null, unfoldTime = unfoldDuration, lastUnfoldFrame;
+let opening = null, travel = 0, phase;
 let openingAngle = 0;
-const chapterAngles = new Map();
+
 // A chapter's pose follows its place in the article, even on a direct link.
 const {chapters: readingOrder} = JSON.parse(document.getElementById('case-content').textContent);
 const chapterIndex = new Map(readingOrder.map(({section}, i) => [section, i]));
@@ -65,7 +63,7 @@ function schedule() {
     if (previousTime !== undefined) {
       const ms = time - previousTime;
       if (opening) followScroll(ms);
-      if (beforeDraw && unfoldTime >= unfoldDuration) beforeDraw(Math.min(.05, ms / 1000));
+      if (beforeDraw && travel >= .99) beforeDraw(Math.min(.05, ms / 1000));
     }
     previousTime = time;
     draw(time);
@@ -79,7 +77,6 @@ function synchronize() {
   previousTime = undefined;
   resetCarry();
   branches.reset();
-  lastUnfoldFrame = undefined;
   if (!running) releasePivot?.();
   document.documentElement.dataset.renderState = running ? 'running' : 'paused';
   if (running) {
@@ -275,11 +272,14 @@ function shapeBranches(scene, hub, chapters) {
 // Moving the world endpoints together keeps strokes, picking and text aligned.
 function shapeChapters(scene, hubId, chapters, activeId) {
   scene.stemOpacity = stemOpacity;
+  scene.captionOpacity = phase?.visibility ?? 1;
   const hub = scene.nodes.find(node => node.id === hubId);
   if (!hub || !chapters.length) return;
   if (opening && !reducedMotion.matches) {
     scene.branchMotion = branches;
-    scene.pivotId = activeId;
+    // Only pin a legible caption. Changing a hidden active ID must not
+    // cancel a stem's spring in the middle of its trajectory.
+    scene.pivotId = !phase || phase.visibility>.5 ? activeId : null;
     scene.carry = carry;
   }
   const roll = openingAngle * Math.PI / 180;
@@ -288,7 +288,7 @@ function shapeChapters(scene, hubId, chapters, activeId) {
   if (t < 1) {
     // Rise just past the resting position, then ease back as the last tips
     // open. Unroll the drift so the lift reads upward in every chapter.
-    const strength = Math.min(1, unfoldDuration / 920);
+    const strength = 1;
     const lift = Math.min(6, bounds.height * .013) * strength;
     const crest = .55 + .055*c;
     const x = lift * .38*s * Math.sin(Math.PI*t)**2;
@@ -306,7 +306,8 @@ function shapeChapters(scene, hubId, chapters, activeId) {
     const x = tip.x - hub.x, y = tip.y - hub.y;
     const radius = Math.hypot(x,y);
     const angle = 2 * Math.PI * i / chapters.length - Math.PI * .46;
-    const weight = i === active ? 1.17 : 1;
+    const weight = phase ? 1 + .17*((i===phase.a ? 1-phase.f : 0) + (i===phase.b ? phase.f : 0))
+                         : i === active ? 1.17 : 1;
     const u = (.56*x + .44*radius*Math.cos(angle)) * weight;
     const v = (.56*y + .44*radius*Math.sin(angle)) * weight;
     const stretch = (c*u - s*v) * spread;
@@ -331,40 +332,23 @@ if (embedded) {
     shapeChapters,
     poseIndex,
     get openingAngle() { return openingAngle; },
-    setOpening(section) {
-      if (section === opening) return;
-      resetCarry();
-      branches.reset();
-      opening = section;
-      if (section) {
-        // Give each chapter its own recognisable angle, even on the way back.
-        const revisit = chapterAngles.has(section);
-        unfoldDuration = !chapterAngles.size ? firstOpening : revisit ? 820 : 920;
-        if (!revisit) {
-          const index = chapterIndex.get(section) ?? 0;
-          const angle = chapterRoll[index] ?? chapterRoll.at(-1) + (index - chapterRoll.length + 1) * 56;
-          chapterAngles.set(section, angle + Math.random() * 8 - 4);
-        }
-        openingAngle = chapterAngles.get(section);
-        rootPose = rootPoses[poseIndex(section)];
-      }
-      unfoldTime = 0;
-      lastUnfoldFrame = undefined;
-      releasePivot?.();
+    get carry() { return carry; },
+    get phase() { return phase; },
+    // Each opening is a keyframe on one reversible orbit. Never restart an
+    // animation just because an intersection threshold was crossed.
+    setTravel(position) {
+      phase=position;
+      const {start,end,a,b,f}=position;
+      const from=rootPoses[poseIndex(start)], to=rootPoses[poseIndex(end)];
+      rootPose=from.map((v,i)=>v+(to[i]-v)*f);
+      const angle=i=>chapterRoll[i] ?? chapterRoll.at(-1)+(i-chapterRoll.length+1)*56;
+      openingAngle=angle(a)+(angle(b)-angle(a))*f;
+      opening=position.selected===a ? start : end;
+      travel=position.travel;
     },
     revealProgress(section, reduced) {
-      if (reduced) {
-        unfoldTime = unfoldDuration;
-        return 1;
-      }
-      if (!opening || section !== opening) return 0;
-      if (unfoldTime < unfoldDuration) {
-        const now = performance.now();
-        if (lastUnfoldFrame !== undefined)
-          unfoldTime = Math.min(unfoldDuration, unfoldTime + Math.min(50, now - lastUnfoldFrame));
-        lastUnfoldFrame = now;
-      }
-      return unfoldTime / unfoldDuration;
+      if (reduced) return 1;
+      return .25+.75*smooth((travel-.04)/.95);
     },
     setActive(value) {
       exposed = Boolean(value);

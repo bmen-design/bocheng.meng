@@ -25,7 +25,9 @@ export function pinReadingLabel(box) {
   if (awaitingLayout) { awaitingLayout = false; return; }
   // Re-anchor after a label changes sides or size. Following that movement
   // would pull the entire chapter in the opposite direction.
-  if (!box || box.sliding) return releaseReadingPivot();
+  const track=window.frameElement?.phase;
+  if (!box || box.sliding || track && (track.visibility<.65 || track.f>0 && track.f<1))
+    return releaseReadingPivot();
   const x = box.x + box.w / 2, y = box.y + box.h / 2;
   if (!pivot || box.id !== pivot.id || box.side !== pivot.side) {
     pivot = {id:box.id, side:box.side, x, y};
@@ -81,9 +83,20 @@ export function createCamera() {
     advance(dt, focus, points, ...args) {
       const frame = window.frameElement;
       const section = frame?.dataset.readingChapter || location.hash.slice(1);
-      const next = chapterViews[poseIndex(section)];
+      const track=frame?.phase;
+      let next = chapterViews[poseIndex(section)];
+      if (track) {
+        const a=chapterViews[poseIndex(track.start)], b=chapterViews[poseIndex(track.end)];
+        next={yaw:a.yaw+(b.yaw-a.yaw)*track.f,pitch:a.pitch+(b.pitch-a.pitch)*track.f};
+        if (track.visibility<.6) {
+          const decay=Math.exp(-dt*7);
+          dx*=decay;
+          dy*=decay;
+          releaseReadingPivot();
+        }
+      }
       const angle = frame?.caseMapRuntime?.openingAngle ?? 0;
-      if (next !== view || angle !== openingAngle) {
+      if (next.yaw!==view.yaw || next.pitch!==view.pitch || angle !== openingAngle) {
         const yawDelta = next.yaw - view.yaw;
         view = next;
         applyOrbit(yawDelta * pixelsPerDegree, true);
@@ -91,7 +104,7 @@ export function createCamera() {
         // fitter still works in screen space, so type stays horizontal.
         openingAngle = angle;
         camera.setRoll(angle * Math.PI / 180);
-        dx = dy = 0;
+        if (!track) dx = dy = 0;
         releaseReadingPivot();
       }
       const distance = camera.advance(dt, focus, points, ...args);

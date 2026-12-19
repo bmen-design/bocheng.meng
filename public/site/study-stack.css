@@ -16,8 +16,7 @@
   }
   #__next [data-study-stack] > section { display: contents; }
   [data-study-stack] .c-dUFvmU,
-  [data-study-stack] .study-info,
-  [data-study-stack] .study-chapter-copy {
+  [data-study-stack] .study-details {
     grid-column: 1 / 4;
     grid-row-end: -1;
     align-self: start;
@@ -29,24 +28,38 @@
     pointer-events: auto;
   }
   [data-study-stack] .c-dUFvmU { grid-row-start: 3; }
-  #__next [data-study-stack] .study-info {
+  #__next [data-study-stack] .study-details {
     grid-row-start: 4;
     inset-block-start: var(--info-pin);
-    clip-path: inset(var(--info-clip, 0px) 0 0);
+    pointer-events: none;
   }
-  #__next [data-study-stack] .study-chapter-copy,
-  #__next [data-study-stack] .study-chapter-copy + .case-body {
+  #__next [data-study-stack] .study-info {
+    position: relative;
+    clip-path: inset(var(--info-clip, 0px) 0 0);
+    pointer-events: auto;
+  }
+  #__next [data-study-stack] [data-case-section] > .case-body {
     grid-row-start: calc(var(--study-row) + 1);
   }
-  #__next [data-study-stack] .study-chapter-copy {
-    display: block;
-    inset-block-start: var(--chapter-pin);
-    margin-block-start: var(--case-section-start);
+  /* The whole directory and the notes use a single natural sticky track. */
+  [data-study-stack] .study-index {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--study-row-gap);
+    margin-block-start: var(--index-gap);
+  }
+  #__next [data-study-stack] .study-chapter-copy { display: contents; }
+  #__next [data-study-stack] .study-chapter-copy > .c-gBwTof {
+    grid-area: calc(var(--study-chapters) + 1) / 1;
+    align-self: start;
+    margin-block-start: calc(var(--space-2) - var(--study-row-gap));
   }
   #__next [data-study-stack] .study-chapter-copy [data-chapter-heading] {
     position: relative;
     box-sizing: border-box;
     min-block-size: var(--study-row-height);
+    margin-block: 0;
     padding-block: 0;
     /* Reserve the same second column as the Info values, including on hover. */
     display: grid;
@@ -55,9 +68,14 @@
     text-wrap: balance;
     align-items: center;
   }
-  /* The next heading slides over the introduction, leaving the link in place. */
-  [data-study-stack] .study-chapter-copy > .c-gBwTof {
-    mask-image: linear-gradient(black calc(var(--intro-edge) - var(--space-4)), transparent var(--intro-edge));
+  /* The inactive notes occupy the same measured cell, with no hit area. */
+  [data-study-stack] .study-chapter-copy > * { pointer-events: auto; }
+  [data-study-stack] :is([data-info-label], .study-facts > div, .c-cUoLFD > .c-gBwTof) {
+    opacity: var(--rail-opacity, 1);
+  }
+  #__next [data-study-stack] [data-rail-hidden] {
+    pointer-events: none;
+    clip-path: inset(50%);
   }
   /* The whole ruled row, including the slash, is one target. */
   [data-study-stack] [data-chapter-heading] a::after {
@@ -65,10 +83,11 @@
     position: absolute;
     inset: 0;
   }
-  [data-study-stack] [data-chapter-heading] a[aria-current] {
+  #__next [data-study-stack] .study-chapter-copy [data-chapter-heading]:has(a:is([aria-current],:hover,:focus-visible)) {
     color: var(--colors-foreground);
   }
-  [data-study-stack] [data-chapter-heading] a:is([aria-current], :hover, :focus-visible)::before {
+  [data-study-stack] .study-index::after,
+  [data-study-stack] [data-chapter-heading] a:not([aria-current]):is(:hover, :focus-visible)::before {
     content: "";
     position: absolute;
     inset-inline-start: 50%;
@@ -79,9 +98,14 @@
     box-sizing: border-box;
     border: 1px solid var(--branch-accent, #00dd95);
   }
-  [data-study-stack] [data-chapter-heading] a[aria-current]::before {
+  [data-study-stack] .study-index::after {
+    inset-block-start: 0;
+    transform: translateY(calc(var(--mark-y, 0px) - 50%));
     background: var(--branch-accent, #00dd95);
+    pointer-events: none;
+    opacity: 0;
   }
+  [data-study-stack] .study-index[data-selected]::after { opacity: 1; }
   [data-study-stack] [data-chapter-heading] a:focus-visible {
     outline: none;
   }
@@ -126,14 +150,12 @@
   #__next [data-study-stack] [data-chapter-id="overview"] > .case-body::before {
     inset-block-start: calc(-1 * (var(--case-section-start) + var(--study-title-height) + var(--study-title-gap)));
   }
-  /* A native fragment may be restored after the reader has positioned the
-     first block. The sticky label and its content need the same landing. */
-  [data-study-stack] [data-chapter-heading],
-  [data-study-stack] [data-reveal-window] {
-    scroll-margin-block-start: var(--chapter-pin);
+  /* A click aligns the first live line with the stable summary slot. */
+  [data-study-stack] [data-case-section] > .case-body {
+    scroll-margin-block-start: calc(var(--summary-pin) - var(--case-section-start) - var(--copy-offset));
   }
-  [data-study-stack] .study-chapter-copy + .case-body > :first-child {
-    scroll-margin-block-start: calc(var(--chapter-pin) + var(--copy-offset));
+  [data-study-stack] [data-case-section] .case-body > :first-child {
+    scroll-margin-block-start: var(--summary-pin);
   }
   [data-study-stack] [data-reveal-window] {
     grid-column: 4 / -1;
@@ -150,7 +172,7 @@
   }
   /* Allow the last illustration to land beside its heading, even for a short plate. */
   #__next [data-study-stack] > section:last-child > .case-body {
-    min-block-size: calc(100dvh - var(--chapter-pin) + var(--case-section-start));
+    min-block-size: calc(100dvh - var(--summary-pin) + var(--copy-offset) + var(--case-section-start));
   }
 }
 

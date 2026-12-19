@@ -13,30 +13,15 @@ const bookmarks = {
   'novoprotein-web': {'visitors': 3, 'browse': [4, 1], 'services': [4, 2], 'details': 5, 'enquiry': [4, 3]},
 };
 
-function connectCaseReading(study, sendActive, sendOpening) {
+export function connectCaseReading(study, sendActive, signal) {
   const sections = [...study.querySelectorAll(':scope > [data-chapter-id]')];
   const headings = new Map(sections.map(section => {
     const id = section.dataset.chapterId;
-    return [id, document.getElementById(id)];
+    const label = section.hasAttribute('data-case-section') && section.getAttribute('aria-labelledby');
+    return [id, document.getElementById(label || id)];
   }));
   const bar = document.querySelector('[data-case-topbar]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const navigation = performance.getEntriesByType('navigation')[0];
-  const restoring = ['back_forward', 'reload'].includes(navigation?.type);
-  const saved = navigation?.type === 'reload' ? history.state?.resume : history.state?.returnPoint;
-  const returnY = saved?.width === innerWidth ? saved.y : null;
-  // WebKit can paint the top of a streamed article for one frame before
-  // applying the history offset. Let the browser place the viewport first.
-  const positioned = new Promise(resolve => {
-    if (!restoring || returnY !== null || scrollY || document.readyState === 'complete') return resolve();
-    const ready = () => {
-      window.removeEventListener('scroll', ready);
-      window.removeEventListener('pageshow', ready);
-      resolve();
-    };
-    window.addEventListener('scroll', ready, {passive:true});
-    window.addEventListener('pageshow', ready);
-  });
   const last = sections.at(-1).dataset.chapterId;
   const useOpenings = study.hasAttribute('data-layout-study');
   const fadeBeforeOpening = useOpenings ? parseFloat(getComputedStyle(study).getPropertyValue('--case-section-end')) : 0;
@@ -48,7 +33,7 @@ function connectCaseReading(study, sendActive, sendOpening) {
     const firstBlock = section.querySelector(':scope > .case-body > :first-child');
     return {id, marker, landing: firstBlock || marker};
   });
-  let active = 'overview', revealedOpening = null;
+  let active = 'overview';
   let line, height, observer, raf = 0;
 
   function chapterTarget(id) {
@@ -56,17 +41,9 @@ function connectCaseReading(study, sendActive, sendOpening) {
     return headings.get(id);
   }
 
-  function atChapterLink() {
-    const target = location.hash && chapterTarget(location.hash.slice(1));
-    if (!target) return false;
-    const inset = parseFloat(getComputedStyle(target).scrollMarginBlockStart);
-    return Math.abs(target.getBoundingClientRect().top - inset) <= 1;
-  }
-
   function read() {
     raf = 0;
     let chapter = 'overview';
-    let openingBounds;
     let nearest = Infinity;
     for (const {id, marker} of starts) {
       const bounds = marker.getBoundingClientRect();
@@ -79,31 +56,14 @@ function connectCaseReading(study, sendActive, sendOpening) {
         nearest = distance;
       }
       chapter = id;
-      openingBounds = bounds;
     }
     // A short closing section can reach the end of the page before the toolbar.
     if (scrollY > 0 && Math.ceil(scrollY + height) >= document.scrollingElement.scrollHeight) {
-      if (sendOpening && chapter !== last) openingBounds = starts.at(-1)?.marker.getBoundingClientRect();
       chapter = last;
     }
     if (chapter !== active) {
       active = chapter;
       sendActive(active);
-    }
-    if (sendOpening) {
-      // Start as the opening uncovers the hub. Keep the same reveal alive
-      // until even the last painted part of that opening has passed the map.
-      const center = height / 2;
-      // A link can land with part of the map exposed without crossing its hub.
-      // Static maps also need the current chapter's pose at the edges.
-      const reach = openingBounds && (revealedOpening === chapter || reducedMotion.matches || atChapterLink())
-        ? openingBounds.height / 2 + fadeBeforeOpening : 16;
-      const next = openingBounds && openingBounds.top < center + reach && openingBounds.bottom > center - reach
-        ? chapter : null;
-      if (next !== revealedOpening) {
-        revealedOpening = next;
-        sendOpening(next);
-      }
     }
   }
 
@@ -142,9 +102,11 @@ function connectCaseReading(study, sendActive, sendOpening) {
     schedule();
   }
 
+  let saveAfterScroll;
   function rememberChapter() {
+    clearTimeout(saveAfterScroll);
     const hash = location.hash;
-    if (!hash || !headings.has(hash.slice(1)) || document.documentElement.hasAttribute('data-fitting')) return;
+    if (!study.isConnected || signal.aborted || document.documentElement.hasAttribute('data-fitting')) return;
     const resume = {y: scrollY, width: innerWidth};
     const state = history.state;
     if (state?.chapter === hash && state.resume?.y === resume.y && state.resume.width === resume.width) return;
@@ -190,65 +152,44 @@ function connectCaseReading(study, sendActive, sendOpening) {
       scrollToChapter(anchor, 'instant');
     }
   }
-  if (useOpenings) {
-    // A reload can follow the hash even when the reader has scrolled on.
-    // Capture at rest, with pagehide for browsers without scrollend.
-    document.addEventListener('scrollend', rememberChapter);
-    window.addEventListener('pagehide', rememberChapter);
-    if (restoring && location.hash) {
-      // WebKit can reset scrollY at DOMContentLoaded and follow the hash
-      // again before load. Undo that jump in the same frame, but keep any
-      // further scrolling by the reader while scripts and maps arrive.
-      const hash = location.hash;
-      let y = returnY ?? (scrollY || null);
-      function keepOffset() {
-        if (location.hash !== hash || scrollY === y) return;
-        if (y !== null && atChapterLink()) window.scrollTo({top:y, behavior:'instant'});
-        else if (!document.documentElement.hasAttribute('data-fitting')) y = scrollY;
-      }
-      window.addEventListener('scroll', keepOffset, {passive:true});
-      window.addEventListener('load', () => {
-        keepOffset();
-        window.removeEventListener('scroll', keepOffset);
-      }, {once:true});
-    }
-    study.addEventListener('click', event => {
-      const link = event.target.closest('[data-chapter-heading] > a[href]');
-      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
-          event.ctrlKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      jump(link.hash.slice(1));
-    });
-    window.addEventListener('hashchange', () => {
-      if (history.state?.chapter !== location.hash) {
-        requestAnimationFrame(restoreChapterLink);
-        return;
-      }
-      // Chrome on mobile can focus the heading again during a traversal.
-      const saved = history.state.resume;
-      if (saved?.width === innerWidth && atChapterLink())
-        window.scrollTo({top:saved.y, behavior:'instant'});
-    });
-  }
+  // A stream of tiny trackpad or programmatic scrolls can generate one
+  // scrollend per frame in WebKit. Store only the settled position.
+  window.addEventListener('scroll', () => {
+    clearTimeout(saveAfterScroll);
+    saveAfterScroll=setTimeout(rememberChapter,160);
+  }, {passive:true,signal});
+  window.addEventListener('pagehide', rememberChapter, {signal});
+  study.addEventListener('click', event => {
+    const link = event.target.closest('[data-chapter-heading] > a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    jump(link.hash.slice(1));
+  }, {signal});
 
-  // Also sample scrollbar jumps that land between two observer targets.
-  window.addEventListener('scroll', schedule, {passive:true});
-  reducedMotion.addEventListener('change', schedule);
-  window.addEventListener('pageshow', fit);
-  window.addEventListener('resize', fit);
+  function placeReader() {
+    if (signal.aborted) return;
+    clearTimeout(saveAfterScroll);
+    const resume = history.state?.resume;
+    if (resume && resume.width === innerWidth && history.state.chapter === location.hash)
+      window.scrollTo({top:resume.y, behavior:'instant'});
+    else if (location.hash) restoreChapterLink();
+    else window.scrollTo({top:0, behavior:'instant'});
+    schedule();
+  }
+  window.addEventListener('scroll', schedule, {passive:true, signal});
+  reducedMotion.addEventListener('change', schedule, {signal});
+  window.addEventListener('pageshow', fit, {signal});
+  window.addEventListener('resize', fit, {signal});
   const sizes = new ResizeObserver(fit);
   sizes.observe(bar);
   for (const section of sections) sizes.observe(section);
+  signal.addEventListener('abort', () => {
+    clearTimeout(saveAfterScroll);
+    sizes.disconnect();
+    observer?.disconnect();
+    cancelAnimationFrame(raf);
+  }, {once:true});
   fit();
-  return {
-    jump, positioned,
-    placeReader() {
-      // Restoring before the font fits lets scroll anchoring shift a
-      // deep chapter by a line when a paragraph above it loses a row.
-      if (returnY !== null) window.scrollTo({top: returnY, behavior:'instant'});
-      else if (!restoring) restoreChapterLink();
-    },
-    publish: () => sendActive(active),
-    get opening() { return revealedOpening; }
-  };
+  return {jump, rememberChapter, placeReader, publish: () => sendActive(active)};
 }

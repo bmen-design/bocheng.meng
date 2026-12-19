@@ -8,11 +8,8 @@ from xml.etree import ElementTree as ET
 from case_layout import inline, manuscript
 from art_direction import compose, place_reversed_signature
 from section_titles import TITLES
-from shell import SHELL_STYLES, render_topbar
 
 ROOT = Path(__file__).resolve().parents[1] / "Case Study 重做"
-STACK_INIT = Path(__file__).with_name('study-stack.js').read_text()
-READER_INIT = Path(__file__).with_name('case-reading.js').read_text()
 FACT_FIELDS = ('client', 'role', 'tools', 'started', 'length')
 FACTS = json.loads(Path(__file__).with_name('header-facts.json').read_text(encoding='utf-8'))
 CHAPTER_INTROS = json.loads(Path(__file__).with_name('chapter-intros.json').read_text(encoding='utf-8'))
@@ -102,11 +99,10 @@ def project_facts(slug):
     return '<dl class="study-facts">' + ''.join(rows) + '</dl>'
 
 
-def render_case(project):
+def render_case(project, story):
+    """Keep the same article for a direct link and a flight from the map."""
     slug = project['slug']
-    story, _ = article(slug)
     title = escape(story['title'])
-    description = escape(plain(story['lead']))
     h1 = story['heading']
     h1.attrib.update({'id': 'case-title', 'class': 'PJLV c-eogPdn c-eogPdn-jAkmBv-active-true'})
     # Keep a title's separator with the name when the left column narrows.
@@ -143,9 +139,18 @@ def render_case(project):
   </div>
   <div class="case-body c-gBwTof">{html(section['body'])}</div>
 </section>""")
-    return f"""<!doctype html>
-<html lang="en" class="t-jffJHW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
+    return f"""<main id="overview" data-case-study data-layout-study data-project="{slug}" tabindex="-1"
+  data-title="{title}" data-count="{len(story['sections'])}">
+  <iframe id="chapter-map" data-case-map data-case-backdrop inert aria-hidden="true"
+    aria-label="{title} · Chapter map" src="/site/{slug}-map.html"></iframe>
+  <div class="case-hero" data-hero-stage aria-hidden="true"></div>
+{'<div data-reveal-window aria-hidden="true"></div>'.join(sections)}
+</main>"""
+
+
+def entry_head(project, story):
+    description = escape(plain(story["lead"]))
+    return f"""<script>
 // Resolve the compact entrance before layout. Keep it on refresh and history traversal.
 (() => {{
   const url = new URL(location.href);
@@ -164,22 +169,4 @@ def render_case(project):
   }}
 }})();
 </script>
-<meta name="description" content="{description}">
-<title>{title} · Bocheng Meng</title><link rel="icon" href="/m-style/favicon.ico">
-{SHELL_STYLES}
-<link rel="stylesheet" href="/site/case.css"><link rel="stylesheet" href="/site/case-gallery.css"><link rel="stylesheet" href="/site/study-stack.css"><link rel="stylesheet" href="/site/study-diagrams.css">
-<script type="module" src="/site/case-layers.js"></script>
-<script type="module" src="/site/case-hero.js"></script>
-</head><body class="case-page"><div id="__next">
-{render_topbar(story['title'], project["navigation"], len(story["sections"]))}
-<main id="overview" data-case-study data-layout-study data-project="{slug}" tabindex="-1">
-  <iframe id="chapter-map" data-case-map data-case-backdrop inert aria-hidden="true" aria-label="{title} · Chapter map"
-    src="/site/{slug}-map.html"></iframe>
-  <div class="case-hero" data-hero-stage><iframe data-project-hero data-home-project="{slug}"
-    src="/editions-map/index.html" aria-label="{title} project network"></iframe></div>
-{'<div data-reveal-window aria-hidden="true"></div>'.join(sections)}
-</main><script>(() => {{
-{READER_INIT}
-{STACK_INIT}
-}})();</script>
-</div></body></html>"""
+<meta name="description" content="{description}">"""

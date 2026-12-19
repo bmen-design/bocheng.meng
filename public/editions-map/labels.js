@@ -297,9 +297,13 @@ function separateCaptions(rows,height,dt,pivot=null,immediate=false) {
       const above=other.y+padding-rect.h-rect.y;
       const below=other.y+other.h-padding-rect.y;
       if (above>=shift || below<=shift) continue;
-      shift=Math.abs(above-old) < Math.abs(below-old) ? above : below;
+      const fitsAbove=rect.y+above>=8;
+      const fitsBelow=rect.y+below+rect.h<=height-8;
+      const up=pivot && fitsAbove!==fitsBelow ? fitsAbove : Math.abs(above-old) < Math.abs(below-old);
+      shift=up ? above : below;
     }
-    const target=clamp(shift, -18, 18);
+    const limit=pivot ? rect.h+12 : 18;
+    const target=clamp(shift,-limit,limit);
     const dy=immediate || entry.alpha<.12 ? target : old+clamp(target-old,-dt*190,dt*190);
     const y=dy ? fitAtEdge(rect.y+dy,rect.h,row.node.y,height) : rect.y;
     entry.clearanceY=y-rect.y;
@@ -465,6 +469,11 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
     button.addEventListener('blur',() => {
       if (inputMethod() === 'keyboard') onHover(null,'keyboard');
     });
+    if (link && !caseMap) button.addEventListener('keydown',event => {
+      if (event.key !== ' ' || event.repeat) return;
+      event.preventDefault();
+      button.click();
+    });
     button.addEventListener('click',event => {
       if (link && (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)) return;
       event.preventDefault();
@@ -589,7 +598,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
       const emphasized = isCurrent || node.id === previewId || node.id === pivotId || !!label.current;
       // Only the homepage has interactive project photos. The reading map
       // also calls its chapters projects, and the hero title is its pivot.
-      const photoTitle = pointerInput && !caseMap && node.kind==='project' && node.shape==='image';
+      const photoTitle = !pivot && pointerInput && !caseMap && node.kind==='project' && node.shape==='image';
       const pointed = pointerInput && label.interactive && label.hovered && (photoTitle || inputMethod()!=='touch');
       const mode = pointed || label.ambient ? 'title' : emphasized ? 'focused' : 'section';
       if ((entry.wrap.dataset.fullsize==='title') !== (mode==='title'))
@@ -607,7 +616,7 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
         entry.count.textContent = tally ?? '';
       }
       const canAct = pointerInput && !!label.interactive;
-      if (!entry.link) entry.button.disabled = !canAct;
+      if (!entry.link || pointerInput && !caseMap) entry.button.disabled = !canAct;
       if (canAct && node.kind === 'tag') entry.button.setAttribute('aria-expanded',String(node.id === previewId));
       if (direction && canAct) entry.button.setAttribute('aria-expanded',String(isCurrent));
       if (label.current!==undefined && entry.current!==label.current) {
@@ -681,9 +690,17 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
         const w=rx+(row===parent ? 15 : 4), h=ry+(row===parent ? 10 : 4);
         return {x:node.x-w,y:node.y-h,w:2*w,h:2*h};
       });
-      if (marks.some(m=>intersection(box,m)) || intersection(box,fittedBox(parent,parent.entry.side,width,height))) {
-        attachNewLabels(rows,width,height,true,new Set([title,parent]),marks);
-        fittedParent=parent;
+      const blocked=marks.some(m=>intersection(box,m));
+      const neighbour=fittedBox(parent,parent.entry.side,width,height);
+      const pinnedToEdge=viewOffset.reading && intersection(neighbour,{
+        x:parent.node.x-parent.rx,y:parent.node.y-parent.ry,w:2*parent.rx,h:2*parent.ry
+      });
+      if (blocked || pinnedToEdge || intersection(box,neighbour)) {
+        // Keep an already-visible title on the same side throughout the
+        // flight. Only its neighbour needs to clear the occupied space.
+        const moving=!!viewOffset.reading;
+        attachNewLabels(rows,width,height,true,new Set(moving ? [parent] : [title,parent]),marks);
+        if (!moving) fittedParent=parent;
       }
     }
     // When tabbing through an open tag, visit its works before the next tag.
@@ -767,7 +784,13 @@ export function createLabels(container, {onHover,onSelect,inputMethod,pointerInp
       const keyboardFocus = entry.button === document.activeElement && inputMethod() === 'keyboard';
       const opacity = focus ? labelOpacity(node,focus) : keyboardFocus ? 1 : node.depthOpacity ?? 1;
       const highlight = !pointerInput && entry.link && (keyboardFocus || node.id === pointedLink);
-      const alpha=entry.alpha*(row.reveal??1);
+      // Fade a whole label at a time. Applying a mask to a panned layer
+      // clips the first letters on the side that crossed the old viewport.
+      const cy=y-dy+(viewOffset?.y??0)+rect.h/2;
+      const safe=viewOffset?.lower==null || row.pivot ? 1 :
+        clamp(Math.min(cy-viewOffset.upper,viewOffset.lower-cy)/28,0,1);
+      const alpha=entry.alpha*(row.reveal??1)*safe;
+      if (safe<.15) entry.button.tabIndex=-1;
       entry.wrap.style.opacity = String(alpha * (highlight ? 1 : opacity));
       entry.wrap.style.zIndex = String(priority);
       entry.wrap.style.pointerEvents = (pointerInput || entry.link) && showName && label.interactive && alpha > .15 ? 'auto':'none';

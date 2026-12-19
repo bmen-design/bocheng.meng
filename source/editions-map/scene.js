@@ -1,4 +1,5 @@
 import {createCamera} from './camera.js?v=e757de94';
+import {expose} from './lens.js?v=2cbf3ee9';
 import {CanvasRenderer, createRenderer} from './vendor/graph-renderer.js?v=5a5cfb36';
 import {flowerOffset,skillTurn,createPetalClearance} from './flower-layout.js?v=fdb1922a';
 import {createStemBrush} from './stem-brush.js';
@@ -243,6 +244,7 @@ function createSurface(canvas, onBackend) {
         if (gpu) gpu.loadImages(images, lifetime.signal).catch(() => {});
       }
       backend.draw(packed);
+      expose(backend===gpu ? gpuCanvas : canvas);
     }
   };
 }
@@ -490,6 +492,9 @@ export function createScene(canvas, data, onBackend, labelBounds=()=>[], {fixedM
       const {dx,dy,z,dz} = place(index);
       const worldZ = z+dz, world = camera.world(n.x+dx,n.y+dy,worldZ);
       const p = camera.project(world);
+      // The live thumbnail narrows to the original 11px radius used in
+      // the hero. Keep perspective on the rest of the branch.
+      if (n.kind==='project' && frame.readingBlend) p.scale=lerp(p.scale,1,frame.readingBlend);
       const node = {...n, ...p, index, worldZ, homeX:n.x, homeY:n.y, dx, dy, r:markRadius(n,p)};
       node.depthOpacity=depthOpacity(n,p.viewDepth,compactness);
       if (frame.focusedId && (n.id===frame.focusedId || n.kind==='person' || n.parentId===frame.focusedId)) {

@@ -22,7 +22,7 @@ from case_layout import dimensions, manuscript
 from case_page import CHAPTER_INTROS, FACTS, FACT_FIELDS, FOLDERS, ROOT as MANUSCRIPTS, article, artwork
 from check_sources import POSTERS, check_sources, plate_plan
 from shell import CV_URL
-from static_site import asset_revisions
+from static_site import asset_revision
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_SLUGS = ("uxtester", "bull-user-echo", "novoprotein-web", "novoprotein-identity",
@@ -91,7 +91,7 @@ class Audit:
                                  if (href := link.get("href", "")).split("?")[0] in
                                  {"/grid.css", "/account-nav.css"}]
         self.reference_base = source.find(".//style[@id='stitches']").text
-        self.home_revision, self.case_revision = asset_revisions()
+        self.revision = asset_revision()
 
     def check(self, condition, message):
         if not condition:
@@ -146,10 +146,18 @@ class Audit:
             styles = [link.get("href") for link in root.iter("link") if link.get("rel") == "stylesheet"]
             expected = self.reference_styles + ["/editions-map/areal.css", "/site/shell.css"]
             # The preview is unversioned. Exports must use this build's cache key.
-            revision = self.home_revision if path == "/" else self.case_revision
-            exported = expected[:-1] + [expected[-1] + "?v=" + revision]
-            self.check(len(self.reference_styles) == 2 and styles[:4] in (expected, exported),
+            expected.extend("/site/" + name + ".css" for name in
+                            ("case", "case-gallery", "study-stack", "study-diagrams", "depth"))
+            suffix = "?v=" + self.revision if styles != expected else ""
+            exported = [ref + suffix if ref.startswith("/site/") else ref for ref in expected]
+            self.check(len(self.reference_styles) == 2 and styles == exported,
                        f"{path}: changed grid or missing shared Areal typography")
+            self.check([n.get("src") for n in root.iter("script") if n.get("src")] ==
+                       ["/site/home-route.js" + suffix], f"{path}: missing shared route")
+            for iframe in root.iter("iframe"):
+                src = iframe.get("src", "")
+                self.check(src == src.partition("?")[0] + suffix, f"{path}: mismatched map revision")
+                iframe.set("src", src.partition("?")[0])
             self.check(root.find(".//html[@class='t-jffJHW']") is not None and
                        root.find(".//meta[@name='theme-color'][@content='#F5F1F0']") is not None and
                        root.find(".//link[@as='font'][@href='/editions-map/assets/areal.woff2']") is not None and
@@ -311,10 +319,14 @@ class Audit:
         self.check(opening is not None and len(opening) > 0 and opening[0].tag == 'figure'
                    and opening.find('table') is None,
                    f"{slug}: expected opening artwork without a project summary")
-        hero = main.find(".//iframe[@data-project-hero]")
+        # One shared map survives route changes. Its spacer stays in the article.
+        hero = page.find(".//div[@id='__next']/iframe[@data-project-hero]")
         self.check(hero is not None and hero.get("src") == "/editions-map/index.html" and
-                   hero.get("data-home-project") == slug and "inert" not in hero.attrib and
-                   hero.get("tabindex") != "-1", f"{slug}: incorrect home network")
+                   hero.get("data-current-project") == slug and "inert" not in hero.attrib and
+                   hero.get("class") == "home-network" and hero.get("tabindex") != "-1" and
+                   json.loads(hero.get("data-project-pages", "{}")) == self.pages and
+                   len(page.findall(".//iframe")) == 2 and len(selected(main, "data-hero-stage")) == 1,
+                   f"{slug}: incorrect shared home network")
         map_path = main.find(".//iframe[@data-case-backdrop]").get("src")
         self.check(map_path == f"/site/{slug}-map.html", f"{slug}: unexpected map URL")
         mp = self.document(map_path)
@@ -589,11 +601,11 @@ class Audit:
         self.assets.update(self.url(f"/editions-map/assets/portfolio/{key}.webp") for key in thumbnails)
 
     def preflight(self):
-        from preview import catalogue, render_case
+        from preview import catalogue, render_home
         projects = catalogue()
         self.check(set(projects) == set(PROJECT_SLUGS), "incomplete article index")
-        for slug, project in projects.items():
-            page = HTML(render_case(project)).root
+        for slug in projects:
+            page = HTML(render_home(slug)).root
             self.navigation(page, slug)
             self.check(content(page.find(".//h1")) == article(slug)[0]["title"], f"{slug}: incorrect title")
             list(artwork(slug))
