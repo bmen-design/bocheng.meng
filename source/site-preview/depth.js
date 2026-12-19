@@ -113,7 +113,9 @@ export function mountDepth(study,home,signal,animate) {
   map.lens=chapterGlass;
   const depth={travel:0,collapse:0,heroType:1,heroHeight:spacer.offsetHeight,topInset:bar.offsetHeight,
     hasTip:false,hub:null,refresh:schedule,present};
-  const indexFollow=spring(18,.86), lip=spring(16,.78), orbit=spring(32,.99);
+  // Let the pinned column trail by at most half a CSS pixel each way.
+  // A slow, near-critical response filters wheel steps and reversals.
+  const indexFollow=spring(8,.999), lip=spring(16,.78), orbit=spring(32,.99);
   // Smooth optical depth itself, so a wheel step past an entire opening
   // does not flash a sharp intermediate frame. One reversible response.
   const defocus=spring(24,.999);
@@ -222,7 +224,7 @@ export function mountDepth(study,home,signal,animate) {
     study.style.setProperty('--arrival',lift.toFixed(2)+'px');
     study.style.setProperty('--paper-alpha',String(ramp(.02,.55,rise)));
     const sway=lip(Math.tanh(speed/1250),dt,snap);
-    const carry=indexFollow(Math.tanh(speed/1000)*4,dt,snap);
+    const carry=indexFollow(.5*Math.tanh(speed/1400),dt,snap);
     study.style.setProperty('--stack-carry',desktop ? carry.toFixed(2)+'px' : '0px');
     let index=0;
     while (index+1<slots.length && slots[index+1]<=0) index++;

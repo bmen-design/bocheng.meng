@@ -1,7 +1,7 @@
 // The reader's grid sets the camera and labels. Only the drawing surface
 // extends across the viewport, underneath the article and the sticky index.
 import {CanvasRenderer as NativeCanvas, createRenderer as nativeRenderer} from 'archive/graph-renderer.js';
-import {expose} from '../editions-map/lens.js?v=ad88fffada';
+import {expose} from '../editions-map/lens.js?v=37ced10836';
 
 export const bounds = {x: 0, y: 0, width: innerWidth, height: innerHeight};
 const frame = window.frameElement;

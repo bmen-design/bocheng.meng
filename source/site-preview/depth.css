@@ -22,25 +22,21 @@ html[data-fitting] #__next [data-layout-study] > [data-case-intro] > * { visibil
   #__next [data-study-stack] .study-details > * {
     translate: 0 var(--stack-carry,0px);
   }
-  [data-study-stack] [data-chapter-heading] { transition: color .16s ease; }
+  [data-study-stack] [data-chapter-heading] { transition: color .24s ease; }
   [data-study-stack] .study-index::after {
-    transition: transform .24s cubic-bezier(.22,.7,.3,1), opacity .16s ease;
+    transition: transform .36s cubic-bezier(.32,0,.24,1), opacity .2s ease;
   }
   [data-study-stack] .study-index:not([data-selected])::after {
     transition: opacity .16s ease;
   }
-  [data-study-stack] .study-chapter-copy > .c-gBwTof[data-rail-fading] {
-    filter: blur(calc((1 - var(--rail-opacity)) * 2px));
-    translate: 0 calc((1 - var(--rail-opacity)) * 4px);
-  }
-  /* A stepped wheel can skip the scroll-linked crossfade in a single tick.
-     Cushion the new note separately, without moving the link or old note. */
+  /* Keep the note on its baseline through the scroll-linked fade. A wheel
+     step can skip that fade, so also ease the incoming paragraph in place. */
   [data-study-stack] .study-index .c-gBwTof:not([data-rail-hidden]) > p {
-    animation: note-focus 280ms cubic-bezier(.18,.67,.34,1);
+    animation: note-focus 360ms cubic-bezier(.25,.55,.3,1);
   }
   @keyframes note-focus {
-    from { opacity: .14; filter: blur(2px); translate: 0 4px; }
-    to { opacity: 1; filter: blur(0); translate: 0 0; }
+    from { opacity: .14; filter: blur(1px); }
+    to { opacity: 1; filter: blur(0); }
   }
 }
 

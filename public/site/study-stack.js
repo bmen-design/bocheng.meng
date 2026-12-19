@@ -1,4 +1,4 @@
-import {connectCaseReading} from './case-reading.js?v=ad88fffada';
+import {connectCaseReading} from './case-reading.js?v=37ced10836';
 
 export function mountStack(study, signal) {
   const desktop = matchMedia('(width > 840px)');

@@ -1,7 +1,7 @@
 // One browsing context for the map, the header, and every reading position.
 // A case only owns the article, its chapter camera and their event listeners.
-import {mountStack} from './study-stack.js?v=ad88fffada';
-import {mountDepth} from './depth.js?v=ad88fffada';
+import {mountStack} from './study-stack.js?v=37ced10836';
+import {mountDepth} from './depth.js?v=37ced10836';
 
 const root = document.documentElement;
 const shell = document.querySelector('.site-shell');
